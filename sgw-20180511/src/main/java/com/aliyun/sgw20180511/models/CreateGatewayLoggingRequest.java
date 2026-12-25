@@ -4,15 +4,36 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class CreateGatewayLoggingRequest extends TeaModel {
+    /**
+     * <p>The gateway ID.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-000eg44nmxbsfw****</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>The Simple Log Service (SLS) Logstore.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>logs****</p>
+     */
     @NameInMap("SlsLogstore")
     public String slsLogstore;
 
+    /**
+     * <p>The Simple Log Service (SLS) project.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>alex****</p>
+     */
     @NameInMap("SlsProject")
     public String slsProject;
 

@@ -4,18 +4,48 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DeployGatewayResponseBody extends TeaModel {
+    /**
+     * <p>The status code. A status code of 200 indicates that the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The description of the request result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>8FEAFE9D-66C2-46AB-833B-35269EC7524C</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The ID of the task.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>t-0001xv7je35800307***</p>
+     */
     @NameInMap("TaskId")
     public String taskId;
 

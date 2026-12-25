@@ -4,18 +4,48 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class ModifyGatewayResponseBody extends TeaModel {
+    /**
+     * <p>The status code. A status code of 200 indicates that the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The ID of the gateway.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-0001xv7je3580031y***</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 
+    /**
+     * <p>The response message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>220E7407-DF77-428D-8955-B02CF8F82D07</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 

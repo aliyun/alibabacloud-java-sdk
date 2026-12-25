@@ -4,27 +4,80 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DescribeAccountConfigResponseBody extends TeaModel {
+    /**
+     * <p>The status code. A value of 200 indicates success, and other status codes indicate errors.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p><strong>[Deprecated]</strong>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("IsSupportClientSideEncryption")
     public Boolean isSupportClientSideEncryption;
 
+    /**
+     * <p><strong>[Deprecated]</strong>.</p>
+     */
     @NameInMap("IsSupportElasticGatewayBeta")
     public Boolean isSupportElasticGatewayBeta;
 
+    /**
+     * <p>Indicates whether the account supports gateway log monitoring. Valid values:</p>
+     * <ul>
+     * <li>true: Supported.</li>
+     * <li>false: Not supported.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("IsSupportGatewayLogging")
     public Boolean isSupportGatewayLogging;
 
+    /**
+     * <p><strong>[Deprecated]</strong>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("IsSupportServerSideEncryption")
     public Boolean isSupportServerSideEncryption;
 
+    /**
+     * <p>The description of the request result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ADBBF2E5-3B01-54D3-B2CA-F09EBD48****</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The request result. Valid values:</p>
+     * <ul>
+     * <li>true: The request succeeded.</li>
+     * <li>false: The request failed.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 

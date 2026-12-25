@@ -4,6 +4,13 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DescribeGatewayLoggingRequest extends TeaModel {
+    /**
+     * <p>The gateway ID.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-000eg44nmxbsfwb***</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 

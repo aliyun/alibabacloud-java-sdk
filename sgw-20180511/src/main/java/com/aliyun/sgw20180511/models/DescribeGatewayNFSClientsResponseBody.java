@@ -7,33 +7,109 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
     @NameInMap("ClientInfoList")
     public DescribeGatewayNFSClientsResponseBodyClientInfoList clientInfoList;
 
+    /**
+     * <p>The status code. The status code 200 indicates that the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The returned message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The page number of the returned page.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("PageNumber")
     public Integer pageNumber;
 
+    /**
+     * <p>The number of entries returned per page.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>F694EBF3-59AB-1DDD-B5B4-87CB7D6A****</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <ul>
+     * <li>true: The request was successful.</li>
+     * <li>false: The request failed.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The total number of clients.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("TotalCount")
     public Integer totalCount;
 
+    /**
+     * <p>Indicates whether the gateway supports NFS v3 mounts. Valid values:</p>
+     * <ul>
+     * <li>true: The gateway supports NFS v3 mounts.</li>
+     * <li>false: The gateway does not support NFS v3 mounts.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Version3Enabled")
     public Boolean version3Enabled;
 
+    /**
+     * <p>Indicates whether the gateway supports NFS v4.0 mounts. Valid values:</p>
+     * <ul>
+     * <li>true: The gateway supports NFS v4.0 mounts.</li>
+     * <li>false: The gateway does not support NFS v4.0 mounts.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Version40Enabled")
     public Boolean version40Enabled;
 
+    /**
+     * <p>Indicates whether the gateway supports NFS v4.1 mounts. Valid values:</p>
+     * <ul>
+     * <li>true: The gateway supports NFS v4.1 mounts.</li>
+     * <li>false: The gateway does not support NFS v4.1 mounts.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("Version41Enabled")
     public Boolean version41Enabled;
 

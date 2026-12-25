@@ -7,15 +7,39 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
     @NameInMap("BlockVolumes")
     public DescribeGatewayBlockVolumesResponseBodyBlockVolumes blockVolumes;
 
+    /**
+     * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The description of the request result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>787D4AD4-5536-4C36-9FB0-D74C0554D344</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
@@ -95,9 +119,6 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
         @NameInMap("LocalPath")
         public String localPath;
 
-        /**
-         * <p>LUN ID。</p>
-         */
         @NameInMap("LunId")
         public Integer lunId;
 
@@ -106,6 +127,9 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
 
         @NameInMap("OssBucketName")
         public String ossBucketName;
+
+        @NameInMap("OssBucketRegionId")
+        public String ossBucketRegionId;
 
         @NameInMap("OssBucketSsl")
         public Boolean ossBucketSsl;
@@ -247,6 +271,14 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
         }
         public String getOssBucketName() {
             return this.ossBucketName;
+        }
+
+        public DescribeGatewayBlockVolumesResponseBodyBlockVolumesBlockVolume setOssBucketRegionId(String ossBucketRegionId) {
+            this.ossBucketRegionId = ossBucketRegionId;
+            return this;
+        }
+        public String getOssBucketRegionId() {
+            return this.ossBucketRegionId;
         }
 
         public DescribeGatewayBlockVolumesResponseBodyBlockVolumesBlockVolume setOssBucketSsl(Boolean ossBucketSsl) {

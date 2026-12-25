@@ -4,12 +4,32 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class TriggerGatewayRemoteSyncRequest extends TeaModel {
+    /**
+     * <p>The gateway ID.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-0004wacp5e4ll1542****</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 
+    /**
+     * <p>The ID of the share.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>NFSshare_12012112****</p>
+     */
     @NameInMap("IndexId")
     public String indexId;
 
+    /**
+     * <p>The path on which you want to trigger reverse synchronization.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>/dirchild24120121****</p>
+     */
     @NameInMap("Path")
     public String path;
 

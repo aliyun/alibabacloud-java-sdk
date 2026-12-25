@@ -4,24 +4,69 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class ListTagResourcesRequest extends TeaModel {
+    /**
+     * <p>The token that is used to retrieve the next page of results. You do not need to specify this parameter for the first request. If the number of results exceeds the page size, you can use the token that is returned for the previous request to retrieve the next page of results.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>212db86sca4384811e0b5e8707ec21345</p>
+     */
     @NameInMap("NextToken")
     public String nextToken;
 
+    /**
+     * <p>The region ID. You can call the DescribeRegions operation to query the most recent region list.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The IDs of gateways. You can query the tags of N gateways at a time.</p>
+     * <blockquote>
+     * <ul>
+     * <li>You must specify at least one of ResourceId and Tag.</li>
+     * </ul>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-uf6wjk5xxxxxxx</p>
+     */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
 
+    /**
+     * <p>The ID of the resource region.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
     @NameInMap("ResourceRegionId")
     public String resourceRegionId;
 
+    /**
+     * <p>The resource type. The value must be GATEWAY.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>GATEWAY</p>
+     */
     @NameInMap("ResourceType")
     public String resourceType;
 
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>The tags.</p>
+     * <blockquote>
+     * <ul>
+     * <li>You must specify at least one of ResourceId and Tag.</li>
+     * </ul>
+     * </blockquote>
+     */
     @NameInMap("Tag")
     public java.util.List<ListTagResourcesRequestTag> tag;
 
@@ -87,9 +132,24 @@ public class ListTagResourcesRequest extends TeaModel {
     }
 
     public static class ListTagResourcesRequestTag extends TeaModel {
+        /**
+         * <p>The tag key. You can query N tag keys at a time. N can be an integer from 1 to 20. The tag key cannot be an empty string.</p>
+         * <blockquote>
+         * <p>You must specify at least one of ResourceId.N and Tag.N.Key.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>testkey1</p>
+         */
         @NameInMap("Key")
         public String key;
 
+        /**
+         * <p>The tag value of the tag key. You can query N tag values at a time. N can be an integer from 1 to 20. The tag value can be an empty string.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>testvalue1</p>
+         */
         @NameInMap("Value")
         public String value;
 

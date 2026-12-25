@@ -7,6 +7,19 @@ public class DescribeGatewayImagesRequest extends TeaModel {
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>The type of the gateway. Valid values:</p>
+     * <ul>
+     * <li><p>File: file gateway.</p>
+     * </li>
+     * <li><p>Iscsi: block gateway.</p>
+     * </li>
+     * </ul>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>File</p>
+     */
     @NameInMap("Type")
     public String type;
 

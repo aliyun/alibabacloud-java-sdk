@@ -4,12 +4,39 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DeleteGatewayBlockVolumesRequest extends TeaModel {
+    /**
+     * <p>The gateway ID.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-000eg44nmxbsfwb***</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 
+    /**
+     * <p>The index ID. You can call the DescribeGatewayBlockVolumes operation to obtain the index ID.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>NFSalex-gx***</p>
+     */
     @NameInMap("IndexId")
     public String indexId;
 
+    /**
+     * <p>Specifies whether to delete the source data. Valid values:</p>
+     * <ul>
+     * <li><p>true: Deletes the data in the OSS bucket on Alibaba Cloud when the block gateway volume is deleted. Proceed with caution.</p>
+     * </li>
+     * <li><p>false: Does not delete the data in the OSS bucket on Alibaba Cloud when the block gateway volume is deleted.
+     * Default value: false.</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("IsSourceDeletion")
     public Boolean isSourceDeletion;
 

@@ -4,6 +4,12 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DescribeAccountConfigRequest extends TeaModel {
+    /**
+     * <p><strong>[Deprecated]</strong>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-000hy2wefifsxau8****</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 

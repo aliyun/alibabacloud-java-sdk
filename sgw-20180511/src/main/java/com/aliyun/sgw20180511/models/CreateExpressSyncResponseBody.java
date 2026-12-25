@@ -4,18 +4,48 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class CreateExpressSyncResponseBody extends TeaModel {
+    /**
+     * <p>The HTTP status code. A status code of 200 indicates that the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The ID of the express synchronization group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sync-0001xv7je357xn8tr***</p>
+     */
     @NameInMap("ExpressSyncId")
     public String expressSyncId;
 
+    /**
+     * <p>The description of the request result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>EEFC9927-B097-446D-8FDA-F848C8B2C9E0</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 

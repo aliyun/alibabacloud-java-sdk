@@ -4,123 +4,473 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DescribeGatewayResponseBody extends TeaModel {
+    /**
+     * <p>The time when the gateway was activated. The timestamp is in seconds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1578986214</p>
+     */
     @NameInMap("ActivatedTime")
     public Long activatedTime;
 
+    /**
+     * <p>The purchase and payment URL for the subscription gateway when the payment is incomplete.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="https://expense.console.aliyun.com/?returnExpense=true#/order/list/">https://expense.console.aliyun.com/?returnExpense=true#/order/list/</a></p>
+     */
     @NameInMap("BuyURL")
     public String buyURL;
 
+    /**
+     * <p><strong>[Deprecated]</strong></p>
+     * 
+     * <strong>example:</strong>
+     * <p>500</p>
+     */
     @NameInMap("Capacity")
     public Integer capacity;
 
+    /**
+     * <p>The category of the gateway. Default value: <code>Aliyun</code>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Aliyun</p>
+     */
     @NameInMap("Category")
     public String category;
 
+    /**
+     * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The instance ID of the subscription gateway in the sales system.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-000fhosecoziy6ri****</p>
+     */
     @NameInMap("CommonBuyInstanceId")
     public String commonBuyInstanceId;
 
+    /**
+     * <p>The time when the gateway was created. The timestamp is in seconds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1532099461</p>
+     */
     @NameInMap("CreatedTime")
     public Long createdTime;
 
+    /**
+     * <p><strong>[Deprecated]</strong></p>
+     * 
+     * <strong>example:</strong>
+     * <p>120</p>
+     */
     @NameInMap("DataLoadInterval")
     public Integer dataLoadInterval;
 
+    /**
+     * <p><strong>[Deprecated]</strong></p>
+     * 
+     * <strong>example:</strong>
+     * <p>Deprecated</p>
+     */
     @NameInMap("DataLoadType")
     public String dataLoadType;
 
+    /**
+     * <p>The description of the gateway.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>For testing</p>
+     */
     @NameInMap("Description")
     public String description;
 
+    /**
+     * <p>The ECS instance ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>i-uf62406gy5vyao4y8***</p>
+     */
     @NameInMap("EcsInstanceId")
     public String ecsInstanceId;
 
+    /**
+     * <p><strong>[Deprecated]</strong></p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("ElasticGateway")
     public Boolean elasticGateway;
 
     @NameInMap("ElasticNodes")
     public DescribeGatewayResponseBodyElasticNodes elasticNodes;
 
+    /**
+     * <p>The expiration status of the subscription gateway. Valid values:</p>
+     * <ul>
+     * <li><p>0: normal</p>
+     * </li>
+     * <li><p>1: expiring</p>
+     * </li>
+     * <li><p>2: expired</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
+     */
     @NameInMap("ExpireStatus")
     public Integer expireStatus;
 
+    /**
+     * <p>The expiration time of the subscription gateway. The timestamp is in milliseconds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1532530021</p>
+     */
     @NameInMap("ExpiredTime")
     public Long expiredTime;
 
+    /**
+     * <p>The specifications of the gateway. This parameter is returned only if the gateway is a cloud gateway. Valid values:</p>
+     * <ul>
+     * <li><p>Basic: basic</p>
+     * </li>
+     * <li><p>Standard: standard</p>
+     * </li>
+     * <li><p>Enhanced: enhanced</p>
+     * </li>
+     * <li><p>Advanced: advanced</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>Basic</p>
+     */
     @NameInMap("GatewayClass")
     public String gatewayClass;
 
+    /**
+     * <p>The gateway ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-0000ewknguw5o96vn***</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 
+    /**
+     * <p>The region of the gateway.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
     @NameInMap("GatewayRegionId")
     public String gatewayRegionId;
 
+    /**
+     * <p>The type of the gateway. Valid values:</p>
+     * <ul>
+     * <li><p>File: file gateway</p>
+     * </li>
+     * <li><p>Iscsi: block gateway</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>File</p>
+     */
     @NameInMap("GatewayType")
     public String gatewayType;
 
+    /**
+     * <p>The version of the gateway.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1.0.39</p>
+     */
     @NameInMap("GatewayVersion")
     public String gatewayVersion;
 
+    /**
+     * <p>Indicates whether the gateway is a high-availability gateway.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("HighAvailability")
+    public Boolean highAvailability;
+
+    /**
+     * <p>The mount IP address.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>172.19.55.65</p>
+     */
     @NameInMap("InnerIp")
     public String innerIp;
 
+    /**
+     * <p>The IPv6 address.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2408:4004::ffff:ffff:ffff:ffff:ffff:ffff</p>
+     */
     @NameInMap("InnerIpv6Ip")
     public String innerIpv6Ip;
 
+    /**
+     * <p>The public IP address.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><code>47.101.**.**</code></p>
+     */
     @NameInMap("Ip")
     public String ip;
 
+    /**
+     * <p>Indicates whether the gateway is a pay-as-you-go gateway. Valid values:</p>
+     * <ul>
+     * <li><p>true: The gateway is a pay-as-you-go gateway.</p>
+     * </li>
+     * <li><p>false: The gateway is a subscription gateway.</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("IsPostPaid")
     public Boolean isPostPaid;
 
+    /**
+     * <p>Indicates whether an upfront gateway is released upon expiration. Valid values:</p>
+     * <ul>
+     * <li><p>true: The gateway is automatically released and directly accepted.</p>
+     * </li>
+     * <li><p>false: The billing method of the upfront gateway is automatically changed to the pay-as-you-go pattern upon expiration.</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("IsReleaseAfterExpiration")
     public Boolean isReleaseAfterExpiration;
 
+    /**
+     * <p>The error keyword.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>InternalError</p>
+     */
     @NameInMap("LastErrorKey")
     public String lastErrorKey;
 
+    /**
+     * <p>The location of the gateway. Valid values:</p>
+     * <ul>
+     * <li><p>Cloud: cloud gateway</p>
+     * </li>
+     * <li><p>On_Premise: on-premises gateway</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>Cloud</p>
+     */
     @NameInMap("Location")
     public String location;
 
+    /**
+     * <p><strong>[Deprecated]</strong></p>
+     * 
+     * <strong>example:</strong>
+     * <p>30</p>
+     */
     @NameInMap("MaxThroughput")
     public Integer maxThroughput;
 
+    /**
+     * <p>The description of the request result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The name of the gateway.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>alex***</p>
+     */
     @NameInMap("Name")
     public String name;
 
+    /**
+     * <p>The Internet bandwidth for data, in Mbit/s. This parameter is returned if the gateway is a cloud gateway.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>5</p>
+     */
     @NameInMap("PublicNetworkBandwidth")
     public Integer publicNetworkBandwidth;
 
+    /**
+     * <p>The renewal URL for the subscription gateway.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="https://common-buy.aliyun.com/?commodityCode=hcs_sgw_csg_pre&orderType=RENEW&instanceId=ca-0007va9bnideidndn***#/renew">https://common-buy.aliyun.com/?commodityCode=hcs_sgw_csg_pre&amp;orderType=RENEW&amp;instanceId=ca-0007va9bnideidndn***#/renew</a></p>
+     */
     @NameInMap("RenewURL")
     public String renewURL;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>736C7733-FCED-4AFB-8407-C325F210CE03</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The vSwitch ID of the secondary node for the high-availability gateway.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vsw-bp1xw499jo5****</p>
+     */
+    @NameInMap("SecondaryVSwitchId")
+    public String secondaryVSwitchId;
+
+    /**
+     * <p>The status of the gateway. Valid values:</p>
+     * <ul>
+     * <li><p>Initialized: initialized</p>
+     * </li>
+     * <li><p>Deactivated: deactivated</p>
+     * </li>
+     * <li><p>Activated: activated</p>
+     * </li>
+     * <li><p>Deploying: deploying</p>
+     * </li>
+     * <li><p>Running: running</p>
+     * </li>
+     * <li><p>Stopping: stopping</p>
+     * </li>
+     * <li><p>Stopped: stopped</p>
+     * </li>
+     * <li><p>Starting: starting</p>
+     * </li>
+     * <li><p>Rebooting: rebooting</p>
+     * </li>
+     * <li><p>Deleting: deleting</p>
+     * </li>
+     * <li><p>Failed: failed</p>
+     * </li>
+     * <li><p>Upgrading: upgrading</p>
+     * </li>
+     * <li><p>Modifying: modifying</p>
+     * </li>
+     * <li><p>Unknown: no heartbeat received for a long time</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>Initialized</p>
+     */
     @NameInMap("Status")
     public String status;
 
+    /**
+     * <p>The ID of the gateway cluster.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sb-000dt67z4ijqfocpy***</p>
+     */
     @NameInMap("StorageBundleId")
     public String storageBundleId;
 
+    /**
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li><p>true: yes</p>
+     * </li>
+     * <li><p>false: no</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The task ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>t-0000iwdggbharrw6r***</p>
+     */
     @NameInMap("TaskId")
     public String taskId;
 
+    /**
+     * <p>See the GatewayType parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>File</p>
+     */
     @NameInMap("Type")
     public String type;
 
+    /**
+     * <p>&lt;props=&quot;china&quot;&gt;The actual specifications of the gateway in untrusted (<a href="https://www.alibabacloud.com/help/en/csg/user-guide/whatis-csg-on-cloud-box">Cloud Box</a>) scenarios.</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;The actual specifications of the gateway in untrusted (<a href="https://www.alibabacloud.com/help/zh/csg/product-overview/whatis-csg-on-cloud-box">Cloud Box</a>) scenarios.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ecs.g6.large</p>
+     */
+    @NameInMap("UntrustedEnvInstanceType")
+    public String untrustedEnvInstanceType;
+
+    /**
+     * <p>&lt;props=&quot;china&quot;&gt;The OSS endpoint of the gateway in untrusted (<a href="https://www.alibabacloud.com/help/en/csg/user-guide/whatis-csg-on-cloud-box">Cloud Box</a>) scenarios.</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;The OSS endpoint of the gateway in untrusted (<a href="https://www.alibabacloud.com/help/zh/csg/product-overview/whatis-csg-on-cloud-box">Cloud Box</a>) scenarios.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>oss-cn-hangzhou.aliyuncs.com</p>
+     */
+    @NameInMap("UntrustedEnvOssEndpoint")
+    public String untrustedEnvOssEndpoint;
+
+    /**
+     * <p>The vSwitch ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vsw-bp1b3mvml55ziekq7e***</p>
+     */
     @NameInMap("VSwitchId")
     public String vSwitchId;
 
+    /**
+     * <p>The VPC ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vpc-uf6j237kxmsw08auey***</p>
+     */
     @NameInMap("VpcId")
     public String vpcId;
 
@@ -289,6 +639,14 @@ public class DescribeGatewayResponseBody extends TeaModel {
         return this.gatewayVersion;
     }
 
+    public DescribeGatewayResponseBody setHighAvailability(Boolean highAvailability) {
+        this.highAvailability = highAvailability;
+        return this;
+    }
+    public Boolean getHighAvailability() {
+        return this.highAvailability;
+    }
+
     public DescribeGatewayResponseBody setInnerIp(String innerIp) {
         this.innerIp = innerIp;
         return this;
@@ -393,6 +751,14 @@ public class DescribeGatewayResponseBody extends TeaModel {
         return this.requestId;
     }
 
+    public DescribeGatewayResponseBody setSecondaryVSwitchId(String secondaryVSwitchId) {
+        this.secondaryVSwitchId = secondaryVSwitchId;
+        return this;
+    }
+    public String getSecondaryVSwitchId() {
+        return this.secondaryVSwitchId;
+    }
+
     public DescribeGatewayResponseBody setStatus(String status) {
         this.status = status;
         return this;
@@ -431,6 +797,22 @@ public class DescribeGatewayResponseBody extends TeaModel {
     }
     public String getType() {
         return this.type;
+    }
+
+    public DescribeGatewayResponseBody setUntrustedEnvInstanceType(String untrustedEnvInstanceType) {
+        this.untrustedEnvInstanceType = untrustedEnvInstanceType;
+        return this;
+    }
+    public String getUntrustedEnvInstanceType() {
+        return this.untrustedEnvInstanceType;
+    }
+
+    public DescribeGatewayResponseBody setUntrustedEnvOssEndpoint(String untrustedEnvOssEndpoint) {
+        this.untrustedEnvOssEndpoint = untrustedEnvOssEndpoint;
+        return this;
+    }
+    public String getUntrustedEnvOssEndpoint() {
+        return this.untrustedEnvOssEndpoint;
     }
 
     public DescribeGatewayResponseBody setVSwitchId(String vSwitchId) {

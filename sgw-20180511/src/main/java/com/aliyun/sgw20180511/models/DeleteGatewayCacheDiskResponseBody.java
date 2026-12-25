@@ -4,18 +4,48 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DeleteGatewayCacheDiskResponseBody extends TeaModel {
+    /**
+     * <p>The status code. A status code of 200 indicates that the request succeeded.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The description of the request result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>EEFC9927-B097-446D-8FDA-F848C8B2C9E3</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request succeeded.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The ID of the task.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>t-0001xv7je357xv4s***</p>
+     */
     @NameInMap("TaskId")
     public String taskId;
 

@@ -4,12 +4,33 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DescribeGatewayFileStatusRequest extends TeaModel {
+    /**
+     * <p>The path of the file.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sub/cptestfile****</p>
+     */
     @NameInMap("FilePath")
     public String filePath;
 
+    /**
+     * <p>The ID of the gateway.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-0004wacp5e4ll1542****</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 
+    /**
+     * <p>The ID of the file share. You can call the DescribeGatewayFileShares operation to obtain the ID.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>NFSalex-gx-nfs-1201****</p>
+     */
     @NameInMap("IndexId")
     public String indexId;
 

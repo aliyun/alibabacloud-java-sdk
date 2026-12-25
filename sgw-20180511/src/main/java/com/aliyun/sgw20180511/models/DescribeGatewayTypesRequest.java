@@ -4,6 +4,17 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DescribeGatewayTypesRequest extends TeaModel {
+    /**
+     * <p>The location of the gateway. Valid values:</p>
+     * <ul>
+     * <li>Cloud: a cloud gateway.</li>
+     * <li>On_Premise: an on-premises gateway.</li>
+     * </ul>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Cloud</p>
+     */
     @NameInMap("GatewayLocation")
     public String gatewayLocation;
 

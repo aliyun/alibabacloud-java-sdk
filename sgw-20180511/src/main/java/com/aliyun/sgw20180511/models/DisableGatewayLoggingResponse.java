@@ -5,15 +5,12 @@ import com.aliyun.tea.*;
 
 public class DisableGatewayLoggingResponse extends TeaModel {
     @NameInMap("headers")
-    @Validation(required = true)
     public java.util.Map<String, String> headers;
 
     @NameInMap("statusCode")
-    @Validation(required = true)
     public Integer statusCode;
 
     @NameInMap("body")
-    @Validation(required = true)
     public DisableGatewayLoggingResponseBody body;
 
     public static DisableGatewayLoggingResponse build(java.util.Map<String, ?> map) throws Exception {

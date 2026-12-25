@@ -4,18 +4,48 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DeleteGatewayBlockVolumesResponseBody extends TeaModel {
+    /**
+     * <p>The HTTP status code. A status code of 200 indicates that the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The description of the request result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successsful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>151BB31D-571D-4BB9-9A02-D4210E5BF5DB</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The task ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>t-0000iwdggbhaordhk***</p>
+     */
     @NameInMap("TaskId")
     public String taskId;
 

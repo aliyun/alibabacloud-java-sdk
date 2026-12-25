@@ -4,18 +4,42 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DescribeExpressSyncSharesResponseBody extends TeaModel {
+    /**
+     * <p>The status code. A status code of 200 indicates that the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The description of the request result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>EA258616-36AD-4609-A0A6-2B17C28CBF88</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
     @NameInMap("Shares")
     public DescribeExpressSyncSharesResponseBodyShares shares;
 
+    /**
+     * <p>Indicates whether the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 

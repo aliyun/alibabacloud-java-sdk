@@ -4,12 +4,35 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DescribeGatewayBlockVolumesRequest extends TeaModel {
+    /**
+     * <p>The ID of the gateway.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-000dt67z4ijngqvh***</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 
+    /**
+     * <p>The index ID. If this parameter is left empty, the configurations of all iSCSI gateway volumes on the gateway are enumerated.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>alex-or2020010816***</p>
+     */
     @NameInMap("IndexId")
     public String indexId;
 
+    /**
+     * <p>Specifies whether to forcibly refresh the cache. Valid values:</p>
+     * <ul>
+     * <li>true (default): yes.</li>
+     * <li>false: no.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Refresh")
     public Boolean refresh;
 

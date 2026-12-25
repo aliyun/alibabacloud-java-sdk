@@ -4,12 +4,32 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class CreateStorageBundleRequest extends TeaModel {
+    /**
+     * <p>The region where the gateway cluster resides. You can call the DescribeRegions operation to obtain valid region IDs.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-shanghai</p>
+     */
     @NameInMap("BackendBucketRegionId")
     public String backendBucketRegionId;
 
+    /**
+     * <p>The description of the gateway cluster. The description can be up to 128 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>For testing</p>
+     */
     @NameInMap("Description")
     public String description;
 
+    /**
+     * <p>The name of the gateway cluster. The name must be 1 to 60 characters in length, and can contain letters, Chinese characters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>alex-123***</p>
+     */
     @NameInMap("Name")
     public String name;
 

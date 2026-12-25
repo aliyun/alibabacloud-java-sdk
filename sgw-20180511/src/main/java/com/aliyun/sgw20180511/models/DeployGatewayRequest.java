@@ -4,9 +4,28 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DeployGatewayRequest extends TeaModel {
+    /**
+     * <p>The gateway class. Valid values:</p>
+     * <ul>
+     * <li>Basic</li>
+     * <li>Standard</li>
+     * <li>Enhanced</li>
+     * <li>Advanced</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>Basic</p>
+     */
     @NameInMap("GatewayClass")
     public String gatewayClass;
 
+    /**
+     * <p>The ID of the gateway.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-0001xv7je3580031y***</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 

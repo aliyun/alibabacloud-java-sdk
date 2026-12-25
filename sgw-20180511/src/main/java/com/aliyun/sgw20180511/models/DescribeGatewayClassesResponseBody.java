@@ -4,18 +4,54 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DescribeGatewayClassesResponseBody extends TeaModel {
+    /**
+     * <p>The gateway editions. The gateway specifications are separated by commas (,). Valid values:</p>
+     * <ul>
+     * <li>Basic: the Basic edition</li>
+     * <li>Standard: the Standard edition</li>
+     * <li>Enhanced: the Enhanced edition</li>
+     * <li>Advanced: the Performance Optimized edition</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>Basic,Standard,Enhanced,Advanced</p>
+     */
     @NameInMap("Classes")
     public String classes;
 
+    /**
+     * <p>The status code. The status code 200 indicates that the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The description of the request result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>EC3D33E5-0F6B-4D1B-9B35-59A71EB3FA50</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 

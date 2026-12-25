@@ -4,9 +4,21 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class ExpandGatewayFileShareRequest extends TeaModel {
+    /**
+     * <p>The gateway ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-000eg44nmxbsfwbv****</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 
+    /**
+     * <p>The ID of the share. You can call the DescribeGatewayFileShares operation to query the share ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SMBpapcn</p>
+     */
     @NameInMap("IndexId")
     public String indexId;
 

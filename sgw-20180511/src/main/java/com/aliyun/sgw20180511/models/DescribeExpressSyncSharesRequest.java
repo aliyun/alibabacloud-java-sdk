@@ -4,9 +4,27 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DescribeExpressSyncSharesRequest extends TeaModel {
+    /**
+     * <p>A list of express synchronization group IDs. The IDs are separated by commas.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sync-0002xetjdlxne2sd***,sync-0004agfrbke1l39p***</p>
+     */
     @NameInMap("ExpressSyncIds")
     public String expressSyncIds;
 
+    /**
+     * <p>Specifies whether to query the shares that have been added to the express synchronization group. Valid values:</p>
+     * <ul>
+     * <li>true: queries the information about shares that can be added to the express synchronization group.</li>
+     * <li>false: queries the information about shares that are in the express synchronization group.</li>
+     * </ul>
+     * <p>Default value: false.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("IsExternal")
     public Boolean isExternal;
 

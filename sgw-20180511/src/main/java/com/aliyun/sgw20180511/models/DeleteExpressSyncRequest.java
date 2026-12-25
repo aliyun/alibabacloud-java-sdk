@@ -4,6 +4,13 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DeleteExpressSyncRequest extends TeaModel {
+    /**
+     * <p>The ID of the express synchronization group.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sync-0001xv7je357xn8tr***</p>
+     */
     @NameInMap("ExpressSyncId")
     public String expressSyncId;
 

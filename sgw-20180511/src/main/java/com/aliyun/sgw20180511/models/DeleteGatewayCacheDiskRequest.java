@@ -4,12 +4,33 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DeleteGatewayCacheDiskRequest extends TeaModel {
+    /**
+     * <p>The ID of the cache disk. You can obtain the ID by calling the DescribeGatewayCaches operation.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>d-bp1dcnq8zldree6ok***</p>
+     */
     @NameInMap("CacheId")
     public String cacheId;
 
+    /**
+     * <p>The ID of the gateway.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gw-0001xv7je3580031y***</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 
+    /**
+     * <p>The internal device name of the cache disk. You can obtain the name by calling the DescribeGatewayCaches operation.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>/dev/vdb</p>
+     */
     @NameInMap("LocalFilePath")
     public String localFilePath;
 

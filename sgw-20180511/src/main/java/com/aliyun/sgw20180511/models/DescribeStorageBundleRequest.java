@@ -7,6 +7,13 @@ public class DescribeStorageBundleRequest extends TeaModel {
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>The ID of the gateway cluster.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sb-0007y2889yyxkuqov***</p>
+     */
     @NameInMap("StorageBundleId")
     public String storageBundleId;
 

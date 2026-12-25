@@ -4,18 +4,52 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class ModifyGatewayFileShareWatermarkResponseBody extends TeaModel {
+    /**
+     * <p>The status code. A value of 200 indicates that the request is successful. Other values indicate that the request failed.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The description of the request result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1EDBC004-6B1C-4511-ACF5-0B4875BA****</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The result of the request. The valid values are:</p>
+     * <ul>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request failed.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The ID of the task.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>t-0001xv7je357xr6q****</p>
+     */
     @NameInMap("TaskId")
     public String taskId;
 

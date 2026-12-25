@@ -4,27 +4,69 @@ package com.aliyun.sgw20180511.models;
 import com.aliyun.tea.*;
 
 public class DescribeGatewaysResponseBody extends TeaModel {
+    /**
+     * <p>The HTTP status code. A status code of 200 indicates that the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
     @NameInMap("Gateways")
     public DescribeGatewaysResponseBodyGateways gateways;
 
+    /**
+     * <p>The description of the request result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The page number of the gateway list.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("PageNumber")
     public Integer pageNumber;
 
+    /**
+     * <p>The number of entries returned per page.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2C4A8287-66F4-45F9-84E3-866E4232C763</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The total number of gateways in the specified gateway cluster.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2</p>
+     */
     @NameInMap("TotalCount")
     public Integer totalCount;
 
@@ -174,6 +216,9 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         @NameInMap("GatewayVersion")
         public String gatewayVersion;
 
+        @NameInMap("HighAvailability")
+        public Boolean highAvailability;
+
         @NameInMap("InnerIp")
         public String innerIp;
 
@@ -207,6 +252,9 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         @NameInMap("RenewURL")
         public String renewURL;
 
+        @NameInMap("SecondaryVSwitchId")
+        public String secondaryVSwitchId;
+
         @NameInMap("Status")
         public String status;
 
@@ -218,6 +266,9 @@ public class DescribeGatewaysResponseBody extends TeaModel {
 
         @NameInMap("Type")
         public String type;
+
+        @NameInMap("UntrustedEnvInstanceType")
+        public String untrustedEnvInstanceType;
 
         @NameInMap("VSwitchId")
         public String vSwitchId;
@@ -382,6 +433,14 @@ public class DescribeGatewaysResponseBody extends TeaModel {
             return this.gatewayVersion;
         }
 
+        public DescribeGatewaysResponseBodyGatewaysGateway setHighAvailability(Boolean highAvailability) {
+            this.highAvailability = highAvailability;
+            return this;
+        }
+        public Boolean getHighAvailability() {
+            return this.highAvailability;
+        }
+
         public DescribeGatewaysResponseBodyGatewaysGateway setInnerIp(String innerIp) {
             this.innerIp = innerIp;
             return this;
@@ -470,6 +529,14 @@ public class DescribeGatewaysResponseBody extends TeaModel {
             return this.renewURL;
         }
 
+        public DescribeGatewaysResponseBodyGatewaysGateway setSecondaryVSwitchId(String secondaryVSwitchId) {
+            this.secondaryVSwitchId = secondaryVSwitchId;
+            return this;
+        }
+        public String getSecondaryVSwitchId() {
+            return this.secondaryVSwitchId;
+        }
+
         public DescribeGatewaysResponseBodyGatewaysGateway setStatus(String status) {
             this.status = status;
             return this;
@@ -500,6 +567,14 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         }
         public String getType() {
             return this.type;
+        }
+
+        public DescribeGatewaysResponseBodyGatewaysGateway setUntrustedEnvInstanceType(String untrustedEnvInstanceType) {
+            this.untrustedEnvInstanceType = untrustedEnvInstanceType;
+            return this;
+        }
+        public String getUntrustedEnvInstanceType() {
+            return this.untrustedEnvInstanceType;
         }
 
         public DescribeGatewaysResponseBodyGatewaysGateway setVSwitchId(String vSwitchId) {

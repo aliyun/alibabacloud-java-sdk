@@ -7,15 +7,39 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
     @NameInMap("Caches")
     public DescribeGatewayCachesResponseBodyCaches caches;
 
+    /**
+     * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The message that is returned.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>40797B4D-09D9-482E-B163-CCB568BADE35</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
@@ -80,9 +104,6 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
         @NameInMap("ExpiredTime")
         public Long expiredTime;
 
-        /**
-         * <p>IOPS。</p>
-         */
         @NameInMap("Iops")
         public Long iops;
 
