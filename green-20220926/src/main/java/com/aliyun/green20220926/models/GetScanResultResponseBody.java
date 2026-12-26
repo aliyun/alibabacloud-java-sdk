@@ -110,7 +110,7 @@ public class GetScanResultResponseBody extends TeaModel {
 
     public static class GetScanResultResponseBodyDataItemsResult extends TeaModel {
         /**
-         * <p>The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.</p>
+         * <p>The confidence score. The value ranges from 0 to 100 and is rounded to two decimal places.</p>
          * 
          * <strong>example:</strong>
          * <p>50.0</p>
@@ -169,7 +169,7 @@ public class GetScanResultResponseBody extends TeaModel {
 
     public static class GetScanResultResponseBodyDataItems extends TeaModel {
         /**
-         * <p>The AccountId input parameter.</p>
+         * <p>The AccountId parameter provided by the customer.</p>
          * 
          * <strong>example:</strong>
          * <p>accountIdtest123</p>
@@ -187,7 +187,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String apiLabels;
 
         /**
-         * <p>The machine-assisted moderation time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The machine-assisted moderation time. The value is a UNIX/POSIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1755501226</p>
@@ -232,12 +232,16 @@ public class GetScanResultResponseBody extends TeaModel {
         public String appId;
 
         /**
-         * <p>The attack level, which is returned based on the configured risk score thresholds. Valid values:</p>
+         * <p>The attack level. The value is returned based on the configured high and low risk scores. Valid values:</p>
          * <ul>
-         * <li>high: High risk.</li>
-         * <li>medium: Medium risk.</li>
-         * <li>low: Low risk.</li>
-         * <li>none: No risk detected.</li>
+         * <li><p>high: High risk.</p>
+         * </li>
+         * <li><p>medium: Medium risk.</p>
+         * </li>
+         * <li><p>low: Low risk.</p>
+         * </li>
+         * <li><p>none: No risk detected.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -247,7 +251,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String attackLevel;
 
         /**
-         * <p>The Model Studio RequestId.</p>
+         * <p>The Model Studio request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>93a2f484-ac61-9b2e-9765-88600c83c1ea</p>
@@ -259,10 +263,28 @@ public class GetScanResultResponseBody extends TeaModel {
          * <p>The content.</p>
          * 
          * <strong>example:</strong>
-         * <p>This is sample text content to be moderated</p>
+         * <p>This is a sample text content for detection</p>
          */
         @NameInMap("Content")
         public String content;
+
+        /**
+         * <p>The cover labels.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nonLabel</p>
+         */
+        @NameInMap("CoverLabels")
+        public String coverLabels;
+
+        /**
+         * <p>The risk level of the cover.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>none</p>
+         */
+        @NameInMap("CoverRiskLevel")
+        public String coverRiskLevel;
 
         /**
          * <p>The data ID.</p>
@@ -274,7 +296,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String dataId;
 
         /**
-         * <p>The end time of the segment, in seconds.</p>
+         * <p>The end time of the segment in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>22</p>
@@ -295,13 +317,13 @@ public class GetScanResultResponseBody extends TeaModel {
          * <p>The feedback information.</p>
          * 
          * <strong>example:</strong>
-         * <p>The scan detected violating content, and the manual review conclusion is a violation</p>
+         * <p>Violating content was detected, and the review conclusion is a violation</p>
          */
         @NameInMap("ExtFeedback")
         public String extFeedback;
 
         /**
-         * <p>The reserved parameters.</p>
+         * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -379,7 +401,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String labels;
 
         /**
-         * <p>The LiveId input parameter.</p>
+         * <p>The LiveId parameter provided by the customer.</p>
          * 
          * <strong>example:</strong>
          * <p>liveIdtest123</p>
@@ -406,7 +428,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String maliciousUrlLevel;
 
         /**
-         * <p>Specifies whether the moderation is exclusively manual.</p>
+         * <p>Specifies whether only manual review is performed.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -475,13 +497,13 @@ public class GetScanResultResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The returned result set.</p>
+         * <p>The returned collection.</p>
          */
         @NameInMap("Result")
         public java.util.List<GetScanResultResponseBodyDataItemsResult> result;
 
         /**
-         * <p>The manual review labels.</p>
+         * <p>The review labels.</p>
          * 
          * <strong>example:</strong>
          * <p>porn</p>
@@ -490,7 +512,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String reviewLabels;
 
         /**
-         * <p>The manual review status.</p>
+         * <p>The review status.</p>
          * 
          * <strong>example:</strong>
          * <p>high</p>
@@ -499,7 +521,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String reviewRiskLevel;
 
         /**
-         * <p>The manual review time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The review time. The value is a UNIX/POSIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1755501226</p>
@@ -508,7 +530,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String reviewTime;
 
         /**
-         * <p>The manual reviewer.</p>
+         * <p>The reviewer.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -517,7 +539,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String reviewUid;
 
         /**
-         * <p>Specifies whether the task has been manually reviewed.</p>
+         * <p>Specifies whether the task has been reviewed.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -526,12 +548,16 @@ public class GetScanResultResponseBody extends TeaModel {
         public Boolean reviewed;
 
         /**
-         * <p>The risk level, which is returned based on the configured risk score thresholds. Valid values:</p>
+         * <p>The risk level. The value is returned based on the configured high and low risk scores. Valid values:</p>
          * <ul>
-         * <li>high: High risk.</li>
-         * <li>medium: Medium risk.</li>
-         * <li>low: Low risk.</li>
-         * <li>none: No risk detected.</li>
+         * <li><p>high: High risk.</p>
+         * </li>
+         * <li><p>medium: Medium risk.</p>
+         * </li>
+         * <li><p>low: Low risk.</p>
+         * </li>
+         * <li><p>none: No risk detected.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -541,7 +567,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String riskLevel;
 
         /**
-         * <p>The details of the matched risk.</p>
+         * <p>The details of the hit risk.</p>
          * 
          * <strong>example:</strong>
          * <p>Pornographic services</p>
@@ -550,7 +576,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String riskTips;
 
         /**
-         * <p>The matched risk keywords.</p>
+         * <p>The hit risk keywords.</p>
          * 
          * <strong>example:</strong>
          * <p>Pornography_vulgar words</p>
@@ -577,7 +603,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public Float score;
 
         /**
-         * <p>The sensitivity level, which is returned based on the configured risk score thresholds. Valid values:</p>
+         * <p>The sensitivity level. The value is returned based on the configured high and low risk scores. Valid values:</p>
          * <ul>
          * <li><strong>S1</strong>: Low sensitivity.</li>
          * <li><strong>S2</strong>: Medium sensitivity.</li>
@@ -602,7 +628,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String serviceCode;
 
         /**
-         * <p>The start time of the segment, in seconds.</p>
+         * <p>The start time of the segment in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>11</p>
@@ -653,6 +679,24 @@ public class GetScanResultResponseBody extends TeaModel {
         public String timeStamp;
 
         /**
+         * <p>The title labels.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nonLabel</p>
+         */
+        @NameInMap("TitleLabels")
+        public String titleLabels;
+
+        /**
+         * <p>The risk level of the title.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>none</p>
+         */
+        @NameInMap("TitleRiskLevel")
+        public String titleRiskLevel;
+
+        /**
          * <p>The task URL.</p>
          * 
          * <strong>example:</strong>
@@ -668,7 +712,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> voiceLabels;
 
         /**
-         * <p>Specifies whether audio scanning is enabled.</p>
+         * <p>Specifies whether audio detection is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -768,6 +812,22 @@ public class GetScanResultResponseBody extends TeaModel {
         }
         public String getContent() {
             return this.content;
+        }
+
+        public GetScanResultResponseBodyDataItems setCoverLabels(String coverLabels) {
+            this.coverLabels = coverLabels;
+            return this;
+        }
+        public String getCoverLabels() {
+            return this.coverLabels;
+        }
+
+        public GetScanResultResponseBodyDataItems setCoverRiskLevel(String coverRiskLevel) {
+            this.coverRiskLevel = coverRiskLevel;
+            return this;
+        }
+        public String getCoverRiskLevel() {
+            return this.coverRiskLevel;
         }
 
         public GetScanResultResponseBodyDataItems setDataId(String dataId) {
@@ -1122,6 +1182,22 @@ public class GetScanResultResponseBody extends TeaModel {
             return this.timeStamp;
         }
 
+        public GetScanResultResponseBodyDataItems setTitleLabels(String titleLabels) {
+            this.titleLabels = titleLabels;
+            return this;
+        }
+        public String getTitleLabels() {
+            return this.titleLabels;
+        }
+
+        public GetScanResultResponseBodyDataItems setTitleRiskLevel(String titleRiskLevel) {
+            this.titleRiskLevel = titleRiskLevel;
+            return this;
+        }
+        public String getTitleRiskLevel() {
+            return this.titleRiskLevel;
+        }
+
         public GetScanResultResponseBodyDataItems setUrl(String url) {
             this.url = url;
             return this;
@@ -1173,7 +1249,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public java.util.List<GetScanResultResponseBodyDataItems> items;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

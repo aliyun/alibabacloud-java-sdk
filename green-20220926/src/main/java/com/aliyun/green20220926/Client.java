@@ -4226,7 +4226,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the call results.</p>
+     * <p>Queries the invocation results.</p>
      * 
      * @param tmpReq GetScanResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4298,7 +4298,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the call results.</p>
+     * <p>Queries the invocation results.</p>
      * 
      * @param request GetScanResultRequest
      * @return GetScanResultResponse
