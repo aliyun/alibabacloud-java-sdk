@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SpotSpec extends TeaModel {
     /**
-     * <p>The maximum discount. Specify only one of SpotDiscountLimit and SpotPriceLimit.</p>
+     * <p>The maximum price discount limit for spot instances. Specify either SpotDiscountLimit or SpotPriceLimit.</p>
      * 
      * <strong>example:</strong>
      * <p>0.8</p>
@@ -14,7 +14,7 @@ public class SpotSpec extends TeaModel {
     public Float spotDiscountLimit;
 
     /**
-     * <p>The maximum price. Unit: CNY/minute. Specify only one of SpotDiscountLimit and SpotPriceLimit.</p>
+     * <p>The maximum price limit for spot instances. Unit: &lt;props=&quot;china&quot;&gt;CNY&lt;props=&quot;intl&quot;&gt;USD/minute. Specify either SpotDiscountLimit or SpotPriceLimit.</p>
      * 
      * <strong>example:</strong>
      * <p>0.4744</p>
@@ -23,7 +23,7 @@ public class SpotSpec extends TeaModel {
     public Float spotPriceLimit;
 
     /**
-     * <p>The spot policy. Valid values:</p>
+     * <p>The spot instance strategy. Valid values:</p>
      * <ul>
      * <li>SpotWithPriceLimit</li>
      * </ul>
