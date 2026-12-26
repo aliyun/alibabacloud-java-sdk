@@ -17,7 +17,25 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
     public CreateAiModelSourceModelRequestCredit credit;
 
     /**
-     * <p>The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.</p>
+     * <p>The endpoint declaration version. A value of 1 or the default value follows the legacy rules. A value of 2 uses the confirmed invocation method.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2</p>
+     */
+    @NameInMap("endpointSchemaVersion")
+    public Integer endpointSchemaVersion;
+
+    /**
+     * <p>The confirmation basis returned in the preview after you bind the model source. Submit this value along with the complete endpoint list when you use the new declaration version.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>c3a9ef417bd28e6081f502db7a3649eaf2b804cd93a16f7e48d5b03cb7926ef1</p>
+     */
+    @NameInMap("expectedEndpointBasis")
+    public String expectedEndpointBasis;
+
+    /**
+     * <p>The set of capabilities declared for the model. The key is the capability name, and the value indicates whether the capability is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;nativeStreaming&quot;:true}</p>
@@ -26,7 +44,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
     public java.util.Map<String, ?> features;
 
     /**
-     * <p>The token limits and input and output modality information of the model.</p>
+     * <p>The token limits and input and output modality information for the model.</p>
      */
     @NameInMap("meta")
     public CreateAiModelSourceModelRequestMeta meta;
@@ -42,7 +60,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
     public String modelName;
 
     /**
-     * <p>The ID of the model source. Use the modelSourceId returned by CreateAiModelSource.</p>
+     * <p>The ID of the model source. Use the modelSourceId returned by the CreateAiModelSource operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -79,6 +97,22 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
     }
     public CreateAiModelSourceModelRequestCredit getCredit() {
         return this.credit;
+    }
+
+    public CreateAiModelSourceModelRequest setEndpointSchemaVersion(Integer endpointSchemaVersion) {
+        this.endpointSchemaVersion = endpointSchemaVersion;
+        return this;
+    }
+    public Integer getEndpointSchemaVersion() {
+        return this.endpointSchemaVersion;
+    }
+
+    public CreateAiModelSourceModelRequest setExpectedEndpointBasis(String expectedEndpointBasis) {
+        this.expectedEndpointBasis = expectedEndpointBasis;
+        return this;
+    }
+    public String getExpectedEndpointBasis() {
+        return this.expectedEndpointBasis;
     }
 
     public CreateAiModelSourceModelRequest setFeatures(java.util.Map<String, ?> features) {
@@ -123,6 +157,15 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
 
     public static class CreateAiModelSourceModelRequestAvailablePaths extends TeaModel {
         /**
+         * <p>Specify /v1/chat/completions only when you convert messages in the new version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/v1/chat/completions</p>
+         */
+        @NameInMap("convertTo")
+        public String convertTo;
+
+        /**
          * <p>The invocation path of the model.</p>
          * 
          * <strong>example:</strong>
@@ -132,7 +175,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
         public String path;
 
         /**
-         * <p>The protocol type used by the invocation path.</p>
+         * <p>The protocol type used for the invocation path.</p>
          * 
          * <strong>example:</strong>
          * <p>OpenAI/v1</p>
@@ -143,6 +186,14 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
         public static CreateAiModelSourceModelRequestAvailablePaths build(java.util.Map<String, ?> map) throws Exception {
             CreateAiModelSourceModelRequestAvailablePaths self = new CreateAiModelSourceModelRequestAvailablePaths();
             return TeaModel.build(map, self);
+        }
+
+        public CreateAiModelSourceModelRequestAvailablePaths setConvertTo(String convertTo) {
+            this.convertTo = convertTo;
+            return this;
+        }
+        public String getConvertTo() {
+            return this.convertTo;
         }
 
         public CreateAiModelSourceModelRequestAvailablePaths setPath(String path) {
@@ -165,7 +216,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
 
     public static class CreateAiModelSourceModelRequestCredit extends TeaModel {
         /**
-         * <p>The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.</p>
+         * <p>The number of credits per million cached input tokens. Must be a non-negative number. A value of 0 indicates that cached input is free of charge.</p>
          * 
          * <strong>example:</strong>
          * <p>0.1</p>
@@ -174,7 +225,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
         public Float cacheCost;
 
         /**
-         * <p>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.</p>
+         * <p>The number of credits per million input tokens. Must be a non-negative number. A value of 0 indicates that the input is free of charge.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -183,7 +234,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
         public Float inputCost;
 
         /**
-         * <p>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.</p>
+         * <p>The number of credits per million output tokens. Must be a non-negative number. A value of 0 indicates that the output is free of charge.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -192,7 +243,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
         public Float outputCost;
 
         /**
-         * <p>The pricing method. Valid values: fixed (fixed credit pricing).</p>
+         * <p>The pricing method. Valid value: fixed (fixed credit pricing).</p>
          * 
          * <strong>example:</strong>
          * <p>fixed</p>

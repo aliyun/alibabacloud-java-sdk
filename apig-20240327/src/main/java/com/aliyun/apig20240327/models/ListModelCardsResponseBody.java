@@ -76,6 +76,15 @@ public class ListModelCardsResponseBody extends TeaModel {
 
     public static class ListModelCardsResponseBodyDataAvailablePaths extends TeaModel {
         /**
+         * <p>Specifies /v1/chat/completions only when converting new Messages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/v1/chat/completions</p>
+         */
+        @NameInMap("convertTo")
+        public String convertTo;
+
+        /**
          * <p>The request path of the API.</p>
          * 
          * <strong>example:</strong>
@@ -85,7 +94,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         public String path;
 
         /**
-         * <p>The type identifier of the available path record. The set of valid values is not declared in the API definition.</p>
+         * <p>The type identifier of the available paths record. The set of valid values is not declared in the API definition.</p>
          * 
          * <strong>example:</strong>
          * <p>type-xxxxxxxx</p>
@@ -96,6 +105,14 @@ public class ListModelCardsResponseBody extends TeaModel {
         public static ListModelCardsResponseBodyDataAvailablePaths build(java.util.Map<String, ?> map) throws Exception {
             ListModelCardsResponseBodyDataAvailablePaths self = new ListModelCardsResponseBodyDataAvailablePaths();
             return TeaModel.build(map, self);
+        }
+
+        public ListModelCardsResponseBodyDataAvailablePaths setConvertTo(String convertTo) {
+            this.convertTo = convertTo;
+            return this;
+        }
+        public String getConvertTo() {
+            return this.convertTo;
         }
 
         public ListModelCardsResponseBodyDataAvailablePaths setPath(String path) {
@@ -121,7 +138,7 @@ public class ListModelCardsResponseBody extends TeaModel {
          * <p>The description text of the model card.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample description text for the model card</p>
+         * <p>The sample description text of the model card</p>
          */
         @NameInMap("description")
         public String description;
@@ -149,7 +166,16 @@ public class ListModelCardsResponseBody extends TeaModel {
         public java.util.List<ListModelCardsResponseBodyDataAvailablePaths> availablePaths;
 
         /**
-         * <p>The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.</p>
+         * <p>The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("endpointSchemaVersion")
+        public Integer endpointSchemaVersion;
+
+        /**
+         * <p>The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;functionCall&quot;:true}</p>
@@ -173,7 +199,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.</p>
+         * <p>The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;input&quot;:0.004,&quot;output&quot;:0.012}</p>
@@ -198,7 +224,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         public String provider;
 
         /**
-         * <p>The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.</p>
+         * <p>The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.</p>
          */
         @NameInMap("snapshots")
         public java.util.List<java.util.Map<String, ?>> snapshots;
@@ -223,6 +249,14 @@ public class ListModelCardsResponseBody extends TeaModel {
         }
         public java.util.List<ListModelCardsResponseBodyDataAvailablePaths> getAvailablePaths() {
             return this.availablePaths;
+        }
+
+        public ListModelCardsResponseBodyData setEndpointSchemaVersion(Integer endpointSchemaVersion) {
+            this.endpointSchemaVersion = endpointSchemaVersion;
+            return this;
+        }
+        public Integer getEndpointSchemaVersion() {
+            return this.endpointSchemaVersion;
         }
 
         public ListModelCardsResponseBodyData setFeatures(java.util.Map<String, ?> features) {

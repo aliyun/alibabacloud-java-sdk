@@ -11,10 +11,28 @@ public class UpdateAiModelSourceModelRequest extends TeaModel {
     public java.util.List<UpdateAiModelSourceModelRequestAvailablePaths> availablePaths;
 
     /**
-     * <p>The credit pricing configuration of the model.</p>
+     * <p>The credit pricing configuration for the model.</p>
      */
     @NameInMap("credit")
     public UpdateAiModelSourceModelRequestCredit credit;
+
+    /**
+     * <p>The endpoint declaration version. If this parameter is left empty or set to 1, the original rules are used. If this parameter is set to 2, the confirmed invocation method is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2</p>
+     */
+    @NameInMap("endpointSchemaVersion")
+    public Integer endpointSchemaVersion;
+
+    /**
+     * <p>The confirmation basis returned in the preview after you bind the model source. If you use the new version declaration, submit this parameter together with the complete endpoint list.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>c3a9ef417bd28e6081f502db7a3649eaf2b804cd93a16f7e48d5b03cb7926ef1</p>
+     */
+    @NameInMap("expectedEndpointBasis")
+    public String expectedEndpointBasis;
 
     /**
      * <p>The expected object version. Use the version returned by the most recent query.</p>
@@ -36,7 +54,7 @@ public class UpdateAiModelSourceModelRequest extends TeaModel {
     public java.util.Map<String, ?> features;
 
     /**
-     * <p>The token limits and input and output modality information of the model.</p>
+     * <p>The token limits and input and output modality information for the model.</p>
      */
     @NameInMap("meta")
     public UpdateAiModelSourceModelRequestMeta meta;
@@ -69,6 +87,22 @@ public class UpdateAiModelSourceModelRequest extends TeaModel {
     }
     public UpdateAiModelSourceModelRequestCredit getCredit() {
         return this.credit;
+    }
+
+    public UpdateAiModelSourceModelRequest setEndpointSchemaVersion(Integer endpointSchemaVersion) {
+        this.endpointSchemaVersion = endpointSchemaVersion;
+        return this;
+    }
+    public Integer getEndpointSchemaVersion() {
+        return this.endpointSchemaVersion;
+    }
+
+    public UpdateAiModelSourceModelRequest setExpectedEndpointBasis(String expectedEndpointBasis) {
+        this.expectedEndpointBasis = expectedEndpointBasis;
+        return this;
+    }
+    public String getExpectedEndpointBasis() {
+        return this.expectedEndpointBasis;
     }
 
     public UpdateAiModelSourceModelRequest setExpectedVersion(Long expectedVersion) {
@@ -105,7 +139,16 @@ public class UpdateAiModelSourceModelRequest extends TeaModel {
 
     public static class UpdateAiModelSourceModelRequestAvailablePaths extends TeaModel {
         /**
-         * <p>The invocation path of the model.</p>
+         * <p>Set this parameter to /v1/chat/completions only when you use the new Messages conversion.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/v1/chat/completions</p>
+         */
+        @NameInMap("convertTo")
+        public String convertTo;
+
+        /**
+         * <p>The invocation path for the model.</p>
          * 
          * <strong>example:</strong>
          * <p>/v1/chat/completions</p>
@@ -114,7 +157,7 @@ public class UpdateAiModelSourceModelRequest extends TeaModel {
         public String path;
 
         /**
-         * <p>The protocol type used by the invocation path.</p>
+         * <p>The protocol type used for the invocation path.</p>
          * 
          * <strong>example:</strong>
          * <p>OpenAI/v1</p>
@@ -125,6 +168,14 @@ public class UpdateAiModelSourceModelRequest extends TeaModel {
         public static UpdateAiModelSourceModelRequestAvailablePaths build(java.util.Map<String, ?> map) throws Exception {
             UpdateAiModelSourceModelRequestAvailablePaths self = new UpdateAiModelSourceModelRequestAvailablePaths();
             return TeaModel.build(map, self);
+        }
+
+        public UpdateAiModelSourceModelRequestAvailablePaths setConvertTo(String convertTo) {
+            this.convertTo = convertTo;
+            return this;
+        }
+        public String getConvertTo() {
+            return this.convertTo;
         }
 
         public UpdateAiModelSourceModelRequestAvailablePaths setPath(String path) {
@@ -147,7 +198,7 @@ public class UpdateAiModelSourceModelRequest extends TeaModel {
 
     public static class UpdateAiModelSourceModelRequestCredit extends TeaModel {
         /**
-         * <p>The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.</p>
+         * <p>The number of credits per million cached input tokens. This must be a non-negative number. A value of 0 indicates that cached input is free.</p>
          * 
          * <strong>example:</strong>
          * <p>0.1</p>
@@ -156,7 +207,7 @@ public class UpdateAiModelSourceModelRequest extends TeaModel {
         public Float cacheCost;
 
         /**
-         * <p>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.</p>
+         * <p>The number of credits per million input tokens. This must be a non-negative number. A value of 0 indicates that the input is free.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -165,7 +216,7 @@ public class UpdateAiModelSourceModelRequest extends TeaModel {
         public Float inputCost;
 
         /**
-         * <p>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.</p>
+         * <p>The number of credits per million output tokens. This must be a non-negative number. A value of 0 indicates that the output is free.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -174,7 +225,7 @@ public class UpdateAiModelSourceModelRequest extends TeaModel {
         public Float outputCost;
 
         /**
-         * <p>The pricing method. Valid value: fixed (fixed credit pricing).</p>
+         * <p>The pricing method. Currently, only fixed (fixed credit pricing) is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>fixed</p>

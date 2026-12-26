@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAiModelSourceModelsResponseBody extends TeaModel {
     /**
-     * <p>The response status code. The value is Ok for successful requests, or a specific business error code for failed requests.</p>
+     * <p>The response status code. The value is Ok for a successful request, or a specific business error code for a failed request.</p>
      * 
      * <strong>example:</strong>
      * <p>Ok</p>
@@ -14,7 +14,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business result returned for the model source operation.</p>
+     * <p>The business result returned by the operation on models in the source.</p>
      */
     @NameInMap("data")
     public ListAiModelSourceModelsResponseBodyData data;
@@ -76,6 +76,15 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
 
     public static class ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths extends TeaModel {
         /**
+         * <p>The conversion path. Set this value to /v1/chat/completions only when converting new Messages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/v1/chat/completions</p>
+         */
+        @NameInMap("convertTo")
+        public String convertTo;
+
+        /**
          * <p>The call path of the model.</p>
          * 
          * <strong>example:</strong>
@@ -96,6 +105,14 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public static ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths build(java.util.Map<String, ?> map) throws Exception {
             ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths self = new ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths();
             return TeaModel.build(map, self);
+        }
+
+        public ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths setConvertTo(String convertTo) {
+            this.convertTo = convertTo;
+            return this;
+        }
+        public String getConvertTo() {
+            return this.convertTo;
         }
 
         public ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths setPath(String path) {
@@ -145,7 +162,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public Float outputCost;
 
         /**
-         * <p>The pricing method. Valid values: fixed (fixed credit pricing).</p>
+         * <p>The pricing method. Currently, only fixed (fixed credit pricing) is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>fixed</p>
@@ -302,6 +319,15 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public ListAiModelSourceModelsResponseBodyDataItemsCredit credit;
 
         /**
+         * <p>The endpoint schema version. A default value or 1 indicates that the original rules are used. A value of 2 indicates that the confirmed call method is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("endpointSchemaVersion")
+        public Integer endpointSchemaVersion;
+
+        /**
          * <p>The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.</p>
          * 
          * <strong>example:</strong>
@@ -326,7 +352,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public ListAiModelSourceModelsResponseBodyDataItemsMeta meta;
 
         /**
-         * <p>The model identifier. Standard models use the source model card ID, and logical model entries use the vm- identifier.</p>
+         * <p>The model identifier. Common models use the source model card ID, and logical model entries use the vm- identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>msc-d00000000000000000000</p>
@@ -371,7 +397,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public String modelSourceName;
 
         /**
-         * <p>The current version of the associated model source.</p>
+         * <p>The current version of the model source to which the model belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -380,7 +406,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public Long modelSourceVersion;
 
         /**
-         * <p>The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized, and a value of Ready indicates that the current version is synchronized.</p>
+         * <p>The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.</p>
          * 
          * <strong>example:</strong>
          * <p>Ready</p>
@@ -398,7 +424,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public String serviceId;
 
         /**
-         * <p>The source of the model asset. Valid values: user (user models) and builtin (system built-in models).</p>
+         * <p>The source of the model asset. A value of user indicates a user model, and a value of builtin indicates a system built-in model.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>
@@ -407,7 +433,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The time of the last business update. The time is in RFC 3339 format and in the UTC time zone.</p>
+         * <p>The time of the last business update, in RFC 3339 format and UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-12T00:00:00Z</p>
@@ -416,7 +442,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public String updateTime;
 
         /**
-         * <p>The current version of the object, which is used for conditional checks during updates or deletions.</p>
+         * <p>The current version of the object, which is used for conditional validation during updates or deletions.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -451,6 +477,14 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         }
         public ListAiModelSourceModelsResponseBodyDataItemsCredit getCredit() {
             return this.credit;
+        }
+
+        public ListAiModelSourceModelsResponseBodyDataItems setEndpointSchemaVersion(Integer endpointSchemaVersion) {
+            this.endpointSchemaVersion = endpointSchemaVersion;
+            return this;
+        }
+        public Integer getEndpointSchemaVersion() {
+            return this.endpointSchemaVersion;
         }
 
         public ListAiModelSourceModelsResponseBodyDataItems setFeatures(java.util.Map<String, ?> features) {
@@ -575,7 +609,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public java.util.List<ListAiModelSourceModelsResponseBodyDataItems> items;
 
         /**
-         * <p>The maximum number of records to return per page.</p>
+         * <p>The maximum number of records returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

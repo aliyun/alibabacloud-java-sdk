@@ -1242,7 +1242,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an AI model in a source.</p>
+     * <p>Creates an AI model in a model source.</p>
      * 
      * @param request CreateAiModelSourceModelRequest
      * @param headers map
@@ -1263,6 +1263,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.credit)) {
             body.put("credit", request.credit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endpointSchemaVersion)) {
+            body.put("endpointSchemaVersion", request.endpointSchemaVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedEndpointBasis)) {
+            body.put("expectedEndpointBasis", request.expectedEndpointBasis);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.features)) {
@@ -1302,7 +1310,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an AI model in a source.</p>
+     * <p>Creates an AI model in a model source.</p>
      * 
      * @param request CreateAiModelSourceModelRequest
      * @return CreateAiModelSourceModelResponse
@@ -5686,7 +5694,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries an AI model in a model source.</p>
+     * <p>Queries AI models in a model source.</p>
      * 
      * @param request GetAiModelSourceModelRequest
      * @param headers map
@@ -5714,7 +5722,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries an AI model in a model source.</p>
+     * <p>Queries AI models in a model source.</p>
      * 
      * @param request GetAiModelSourceModelRequest
      * @return GetAiModelSourceModelResponse
@@ -10910,7 +10918,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.</p>
+     * <p>Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.</p>
      * 
      * @param request ListLogicalModelsRequest
      * @param headers map
@@ -10956,7 +10964,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.</p>
+     * <p>Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.</p>
      * 
      * @param request ListLogicalModelsRequest
      * @return ListLogicalModelsResponse
@@ -11209,7 +11217,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.</p>
+     * <p>Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.</p>
      * 
      * @param request ListModelCardsRequest
      * @param headers map
@@ -11247,7 +11255,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.</p>
+     * <p>Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.</p>
      * 
      * @param request ListModelCardsRequest
      * @return ListModelCardsResponse
@@ -12986,6 +12994,77 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Previews the available endpoints and invocation methods for models in a model source.</p>
+     * 
+     * @param request PreviewAiModelSourceModelEndpointsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return PreviewAiModelSourceModelEndpointsResponse
+     */
+    public PreviewAiModelSourceModelEndpointsResponse previewAiModelSourceModelEndpointsWithOptions(PreviewAiModelSourceModelEndpointsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.address)) {
+            body.put("address", request.address);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.gatewayId)) {
+            body.put("gatewayId", request.gatewayId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modelCardIds)) {
+            body.put("modelCardIds", request.modelCardIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modelNames)) {
+            body.put("modelNames", request.modelNames);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modelSourceId)) {
+            body.put("modelSourceId", request.modelSourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.provider)) {
+            body.put("provider", request.provider);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceId)) {
+            body.put("serviceId", request.serviceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "PreviewAiModelSourceModelEndpoints"),
+            new TeaPair("version", "2024-03-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/ai-model-source-models/preview-endpoints"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new PreviewAiModelSourceModelEndpointsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Previews the available endpoints and invocation methods for models in a model source.</p>
+     * 
+     * @param request PreviewAiModelSourceModelEndpointsRequest
+     * @return PreviewAiModelSourceModelEndpointsResponse
+     */
+    public PreviewAiModelSourceModelEndpointsResponse previewAiModelSourceModelEndpoints(PreviewAiModelSourceModelEndpointsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.previewAiModelSourceModelEndpointsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Previews the impact of modifying a logical model.</p>
      * 
      * @param request PreviewLogicalModelUpdateRequest
@@ -14286,6 +14365,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.credit)) {
             body.put("credit", request.credit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endpointSchemaVersion)) {
+            body.put("endpointSchemaVersion", request.endpointSchemaVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedEndpointBasis)) {
+            body.put("expectedEndpointBasis", request.expectedEndpointBasis);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.expectedVersion)) {

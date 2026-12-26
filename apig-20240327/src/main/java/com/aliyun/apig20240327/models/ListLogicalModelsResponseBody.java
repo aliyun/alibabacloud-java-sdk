@@ -76,6 +76,15 @@ public class ListLogicalModelsResponseBody extends TeaModel {
 
     public static class ListLogicalModelsResponseBodyDataItemsAvailablePaths extends TeaModel {
         /**
+         * <p>The conversion target path. This parameter is set to /v1/chat/completions only when the new version of Messages conversion is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/v1/chat/completions</p>
+         */
+        @NameInMap("convertTo")
+        public String convertTo;
+
+        /**
          * <p>The call path.</p>
          * 
          * <strong>example:</strong>
@@ -96,6 +105,14 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public static ListLogicalModelsResponseBodyDataItemsAvailablePaths build(java.util.Map<String, ?> map) throws Exception {
             ListLogicalModelsResponseBodyDataItemsAvailablePaths self = new ListLogicalModelsResponseBodyDataItemsAvailablePaths();
             return TeaModel.build(map, self);
+        }
+
+        public ListLogicalModelsResponseBodyDataItemsAvailablePaths setConvertTo(String convertTo) {
+            this.convertTo = convertTo;
+            return this;
+        }
+        public String getConvertTo() {
+            return this.convertTo;
         }
 
         public ListLogicalModelsResponseBodyDataItemsAvailablePaths setPath(String path) {
@@ -290,7 +307,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
 
     public static class ListLogicalModelsResponseBodyDataItemsSlotsComplex extends TeaModel {
         /**
-         * <p>The ID of the actual source card within the same instance. The ID starts with &quot;msc-&quot;. VMs or service overrides are not supported.</p>
+         * <p>The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -316,7 +333,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
 
     public static class ListLogicalModelsResponseBodyDataItemsSlotsSimple extends TeaModel {
         /**
-         * <p>The ID of the actual source card within the same instance. The ID starts with &quot;msc-&quot;. VMs or service overrides are not supported.</p>
+         * <p>The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -342,7 +359,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
 
     public static class ListLogicalModelsResponseBodyDataItemsSlotsStandard extends TeaModel {
         /**
-         * <p>The ID of the actual source card within the same instance. The ID starts with &quot;msc-&quot;. VMs or service overrides are not supported.</p>
+         * <p>The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -421,7 +438,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
 
     public static class ListLogicalModelsResponseBodyDataItemsTargets extends TeaModel {
         /**
-         * <p>The ID of the actual source model card within the same instance. The ID starts with &quot;msc-&quot;. Virtual machines (VMs) or service overrides are not supported.</p>
+         * <p>The ID of the actual source model card within the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -431,7 +448,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String modelCardId;
 
         /**
-         * <p>The weight. The value is an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.</p>
+         * <p>The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -480,7 +497,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String callStrategy;
 
         /**
-         * <p>The configuration delivery record. A successful API response only indicates that the request is accepted, not that the configuration has taken effect.</p>
+         * <p>The configuration delivery record. A successful API response only indicates that the request is accepted and does not mean that the configuration has taken effect.</p>
          */
         @NameInMap("deployment")
         public ListLogicalModelsResponseBodyDataItemsDeployment deployment;
@@ -510,7 +527,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String gatewayId;
 
         /**
-         * <p>The logical model ID. The ID starts with &quot;vm-&quot;.</p>
+         * <p>The logical model ID. The ID starts with vm-.</p>
          * 
          * <strong>example:</strong>
          * <p>vm-xxxxxxxx</p>
@@ -525,7 +542,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public ListLogicalModelsResponseBodyDataItemsMeta meta;
 
         /**
-         * <p>The client logical call name. It supports a maximum of 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with &quot;auto&quot;.</p>
+         * <p>The client logical call name. The name must be encoded in UTF-8, up to 256 bytes in length, and cannot contain spaces or slashes, or start with auto.</p>
          * 
          * <strong>example:</strong>
          * <p>chat-entry</p>
@@ -549,7 +566,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String responseModel;
 
         /**
-         * <p>The object version number. The initial value is 1 upon creation and increments after each successful update.</p>
+         * <p>The object version number. The initial value is 1 upon creation and increments with each successful update.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -573,13 +590,13 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public ListLogicalModelsResponseBodyDataItemsSlots slots;
 
         /**
-         * <p>The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of original relative weights must be greater than 0. For the Auto policy, this must be an empty array.</p>
+         * <p>The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this must be an empty array.</p>
          */
         @NameInMap("targets")
         public java.util.List<ListLogicalModelsResponseBodyDataItemsTargets> targets;
 
         /**
-         * <p>The last modification time. The time is in the ISO 8601 (RFC 3339) format and UTC time zone, such as 2026-05-15T10:00:00Z.</p>
+         * <p>The last modification time. The time is in the ISO 8601 (RFC 3339) format and in the UTC time zone, such as 2026-05-15T10:00:00Z.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-05-15T10:00:00Z</p>

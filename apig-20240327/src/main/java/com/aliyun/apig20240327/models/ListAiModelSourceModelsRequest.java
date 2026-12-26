@@ -15,7 +15,7 @@ public class ListAiModelSourceModelsRequest extends TeaModel {
     public String gatewayId;
 
     /**
-     * <p>The search keyword used to match resources by name or identifier.</p>
+     * <p>The query keyword used to match resources by name or identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>beta</p>
@@ -24,7 +24,7 @@ public class ListAiModelSourceModelsRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The maximum number of results to return per page. Valid values: 1 to 100. This parameter is required. Token-based pagination does not use pageNumber or pageSize.</p>
+     * <p>The maximum number of results per page. Valid values: 1 to 100. This parameter is required. Token-based pagination does not use pageNumber or pageSize.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class ListAiModelSourceModelsRequest extends TeaModel {
     public String modelSourceId;
 
     /**
-     * <p>The pagination token returned from the previous page. Omit this parameter for the first page. The token is empty or omitted for the last page.</p>
+     * <p>The pagination token returned from the previous page. Omit this parameter for the first page. The value is empty or omitted for the last page.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjIwfQ==</p>
