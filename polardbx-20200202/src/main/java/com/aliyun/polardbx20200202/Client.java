@@ -7017,11 +7017,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <ul>
-     * <li>The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see <a href="https://help.aliyun.com/document_detail/184619.html">Enable SQL audit and analysis</a>.</li>
-     * </ul>
-     * </blockquote>
+     * <p>Queries the basic information, resource group, and node specifications of PolarDB-X Search instances.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of PolarDB-X Search instances.</p>
@@ -7060,11 +7056,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <ul>
-     * <li>The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see <a href="https://help.aliyun.com/document_detail/184619.html">Enable SQL audit and analysis</a>.</li>
-     * </ul>
-     * </blockquote>
+     * <p>Queries the basic information, resource group, and node specifications of PolarDB-X Search instances.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of PolarDB-X Search instances.</p>
@@ -7257,11 +7249,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <ul>
-     * <li>Binary log files are retained for 15 days by default.</li>
-     * <li>The returned log list includes all log records whose end time is later than the query start time and whose start time is earlier than the query end time.</li>
-     * <li>If DownloadLink is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.</li>
-     * </ul>
+     * <p>Queries the current node and storage information of a PolarDB-X Search instance. To query historical nodes within a specified time range, specify both StartTime and EndTime.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the node topology of a PolarDB-X Search cluster.</p>
@@ -7277,8 +7265,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("DBInstanceName", request.DBInstanceName);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -7300,11 +7296,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <ul>
-     * <li>Binary log files are retained for 15 days by default.</li>
-     * <li>The returned log list includes all log records whose end time is later than the query start time and whose start time is earlier than the query end time.</li>
-     * <li>If DownloadLink is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.</li>
-     * </ul>
+     * <p>Queries the current node and storage information of a PolarDB-X Search instance. To query historical nodes within a specified time range, specify both StartTime and EndTime.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the node topology of a PolarDB-X Search cluster.</p>
@@ -11388,7 +11380,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth of a specified PXFS tenant. Parameters that are not passed remain unchanged.</p>
+     * <p>Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth for a specified PXFS tenant. Unspecified parameters retain their original values.</p>
      * 
      * <b>summary</b> : 
      * <p>Adjusts the quotas of a PXFS tenant.</p>
@@ -11447,7 +11439,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth of a specified PXFS tenant. Parameters that are not passed remain unchanged.</p>
+     * <p>Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth for a specified PXFS tenant. Unspecified parameters retain their original values.</p>
      * 
      * <b>summary</b> : 
      * <p>Adjusts the quotas of a PXFS tenant.</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
     /**
-     * <p>The access denial details.</p>
+     * <p>The details of the access denial.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail accessDeniedDetail;
@@ -17,7 +17,7 @@ public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
     public DescribeOpenSearchTopologyResponseBodyData data;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>9B2F3840-5C98-475C-B269-2D5C3A31797C</p>
@@ -65,7 +65,7 @@ public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The name of the authentication principal.</p>
+         * <p>The display name of the authentication principal.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample RAM user</p>
@@ -74,7 +74,7 @@ public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The OwnerId of the authentication principal.</p>
+         * <p>The owner ID of the authentication principal.</p>
          * 
          * <strong>example:</strong>
          * <p>111</p>
@@ -83,7 +83,7 @@ public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
         public String authPrincipalOwnerId;
 
         /**
-         * <p>The description as above.</p>
+         * <p>The type of the authentication principal.</p>
          * 
          * <strong>example:</strong>
          * <p>222</p>
@@ -92,7 +92,7 @@ public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The diagnostic information.</p>
+         * <p>The diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==</p>
@@ -101,7 +101,7 @@ public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>NoPermissionType</p>
+         * <p>The type of the cause for insufficient permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>ImplicitDeny</p>
@@ -181,18 +181,77 @@ public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
 
     }
 
-    public static class DescribeOpenSearchTopologyResponseBodyDataNodes extends TeaModel {
+    public static class DescribeOpenSearchTopologyResponseBodyDataHistoryNodes extends TeaModel {
         /**
-         * <p>The zone.</p>
+         * <p>The zone ID of the historical node.</p>
          * 
          * <strong>example:</strong>
-         * <p>t1222576965886205</p>
+         * <p>cn-beijing-f</p>
          */
         @NameInMap("AvailabilityZone")
         public String availabilityZone;
 
         /**
-         * <p>The total number of CPU cores in the cluster.</p>
+         * <p>The logical ID of the historical node. The same node uses the same ID in both the current node list and the historical node list.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pxs-os-s-0a1b2c3d4e</p>
+         */
+        @NameInMap("NodeId")
+        public String nodeId;
+
+        /**
+         * <p>The role of the historical node. A value of data indicates a data node, master indicates a master node, and dashboard indicates a dashboard node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>data</p>
+         */
+        @NameInMap("Role")
+        public String role;
+
+        public static DescribeOpenSearchTopologyResponseBodyDataHistoryNodes build(java.util.Map<String, ?> map) throws Exception {
+            DescribeOpenSearchTopologyResponseBodyDataHistoryNodes self = new DescribeOpenSearchTopologyResponseBodyDataHistoryNodes();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeOpenSearchTopologyResponseBodyDataHistoryNodes setAvailabilityZone(String availabilityZone) {
+            this.availabilityZone = availabilityZone;
+            return this;
+        }
+        public String getAvailabilityZone() {
+            return this.availabilityZone;
+        }
+
+        public DescribeOpenSearchTopologyResponseBodyDataHistoryNodes setNodeId(String nodeId) {
+            this.nodeId = nodeId;
+            return this;
+        }
+        public String getNodeId() {
+            return this.nodeId;
+        }
+
+        public DescribeOpenSearchTopologyResponseBodyDataHistoryNodes setRole(String role) {
+            this.role = role;
+            return this;
+        }
+        public String getRole() {
+            return this.role;
+        }
+
+    }
+
+    public static class DescribeOpenSearchTopologyResponseBodyDataNodes extends TeaModel {
+        /**
+         * <p>The zone ID of the node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing-f</p>
+         */
+        @NameInMap("AvailabilityZone")
+        public String availabilityZone;
+
+        /**
+         * <p>The number of CPU cores of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -201,66 +260,61 @@ public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
         public Integer cpu;
 
         /**
-         * <p>The origin domain name that you configured in the DCDN console, including IPv4 addresses, IPv6 addresses, regular domain names, and OSS domain names.</p>
+         * <p>The host address of the node.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="https://secnet-defense-vastip.oss-cn-hangzhou.aliyuncs.com">https://secnet-defense-vastip.oss-cn-hangzhou.aliyuncs.com</a></p>
+         * <p>192.0.2.10</p>
          */
         @NameInMap("Host")
         public String host;
 
         /**
-         * <p>Indicates whether the current node is the primary node.</p>
+         * <p>Indicates whether the current node is the leader node.</p>
          */
         @NameInMap("IsLeader")
         public Boolean isLeader;
 
         /**
-         * <p>The configured memory size.</p>
+         * <p>The memory capacity of the node, in GB.</p>
          * 
          * <strong>example:</strong>
-         * <p>32</p>
+         * <p>16</p>
          */
         @NameInMap("MemoryGB")
         public Integer memoryGB;
 
         /**
-         * <p>The node ID.</p>
+         * <p>The logical ID of the node.</p>
          * 
          * <strong>example:</strong>
-         * <p>pxc-c-jf0pivh2dt</p>
+         * <p>pxs-os-s-0a1b2c3d4e</p>
          */
         @NameInMap("NodeId")
         public String nodeId;
 
         /**
-         * <p>The role of a node in the three-node RDS architecture. Valid values:</p>
-         * <ul>
-         * <li><strong>leader</strong>: primary node</li>
-         * <li><strong>follower</strong>: secondary node</li>
-         * <li><strong>logger</strong>: logger node</li>
-         * </ul>
+         * <p>The name of the physical sub-instance to which the data node belongs. This parameter is returned only when the mapping between the data node and the sub-instance can be determined.</p>
          * 
          * <strong>example:</strong>
-         * <p>polarx_cn</p>
+         * <p>pxs-bjr1a2b3c4d5e6-s</p>
+         */
+        @NameInMap("PhyInstanceName")
+        public String phyInstanceName;
+
+        /**
+         * <p>The role of the current node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>data</p>
          */
         @NameInMap("Role")
         public String role;
 
         /**
-         * <p>The node status. Valid values:</p>
-         * <ul>
-         * <li><strong>0</strong>: running</li>
-         * <li><strong>1</strong>: creating</li>
-         * <li><strong>2</strong>: abnormal</li>
-         * <li><strong>3</strong>: expired</li>
-         * <li><strong>4</strong>: releasing</li>
-         * <li><strong>5</strong>: released</li>
-         * <li><strong>6</strong>: locked</li>
-         * </ul>
+         * <p>The current running status of the node.</p>
          * 
          * <strong>example:</strong>
-         * <p>enabled</p>
+         * <p>active</p>
          */
         @NameInMap("Status")
         public String status;
@@ -318,6 +372,14 @@ public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
             return this.nodeId;
         }
 
+        public DescribeOpenSearchTopologyResponseBodyDataNodes setPhyInstanceName(String phyInstanceName) {
+            this.phyInstanceName = phyInstanceName;
+            return this;
+        }
+        public String getPhyInstanceName() {
+            return this.phyInstanceName;
+        }
+
         public DescribeOpenSearchTopologyResponseBodyDataNodes setRole(String role) {
             this.role = role;
             return this;
@@ -338,13 +400,10 @@ public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
 
     public static class DescribeOpenSearchTopologyResponseBodyDataStorage extends TeaModel {
         /**
-         * <p>The number of secondary nodes in the primary zone.</p>
-         * <blockquote>
-         * <p>The <strong>ReplicaCount</strong> and <strong>SlaveReplicaCount</strong> parameters apply only to cloud-native instances. If the instance uses a cluster architecture, these parameters indicate the number of secondary nodes in the primary and secondary zones for a <strong>single shard</strong>.</p>
-         * </blockquote>
+         * <p>The number of replicas.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>2</p>
          */
         @NameInMap("ReplicaCount")
         public Integer replicaCount;
@@ -400,13 +459,19 @@ public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
 
     public static class DescribeOpenSearchTopologyResponseBodyData extends TeaModel {
         /**
-         * <p>The node IDs.</p>
+         * <p>The list of nodes that existed within the queried time range. This list includes only the node ID, role, and zone.</p>
+         */
+        @NameInMap("HistoryNodes")
+        public java.util.List<DescribeOpenSearchTopologyResponseBodyDataHistoryNodes> historyNodes;
+
+        /**
+         * <p>The list of current nodes.</p>
          */
         @NameInMap("Nodes")
         public java.util.List<DescribeOpenSearchTopologyResponseBodyDataNodes> nodes;
 
         /**
-         * <p>The configuration information of the Automatic storage scaling feature for instance storage.</p>
+         * <p>The storage information of the instance.</p>
          */
         @NameInMap("Storage")
         public DescribeOpenSearchTopologyResponseBodyDataStorage storage;
@@ -414,6 +479,14 @@ public class DescribeOpenSearchTopologyResponseBody extends TeaModel {
         public static DescribeOpenSearchTopologyResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             DescribeOpenSearchTopologyResponseBodyData self = new DescribeOpenSearchTopologyResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public DescribeOpenSearchTopologyResponseBodyData setHistoryNodes(java.util.List<DescribeOpenSearchTopologyResponseBodyDataHistoryNodes> historyNodes) {
+            this.historyNodes = historyNodes;
+            return this;
+        }
+        public java.util.List<DescribeOpenSearchTopologyResponseBodyDataHistoryNodes> getHistoryNodes() {
+            return this.historyNodes;
         }
 
         public DescribeOpenSearchTopologyResponseBodyData setNodes(java.util.List<DescribeOpenSearchTopologyResponseBodyDataNodes> nodes) {

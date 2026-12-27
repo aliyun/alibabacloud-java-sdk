@@ -17,7 +17,7 @@ public class DescribeOpenSearchInfoResponseBody extends TeaModel {
     public DescribeOpenSearchInfoResponseBodyData data;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>173CA69A-3513-591D-8A09-C1EA37CBE2D9</p>
@@ -183,14 +183,10 @@ public class DescribeOpenSearchInfoResponseBody extends TeaModel {
 
     public static class DescribeOpenSearchInfoResponseBodyDataInstance extends TeaModel {
         /**
-         * <p>The billing method. Valid values:</p>
-         * <ul>
-         * <li><strong>POSTPAY</strong>: pay-as-you-go</li>
-         * <li><strong>PREPAY</strong>: subscription</li>
-         * </ul>
+         * <p>The billing method of the instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>PrePaid</p>
+         * <p>PostPaid</p>
          */
         @NameInMap("ChargeType")
         public String chargeType;
@@ -214,76 +210,76 @@ public class DescribeOpenSearchInfoResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The deployment mode. Valid values:</p>
-         * <ul>
-         * <li>multiple: multi-zone deployment</li>
-         * <li>single: single-zone deployment</li>
-         * </ul>
+         * <p>The zone deployment mode of the instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>NORMAL</p>
+         * <p>single-az</p>
          */
         @NameInMap("DeployMode")
         public String deployMode;
 
         /**
-         * <p>The DPI engine version. Default value: 2.0.</p>
+         * <p>The engine version of the Search instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>anchashi</p>
+         * <p>3.7</p>
          */
         @NameInMap("EngineVersion")
         public String engineVersion;
 
         /**
-         * <p>The expiration time.</p>
+         * <p>The expiration time of the instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>2026-01-27T16:00:00Z</p>
+         * <p>2027-02-17T02:00:20Z</p>
          */
         @NameInMap("ExpireTime")
         public String expireTime;
 
         /**
-         * <p>The instance ID.</p>
+         * <p>The ID of the Search instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>pxc-spsil01pww4hfz-mem</p>
+         * <p>pxs-bjr1a2b3c4d5e6</p>
          */
         @NameInMap("InstanceId")
         public String instanceId;
 
         /**
-         * <p>The instance name.</p>
+         * <p>The name of the Search instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>pxc-bjr76v5uw7z4f5fs-cdc</p>
+         * <p>search-demo</p>
          */
         @NameInMap("InstanceName")
         public String instanceName;
 
         /**
-         * <p>The network type of the connection string. Valid values:</p>
-         * <ul>
-         * <li><strong>Public</strong>: public endpoint</li>
-         * <li><strong>Private</strong>: private endpoint</li>
-         * <li><strong>Inner</strong>: private endpoint (classic network)</li>
-         * </ul>
+         * <p>The network type of the instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>Private</p>
+         * <p>VPC</p>
          */
         @NameInMap("NetType")
         public String netType;
 
         /**
-         * <p>The region ID.</p>
+         * <p>The region ID of the instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>ap-southeast-1</p>
+         * <p>cn-beijing</p>
          */
         @NameInMap("RegionId")
         public String regionId;
+
+        /**
+         * <p>The ID of the resource group to which the Search instance belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfmw3k9q2hn7va</p>
+         */
+        @NameInMap("ResourceGroupId")
+        public String resourceGroupId;
 
         /**
          * <p>The instance status.</p>
@@ -295,7 +291,7 @@ public class DescribeOpenSearchInfoResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The last task update time in timestamp format.</p>
+         * <p>The time when the instance was last updated.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-09-02T16:01:51Z</p>
@@ -406,6 +402,14 @@ public class DescribeOpenSearchInfoResponseBody extends TeaModel {
             return this.regionId;
         }
 
+        public DescribeOpenSearchInfoResponseBodyDataInstance setResourceGroupId(String resourceGroupId) {
+            this.resourceGroupId = resourceGroupId;
+            return this;
+        }
+        public String getResourceGroupId() {
+            return this.resourceGroupId;
+        }
+
         public DescribeOpenSearchInfoResponseBodyDataInstance setStatus(String status) {
             this.status = status;
             return this;
@@ -460,7 +464,7 @@ public class DescribeOpenSearchInfoResponseBody extends TeaModel {
         public Integer coordinatorNodeCpu;
 
         /**
-         * <p>Specifies whether the coordinator node is enabled.</p>
+         * <p>Specifies whether coordinator nodes are enabled.</p>
          */
         @NameInMap("CoordinatorNodeEnabled")
         public Boolean coordinatorNodeEnabled;
@@ -502,14 +506,10 @@ public class DescribeOpenSearchInfoResponseBody extends TeaModel {
         public Integer dataNodeMemoryGB;
 
         /**
-         * <p>The master node type. Valid values:</p>
-         * <ul>
-         * <li><strong>0</strong>: The master node is a single node.</li>
-         * <li><strong>2</strong>: The master node is of the Cluster Edition.</li>
-         * </ul>
+         * <p>The number of dedicated master nodes.</p>
          * 
          * <strong>example:</strong>
-         * <p>2</p>
+         * <p>1</p>
          */
         @NameInMap("MasterNodeCount")
         public Integer masterNodeCount;
@@ -524,7 +524,7 @@ public class DescribeOpenSearchInfoResponseBody extends TeaModel {
         public Integer masterNodeCpu;
 
         /**
-         * <p>Specifies whether the dedicated master node is enabled.</p>
+         * <p>Specifies whether dedicated master nodes are enabled.</p>
          */
         @NameInMap("MasterNodeEnabled")
         public Boolean masterNodeEnabled;
@@ -539,10 +539,7 @@ public class DescribeOpenSearchInfoResponseBody extends TeaModel {
         public Integer masterNodeMemoryGB;
 
         /**
-         * <p>The number of secondary nodes in the primary zone.</p>
-         * <blockquote>
-         * <p>The <strong>ReplicaCount</strong> and <strong>SlaveReplicaCount</strong> parameters apply only to cloud-native instances. If the instance uses a cluster architecture, these parameters indicate the number of secondary nodes per shard in the primary and secondary zones.</p>
-         * </blockquote>
+         * <p>The number of replicas.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

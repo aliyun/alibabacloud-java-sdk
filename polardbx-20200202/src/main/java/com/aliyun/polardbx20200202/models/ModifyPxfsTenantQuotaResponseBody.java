@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyPxfsTenantQuotaResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denied error.</p>
+     * <p>The details of the access denial.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public ModifyPxfsTenantQuotaResponseBodyAccessDeniedDetail accessDeniedDetail;
@@ -65,7 +65,7 @@ public class ModifyPxfsTenantQuotaResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The display name of the authenticated principal.</p>
+         * <p>The display name of the authentication principal.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample RAM user</p>
@@ -74,7 +74,7 @@ public class ModifyPxfsTenantQuotaResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The owner ID of the authenticated principal.</p>
+         * <p>The owner ID of the authentication principal.</p>
          * 
          * <strong>example:</strong>
          * <p>111</p>
@@ -97,7 +97,7 @@ public class ModifyPxfsTenantQuotaResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The diagnostic message.</p>
+         * <p>The encoded diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==</p>
@@ -106,7 +106,7 @@ public class ModifyPxfsTenantQuotaResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The type of the permission denial.</p>
+         * <p>The type of the no-permission error.</p>
          * 
          * <strong>example:</strong>
          * <p>ImplicitDeny</p>
@@ -206,7 +206,7 @@ public class ModifyPxfsTenantQuotaResponseBody extends TeaModel {
         public Long logicalBytes;
 
         /**
-         * <p>The current number of logical files of the tenant.</p>
+         * <p>The current number of logical files for the tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
