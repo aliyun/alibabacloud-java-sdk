@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class GetRLFlowAnalysisResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether trajectory data exists within the query window.</p>
+     * <p>Indicates whether the result uses the evaluation process. If TrajectoryKind is set to eval, this parameter is true even if no matching trajectories are found. If TrajectoryKind is omitted or left empty, this parameter is true only when the query window contains only evaluation trajectories.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("EvalOnly")
+    public Boolean evalOnly;
+
+    /**
+     * <p>Indicates whether trajectory data exists within the window.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,7 +23,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
     public Boolean found;
 
     /**
-     * <p>The 6-level funnel: traj → dispatch → run → push → selected → trained.</p>
+     * <p>The trajectory flow funnel with six levels: traj, dispatch, run, push, selected, and trained.</p>
      */
     @NameInMap("Funnel")
     public java.util.List<RLFlowFunnelStage> funnel;
@@ -35,7 +44,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 or 1.</p>
+     * <p>The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 and 1.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -71,7 +80,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
     public RLFlowSankey sankey;
 
     /**
-     * <p>The time source of steps. A value of progress indicates that the time is extracted from the step markers in the task logs. A value of trace indicates that the time is grouped by global_step in the trace. An empty value indicates that no step data is available.</p>
+     * <p>The time source for steps. A value of progress indicates that the time is obtained from the step markers in the node logs. A value of trace indicates that the time is aligned with the global_step in the trace. An empty value indicates that no step data is available.</p>
      * 
      * <strong>example:</strong>
      * <p>progress</p>
@@ -86,7 +95,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
     public java.util.List<RLFlowStep> steps;
 
     /**
-     * <p>The top 100 in-flight stuck points, sorted by IdleSec in descending order.</p>
+     * <p>The top 100 in-flight bottlenecks sorted by IdleSec in descending order.</p>
      */
     @NameInMap("Stuck")
     public java.util.List<RLFlowStuckItem> stuck;
@@ -104,13 +113,13 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
     public RLFlowTotals totals;
 
     /**
-     * <p>The percentile statistics for the duration in seconds of 8 stages.</p>
+     * <p>The percentile statistics for the duration in seconds of eight stages.</p>
      */
     @NameInMap("Transitions")
     public java.util.List<RLFlowTransition> transitions;
 
     /**
-     * <p>The distribution of generation turns.</p>
+     * <p>The generation turn distribution.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Count&quot;: 0, &quot;Max&quot;: None, &quot;Avg&quot;: None, &quot;P50&quot;: None, &quot;P90&quot;: None}</p>
@@ -136,6 +145,14 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
     public static GetRLFlowAnalysisResponseBody build(java.util.Map<String, ?> map) throws Exception {
         GetRLFlowAnalysisResponseBody self = new GetRLFlowAnalysisResponseBody();
         return TeaModel.build(map, self);
+    }
+
+    public GetRLFlowAnalysisResponseBody setEvalOnly(Boolean evalOnly) {
+        this.evalOnly = evalOnly;
+        return this;
+    }
+    public Boolean getEvalOnly() {
+        return this.evalOnly;
     }
 
     public GetRLFlowAnalysisResponseBody setFound(Boolean found) {

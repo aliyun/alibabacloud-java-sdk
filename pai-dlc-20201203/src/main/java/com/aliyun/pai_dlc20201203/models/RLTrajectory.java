@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RLTrajectory extends TeaModel {
     /**
-     * <p>The latest event millisecond UNIX timestamp.</p>
+     * <p>The timestamp of the latest event in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1787293215480</p>
@@ -14,7 +14,7 @@ public class RLTrajectory extends TeaModel {
     public Long latestTimestampMs;
 
     /**
-     * <p>The trajectory ordinal number.</p>
+     * <p>The trajectory index.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -23,12 +23,7 @@ public class RLTrajectory extends TeaModel {
     public String sampleIndex;
 
     /**
-     * <p>The desired state. Valid values:</p>
-     * <ul>
-     * <li>trained: Training is complete.</li>
-     * <li>Empty string: In progress.</li>
-     * </ul>
-     * <p>The current frame does not perform oversampling, so discarded and cancelled do not occur.</p>
+     * <p>A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates a discarded trajectory, and cancelled indicates a canceled trajectory. An empty string indicates that the terminal state is not yet recorded.</p>
      * 
      * <strong>example:</strong>
      * <p>trained</p>
@@ -37,7 +32,7 @@ public class RLTrajectory extends TeaModel {
     public String terminalState;
 
     /**
-     * <p>The number of trace rows.</p>
+     * <p>The number of trace lines.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

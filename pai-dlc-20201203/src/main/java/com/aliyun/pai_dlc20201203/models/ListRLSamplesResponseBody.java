@@ -14,7 +14,7 @@ public class ListRLSamplesResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The effective page number. If pagination parameters are not specified, the default value 1 is used.</p>
+     * <p>The actual page number returned. If pagination parameters are not specified, the default value 1 is used.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class ListRLSamplesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The effective number of entries per page. If pagination parameters are not specified, the default value 10 is used.</p>
+     * <p>The actual number of entries per page returned. If pagination parameters are not specified, the default value 10 is used.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -47,7 +47,7 @@ public class ListRLSamplesResponseBody extends TeaModel {
     public java.util.List<RLSample> samples;
 
     /**
-     * <p>The total number of trajectories within the query window before pagination. If Truncated is true, this value is a lower bound rather than the exact total count.</p>
+     * <p>The total number of trajectories within the query window before pagination. If Truncated is true, this value represents a lower bound rather than the exact total.</p>
      * 
      * <strong>example:</strong>
      * <p>21596</p>

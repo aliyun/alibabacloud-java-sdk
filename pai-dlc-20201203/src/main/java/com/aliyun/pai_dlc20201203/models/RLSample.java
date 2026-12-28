@@ -23,7 +23,7 @@ public class RLSample extends TeaModel {
     public String latestStage;
 
     /**
-     * <p>The latest sample_status.</p>
+     * <p>The latest sample status.</p>
      * 
      * <strong>example:</strong>
      * <p>COMPLETE</p>
@@ -32,7 +32,7 @@ public class RLSample extends TeaModel {
     public String latestStatus;
 
     /**
-     * <p>The millisecond timestamp of the latest event.</p>
+     * <p>The timestamp of the latest event in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1787293215480</p>
@@ -50,7 +50,7 @@ public class RLSample extends TeaModel {
     public String promptUid;
 
     /**
-     * <p>The trajectory ordinal number (numeric string).</p>
+     * <p>The trajectory index (numeric string).</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -59,7 +59,7 @@ public class RLSample extends TeaModel {
     public String sampleIndex;
 
     /**
-     * <p>The desired state. Valid values: trained (training completed) and empty string (in progress). The current frame does not perform oversampling, so discarded and cancelled do not occur.</p>
+     * <p>A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates that the trajectory is discarded, and cancelled indicates that the trajectory is canceled. An empty string indicates that the terminal state has not been recorded.</p>
      * 
      * <strong>example:</strong>
      * <p>trained</p>
@@ -68,7 +68,7 @@ public class RLSample extends TeaModel {
     public String terminalState;
 
     /**
-     * <p>The number of trace rows for the trajectory, including B/C type allocations.</p>
+     * <p>The number of event records associated with the trajectory.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

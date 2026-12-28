@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetJobPagedLogsRequest extends TeaModel {
     /**
-     * <p>The names of the containers whose logs you want to filter. Separate multiple container names with commas (,).</p>
+     * <p>Filters logs by specified containers. Separate multiple container names with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>pytorch,aimaster-worker</p>
@@ -14,7 +14,7 @@ public class GetJobPagedLogsRequest extends TeaModel {
     public String containers;
 
     /**
-     * <p>The end time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.</p>
+     * <p>The end time of the query range. Logs within the [StartTime, EndTime) range are queried. Specify the time in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-08-29T6:20:27Z</p>
@@ -23,7 +23,7 @@ public class GetJobPagedLogsRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated. If this parameter is set to true, no logs are truncated, but the logs may be returned early.</p>
+     * <p>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific threshold are truncated. If this parameter is set to true, no logs are truncated, but the logs may be returned early.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -32,7 +32,7 @@ public class GetJobPagedLogsRequest extends TeaModel {
     public Boolean ignoreTruncate;
 
     /**
-     * <p>The search keyword. If this parameter is not empty, only logs that contain the keyword are returned. The default value is empty, and all logs are retrieved. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View job logs</a>.</p>
+     * <p>The keyword for search. If this parameter is not empty, only logs that contain the keyword are returned. Default value: empty. If this parameter is left empty, all logs are returned. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View job logs</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>Error</p>
@@ -41,7 +41,7 @@ public class GetJobPagedLogsRequest extends TeaModel {
     public String keyWords;
 
     /**
-     * <p>The number of logs to return for paging in a paged query. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. The recommended value is 100.</p>
+     * <p>The number of logs returned per page in a paged query. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. Set this parameter to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -50,7 +50,7 @@ public class GetJobPagedLogsRequest extends TeaModel {
     public Integer maxLines;
 
     /**
-     * <p>The bias value for paging in a paged query of logs. The starting value is 0. Default value: 0.</p>
+     * <p>The offset for paging in a paged query of logs. The starting value is 0. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -59,7 +59,7 @@ public class GetJobPagedLogsRequest extends TeaModel {
     public Integer offset;
 
     /**
-     * <p>The IDs of the pods to be aggregated. Separate multiple pod IDs with commas (,). If this parameter is left empty, the aggregated logs of all nodes are returned.</p>
+     * <p>The IDs of the pods for which logs are aggregated. Separate multiple pod IDs with commas (,). If this parameter is left empty, the aggregated logs of all nodes are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>dlcxxxxxxx-master-0,dlcxxxxxxx-worker-0</p>
@@ -79,9 +79,9 @@ public class GetJobPagedLogsRequest extends TeaModel {
     /**
      * <p>The log source. Valid values:</p>
      * <ul>
-     * <li>stdout: Standard output. </li>
-     * <li>stderr: Standard error.</li>
-     * <li>Empty: All logs.</li>
+     * <li>stdout: standard output. </li>
+     * <li>stderr: standard error.</li>
+     * <li>Empty: all logs.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -91,7 +91,7 @@ public class GetJobPagedLogsRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The start time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If this parameter is left empty, the default value is the start time of the job.</p>
+     * <p>The start time of the query range. Logs within the [StartTime, EndTime) range are queried. Specify the time in UTC. If this parameter is left empty, the start time of the job is used.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-08-29T4:20:27Z</p>

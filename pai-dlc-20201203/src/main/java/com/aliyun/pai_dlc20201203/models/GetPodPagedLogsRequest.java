@@ -14,7 +14,7 @@ public class GetPodPagedLogsRequest extends TeaModel {
     public String containers;
 
     /**
-     * <p>The end time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If the task is running, the default value is the current time. If the task has finished or stopped, the default value is the end time of the task.</p>
+     * <p>The end time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-11-09T16:00:00Z</p>
@@ -23,7 +23,7 @@ public class GetPodPagedLogsRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>Specifies whether to ignore log truncation. If you set this parameter to false, single log entries that exceed a specific length threshold are truncated in the response. If you set this parameter to true, no log entries are truncated, but the logs may be returned in advance.</p>
+     * <p>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated in the response. If this parameter is set to true, no log entries are truncated, but the logs may be returned early.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -32,7 +32,7 @@ public class GetPodPagedLogsRequest extends TeaModel {
     public Boolean ignoreTruncate;
 
     /**
-     * <p>The search keyword. If this parameter is specified, only logs that contain the keyword are returned. By default, this parameter is left empty and all logs are retrieved. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View task logs</a>.</p>
+     * <p>The keyword for search. If this parameter is not empty, only logs that contain the keyword are returned. By default, this parameter is empty, and all logs are returned. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View job logs</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>Error</p>
@@ -41,7 +41,7 @@ public class GetPodPagedLogsRequest extends TeaModel {
     public String keyWords;
 
     /**
-     * <p>The number of log lines to return for the paging query of logs. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. Recommended value: 100.</p>
+     * <p>The number of log lines to return in a paginated log query. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. The recommended value is 100.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -50,7 +50,7 @@ public class GetPodPagedLogsRequest extends TeaModel {
     public Integer maxLines;
 
     /**
-     * <p>The offset for the paging query of logs. The starting value is 0. Default value: 0.</p>
+     * <p>The offset for paginated log queries. The starting value is 0. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -68,7 +68,7 @@ public class GetPodPagedLogsRequest extends TeaModel {
     public String podUids;
 
     /**
-     * <p>Specifies whether to search logs in reverse order. If you set this parameter to true, logs with an offset less than the specified value are searched, and the returned logs are sorted in reverse chronological order. If you set this parameter to false, logs are returned in normal chronological order.</p>
+     * <p>Specifies whether to search logs in reverse order. If this parameter is set to true, logs with an offset less than the specified value are searched, and the returned logs are sorted in reverse chronological order. If this parameter is set to false, logs are returned in normal order.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -77,12 +77,10 @@ public class GetPodPagedLogsRequest extends TeaModel {
     public Boolean reverse;
 
     /**
-     * <p>The log source. Valid values:</p>
-     * <ul>
-     * <li>stdout: Standard output. </li>
-     * <li>stderr: Standard error.
-     * If this parameter is left empty, logs from all sources are queried.</li>
-     * </ul>
+     * <p>The log source. Valid values:
+     *      - stdout: standard output. 
+     *      - stderr: standard error.
+     *      If this parameter is left empty, logs from all sources are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>stderr</p>
@@ -91,7 +89,7 @@ public class GetPodPagedLogsRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The start time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. If this parameter is left empty, the start time of the task is used by default.</p>
+     * <p>The start time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. If this parameter is left empty, the start time of the job is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-11-08T16:00:00Z</p>

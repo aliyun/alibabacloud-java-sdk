@@ -36,7 +36,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String caller;
 
     /**
-     * <p>The keyword used for full text search in the node description.</p>
+     * <p>The keyword used for full-text search in the job description.</p>
      * 
      * <strong>example:</strong>
      * <p>This is a training job</p>
@@ -45,7 +45,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The name of the job. Supports fuzzy match. The match is case-insensitive and does not support wildcards. For example, if you enter test, it matches test-job1, job-test, job-test2, or job-Test, but does not match job-t1. Default value: empty, which indicates any job name.</p>
+     * <p>The job name. Supports fuzzy match. The match is case-insensitive and does not support wildcards. For example, if you enter test, it can match test-job1, job-test, job-test2, or job-Test, but cannot match job-t1. Default value: empty, which indicates any job name.</p>
      * 
      * <strong>example:</strong>
      * <p>tf-mnist-test</p>
@@ -63,7 +63,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String displayNameSearchMode;
 
     /**
-     * <p>Specifies whether to filter jobs that run on specified nodes.</p>
+     * <p>Filters jobs based on whether they are configured to run on specified nodes.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -90,7 +90,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public Boolean fromAllWorkspaces;
 
     /**
-     * <p>Retrieves by using a full-text index in the image (images) field. Supports Chinese and English tokenization.</p>
+     * <p>Performs a full-text search in the image (images) field. Chinese and English tokenization is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>pytorch</p>
@@ -117,7 +117,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String jobIds;
 
     /**
-     * <p>The type of the job. Default value: empty, which indicates all types. Valid values:</p>
+     * <p>The job type. Default value: empty, which indicates all types. Valid values:</p>
      * <ul>
      * <li>TFJob</li>
      * <li>PyTorchJob</li>
@@ -133,7 +133,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String jobType;
 
     /**
-     * <p>The name of the field used for numeric range filtering. This parameter must be used together with NumericRangeMin and NumericRangeMax.</p>
+     * <p>The field name for numeric range filtering. This parameter must be used together with NumericRangeMin and NumericRangeMax.</p>
      * 
      * <strong>example:</strong>
      * <p>RequestGPU</p>
@@ -173,12 +173,12 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String order;
 
     /**
-     * <p>The information about off-peak resources. Valid values:</p>
+     * <p>The off-peak resource information. Valid values:</p>
      * <ul>
      * <li>ForbiddenQuotaOverSold</li>
      * <li>ForceQuotaOverSold</li>
-     * <li>AcceptQuotaOverSold-true: true indicates that the job actually used off-peak resources.</li>
-     * <li>AcceptQuotaOverSold-false: false indicates that the job actually used guaranteed resources.</li>
+     * <li>AcceptQuotaOverSold-true (true indicates that the job actually used off-peak resources)</li>
+     * <li>AcceptQuotaOverSold-false (false indicates that the job actually used guaranteed resources)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -188,7 +188,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String oversoldInfo;
 
     /**
-     * <p>The page number to return in a paged query. Pages start from 1. Default value: 1.</p>
+     * <p>The page number for the paging query. The starting value is 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -197,7 +197,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of jobs to return on each page.</p>
+     * <p>The number of jobs to return per page.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -220,7 +220,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String paymentType;
 
     /**
-     * <p>The pipeline ID used to filter jobs.</p>
+     * <p>Filters jobs created by the specified pipeline ID.</p>
      * 
      * <strong>example:</strong>
      * <p>flow-*******</p>
@@ -229,7 +229,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String pipelineId;
 
     /**
-     * <p>Retrieves by using a full-text index in the node failed reason (reason) field. Supports Chinese and English tokenization.</p>
+     * <p>Performs a full-text search in the job failure reason (reason) field. Chinese and English tokenization is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>OOM</p>
@@ -247,7 +247,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String resourceId;
 
     /**
-     * <p>The list of resource IDs used to filter jobs.</p>
+     * <p>Filters jobs by the list of resource IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>r1,r2</p>
@@ -256,7 +256,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String resourceIds;
 
     /**
-     * <p>The name of the resource quota used to filter the job list. Supports fuzzy match. Wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.</p>
+     * <p>Filters the job list by the resource quota name. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.</p>
      * 
      * <strong>example:</strong>
      * <p>quota***</p>
@@ -303,7 +303,7 @@ public class ListJobsShrinkRequest extends TeaModel {
      * <ul>
      * <li>Creating</li>
      * <li>Queuing</li>
-     * <li>Bidding (currently only for Lingjun spot jobs)</li>
+     * <li>Bidding (currently only applicable to Lingjun spot jobs)</li>
      * <li>EnvPreparing</li>
      * <li>SanityChecking</li>
      * <li>Running</li>
@@ -332,7 +332,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String tagsShrink;
 
     /**
-     * <p>The template ID used to filter jobs created by the specified template.</p>
+     * <p>The template ID, used to filter jobs created by the specified template.</p>
      * 
      * <strong>example:</strong>
      * <p>tmlabc123</p>
@@ -341,7 +341,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String templateId;
 
     /**
-     * <p>The time field used for StartTime and EndTime filtering. Default value: the creation time.</p>
+     * <p>Specifies the time field used for StartTime and EndTime filtering. Default value: creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>GmtFinishTime</p>
@@ -350,7 +350,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String timeRangeField;
 
     /**
-     * <p>Retrieves by using a full-text index in the user command (user_command) field. Supports Chinese and English tokenization.</p>
+     * <p>Performs a full-text search in the user command (user_command) field. Chinese and English tokenization is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>python train.py</p>
@@ -359,7 +359,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String userCommandSearch;
 
     /**
-     * <p>The user ID of the job submitter used to filter the job list.</p>
+     * <p>Filters the job list by the user ID of the job submitter.</p>
      * 
      * <strong>example:</strong>
      * <p>20**************</p>
@@ -368,7 +368,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String userIdForFilter;
 
     /**
-     * <p>The username of the job submitter used to filter the job list. Supports fuzzy match. Wildcards are not supported. Default value: empty, which indicates that the username is not filtered.</p>
+     * <p>Filters the job list by the username of the job submitter. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the username is not filtered.</p>
      * 
      * <strong>example:</strong>
      * <p>test***</p>

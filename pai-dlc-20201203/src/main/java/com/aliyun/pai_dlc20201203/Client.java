@@ -390,7 +390,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation sends a specific signal to one or more pods of a specified job.</li>
-     * <li>After the signal is sent, the API immediately returns a <code>SignalId</code>. The actual signal delivery is processed by a background worker.</li>
+     * <li>After the signal is sent, the API operation immediately returns a <code>SignalId</code>. The actual signal delivery is processed by background workers.</li>
      * <li>You can query the signal status by calling the <code>GetSignal</code> or <code>ListSignals</code> operation.</li>
      * </ul>
      * 
@@ -436,7 +436,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation sends a specific signal to one or more pods of a specified job.</li>
-     * <li>After the signal is sent, the API immediately returns a <code>SignalId</code>. The actual signal delivery is processed by a background worker.</li>
+     * <li>After the signal is sent, the API operation immediately returns a <code>SignalId</code>. The actual signal delivery is processed by background workers.</li>
      * <li>You can query the signal status by calling the <code>GetSignal</code> or <code>ListSignals</code> operation.</li>
      * </ul>
      * 
@@ -1054,9 +1054,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
      * <blockquote>
-     * <p>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1134,9 +1134,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
      * <blockquote>
-     * <p>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1419,7 +1419,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the context logs of a specific log entry.</p>
+     * <p>Queries the context logs of a specified log entry.</p>
      * 
      * @param request GetPodContextLogsRequest
      * @param headers map
@@ -1469,7 +1469,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the context logs of a specific log entry.</p>
+     * <p>Queries the context logs of a specified log entry.</p>
      * 
      * @param request GetPodContextLogsRequest
      * @return GetPodContextLogsResponse
@@ -1683,7 +1683,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves paginated logs for a specified pod.</p>
+     * <p>Retrieves a segment of logs for a specified pod in a paginated manner.</p>
      * 
      * @param request GetPodPagedLogsRequest
      * @param headers map
@@ -1757,7 +1757,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves paginated logs for a specified pod.</p>
+     * <p>Retrieves a segment of logs for a specified pod in a paginated manner.</p>
      * 
      * @param request GetPodPagedLogsRequest
      * @return GetPodPagedLogsResponse
@@ -1770,10 +1770,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the RL trajectory flow analysis of a DLC job.</p>
+     * <p>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the RL trajectory flow analysis of a DLC job.</p>
+     * <p>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</p>
      * 
      * @param request GetRLFlowAnalysisRequest
      * @param headers map
@@ -1789,6 +1789,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
             query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.trajectoryKind)) {
+            query.put("TrajectoryKind", request.trajectoryKind);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -1811,10 +1815,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the RL trajectory flow analysis of a DLC job.</p>
+     * <p>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the RL trajectory flow analysis of a DLC job.</p>
+     * <p>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</p>
      * 
      * @param request GetRLFlowAnalysisRequest
      * @return GetRLFlowAnalysisResponse
@@ -1888,10 +1892,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</p>
+     * <p>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</p>
+     * <p>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</p>
      * 
      * @param request GetRLSampleRequest
      * @param headers map
@@ -1937,10 +1941,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</p>
+     * <p>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</p>
+     * <p>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</p>
      * 
      * @param request GetRLSampleRequest
      * @return GetRLSampleResponse
@@ -1956,7 +1960,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the RL training progress of a DLC job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the RL training progress of a DLC job.</p>
+     * <p>Retrieves the reinforcement learning (RL) training progress of a Deep Learning Containers (DLC) job.</p>
      * 
      * @param request GetRLTrainingProgressRequest
      * @param headers map
@@ -1997,7 +2001,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the RL training progress of a DLC job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the RL training progress of a DLC job.</p>
+     * <p>Retrieves the reinforcement learning (RL) training progress of a Deep Learning Containers (DLC) job.</p>
      * 
      * @param request GetRLTrainingProgressRequest
      * @return GetRLTrainingProgressResponse
@@ -2180,7 +2184,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</p>
+     * <p>This API allows you to retrieve the details of a signal specified by <code>JobId</code> and <code>SignalId</code>, including the signal status and delivery scope. Note that the returned result no longer contains the raw result structure for each pod. Instead, it uses the <code>Status</code>, <code>Reason</code>, and <code>Message</code> fields to indicate the overall signal processing status.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a specific signal under a specified job.</p>
@@ -2218,7 +2222,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</p>
+     * <p>This API allows you to retrieve the details of a signal specified by <code>JobId</code> and <code>SignalId</code>, including the signal status and delivery scope. Note that the returned result no longer contains the raw result structure for each pod. Instead, it uses the <code>Status</code>, <code>Reason</code>, and <code>Message</code> fields to indicate the overall signal processing status.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a specific signal under a specified job.</p>
@@ -2647,7 +2651,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.</p>
+     * <p>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</p>
      * 
      * @param tmpReq ListJobsRequest
      * @param headers map
@@ -2831,7 +2835,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.</p>
+     * <p>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</p>
      * 
      * @param request ListJobsRequest
      * @return ListJobsResponse
@@ -2873,6 +2877,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("StartTime", request.startTime);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.trajectoryKind)) {
+            query.put("TrajectoryKind", request.trajectoryKind);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers),
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
@@ -2909,10 +2917,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</p>
+     * <p>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</p>
+     * <p>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</p>
      * 
      * @param request ListRLTrajectoriesRequest
      * @param headers map
@@ -2962,10 +2970,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</p>
+     * <p>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</p>
+     * <p>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</p>
      * 
      * @param request ListRLTrajectoriesRequest
      * @return ListRLTrajectoriesResponse
@@ -3095,11 +3103,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
-     * <p>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.</p>
+     * <h2>Operation description</h2>
+     * <p>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can also use query parameters to further filter or sort the results.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries all signal records for a specified job.</p>
+     * <p>Queries all signal records of a specified job.</p>
      * 
      * @param request ListSignalsRequest
      * @param headers map
@@ -3153,11 +3161,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
-     * <p>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.</p>
+     * <h2>Operation description</h2>
+     * <p>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can also use query parameters to further filter or sort the results.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries all signal records for a specified job.</p>
+     * <p>Queries all signal records of a specified job.</p>
      * 
      * @param request ListSignalsRequest
      * @return ListSignalsResponse
@@ -3289,6 +3297,57 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listTensorboardsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Restarts a DLC job in place.</p>
+     * 
+     * @param request RestartJobRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RestartJobResponse
+     */
+    public RestartJobResponse restartJobWithOptions(RestartJobRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
+            body.put("JobId", request.jobId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reason)) {
+            body.put("Reason", request.reason);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RestartJob"),
+            new TeaPair("version", "2020-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/jobs/restart"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RestartJobResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Restarts a DLC job in place.</p>
+     * 
+     * @param request RestartJobRequest
+     * @return RestartJobResponse
+     */
+    public RestartJobResponse restartJob(RestartJobRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.restartJobWithOptions(request, headers, runtime);
     }
 
     /**
@@ -3577,10 +3636,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</p>
+     * <p>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds tags to resources.</p>
+     * <p>Creates and attaches tags to resources.</p>
      * 
      * @param request TagResourcesRequest
      * @param headers map
@@ -3626,10 +3685,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</p>
+     * <p>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds tags to resources.</p>
+     * <p>Creates and attaches tags to resources.</p>
      * 
      * @param request TagResourcesRequest
      * @return TagResourcesResponse
@@ -3642,7 +3701,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disassociates tags from the specified resources.</p>
+     * <p>Removes tags from a specified list of resources.</p>
      * 
      * @param tmpReq UntagResourcesRequest
      * @param headers map
@@ -3698,7 +3757,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disassociates tags from the specified resources.</p>
+     * <p>Removes tags from a specified list of resources.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse

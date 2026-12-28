@@ -14,7 +14,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
     public String container;
 
     /**
-     * <p>The information about the containers that may be involved in the node.</p>
+     * <p>The container information associated with the node.</p>
      */
     @NameInMap("ContainerInfo")
     public ContainerInfo containerInfo;
@@ -47,7 +47,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
     public Integer latestLogOffset;
 
     /**
-     * <p>The list of DLC job logs returned in the current query.</p>
+     * <p>The list of DLC job logs returned in this query.</p>
      */
     @NameInMap("Logs")
     public java.util.List<LogInfo> logs;
@@ -62,7 +62,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
     public Integer maxLines;
 
     /**
-     * <p>The ID of the task node to which the queried logs belong.</p>
+     * <p>The ID of the task node to which the logs to be queried belong.</p>
      * 
      * <strong>example:</strong>
      * <p>dlcxxxxxx-master-0</p>
@@ -77,7 +77,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
     public java.util.List<String> podUids;
 
     /**
-     * <p>The request ID used for troubleshooting and diagnostics.</p>
+     * <p>The request ID, which is used for troubleshooting and diagnostics.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -86,7 +86,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Specifies whether the logs are sorted in descending order. Valid values:</p>
+     * <p>Indicates whether the logs are sorted in descending order. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: The logs are sorted in descending order.</li>
      * <li><strong>false</strong>: The logs are sorted in ascending order.</li>
