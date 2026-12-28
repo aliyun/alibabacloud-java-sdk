@@ -38,11 +38,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values:</p>
-     * <ul>
-     * <li>true: The request is successful.</li>
-     * <li>false: The request fails.</li>
-     * </ul>
+     * <p>Indicates whether the request is successful. true indicates success, and false indicates failure.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -129,11 +125,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String actorName;
 
         /**
-         * <p>The type of the actor. Valid values:</p>
-         * <ul>
-         * <li>HUMAN: User.</li>
-         * <li>AGENT: Agent.</li>
-         * </ul>
+         * <p>The type of the actor. HUMAN indicates a user, and AGENT indicates an agent.</p>
          * 
          * <strong>example:</strong>
          * <p>HUMAN</p>
@@ -151,7 +143,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public Long affectedRows;
 
         /**
-         * <p>The ID of the user to whom the agent belongs, starting with usr_.</p>
+         * <p>The ID of the user to which the agent belongs, starting with usr_.</p>
          * 
          * <strong>example:</strong>
          * <p>usr_10001</p>
@@ -178,7 +170,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String apiName;
 
         /**
-         * <p>The catalog UUID to which this execution belongs.</p>
+         * <p>The catalog UUID to which the current execution belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>mc-HZ-OfjcNc2z***</p>
@@ -187,7 +179,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String catalogUuid;
 
         /**
-         * <p>The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when the IP address is not recorded.</p>
+         * <p>The IP address of the client that initiates the execution, excluding the port. This field is empty in workflow scenarios or when not recorded.</p>
          * 
          * <strong>example:</strong>
          * <p>203.0.113.10</p>
@@ -214,7 +206,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String databaseSearchName;
 
         /**
-         * <p>The database UUID to which this execution belongs.</p>
+         * <p>The database UUID to which the current execution belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>md-HZ-fp9K7r***</p>
@@ -223,7 +215,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String databaseUuid;
 
         /**
-         * <p>The error message returned when the execution fails.</p>
+         * <p>The error message when the execution fails.</p>
          * 
          * <strong>example:</strong>
          * <p>syntax error</p>
@@ -232,7 +224,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String error;
 
         /**
-         * <p>The actual SQL statement executed.</p>
+         * <p>The actually executed SQL statement.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECT 1</p>
@@ -241,18 +233,22 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String executedSql;
 
         /**
-         * <p>The execution status. Valid values:</p>
-         * <ul>
-         * <li>SUCCESS: The execution is successful.</li>
-         * <li>FAILED: The execution fails.</li>
-         * <li>BLOCKED: The execution is intercepted or not actually executed.</li>
-         * </ul>
+         * <p>The execution status. SUCCESS indicates success, FAILED indicates failure, and BLOCKED indicates that the execution was blocked or not actually executed.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
          */
         @NameInMap("ExecutionStatus")
         public String executionStatus;
+
+        /**
+         * <p>The client network type of the current execution. Valid values: public, private, and internal. This field is empty when not recorded or unidentifiable, and is not inferred from the client IP address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>public</p>
+         */
+        @NameInMap("NetworkType")
+        public String networkType;
 
         /**
          * <p>The original SQL statement.</p>
@@ -264,7 +260,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String originalSql;
 
         /**
-         * <p>The query ID of this execution.</p>
+         * <p>The query ID of the current execution.</p>
          * 
          * <strong>example:</strong>
          * <p>trace-10001</p>
@@ -282,11 +278,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public Long returnedRows;
 
         /**
-         * <p>The execution scenario. Valid values:</p>
-         * <ul>
-         * <li>AGENT_QUERY: The agent directly executes the SQL statement.</li>
-         * <li>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.</li>
-         * </ul>
+         * <p>The execution scenario. AGENT_QUERY indicates that the agent directly executes the SQL statement, and WORKFLOW_QUERY indicates that the SQL statement is asynchronously executed through a workflow.</p>
          * 
          * <strong>example:</strong>
          * <p>AGENT_QUERY</p>
@@ -304,7 +296,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String sqlType;
 
         /**
-         * <p>The execution start time. Format: yyyy-MM-dd HH:mm:ss.</p>
+         * <p>The execution start time, in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-01 00:00:00</p>
@@ -444,6 +436,14 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         }
         public String getExecutionStatus() {
             return this.executionStatus;
+        }
+
+        public ListAgenticGlobalSqlExecutionHistoriesResponseBodyData setNetworkType(String networkType) {
+            this.networkType = networkType;
+            return this;
+        }
+        public String getNetworkType() {
+            return this.networkType;
         }
 
         public ListAgenticGlobalSqlExecutionHistoriesResponseBodyData setOriginalSql(String originalSql) {

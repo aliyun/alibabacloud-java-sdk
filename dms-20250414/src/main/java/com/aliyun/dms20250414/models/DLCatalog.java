@@ -4,30 +4,12 @@ package com.aliyun.dms20250414.models;
 import com.aliyun.tea.*;
 
 public class DLCatalog extends TeaModel {
-    /**
-     * <p>The description of the data catalog.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>init default catalog</p>
-     */
     @NameInMap("Description")
     public String description;
 
-    /**
-     * <p>The storage path of the data catalog.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>oss://xxxx</p>
-     */
     @NameInMap("Location")
     public String location;
 
-    /**
-     * <p>The name of the data catalog.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>hive</p>
-     */
     @NameInMap("Name")
     public String name;
 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     /**
-     * <p>The ID of the actor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own execution history and the execution history of their agents, while an agent queries only its own execution history. If you specify this parameter, exact match is applied, and the value must be the ID of the current user or an agent owned by the current user.</p>
+     * <p>The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own executions and those of their agents, while an agent queries only its own executions. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.</p>
      * 
      * <strong>example:</strong>
      * <p>usr_10001</p>
@@ -14,7 +14,7 @@ public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     public String actorId;
 
     /**
-     * <p>The name of the actor for exact match.</p>
+     * <p>The name of the executor for exact matching.</p>
      * 
      * <strong>example:</strong>
      * <p>demo-user</p>
@@ -23,7 +23,7 @@ public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     public String actorName;
 
     /**
-     * <p>The type of the actor for exact match. Valid values: HUMAN and AGENT.</p>
+     * <p>The type of the executor for exact matching. Valid values: HUMAN and AGENT.</p>
      * 
      * <strong>example:</strong>
      * <p>HUMAN</p>
@@ -32,7 +32,7 @@ public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     public String actorType;
 
     /**
-     * <p>The catalog UUID for exact match. You can obtain it by calling ListAgenticCatalog or SearchAgenticCatalog.</p>
+     * <p>The catalog UUID for exact matching. You can obtain this value by calling ListAgenticCatalog or SearchAgenticCatalog.</p>
      * 
      * <strong>example:</strong>
      * <p>mc-HZ-OfjcNc2z***</p>
@@ -41,7 +41,7 @@ public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     public String catalogUuid;
 
     /**
-     * <p>The database UUID for exact match. You can obtain it by calling ListAgenticDatabase or SearchAgenticDatabase.</p>
+     * <p>The database UUID for exact matching. You can obtain this value by calling ListAgenticDatabase or SearchAgenticDatabase.</p>
      * 
      * <strong>example:</strong>
      * <p>md-HZ-fp9K7r***</p>
@@ -50,7 +50,7 @@ public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     public String databaseUuid;
 
     /**
-     * <p>The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default end time is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.</p>
+     * <p>The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default value is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-06-01 00:00:00</p>
@@ -68,12 +68,7 @@ public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     public Integer page;
 
     /**
-     * <p>The execution scenario for exact match. Valid values:</p>
-     * <ul>
-     * <li>AGENT_QUERY: The agent directly executes the SQL statement.</li>
-     * <li>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
-     * If you do not specify this parameter, both scenarios are queried.</li>
-     * </ul>
+     * <p>The execution scenario for exact matching. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow. If you do not specify this parameter, both scenarios are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>AGENT_QUERY</p>
@@ -91,7 +86,7 @@ public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     public Integer size;
 
     /**
-     * <p>The keyword for fuzzy matching against the original SQL statement.</p>
+     * <p>The keyword for fuzzy matching based on the original SQL statement.</p>
      * 
      * <strong>example:</strong>
      * <p>SELECT</p>
@@ -100,7 +95,7 @@ public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     public String sqlKeyword;
 
     /**
-     * <p>The SQL type for exact match.</p>
+     * <p>The SQL type for exact matching.</p>
      * 
      * <strong>example:</strong>
      * <p>SELECT</p>

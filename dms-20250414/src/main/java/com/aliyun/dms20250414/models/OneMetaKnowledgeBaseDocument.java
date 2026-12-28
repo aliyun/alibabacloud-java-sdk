@@ -14,7 +14,7 @@ public class OneMetaKnowledgeBaseDocument extends TeaModel {
     public String description;
 
     /**
-     * <p>The number of chunks.</p>
+     * <p>The number of knowledge chunks.</p>
      * 
      * <strong>example:</strong>
      * <p>123</p>
@@ -23,7 +23,7 @@ public class OneMetaKnowledgeBaseDocument extends TeaModel {
     public Integer docsCount;
 
     /**
-     * <p>The name of the document loader.</p>
+     * <p>The document loader name.</p>
      * 
      * <strong>example:</strong>
      * <p>ADBPGLoader</p>
@@ -32,7 +32,7 @@ public class OneMetaKnowledgeBaseDocument extends TeaModel {
     public String documentLoaderName;
 
     /**
-     * <p>The file extension.</p>
+     * <p>The document extension type.</p>
      * 
      * <strong>example:</strong>
      * <p>md</p>
@@ -41,7 +41,7 @@ public class OneMetaKnowledgeBaseDocument extends TeaModel {
     public String fileExt;
 
     /**
-     * <p>The file size, in bytes.</p>
+     * <p>The document size in bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>20307</p>
@@ -50,7 +50,7 @@ public class OneMetaKnowledgeBaseDocument extends TeaModel {
     public Long fileSize;
 
     /**
-     * <p>When the document was created.</p>
+     * <p>The document creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-04-22 22:59:35</p>
@@ -59,7 +59,7 @@ public class OneMetaKnowledgeBaseDocument extends TeaModel {
     public String gmtCreate;
 
     /**
-     * <p>When the document was last modified.</p>
+     * <p>The document modification time.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-04-24 21:22:53</p>
@@ -77,7 +77,7 @@ public class OneMetaKnowledgeBaseDocument extends TeaModel {
     public String kbUuid;
 
     /**
-     * <p>Keywords extracted from the document.</p>
+     * <p>The document keywords.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;test&quot;,&quot;abc&quot;]</p>
@@ -95,18 +95,13 @@ public class OneMetaKnowledgeBaseDocument extends TeaModel {
     public String name;
 
     /**
-     * <p>The document status. Valid values are:</p>
+     * <p>The document status. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: Complete.</p>
-     * </li>
-     * <li><p><strong>-1</strong>: Unprocessed.</p>
-     * </li>
-     * <li><p><strong>-2</strong>: Parsing.</p>
-     * </li>
-     * <li><p><strong>-3</strong>: Failed.</p>
-     * </li>
-     * <li><p><strong>-4</strong>: Canceled.</p>
-     * </li>
+     * <li><strong>0</strong>: The document is parsed.</li>
+     * <li><strong>-1</strong>: The document is not parsed.</li>
+     * <li><strong>-2</strong>: The document is being parsed.</li>
+     * <li><strong>-3</strong>: The document parsing failed.</li>
+     * <li><strong>-4</strong>: The document parsing is canceled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -116,7 +111,7 @@ public class OneMetaKnowledgeBaseDocument extends TeaModel {
     public Integer state;
 
     /**
-     * <p>The summary of the document.</p>
+     * <p>The document summary.</p>
      * 
      * <strong>example:</strong>
      * <p>This is a test document.</p>
@@ -125,7 +120,7 @@ public class OneMetaKnowledgeBaseDocument extends TeaModel {
     public String summary;
 
     /**
-     * <p>The name of the text splitter.</p>
+     * <p>The document tokenizer name.</p>
      * 
      * <strong>example:</strong>
      * <p>ChineseRecursiveTextSplitter</p>

@@ -111,7 +111,7 @@ public class DescribeDataAgentUserPermissionsResponseBody extends TeaModel {
         public java.util.List<String> deniedColumns;
 
         /**
-         * <p>The row filter condition for this row and column permission. For example, <code>month=\&quot;b\&quot;</code> indicates filtering by the month field. An empty value indicates that no row filtering is performed.</p>
+         * <p>The row filter condition for this row and column permission. For example, <code>month=\&quot;b\&quot;</code> indicates filtering by the month field. An empty value indicates that no row filtering is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>month=&quot;b&quot;</p>

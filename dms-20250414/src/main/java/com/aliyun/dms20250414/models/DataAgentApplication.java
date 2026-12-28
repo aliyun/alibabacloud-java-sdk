@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class DataAgentApplication extends TeaModel {
     /**
-     * <p>The ID of the currently associated Data Agent.</p>
-     * 
      * <strong>example:</strong>
      * <p>avgwuxxxxxxxxhldt7el9</p>
      */
@@ -14,8 +12,6 @@ public class DataAgentApplication extends TeaModel {
     public String agentId;
 
     /**
-     * <p>The stable ID of the application.</p>
-     * 
      * <strong>example:</strong>
      * <p>ac6izw6xxxxxxxxxxx3ulya0d</p>
      */
@@ -23,8 +19,6 @@ public class DataAgentApplication extends TeaModel {
     public String appId;
 
     /**
-     * <p>The name of the application.</p>
-     * 
      * <strong>example:</strong>
      * <p>test-app-name</p>
      */
@@ -32,8 +26,6 @@ public class DataAgentApplication extends TeaModel {
     public String appName;
 
     /**
-     * <p>The access URL of the application. The URL is generated and returned as-is by the RM when the deployment snapshot ready=true, and is not filtered again by Status or ObservationStale. If not provided, it is empty or omitted.</p>
-     * 
      * <strong>example:</strong>
      * <p><a href="https://abc123.app.pre.datapaw-app.cloud">https://abc123.app.pre.datapaw-app.cloud</a></p>
      */
@@ -41,8 +33,6 @@ public class DataAgentApplication extends TeaModel {
     public String appUrl;
 
     /**
-     * <p>The extended information of the application.</p>
-     * 
      * <strong>example:</strong>
      * <p>{}</p>
      */
@@ -50,8 +40,6 @@ public class DataAgentApplication extends TeaModel {
     public String applicationExtraInfo;
 
     /**
-     * <p>The control revision number of the application. The initial value is 0. The value increments after a control request is accepted and can be passed as ExpectedRevision.</p>
-     * 
      * <strong>example:</strong>
      * <p>6</p>
      */
@@ -59,8 +47,6 @@ public class DataAgentApplication extends TeaModel {
     public Long applicationRevision;
 
     /**
-     * <p>The error code for the current service unavailability, which is expressed separately from the error code of the most recent control request. If no error occurs, this parameter is empty.</p>
-     * 
      * <strong>example:</strong>
      * <p>SCRIPT_EXIT_FAILED</p>
      */
@@ -68,8 +54,6 @@ public class DataAgentApplication extends TeaModel {
     public String availabilityErrorCode;
 
     /**
-     * <p>The summary of the cause for the current service unavailability. If no error occurs, this parameter is empty.</p>
-     * 
      * <strong>example:</strong>
      * <p>stage=script, exitCode=2</p>
      */
@@ -77,8 +61,6 @@ public class DataAgentApplication extends TeaModel {
     public String availabilityErrorMessage;
 
     /**
-     * <p>The name of the application creator.</p>
-     * 
      * <strong>example:</strong>
      * <p>test-name</p>
      */
@@ -86,8 +68,6 @@ public class DataAgentApplication extends TeaModel {
     public String creatorName;
 
     /**
-     * <p>The UID of the application owner.</p>
-     * 
      * <strong>example:</strong>
      * <p>30031588888885853</p>
      */
@@ -95,8 +75,6 @@ public class DataAgentApplication extends TeaModel {
     public String creatorUid;
 
     /**
-     * <p>The description of the application, which can be up to 250 characters in length.</p>
-     * 
      * <strong>example:</strong>
      * <p>this is a test application</p>
      */
@@ -104,8 +82,6 @@ public class DataAgentApplication extends TeaModel {
     public String description;
 
     /**
-     * <p>The time when the application was created.</p>
-     * 
      * <strong>example:</strong>
      * <p>2026-09-12T10:40:12.000+00:00</p>
      */
@@ -113,23 +89,16 @@ public class DataAgentApplication extends TeaModel {
     public String gmtCreated;
 
     /**
-     * <p>The time when the application was modified.</p>
-     * 
      * <strong>example:</strong>
      * <p>2026-09-12T10:40:12.000+00:00</p>
      */
     @NameInMap("GmtModified")
     public String gmtModified;
 
-    /**
-     * <p>The most recent user control request. If no control request has been made, this parameter is empty.</p>
-     */
     @NameInMap("LastRequest")
     public DataAgentApplicationLastRequest lastRequest;
 
     /**
-     * <p>The UID of the Alibaba Cloud account.</p>
-     * 
      * <strong>example:</strong>
      * <p>1673828888852166</p>
      */
@@ -137,8 +106,6 @@ public class DataAgentApplication extends TeaModel {
     public String mainUid;
 
     /**
-     * <p>The network interface mode of the currently running instance.</p>
-     * 
      * <strong>example:</strong>
      * <p>single</p>
      */
@@ -146,8 +113,6 @@ public class DataAgentApplication extends TeaModel {
     public String networkMode;
 
     /**
-     * <p>Indicates whether the runtime or service observation is missing or stale. If this parameter is set to true, the availability information may be outdated.</p>
-     * 
      * <strong>example:</strong>
      * <p>false</p>
      */
@@ -155,8 +120,6 @@ public class DataAgentApplication extends TeaModel {
     public Boolean observationStale;
 
     /**
-     * <p>Specifies whether public network access is enabled for the application. A value of true indicates that public network access is expected to be enabled, and a value of false indicates that it is disabled. This does not indicate that public network access is available.</p>
-     * 
      * <strong>example:</strong>
      * <p>false</p>
      */
@@ -164,8 +127,6 @@ public class DataAgentApplication extends TeaModel {
     public Boolean publicAccessEnabled;
 
     /**
-     * <p>The availability of the current platform service. This does not indicate whether the most recent control request succeeded or whether the business components are healthy.</p>
-     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -173,8 +134,6 @@ public class DataAgentApplication extends TeaModel {
     public Boolean ready;
 
     /**
-     * <p>The region.</p>
-     * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
      */
@@ -182,8 +141,6 @@ public class DataAgentApplication extends TeaModel {
     public String region;
 
     /**
-     * <p>The ID of the tenant security group actually bound to the currently running dual-ENI instance, including the tenant security group managed by the RM. If the instance has a single ENI, no running instance exists, or the snapshot does not record this ID, this parameter is empty.</p>
-     * 
      * <strong>example:</strong>
      * <p>sg-example</p>
      */
@@ -191,8 +148,6 @@ public class DataAgentApplication extends TeaModel {
     public String securityGroupId;
 
     /**
-     * <p>The ID of the current or most recently associated session.</p>
-     * 
      * <strong>example:</strong>
      * <p>axc3lsxxxxxxxxxdapwe</p>
      */
@@ -200,8 +155,6 @@ public class DataAgentApplication extends TeaModel {
     public String sessionId;
 
     /**
-     * <p>The status of the application. Valid values: REGISTERED, PREPARING, WAITING_AGREEMENT, SEALING, REVIEWING, DEPLOYING, DEPLOYED, DEPLOY_FAILED, STOPPING, STOPPED, STOP_FAILED, RECOVERING, UNAVAILABLE, DELETING, DELETE_FAILED, and DELETED. WAITING_AGREEMENT indicates that the system is waiting for the owner of the target workspace to sign a valid agreement, the original deployment or restart request is still being executed, and the resource manager (RM) automatically resumes the original request after the agreement is signed. DELETED is the final state of logical deletion and no longer appears in List or Describe operations.</p>
-     * 
      * <strong>example:</strong>
      * <p>REGISTERED</p>
      */
@@ -209,8 +162,6 @@ public class DataAgentApplication extends TeaModel {
     public String status;
 
     /**
-     * <p>The ID of the vSwitch used for the actual deployment of the currently running application. If no resources are currently running, this parameter is empty.</p>
-     * 
      * <strong>example:</strong>
      * <p>vsw-example</p>
      */
@@ -218,8 +169,13 @@ public class DataAgentApplication extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The ID of the VPC used for the actual deployment of the currently running application. If no resources are currently running, this parameter is empty.</p>
-     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
+    @NameInMap("VersionNo")
+    public String versionNo;
+
+    /**
      * <strong>example:</strong>
      * <p>vpc-example</p>
      */
@@ -227,8 +183,6 @@ public class DataAgentApplication extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The ID of the workspace.</p>
-     * 
      * <strong>example:</strong>
      * <p>3700inkdc2y7zs0r37m5pika6</p>
      */
@@ -432,6 +386,14 @@ public class DataAgentApplication extends TeaModel {
         return this.vSwitchId;
     }
 
+    public DataAgentApplication setVersionNo(String versionNo) {
+        this.versionNo = versionNo;
+        return this;
+    }
+    public String getVersionNo() {
+        return this.versionNo;
+    }
+
     public DataAgentApplication setVpcId(String vpcId) {
         this.vpcId = vpcId;
         return this;
@@ -450,8 +412,6 @@ public class DataAgentApplication extends TeaModel {
 
     public static class DataAgentApplicationLastRequest extends TeaModel {
         /**
-         * <p>The control action. Valid values: DEPLOY, STOP, RESTART, and DELETE.</p>
-         * 
          * <strong>example:</strong>
          * <p>RESTART</p>
          */
@@ -459,8 +419,6 @@ public class DataAgentApplication extends TeaModel {
         public String action;
 
         /**
-         * <p>The error code for the failure of the most recent user control request. If no error occurs, this parameter is empty.</p>
-         * 
          * <strong>example:</strong>
          * <p>SCRIPT_EXIT_FAILED</p>
          */
@@ -468,8 +426,6 @@ public class DataAgentApplication extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The summary of the failure cause for the most recent user control request. If no error occurs, this parameter is empty.</p>
-         * 
          * <strong>example:</strong>
          * <p>stage=script, exitCode=2</p>
          */

@@ -4823,7 +4823,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.</p>
+     * <p>Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.</p>
      * 
      * @param request ListAgenticSqlExecutionHistoriesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4899,7 +4899,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.</p>
+     * <p>Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.</p>
      * 
      * @param request ListAgenticSqlExecutionHistoriesRequest
      * @return ListAgenticSqlExecutionHistoriesResponse

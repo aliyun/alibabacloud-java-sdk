@@ -4,26 +4,9 @@ package com.aliyun.dms20250414.models;
 import com.aliyun.tea.*;
 
 public class DLResourceUri extends TeaModel {
-    /**
-     * <p>The type of the resource. Valid values:</p>
-     * <ul>
-     * <li>ARCHIVE</li>
-     * <li>JAR</li>
-     * <li>FILE</li>
-     * </ul>
-     * 
-     * <strong>example:</strong>
-     * <p>JAR</p>
-     */
     @NameInMap("ResourceType")
     public String resourceType;
 
-    /**
-     * <p>The URL used to access the resource.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>hdfs://name****.example.com:8020/user/hive/udfs/my_***.jar</p>
-     */
     @NameInMap("Uri")
     public String uri;
 

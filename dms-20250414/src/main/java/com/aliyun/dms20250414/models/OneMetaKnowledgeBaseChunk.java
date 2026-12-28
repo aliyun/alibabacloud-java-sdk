@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OneMetaKnowledgeBaseChunk extends TeaModel {
     /**
-     * <p>The time when the chunk was last modified.</p>
+     * <p>The knowledge chunk modification time.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-04-20 15:51:27</p>
@@ -14,7 +14,7 @@ public class OneMetaKnowledgeBaseChunk extends TeaModel {
     public String chunkMtime;
 
     /**
-     * <p>The title of the chunk.</p>
+     * <p>The knowledge chunk title.</p>
      * 
      * <strong>example:</strong>
      * <p>titile1</p>
@@ -23,7 +23,7 @@ public class OneMetaKnowledgeBaseChunk extends TeaModel {
     public String chunkTitle;
 
     /**
-     * <p>The content of the chunk.</p>
+     * <p>The knowledge chunk content.</p>
      * 
      * <strong>example:</strong>
      * <p>abc</p>
@@ -32,7 +32,7 @@ public class OneMetaKnowledgeBaseChunk extends TeaModel {
     public String content;
 
     /**
-     * <p>The name of the document.</p>
+     * <p>The document name.</p>
      * 
      * <strong>example:</strong>
      * <p>test.md</p>
@@ -41,7 +41,7 @@ public class OneMetaKnowledgeBaseChunk extends TeaModel {
     public String docName;
 
     /**
-     * <p>The unique identifier for the chunk.</p>
+     * <p>The knowledge chunk ID.</p>
      * 
      * <strong>example:</strong>
      * <p>2e12aeb5-52cd-4834-bcd8-****</p>
