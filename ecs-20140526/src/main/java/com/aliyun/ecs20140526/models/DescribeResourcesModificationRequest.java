@@ -11,8 +11,8 @@ public class DescribeResourcesModificationRequest extends TeaModel {
     public java.util.List<String> conditions;
 
     /**
-     * <p>The number of vCPU kernel of the target instance type. For valid values, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance family</a>.</p>
-     * <p>This parameter takes effect only when DestinationResource is set to InstanceType.</p>
+     * <p>The number of vCPUs of the target instance type. For valid values, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</p>
+     * <p>This parameter is valid only when the DestinationResource parameter is set to InstanceType.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -21,12 +21,12 @@ public class DescribeResourcesModificationRequest extends TeaModel {
     public Integer cores;
 
     /**
-     * <p>The type of resource that you want to change. Valid values: </p>
+     * <p>The type of the resource to be changed. Valid values: </p>
      * <ul>
      * <li><p>InstanceType: instance type.</p>
      * </li>
      * <li><p>SystemDisk: system disk type.</p>
-     * <p>If you set this parameter to SystemDisk, you must also specify the InstanceType parameter to indicate the disk type required by the target instance type.</p>
+     * <p>If this parameter is set to SystemDisk, you must also specify the InstanceType parameter. This indicates the cloud disk types required by the destination instance type.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -38,8 +38,8 @@ public class DescribeResourcesModificationRequest extends TeaModel {
     public String destinationResource;
 
     /**
-     * <p>The target instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance family</a>. You can also invoke <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> to query the most recent instance type list.</p>
-     * <p>If DestinationResource is set to SystemDisk, you must also specify the InstanceType parameter to indicate the disk type required by the target instance type.</p>
+     * <p>The target instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>. You can also call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the latest instance types.</p>
+     * <p>If the DestinationResource parameter is set to SystemDisk, you must also specify the InstanceType parameter. This specifies the disk category required by the target instance type.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.g7.large</p>
@@ -48,8 +48,8 @@ public class DescribeResourcesModificationRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The memory size of the target instance type. Unit: GiB. For valid values, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance family</a>.</p>
-     * <p>This parameter takes effect only when DestinationResource is set to InstanceType.</p>
+     * <p>The memory size of the target instance type, in GiB. For valid values, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</p>
+     * <p>This parameter is valid only when DestinationResource is set to InstanceType.</p>
      * 
      * <strong>example:</strong>
      * <p>8.0</p>
@@ -58,15 +58,15 @@ public class DescribeResourcesModificationRequest extends TeaModel {
     public Float memory;
 
     /**
-     * <p>Specifies whether cross-cluster upgrade or downgrade of instance types is supported. Valid values: </p>
+     * <p>Specifies whether to allow the instance type to be upgraded across zones. Valid values: </p>
      * <ul>
      * <li>true: Supported.</li>
      * <li>false: Not supported.</li>
      * </ul>
      * <p>Default value: false.</p>
-     * <p>If the MigrateAcrossZone parameter is set to true and you upgrade or downgrade the Elastic Compute Service instance based on the returned information, take note of the following items: </p>
+     * <p>When the parameter MigrateAcrossZone is set to true, take note of the following items after you upgrade the Elastic Compute Service server based on the returned information: </p>
      * <ul>
-     * <li>VPC-type instances: For <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>, when a non-I/O optimized instance is changed to an I/O optimized instance, the disk device names and software authorization codes of the server are changed. For Linux instances, basic disks (cloud) are identified as xvda or xvdb, and ultra disks (cloud_efficiency) and standard SSDs (cloud_ssd) are identified as vda or vdb.</li>
+     * <li>VPC-connected instances: For <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>, when an Upgrade/Downgrade is performed to change a non-I/O optimized instance to an I/O optimized instance, the cloud disk device names and software authorization codes of the Elastic Compute Service server change. For Linux instances, basic disks (cloud) are identified as xvda or xvdb, and ultra disks (cloud_efficiency) and standard SSDs (cloud_ssd) are identified as vda or vdb.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -76,14 +76,14 @@ public class DescribeResourcesModificationRequest extends TeaModel {
     public Boolean migrateAcrossZone;
 
     /**
-     * <p>The type of the Upgrade/Downgrade operation.</p>
+     * <p>The operation type for changing the resource configuration.</p>
      * <ul>
      * <li><p>Valid values for subscription resources: </p>
      * <ul>
-     * <li>Upgrade: upgrades resources.</li>
-     * <li>Downgrade: downgrades resources.</li>
-     * <li>RenewDowngrade: downgrades resources upon renewal.</li>
-     * <li>RenewModify: renewal with specification change for an expired instance.</li>
+     * <li>Upgrade: upgrades the resource.</li>
+     * <li>Downgrade: downgrades the resource.</li>
+     * <li>RenewDowngrade: decrease the quota upon renewal.</li>
+     * <li>RenewModify: Upgrade/Downgrade upon renewal for an expired instance.</li>
      * </ul>
      * </li>
      * <li><p>Valid value for pay-as-you-go resources: Upgrade.</p>
@@ -104,7 +104,7 @@ public class DescribeResourcesModificationRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the instance whose specification or system disk type you want to change. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID of the instance to be changed. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -130,8 +130,8 @@ public class DescribeResourcesModificationRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The ID of the target zone.</p>
-     * <p>Specify this parameter when you want to change the instance type across zones.</p>
+     * <p>The ID of the destination zone.</p>
+     * <p>Specify this parameter when you need to change the instance type across zones.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-e</p>

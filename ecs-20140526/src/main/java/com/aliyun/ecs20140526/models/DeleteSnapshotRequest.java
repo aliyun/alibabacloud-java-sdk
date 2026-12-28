@@ -5,11 +5,20 @@ import com.aliyun.tea.*;
 
 public class DeleteSnapshotRequest extends TeaModel {
     /**
-     * <p>Specifies whether to force delete a snapshot that has been used to create a disk. Valid values:</p>
+     * <p>Specifies whether to only perform a dry run for this request. Valid values: - true: sends a check request, and the operation is not actually performed. Check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned. - false (default): sends a normal request, and the request is directly executed after the check succeeds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
+
+    /**
+     * <p>Specifies whether to force delete a snapshot that has been used to create a cloud disk. Valid values:</p>
      * <ul>
-     * <li><p>true: Force deletes the snapshot. After the snapshot is force deleted, the disk cannot be reinitialized.</p>
+     * <li><p>true: force deletes the snapshot. After the snapshot is force deleted, the cloud disk cannot be reinitialized.</p>
      * </li>
-     * <li><p>false: Does not force delete the snapshot.</p>
+     * <li><p>false: does not force delete the snapshot.</p>
      * </li>
      * </ul>
      * <p>Default value: false.</p>
@@ -45,6 +54,14 @@ public class DeleteSnapshotRequest extends TeaModel {
     public static DeleteSnapshotRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteSnapshotRequest self = new DeleteSnapshotRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DeleteSnapshotRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public DeleteSnapshotRequest setForce(Boolean force) {

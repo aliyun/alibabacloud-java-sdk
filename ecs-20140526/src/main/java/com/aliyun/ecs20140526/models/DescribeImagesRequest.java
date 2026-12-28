@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeImagesRequest extends TeaModel {
     /**
-     * <p>The scenario in which the image is to be used. Valid values:</p>
+     * <p>The scenario in which the image is used. Valid values:</p>
      * <ul>
-     * <li>CreateEcs (default): instance creation.</li>
-     * <li>ChangeOS: system disk replacement or operating system replacement.</li>
+     * <li>CreateEcs (default): Create an instance.</li>
+     * <li>ChangeOS: Replace the system disk or operating system.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,9 +20,9 @@ public class DescribeImagesRequest extends TeaModel {
     /**
      * <p>The architecture of the image. Valid values:</p>
      * <ul>
-     * <li>i386.</li>
-     * <li>x86_64.</li>
-     * <li>arm64.</li>
+     * <li>i386</li>
+     * <li>x86_64</li>
+     * <li>arm64</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -32,10 +32,10 @@ public class DescribeImagesRequest extends TeaModel {
     public String architecture;
 
     /**
-     * <p>Specifies whether to perform only a dry run, without performing the actual request.</p>
+     * <p>Specifies whether to only perform a dry run for this request.</p>
      * <ul>
-     * <li>true: Only a dry run is performed. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user is granted the required authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned. No request is sent.</li>
-     * <li>false: A normal request is sent. If the check succeeds, a 2XX HTTP status code is returned and the resource status is queried directly.</li>
+     * <li>true: Sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, whether the Resource Access Management (RAM) user has authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the error code DryRunOperation is returned.  </li>
+     * <li>false: Sends a normal request. If the check succeeds, a 2XX HTTP status code is returned and resources are directly queried.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -46,16 +46,16 @@ public class DescribeImagesRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The list of filter conditions when querying resources.</p>
+     * <p>The list of filter conditions used when querying resources.</p>
      */
     @NameInMap("Filter")
     public java.util.List<DescribeImagesRequestFilter> filter;
 
     /**
-     * <p>The name of the image family. You can set this parameter to filter images that belong to the specified image family.</p>
-     * <p>Default value: empty.</p>
+     * <p>The name of the image family. You can set this parameter to filter images that belong to the specified image family when you query images.</p>
+     * <p>Default value: null.</p>
      * <blockquote>
-     * <p>For information about image families associated with Alibaba Cloud public images, see <a href="https://help.aliyun.com/document_detail/108393.html">Overview of public images</a>.</p>
+     * <p>For information about the image families associated with official Alibaba Cloud images, see <a href="https://help.aliyun.com/document_detail/108393.html">Overview of public images</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -67,12 +67,12 @@ public class DescribeImagesRequest extends TeaModel {
     /**
      * <p>The image ID.</p>
      * <details>
-     * <summary>Naming rules for image IDs</summary>
+     * <summary>Naming conventions for image IDs</summary>
      * 
      * <ul>
-     * <li><p>Public images: Named by operating system version, architecture, language, and release date. For example, the image ID for Windows Server 2008 R2 Enterprise Edition, 64-bit English system is win2008r2_64_ent_sp1_en-us_40G_alibase_20190318.vhd.</p>
+     * <li><p>Public images: Named based on the operating system version, architecture, language, and release date. For example, the image ID for the 64-bit English version of Windows Server 2008 R2 Enterprise Edition is win2008r2_64_ent_sp1_en-us_40G_alibase_20190318.vhd.</p>
      * </li>
-     * <li><p>Custom images, shared images, Alibaba Cloud Marketplace images, and community images: Start with m.</p>
+     * <li><p>Custom images, shared images, Alibaba Cloud Marketplace images, and community images: The image ID starts with the letter m.</p>
      * </li>
      * </ul>
      * </details>
@@ -95,18 +95,18 @@ public class DescribeImagesRequest extends TeaModel {
     /**
      * <p>The source of the image. Valid values:</p>
      * <ul>
-     * <li>system: Images provided by Alibaba Cloud that are not published through Alibaba Cloud Marketplace. This is different from the concept of &quot;public images&quot; in the console.</li>
+     * <li>system: Images provided by Alibaba Cloud that are not published in Alibaba Cloud Marketplace. This is different from the concept of public images in the console.</li>
      * <li>self: Custom images that you created.</li>
-     * <li>others: Includes shared images (images directly shared with you by other Alibaba Cloud users) and community images (images that any Alibaba Cloud user has fully shared publicly). Note the following:<ul>
-     * <li>To find community images, IsPublic must be set to true.</li>
-     * <li>To find shared images, IsPublic must be set to false or left empty.</li>
+     * <li>others: Shared images and community images. Shared images are images that are directly shared with you by other Alibaba Cloud users. Community images are custom images that are publicly shared by any Alibaba Cloud user. Take note of the following items:<ul>
+     * <li>When you search for community images, you must set IsPublic to true.</li>
+     * <li>When you search for shared images, you must set IsPublic to false or leave it empty.</li>
      * </ul>
      * </li>
-     * <li>marketplace: Images published by Alibaba Cloud or third-party independent software vendors (ISVs) in Alibaba Cloud Marketplace. These images must be purchased together with ECS. Check the billing details of Alibaba Cloud Marketplace images on your own.</li>
+     * <li>marketplace: Images published by Alibaba Cloud or third-party independent software vendors (ISVs) in Alibaba Cloud Marketplace. These images must be purchased together with ECS instances. Check the billing details of Alibaba Cloud Marketplace images.</li>
      * </ul>
-     * <p>Default value: empty.</p>
+     * <p>Default value: null.</p>
      * <blockquote>
-     * <p>An empty value indicates that images with the system, self, and others values are returned.</p>
+     * <p>A null value indicates that the results include images whose source is system, self, or others.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class DescribeImagesRequest extends TeaModel {
     public String imageOwnerAlias;
 
     /**
-     * <p>The Alibaba Cloud account ID to which the image belongs. This parameter takes effect only when you query shared images or community images.</p>
+     * <p>The Alibaba Cloud account ID of the image. This parameter takes effect only when you query shared images and community images.</p>
      * 
      * <strong>example:</strong>
      * <p>20169351435666****</p>
@@ -136,8 +136,8 @@ public class DescribeImagesRequest extends TeaModel {
     /**
      * <p>Specifies whether to query published community images. Valid values:</p>
      * <ul>
-     * <li>true: Queries published community images. When you set this parameter to true, ImageOwnerAlias must be set to others.</li>
-     * <li>false: Queries image types other than community images. The specific types depend on the value of ImageOwnerAlias.</li>
+     * <li>true: Queries published community images. When you set this parameter to true, you must set ImageOwnerAlias to others.</li>
+     * <li>false: Queries image types other than community images. The specific image types depend on the value of the ImageOwnerAlias parameter.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -168,8 +168,8 @@ public class DescribeImagesRequest extends TeaModel {
     /**
      * <p>The operating system type of the image. Valid values:</p>
      * <ul>
-     * <li>windows.</li>
-     * <li>linux.</li>
+     * <li>windows</li>
+     * <li>linux</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -185,8 +185,8 @@ public class DescribeImagesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number of the resources.</p>
-     * <p>Minimum value: 1.</p>
+     * <p>The page number of the image list.</p>
+     * <p>Starting value: 1.</p>
      * <p>Default value: 1.</p>
      * 
      * <strong>example:</strong>
@@ -196,7 +196,7 @@ public class DescribeImagesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for paging queries. Settings this parameter to specify the number of entries to return on each page.</p>
+     * <p>The number of entries per page in a paged query.</p>
      * <p>Maximum value: 100.</p>
      * <p>Default value: 10.</p>
      * 
@@ -207,7 +207,7 @@ public class DescribeImagesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region ID of the image. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID of the image. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -217,7 +217,7 @@ public class DescribeImagesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group to which the custom image belongs. When you use this parameter to filter resources, the resource count cannot exceed 1000.</p>
+     * <p>The ID of the enterprise resource group to which the custom image belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</p>
      * <blockquote>
      * <p>Filtering by the default resource group is not supported.</p>
      * </blockquote>
@@ -235,7 +235,7 @@ public class DescribeImagesRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>Specifies whether the subscription image has exceeded its usage period.</p>
+     * <p>Specifies whether the subscription image has expired.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -244,7 +244,7 @@ public class DescribeImagesRequest extends TeaModel {
     public Boolean showExpired;
 
     /**
-     * <p>The ID of the snapshot used to create the custom image.</p>
+     * <p>The ID of the snapshot that is used to create the custom image.</p>
      * 
      * <strong>example:</strong>
      * <p>s-bp17ot2q7x72ggtw****</p>
@@ -253,19 +253,19 @@ public class DescribeImagesRequest extends TeaModel {
     public String snapshotId;
 
     /**
-     * <p>The status of the image. Valid values:</p>
+     * <p>The status of the images to query. Valid values:</p>
      * <ul>
      * <li>Creating: The image is being created.</li>
-     * <li>Waiting: The image is waiting in a multi-task queue.</li>
-     * <li>Available: The image is available.</li>
-     * <li>UnAvailable: The image is unavailable.</li>
+     * <li>Waiting: The image is queued for multiple tasks.</li>
+     * <li>Available: The image is available for use.</li>
+     * <li>UnAvailable: The image is unavailable for use.</li>
      * <li>CreateFailed: The image failed to be created.</li>
      * <li>Deprecated: The image is deprecated.</li>
-     * <li>ALL: All image statuses.</li>
+     * <li>ALL: all statuses.</li>
      * </ul>
-     * <p>Default value: Available. When Usable is used, Status is required and has no default value.</p>
+     * <p>Default value: Available. The Status parameter is required and has no default value only when the Usable parameter is used.</p>
      * <blockquote>
-     * <p>This parameter supports multiple values at the same time, separated by commas (,). When the value is set to ALL, images in all statuses are queried. ALL cannot be used together with other status values.</p>
+     * <p>This parameter supports multiple specific status values at the same time. Separate the values with commas (,). When this parameter is set to ALL, images in all statuses are queried. ALL cannot be used together with other status values.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -283,7 +283,7 @@ public class DescribeImagesRequest extends TeaModel {
     /**
      * <p>Specifies whether the image is available.</p>
      * <blockquote>
-     * <p>An available image indicates that the image can be used immediately to create an instance. For more availability scenarios, see <a href="https://help.aliyun.com/document_detail/3044728.html">Image instant availability</a>.</p>
+     * <p>An available image can be immediately used to create an instance. For more information about available scenarios, see <a href="https://help.aliyun.com/document_detail/3044728.html">Image instant access</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -293,10 +293,10 @@ public class DescribeImagesRequest extends TeaModel {
     public Boolean usable;
 
     /**
-     * <p>Specifies whether the image is running on ECS instances. Valid values:</p>
+     * <p>Specifies whether the image is running on an ECS instance. Valid values:</p>
      * <ul>
-     * <li>instance: The image is in use by ECS instances.</li>
-     * <li>none: The image is idle and not used by any ECS instances.</li>
+     * <li>instance: The image is running and is used by an ECS instance.</li>
+     * <li>none: The image is idle and is not used by any ECS instance.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -536,12 +536,12 @@ public class DescribeImagesRequest extends TeaModel {
 
     public static class DescribeImagesRequestFilter extends TeaModel {
         /**
-         * <p>The filter key when querying resources. Valid values:</p>
+         * <p>The filter key used when querying resources. Valid values:</p>
          * <ul>
-         * <li>When this parameter is set to <code>CreationStartTime</code>, you can query resources created after the specified time point (<code>Filter.N.Value</code>).</li>
-         * <li>When this parameter is set to <code>CreationEndTime</code>, you can query resources created before the specified time point (<code>Filter.N.Value</code>).</li>
-         * <li>When this parameter is set to <code>NetworkType</code>, you can query resources of the specified network type.</li>
-         * <li>When this parameter is set to any of <code>CpuOnlineUpgrade</code>, <code>CpuOnlineDowngrade</code>, <code>MemoryOnlineUpgrade</code>, or <code>MemoryOnlineDowngrade</code>, you can query the CPU or memory hot-plugging support of the specified image.</li>
+         * <li>When this parameter is set to <code>CreationStartTime</code>, you can query the resources created after the specified point in time (<code>Filter.N.Value</code>).</li>
+         * <li>When this parameter is set to <code>CreationEndTime</code>, you can query the resources created before the specified point in time (<code>Filter.N.Value</code>).</li>
+         * <li>When this parameter is set to <code>NetworkType</code>, you can query the resources of the specified network type.</li>
+         * <li>When this parameter is set to <code>CpuOnlineUpgrade</code>, <code>CpuOnlineDowngrade</code>, <code>MemoryOnlineUpgrade</code>, or <code>MemoryOnlineDowngrade</code>, you can query the hot-plug support status of the CPU or memory for the specified image.</li>
          * </ul>
          * <p>Default value: null.</p>
          * 
@@ -552,11 +552,11 @@ public class DescribeImagesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The filter value when querying resources.</p>
+         * <p>The filter value used when querying resources.</p>
          * <ul>
-         * <li><p>When <code>Filter.N.Key</code> is set to <code>CreationStartTime</code> or <code>CreationEndTime</code>, the format is <code>yyyy-MM-ddTHH:mmZ</code>, using the UTC+0 time zone.</p>
+         * <li><p>When <code>Filter.N.Key</code> is set to <code>CreationStartTime</code> or <code>CreationEndTime</code>, the format is <code>yyyy-MM-ddTHH:mmZ</code>. The time is displayed in UTC+0.</p>
          * </li>
-         * <li><p>When <code>Filter.N.Key</code> is set to <code>NetworkType</code>, valid network type values include <code>vpc</code> and <code>classic</code>.</p>
+         * <li><p>When <code>Filter.N.Key</code> is set to <code>NetworkType</code>, you can specify the network type with values such as <code>vpc</code> and <code>classic</code>.</p>
          * </li>
          * <li><p>When <code>Filter.N.Key</code> is set to <code>CpuOnlineUpgrade</code>, <code>CpuOnlineDowngrade</code>, <code>MemoryOnlineUpgrade</code>, or <code>MemoryOnlineDowngrade</code>, valid values are <code>supported</code> and <code>unsupported</code>.</p>
          * </li>
@@ -595,7 +595,7 @@ public class DescribeImagesRequest extends TeaModel {
     public static class DescribeImagesRequestTag extends TeaModel {
         /**
          * <p>The tag key of the image. Valid values of N: 1 to 20.</p>
-         * <p>When you use a single tag to filter resources, the resource count with this tag cannot exceed 1000. When you use multiple tags to filter resources, the resource count that are attached to all specified tags cannot exceed 1000. If the resource count exceeds 1000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query resources.</p>
+         * <p>When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>

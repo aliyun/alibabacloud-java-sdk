@@ -8,7 +8,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public CreateAutoProvisioningGroupShrinkRequestLaunchConfiguration launchConfiguration;
 
     /**
-     * <p>The name of the auto provisioning group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
+     * <p>The name of the auto-provisioning group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>apg-test</p>
@@ -19,9 +19,9 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     /**
      * <p>The delivery type of the auto provisioning group. Valid values:</p>
      * <ul>
-     * <li><p>request: one-time asynchronous delivery. The auto provisioning group asynchronously delivers the instance cluster only at startup and does not retry after a scheduling failure.</p>
+     * <li><p>request: one-time asynchronous delivery. The auto provisioning group asynchronously delivers the instance cluster only at startup and does not retry if the scheduling failed.</p>
      * </li>
-     * <li><p>instant: one-time synchronous delivery. The auto provisioning group synchronously creates instances only at startup and returns the list of successfully created instances and the causes of creation failures in the response.</p>
+     * <li><p>instant: one-time synchronous delivery. The auto provisioning group creates instances synchronously only at startup and returns the list of created instances and the causes of creation failures in the response.</p>
      * </li>
      * <li><p>maintain: continuous delivery. The auto provisioning group attempts to deliver the instance cluster at startup, monitors the real-time capacity, and continues to create ECS instances if the target capacity is not reached.</p>
      * </li>
@@ -41,7 +41,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public CreateAutoProvisioningGroupShrinkRequestCandidateOptions candidateOptions;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>0c593ea1-3bea-11e9-b96b-88e9fe637760</p>
@@ -79,10 +79,10 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to release the instances that are removed during scale-in when the real-time capacity of the auto provisioning group exceeds the target capacity and triggers scale-in. Valid values:</p>
+     * <p>Specifies whether to release the instances that are removed during a scale-in event when the real-time capacity of the auto provisioning group exceeds the target capacity and triggers scale-in. Valid values:</p>
      * <ul>
-     * <li>termination: releases the instances that are removed during scale-in.</li>
-     * <li>no-termination: only removes the instances from the auto provisioning group during scale-in.</li>
+     * <li>termination: releases the instances.</li>
+     * <li>no-termination: only removes the instances from the auto provisioning group.</li>
      * </ul>
      * <p>Default value: no-termination.</p>
      * 
@@ -128,7 +128,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public java.util.List<CreateAutoProvisioningGroupShrinkRequestLaunchTemplateConfig> launchTemplateConfig;
 
     /**
-     * <p>The ID of the launch template associated with the auto provisioning group. You can call the <a href="https://help.aliyun.com/document_detail/73759.html">DescribeLaunchTemplates</a> operation to query active launch templates. If you specify both a launch template and launch configuration information (<code>LaunchConfiguration.*</code>), the launch template is preferentially used.</p>
+     * <p>The ID of the launch template associated with the auto provisioning group. You can invoke the <a href="https://help.aliyun.com/document_detail/73759.html">DescribeLaunchTemplates</a> operation to query active instance launch templates. If you specify both a launch template and launch configurations (LaunchConfiguration.*), the system preferentially uses the launch template.</p>
      * 
      * <strong>example:</strong>
      * <p>lt-bp1fgzds4bdogu03****</p>
@@ -137,7 +137,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public String launchTemplateId;
 
     /**
-     * <p>The version of the launch template associated with the auto provisioning group. You can call the <a href="https://help.aliyun.com/document_detail/73761.html">DescribeLaunchTemplateVersions</a> operation to query active launch template versions.</p>
+     * <p>The version of the launch template associated with the auto provisioning group. You can invoke the <a href="https://help.aliyun.com/document_detail/73761.html">DescribeLaunchTemplateVersions</a> operation to query active instance launch template versions.</p>
      * <p>Default value: the default version of the launch template.</p>
      * 
      * <strong>example:</strong>
@@ -149,7 +149,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     /**
      * <p>The maximum price of spot instances in the auto provisioning group.</p>
      * <blockquote>
-     * <p>If both MaxSpotPrice and LaunchTemplateConfig.N.MaxPrice are specified, the lower value prevails.</p>
+     * <p>If both MaxSpotPrice and LaunchTemplateConfig.N.MaxPrice are specified, the lower value is used.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -159,12 +159,12 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public Float maxSpotPrice;
 
     /**
-     * <p>The minimum target capacity of the auto provisioning group. Valid values: positive integers.</p>
+     * <p>The minimum target capacity of the auto provisioning group. The value must be a positive integer.</p>
      * <p>Note the following when you configure this parameter:</p>
      * <ul>
-     * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
+     * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<code>AutoProvisioningGroupType=instant</code>).</li>
      * <li>If the instance inventory in the current region is less than the value of this parameter, the API call fails and no instances are created.</li>
-     * <li>If the instance inventory in the current region is greater than the value of this parameter, instances are created based on the values of other configured parameters.</li>
+     * <li>If the instance inventory in the current region is greater than the value of this parameter, instances are created based on the values of other specified parameters.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -182,9 +182,9 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     /**
      * <p>The policy for creating pay-as-you-go instances. Valid values:</p>
      * <ul>
-     * <li><p>lowest-price: cost optimization policy. Selects the instance type with the lowest price.</p>
+     * <li><p>lowest-price: the cost optimization policy. The instance type with the lowest price is selected.</p>
      * </li>
-     * <li><p>prioritized: priority policy. Creates instances based on the priority specified by LaunchTemplateConfig.N.Priority.</p>
+     * <li><p>prioritized: the priority policy. Instances are created based on the priority specified by LaunchTemplateConfig.N.Priority.</p>
      * </li>
      * </ul>
      * <p>Default value: lowest-price.</p>
@@ -196,7 +196,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public String payAsYouGoAllocationStrategy;
 
     /**
-     * <p>The target capacity of pay-as-you-go instances in the auto provisioning group. Valid values: less than or equal to the value of TotalTargetCapacity.</p>
+     * <p>The target capacity of pay-as-you-go instances in the auto provisioning group. Valid values: an integer less than or equal to the value of TotalTargetCapacity.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -211,7 +211,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public CreateAutoProvisioningGroupShrinkRequestPrePaidOptions prePaidOptions;
 
     /**
-     * <p>The ID of the region where the auto provisioning group resides. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The ID of the region where the auto provisioning group resides. You can invoke the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -221,7 +221,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the enterprise resource group to which the auto provisioning group belongs.</p>
+     * <p>The ID of the resource group to which the auto provisioning group belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-bp67acfmxazb4p****</p>
@@ -239,7 +239,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
      * <p>The resource pool policy used when creating instances. Note the following when you configure this parameter:</p>
      * <ul>
      * <li>This parameter takes effect only when you create pay-as-you-go instances.</li>
-     * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
+     * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<code>AutoProvisioningGroupType=instant</code>).</li>
      * </ul>
      */
     @NameInMap("ResourcePoolOptions")
@@ -248,11 +248,11 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     /**
      * <p>The policy for creating spot instances. Valid values:</p>
      * <ul>
-     * <li><p>lowest-price: cost optimization policy. Selects the instance type with the lowest price.</p>
+     * <li><p>lowest-price: the cost optimization policy. The instance type with the lowest price is selected.</p>
      * </li>
-     * <li><p>diversified: zone distribution balancing policy. Creates instances in the zones specified by the extended launch template and evenly distributes them across the zones.</p>
+     * <li><p>diversified: the balanced zone distribution policy. Instances are created in the zones specified by the extended launch template and evenly distributed across the zones.</p>
      * </li>
-     * <li><p>capacity-optimized: capacity optimization policy. Selects the optimal instance type and zone for creation based on inventory.</p>
+     * <li><p>capacity-optimized: the capacity optimization distribution policy. The optimal instance type and zone are selected based on inventory.</p>
      * </li>
      * </ul>
      * <p>Default value: lowest-price.</p>
@@ -280,8 +280,8 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public String spotInstanceInterruptionBehavior;
 
     /**
-     * <p>Takes effect when SpotAllocationStrategy is set to lowest-price. Specifies the number of instance types with the lowest prices that the auto provisioning group selects to create instances.</p>
-     * <p>Valid values: less than the value of N in LaunchTemplateConfig.N.</p>
+     * <p>The number of instance types with the lowest prices that are selected by the auto provisioning group to create instances. This parameter takes effect only when SpotAllocationStrategy is set to lowest-price.</p>
+     * <p>Valid values: an integer less than the value of N in LaunchTemplateConfig.N.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -290,7 +290,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public Integer spotInstancePoolsToUseCount;
 
     /**
-     * <p>The target capacity of spot instances in the auto provisioning group. Valid values: less than or equal to the value of TotalTargetCapacity.</p>
+     * <p>The target capacity of spot instances in the auto provisioning group. Valid values: an integer less than or equal to the value of TotalTargetCapacity.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -328,7 +328,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
      * <p>Specifies whether to release the instances in the auto provisioning group when the group expires. Valid values:</p>
      * <ul>
      * <li>true: releases the instances in the group.</li>
-     * <li>false: only removes the instances from the auto provisioning group.</li>
+     * <li>false: only removes the instances from the group.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -350,9 +350,10 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public String totalTargetCapacity;
 
     /**
-     * <p>The start time of the auto provisioning group. This parameter and ValidUntil determine the validity period.</p>
-     * <p>Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
-     * <p>Default value: the UNIX timestamp when the API operation takes effect.</p>
+     * <p>The time when the auto provisioning group starts. This parameter and ValidUntil determine the valid period.</p>
+     * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>Default value: the UNIX timestamp when the API operation takes effect.
+     * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
      * 
      * <strong>example:</strong>
      * <p>2019-04-01T15:10:20Z</p>
@@ -361,9 +362,10 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
     public String validFrom;
 
     /**
-     * <p>The expiration time of the auto provisioning group. This parameter and ValidFrom determine the validity period.</p>
-     * <p>Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
-     * <p>Default value: 2099-12-31T23:59:59Z.</p>
+     * <p>The time when the auto provisioning group expires. This parameter and ValidFrom determine the valid period.</p>
+     * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>Default value: 2099-12-31T23:59:59Z.
+     * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
      * 
      * <strong>example:</strong>
      * <p>2019-06-01T15:10:20Z</p>
@@ -742,7 +744,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <p>The ID of the automatic snapshot policy applied to the data disk.</p>
          * <p>Note the following when you configure this parameter:</p>
          * <ul>
-         * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
+         * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<code>AutoProvisioningGroupType=instant</code>).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -754,8 +756,8 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         /**
          * <p>Specifies whether to enable the performance burst feature. Valid values:</p>
          * <ul>
-         * <li>true: yes.</li>
-         * <li>false: no.</li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * <blockquote>
          * <p>This parameter is supported only when the DiskCategory parameter is set to cloud_auto. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</p>
@@ -800,7 +802,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public Boolean deleteWithInstance;
 
         /**
-         * <p>The description of the data disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://. When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
+         * <p>The description of the data disk. The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>. When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>DataDisk_Description</p>
@@ -820,7 +822,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         /**
          * <p>The name of the data disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).</p>
          * <p>Default value: empty.</p>
-         * <p>If both a launch template and launch configuration are specified, the launch template takes precedence.</p>
+         * <p>If both a launch template and launch configuration information are specified, the launch template takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_ssdData</p>
@@ -864,14 +866,14 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String kmsKeyId;
 
         /**
-         * <p>When you create an enterprise SSD for use as a data disk, configure the settings for the performance level of the disk. The value of N must be the same as the value of N in LaunchConfiguration.DataDisk.N.Category. Valid values:</p>
+         * <p>The Settings for the performance level of the ESSD when it is used as a data disk. The value of N must be the same as the value of N in <code>LaunchConfiguration.DataDisk.N.Category</code>. Valid values:</p>
          * <ul>
-         * <li>PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.</li>
-         * <li>PL1: A single enterprise SSD can deliver up to 50,000 random read/write IOPS. This is the default value.</li>
-         * <li>PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.</li>
-         * <li>PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.</li>
+         * <li>PL0: A single disk delivers up to 10,000 random read/write IOPS.</li>
+         * <li>PL1 (default): A single disk delivers up to 50,000 random read/write IOPS.</li>
+         * <li>PL2: A single disk delivers up to 100,000 random read/write IOPS.</li>
+         * <li>PL3: A single disk delivers up to 1,000,000 random read/write IOPS.</li>
          * </ul>
-         * <p>For more information about how to select the performance level of an enterprise SSD, see <a href="https://help.aliyun.com/document_detail/122389.html">enterprise SSDs</a>.</p>
+         * <p>For more information about how to select the performance level of an ESSD, see <a href="https://help.aliyun.com/document_detail/122389.html">Enterprise SSDs</a>.</p>
          * <p>When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
          * 
          * <strong>example:</strong>
@@ -898,7 +900,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <ul>
          * <li>cloud_efficiency: 20 to 32768.</li>
          * <li>cloud_ssd: 20 to 32768.</li>
-         * <li>cloud_essd: The valid values vary based on the value of LaunchConfiguration.DataDisk.N.PerformanceLevel.<ul>
+         * <li>cloud_essd: The valid values are subject to the value of <code>LaunchConfiguration.DataDisk.N.PerformanceLevel</code>.<ul>
          * <li>PL0: 40 to 32768.</li>
          * <li>PL1: 20 to 32768.</li>
          * <li>PL2: 461 to 32768.</li>
@@ -908,7 +910,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <li>cloud: 5 to 2000.</li>
          * </ul>
          * <blockquote>
-         * <p>The value of this parameter must be greater than or equal to the size of the snapshot specified by the LaunchConfiguration.DataDisk.N.SnapshotId parameter.</p>
+         * <p>The value of this parameter must be greater than or equal to the size of the snapshot specified by the <code>LaunchConfiguration.DataDisk.N.SnapshotId</code> parameter.</p>
          * </blockquote>
          * <p>When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
          * 
@@ -920,7 +922,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
 
         /**
          * <p>The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16.</p>
-         * <p>If this parameter is specified, the LaunchConfiguration.DataDisk.N.Size parameter is ignored, and the size of the created disk is equal to the size of the specified snapshot. You cannot use snapshots that were created on or before July 15, 2013. Otherwise, the request is rejected and an error is returned.</p>
+         * <p>If this parameter is specified, the <code>LaunchConfiguration.DataDisk.N.Size</code> parameter is ignored, and the size of the created disk is equal to the size of the specified snapshot. You cannot use snapshots that were created on or before July 15, 2013. Otherwise, the request is rejected and an error is returned.</p>
          * <p>When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
          * 
          * <strong>example:</strong>
@@ -1053,7 +1055,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <p>The ID of the automatic snapshot policy applied to the system disk.</p>
          * <p>Note the following when you configure this parameter:</p>
          * <ul>
-         * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
+         * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<code>AutoProvisioningGroupType=instant</code>).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1065,11 +1067,11 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         /**
          * <p>Specifies whether to enable the performance burst feature. Valid values:</p>
          * <ul>
-         * <li>true: yes.</li>
-         * <li>false: no.</li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * <blockquote>
-         * <p>This parameter is supported only when the SystemDisk.Category parameter is set to cloud_auto. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</p>
+         * <p>This parameter is supported only when the <code>SystemDisk.Category</code> parameter is set to <code>cloud_auto</code>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1195,7 +1197,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
 
     public static class CreateAutoProvisioningGroupShrinkRequestLaunchConfigurationTag extends TeaModel {
         /**
-         * <p>The tag key of the instance. Valid values of N: 1 to 20. If this parameter is specified, it cannot be left empty. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://. When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
+         * <p>The key of tag N of the instance. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length, cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>. When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -1204,7 +1206,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the instance. Valid values of N: 1 to 20. If this parameter is specified, it can be left empty. The tag value can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://. When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
+         * <p>The value of tag N of the instance. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length, cannot start with <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>. When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>
@@ -1247,7 +1249,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public Integer core;
 
         /**
-         * <p>The number of threads per core. The number of vCPUs of the ECS instance = Value of CpuOptions.Core × Value of CpuOptions.ThreadsPerCore.</p>
+         * <p>The number of threads per core. The number of vCPUs of the ECS instance = the value of CpuOptions.Core × the value of CpuOptions.ThreadsPerCore.</p>
          * <p>A value of 1 for CpuOptions.ThreadsPerCore indicates that CPU hyper-threading is disabled.</p>
          * <p>Only specific instance types support the configuration of the number of threads per core.</p>
          * <p>Valid values and default value: For more information, see <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/specify-and-view-cpu-options">Customize CPU options</a>.</p>
@@ -1283,10 +1285,10 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
 
     public static class CreateAutoProvisioningGroupShrinkRequestLaunchConfigurationImageOptions extends TeaModel {
         /**
-         * <p>Specifies whether the instance that uses this image supports logons by using the ecs-user account. Valid values:</p>
+         * <p>Specifies whether the instance that uses this image supports logon as the ecs-user user. Valid values:</p>
          * <ul>
-         * <li>true: yes.</li>
-         * <li>false: no.</li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1387,9 +1389,9 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public java.util.List<CreateAutoProvisioningGroupShrinkRequestLaunchConfigurationArn> arn;
 
         /**
-         * <p>The automatic release time of the pay-as-you-go instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+         * <p>The automatic release time of the pay-as-you-go instance. Specify the time in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
          * <ul>
-         * <li><p>If the value of the seconds (ss) is not 00, the time is automatically rounded down to the current minute (mm).</p>
+         * <li><p>If the value of the second (<code>ss</code>) is not <code>00</code>, the time is automatically rounded down to the current minute (<code>mm</code>).</p>
          * </li>
          * <li><p>The release time must be at least 30 minutes later than the current time.</p>
          * </li>
@@ -1405,13 +1407,13 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String autoReleaseTime;
 
         /**
-         * <p>The running mode of the burstable instance. Valid values:</p>
+         * <p>The performance mode of the burstable instance. Valid values:</p>
          * <ul>
-         * <li>Standard: standard mode. For more information about instance performance, see the &quot;Standard mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">What are burstable instances?</a>.</li>
-         * <li>Unlimited: unlimited mode. For more information about instance performance, see the &quot;Unlimited mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">What are burstable instances?</a>.</li>
+         * <li>Standard: standard mode. For more information about the instance performance, see the &quot;Standard mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</li>
+         * <li>Unlimited: unlimited mode. For more information about the instance performance, see the &quot;Unlimited mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</li>
          * </ul>
          * <p>Default value: null.</p>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>Standard</p>
@@ -1420,7 +1422,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String creditSpecification;
 
         /**
-         * <p>The list of extended launch template disk configurations.</p>
+         * <p>The list of extended data disk configurations for the launch template.</p>
          */
         @NameInMap("DataDisk")
         public java.util.List<CreateAutoProvisioningGroupShrinkRequestLaunchConfigurationDataDisk> dataDisk;
@@ -1437,11 +1439,11 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         /**
          * <p>The hostname of the instance. Limits:</p>
          * <ul>
-         * <li>Periods (.) and hyphens (-) cannot be used as the first or last characters and cannot be used consecutively.</li>
-         * <li>Windows instances: The hostname must be 2 to 15 characters in length. Periods (.) are not supported, and the hostname cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
-         * <li>Other instances such as Linux instances: The hostname must be 2 to 64 characters in length. Multiple periods (.) are supported. The characters between two periods form a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
-         * <li>You cannot specify both LaunchConfiguration.HostName and LaunchConfiguration.HostNames.N at the same time. Otherwise, an error is returned.</li>
-         * <li>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</li>
+         * <li>Periods (.) and hyphens (-) cannot be used as the first or last character and cannot be used consecutively.</li>
+         * <li>Windows instances: The hostname must be 2 to 15 characters in length. Periods (.) are not supported. The hostname cannot contain only digits. It can contain letters, digits, and hyphens (-).</li>
+         * <li>Other instances (such as Linux instances): The hostname must be 2 to 64 characters in length. Multiple periods (.) are supported. The characters between two periods are considered a segment. Each segment can contain letters, digits, and hyphens (-).</li>
+         * <li>You cannot specify both LaunchConfiguration.HostName and LaunchConfiguration.HostNames.N. Otherwise, an error is returned.</li>
+         * <li>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1453,9 +1455,9 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         /**
          * <p>The list of hostnames for one or more instances. Limits:</p>
          * <ul>
-         * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
+         * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<code>AutoProvisioningGroupType=instant</code>).</li>
          * <li>N indicates the number of instances. Valid values of N: 1 to 1000. The value of N must be the same as the value of the TotalTargetCapacity parameter.</li>
-         * <li>The hostname cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).</li>
+         * <li>Periods (.) and hyphens (-) cannot be used as the first or last character and cannot be used consecutively.</li>
          * <li>When both the launch template and launch configurations are specified, the launch template takes precedence.</li>
          * </ul>
          * 
@@ -1466,7 +1468,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public java.util.List<String> hostNames;
 
         /**
-         * <p>The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
+         * <p>The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>hangzhou-daily-update</p>
@@ -1475,7 +1477,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String imageFamily;
 
         /**
-         * <p>The ID of the image. The image resource selected when the instance is started. You can call the <a href="https://help.aliyun.com/document_detail/25534.html">DescribeImages</a> operation to query available image resources. If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>The ID of the image. The image resource selected when the instance is started. You can call the <a href="https://help.aliyun.com/document_detail/25534.html">DescribeImages</a> operation to query available image resources. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>m-bp1g7004ksh0oeuc****</p>
@@ -1484,7 +1486,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String imageId;
 
         /**
-         * <p>The instance description. The description must be 2 to 256 characters in length and cannot start with http:// or https://. If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>The description of the instance. The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>Instance_Description</p>
@@ -1493,10 +1495,10 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String instanceDescription;
 
         /**
-         * <p>The instance name. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain Chinese characters, English letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
-         * <p>Default value: the InstanceId of the instance.</p>
-         * <p>When you create multiple ECS instances, you can batch specify sequential instance names. For more information, see <a href="https://help.aliyun.com/document_detail/196048.html">Batch specify sequential instance names or hostnames</a>.</p>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>The instance name. It must be 2 to 128 characters in length and start with an uppercase or lowercase letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>. It can contain Chinese characters, English letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
+         * <p>Default value: the <code>InstanceId</code> of the instance.</p>
+         * <p>When you create multiple ECS instances, you can specify sequential instance names in batches. For more information, see <a href="https://help.aliyun.com/document_detail/196048.html">Specify sequential instance names or hostnames</a>.</p>
+         * <p>If both a launch template and launch configurations are specified, the launch template takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>k8s-node-[1,4]-alibabacloud</p>
@@ -1511,9 +1513,9 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <li>PayByTraffic: pay-by-traffic.</li>
          * </ul>
          * <blockquote>
-         * <p>In pay-by-traffic mode, the peak inbound and outbound bandwidths are upper limits and not guaranteed service metrics. During resource contention, the peak bandwidths may be limited. If your business requires guaranteed bandwidth, use the pay-by-bandwidth mode.</p>
+         * <p>In pay-by-traffic mode, the peak inbound and outbound bandwidths are upper limits and not guaranteed service metrics. When resource contention occurs, the peak bandwidths may be limited. If your business requires guaranteed bandwidth, use the pay-by-bandwidth mode.</p>
          * </blockquote>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>PayByTraffic</p>
@@ -1527,7 +1529,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <li>When the outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.</li>
          * <li>When the outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of LaunchConfiguration.InternetMaxBandwidthOut. Default value: the value of LaunchConfiguration.InternetMaxBandwidthOut.</li>
          * </ul>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1538,7 +1540,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         /**
          * <p>The maximum outbound public bandwidth. Unit: Mbit/s. Valid values: 0 to 100.</p>
          * <p>Default value: 0.</p>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1549,11 +1551,11 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         /**
          * <p>Specifies whether the instance is an I/O optimized instance. Valid values:</p>
          * <ul>
-         * <li>none: non-I/O optimization.</li>
-         * <li>optimized: I/O optimization.</li>
+         * <li>none: non-I/O optimized.</li>
+         * <li>optimized: I/O optimized.</li>
          * </ul>
          * <p>The default value is none for retired instance types and optimized for other instance types.</p>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>optimized</p>
@@ -1567,7 +1569,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <li>For Windows instances, this parameter is ignored. Default value: null.</li>
          * <li>For Linux instances, password logon is disabled by default.</li>
          * </ul>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>KeyPair_Name</p>
@@ -1579,7 +1581,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <p>The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:</p>
          * <p><code>()`~!@#$%^&amp;*-_+=|{}`[]`:;\&quot;&lt;&gt;,.?/</code></p>
          * <p>For Windows instances, the password cannot start with a forward slash (/).</p>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>EcsV587!</p>
@@ -1588,12 +1590,12 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String password;
 
         /**
-         * <p>Specifies whether to use the preset password of the image. Valid values:</p>
+         * <p>Specifies whether to use the password preset in the image. Valid values:</p>
          * <ul>
          * <li>true: uses the preset password.</li>
          * <li>false: does not use the preset password.</li>
          * </ul>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1602,7 +1604,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public Boolean passwordInherit;
 
         /**
-         * <p>The name of the instance RAM role. You can use the RAM API operation <a href="https://help.aliyun.com/document_detail/28713.html">ListRoles</a> to query the instance RAM roles that you have created. If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>The name of the instance RAM role. You can use the RAM API operation <a href="https://help.aliyun.com/document_detail/28713.html">ListRoles</a> to query the instance RAM roles that you have created. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>RAM_Name</p>
@@ -1611,7 +1613,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String ramRoleName;
 
         /**
-         * <p>The ID of the enterprise resource group to which the instance belongs. If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>The ID of the resource group to which the instance belongs. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-bp67acfmxazb4p****</p>
@@ -1622,10 +1624,10 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         /**
          * <p>Specifies whether to enable security hardening. Valid values:</p>
          * <ul>
-         * <li>Active: enables security hardening. This value takes effect only for public images.</li>
-         * <li>Deactive: disables security hardening. This value takes effect for all image types.</li>
+         * <li>Active: enables security hardening. This value is applicable only to public images.</li>
+         * <li>Deactive: disables security hardening. This value is applicable to all image types.</li>
          * </ul>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>Active</p>
@@ -1663,7 +1665,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <li>cloud: basic disk.</li>
          * </ul>
          * <p>The default value is cloud for retired instance types that do not support I/O optimization, and cloud_efficiency for other instance types.</p>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_ssd</p>
@@ -1672,8 +1674,8 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String systemDiskCategory;
 
         /**
-         * <p>The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</p>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>The description of the system disk. The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>SystemDisk_Description</p>
@@ -1682,9 +1684,9 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String systemDiskDescription;
 
         /**
-         * <p>The name of the system disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).</p>
+         * <p>The name of the system disk. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with <code>http://</code> or <code>https://</code>. It can contain letters, digits, periods (.), colons (:), underscores (_), and hyphens (-).</p>
          * <p>Default value: null.</p>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_ssdSystem</p>
@@ -1693,15 +1695,15 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String systemDiskName;
 
         /**
-         * <p>Settings for the performance level of the enterprise SSD when it is used as the system disk. Valid values:</p>
+         * <p>The performance level of the enterprise SSD used as the system disk. Valid values:</p>
          * <ul>
-         * <li>PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.</li>
-         * <li>PL1 (default): A single enterprise SSD can deliver up to 50,000 random read/write IOPS.</li>
-         * <li>PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.</li>
-         * <li>PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.</li>
+         * <li>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</li>
+         * <li>PL1 (default): A single ESSD can deliver up to 50,000 random read/write IOPS.</li>
+         * <li>PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.</li>
+         * <li>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</li>
          * </ul>
          * <p>For more information about how to select the performance level of an enterprise SSD, see <a href="https://help.aliyun.com/document_detail/122389.html">enterprise SSDs</a>.</p>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>PL0</p>
@@ -1712,7 +1714,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         /**
          * <p>The size of the system disk. Unit: GiB. Valid values: 20 to 500. The value of this parameter must be greater than or equal to max{20, the size of the image specified by LaunchConfiguration.ImageId}.</p>
          * <p>Default value: max{40, the size of the image specified by LaunchConfiguration.ImageId}.</p>
-         * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -1721,13 +1723,13 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public Integer systemDiskSize;
 
         /**
-         * <p>The list of extended launch template tags.</p>
+         * <p>The list of extended tags for the launch template.</p>
          */
         @NameInMap("Tag")
         public java.util.List<CreateAutoProvisioningGroupShrinkRequestLaunchConfigurationTag> tag;
 
         /**
-         * <p>The instance user data. The data must be encoded in Base64. The maximum size of the raw data is 32 KB. If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
+         * <p>Instance user data of the instance. Instance user data must be encoded in Base64. The maximum size of the raw data is 32 KB. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>ZWNobyBoZWxsbyBlY3Mh</p>
@@ -1739,7 +1741,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <p>Specifies whether to enable auto-renewal. This parameter takes effect when you create a subscription instance. Valid values:</p>
          * <ul>
          * <li>true: Auto-renewal is enabled.</li>
-         * <li>false: Auto-renewal is disabled. This is the default value.</li>
+         * <li>false (default): Auto-renewal is disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1765,23 +1767,23 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public Integer autoRenewPeriod;
 
         /**
-         * <p>The CPU configurations.</p>
+         * <p>The CPU-related configurations.</p>
          */
         @NameInMap("CpuOptions")
         public CreateAutoProvisioningGroupShrinkRequestLaunchConfigurationCpuOptions cpuOptions;
 
         /**
-         * <p>The image properties.</p>
+         * <p>The image-related properties.</p>
          * <p>Note the following when you configure this parameter:</p>
          * <ul>
-         * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
+         * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<code>AutoProvisioningGroupType=instant</code>).</li>
          * </ul>
          */
         @NameInMap("ImageOptions")
         public CreateAutoProvisioningGroupShrinkRequestLaunchConfigurationImageOptions imageOptions;
 
         /**
-         * <p>The subscription period of the resource. The unit is specified by PeriodUnit. This parameter is required and takes effect only when you create a subscription instance. Valid values:</p>
+         * <p>The subscription period of the resource. The unit is specified by <code>PeriodUnit</code>. This parameter is required and takes effect only when you create a subscription instance. Valid values:</p>
          * <p>&lt;props=&quot;china&quot;&gt;</p>
          * <ul>
          * <li>When PeriodUnit is set to Week, valid values of Period are 1, 2, 3, and 4.</li>
@@ -1797,13 +1799,13 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public Integer period;
 
         /**
-         * <p>The unit of the billing period for subscription billing methods. Valid values: </p>
+         * <p>The time unit for the subscription Billable methods. Valid values: </p>
          * <p>&lt;props=&quot;china&quot;&gt;</p>
          * <ul>
          * <li>Week.</li>
-         * <li>Month. This is the default value.</li>
+         * <li>Month (default).</li>
          * </ul>
-         * <p>&lt;props=&quot;intl&quot;&gt;Month. This is the default value.</p>
+         * <p>&lt;props=&quot;intl&quot;&gt;Month (default).</p>
          * 
          * <strong>example:</strong>
          * <p>Month</p>
@@ -1829,10 +1831,10 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <li>1: Alibaba Cloud guarantees that the instance is not subject to automatic release within 1 hour after it is created. After 1 hour, the system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</li>
          * <li>0: Alibaba Cloud does not guarantee that the instance is retained for 1 hour after it is created. The system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</li>
          * </ul>
-         * <p>Alibaba Cloud sends you a notification by using an ECS system event 5 minutes before the instance is revoked. Spot instances are billed by the second. We recommend that you select an appropriate protection period based on the time required to execute your specific task.</p>
-         * <p>Note the following when you configure the settings for this parameter:</p>
+         * <p>Alibaba Cloud sends you a notification through an ECS system event 5 minutes before the instance is revoked. Spot instances use billing by the second. Select an appropriate protection period based on the time it takes to execute your specific tasks.</p>
+         * <p>Note the following when you configure the Settings for this parameter:</p>
          * <ul>
-         * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
+         * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<code>AutoProvisioningGroupType=instant</code>).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1846,14 +1848,14 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <ul>
          * <li><p>Terminate: The instance is released.</p>
          * </li>
-         * <li><p>Stop: The instance enters the economical mode.</p>
+         * <li><p>Stop: The instance enters economical mode.</p>
          * </li>
          * </ul>
-         * <p>For more information about the economical mode, see <a href="https://help.aliyun.com/document_detail/63353.html">Economical mode</a>.</p>
+         * <p>For more information about economical mode, see <a href="https://help.aliyun.com/document_detail/63353.html">Economical mode</a>.</p>
          * <p>Default value: Terminate.</p>
-         * <p>Note the following when you configure the settings for this parameter:</p>
+         * <p>Note the following when you configure the Settings for this parameter:</p>
          * <ul>
-         * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
+         * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<code>AutoProvisioningGroupType=instant</code>).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2199,13 +2201,13 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
 
     public static class CreateAutoProvisioningGroupShrinkRequestCandidateOptions extends TeaModel {
         /**
-         * <p>Specifies whether to only evaluate the success rate of candidate delivery for the target capacity in the current request. If this parameter is set to true, no scale-out is performed. The system only evaluates the delivery success rate and returns the result in the LaunchResult.CandidateEvaluateLevel field of the response. Default value: false.</p>
+         * <p>Specifies whether to only evaluate the success rate of candidate delivery for the target capacity in the current request. If you set this parameter to true, no scale-out is performed. The system only evaluates the delivery success rate and returns the result in the LaunchResult.CandidateEvaluateLevel field of the response. Default value: false.</p>
          */
         @NameInMap("Evaluate")
         public Boolean evaluate;
 
         /**
-         * <p>The timeout period for the auto provisioning group to attempt to scale out instances to the target capacity. After the timeout period expires, no further scale-out attempts are made. Unit: minutes.</p>
+         * <p>The timeout period for the auto provisioning group to attempt to scale-out instances to the target capacity. After the timeout period expires, no further scale-out attempts are made. Unit: minutes.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -2238,7 +2240,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
 
     public static class CreateAutoProvisioningGroupShrinkRequestDataDiskConfig extends TeaModel {
         /**
-         * <p>The data disk type of the instance. You can specify multiple candidate disk types by using this parameter. The specified order determines the priority of the disk types. If a specified disk type is not active, the system automatically switches to the next active disk type. Valid values:</p>
+         * <p>The category of the data disk for the instance. You can use this parameter to specify multiple candidate disk categories. The specified order determines the priority of the disk categories. If a disk category is not active, the system automatically switches to the next disk category. Valid values:</p>
          * <ul>
          * <li>cloud_efficiency: ultra disk.</li>
          * <li>cloud_ssd: standard SSD.</li>
@@ -2277,7 +2279,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         /**
          * <p>Specifies whether the instance type is a burstable instance type. Valid values:</p>
          * <ul>
-         * <li>Exclude: does not include burstable instance types.</li>
+         * <li>Exclude: excludes burstable instance types.</li>
          * <li>Include: includes burstable instance types.</li>
          * <li>Required: includes only burstable instance types.</li>
          * </ul>
@@ -2314,9 +2316,9 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         /**
          * <p>The level of the instance family, which is used to filter the instance types that meet the requirements. Valid values:</p>
          * <ul>
-         * <li>EntryLevel: entry-level, which refers to shared instance types. These instance types are more cost-effective but do not guarantee stable computing performance. They are suitable for business scenarios with low CPU utilization. For more information, see <a href="https://help.aliyun.com/document_detail/108489.html">Shared instance families</a>.</li>
+         * <li>EntryLevel: entry-level, which refers to shared instance types. These instance types are more cost-effective but cannot guarantee stable computing performance. They are suitable for business scenarios with low CPU utilization. For more information, see <a href="https://help.aliyun.com/document_detail/108489.html">Shared instance families</a>.</li>
          * <li>EnterpriseLevel: enterprise-level. These instance types provide stable performance and dedicated resources, and are suitable for business scenarios that require high stability. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</li>
-         * <li>CreditEntryLevel: credit entry-level, which refers to burstable instances. These instances use CPU credits to ensure computing performance and are suitable for scenarios where CPU utilization is usually low but occasionally bursts. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Burstable instances</a>.</li>
+         * <li>CreditEntryLevel: credit entry-level, which refers to burstable instances. These instance types use CPU credits to ensure computing performance and are suitable for scenarios with low baseline CPU utilization and occasional CPU spikes. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</li>
          * </ul>
          * <p>Valid values of N: 1 to 10.</p>
          * 
@@ -2327,7 +2329,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String instanceFamilyLevel;
 
         /**
-         * <p>The instance type corresponding to the extended launch template. Valid values of N: 1 to 20. For valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</p>
+         * <p>The instance type specified in the extended launch template. Valid values of N: 1 to 20. For more information about valid values, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.g5.large</p>
@@ -2389,8 +2391,8 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
          * <p>The weight of the instance type in the extended launch template. A higher weight indicates that a single instance has more computing power and fewer instances are required. Valid values: greater than 0.</p>
          * <p>You can determine the weight based on the computing power of the specified instance type and the minimum computing power of a single node in the cluster. For example, if the minimum computing power of a single node is 8 vCPUs and 60 GiB of memory:</p>
          * <ul>
-         * <li>You can set the weight to 1 for an instance type with 8 vCPUs and 60 GiB of memory.</li>
-         * <li>You can set the weight to 2 for an instance type with 16 vCPUs and 120 GiB of memory.</li>
+         * <li>The weight of an instance type with 8 vCPUs and 60 GiB of memory can be set to 1.</li>
+         * <li>The weight of an instance type with 16 vCPUs and 120 GiB of memory can be set to 2.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2512,15 +2514,15 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
 
     public static class CreateAutoProvisioningGroupShrinkRequestPrePaidOptionsSpecifyCapacityDistribution extends TeaModel {
         /**
-         * <p>The set of instance types. Duplicate instance types are not allowed, and the instance types must be within the scope of LaunchTemplateConfig.InstanceType.</p>
+         * <p>The set of instance types. Duplicates are not allowed, and the instance types must be within the scope of LaunchTemplateConfig.InstanceType.</p>
          */
         @NameInMap("InstanceTypes")
         public java.util.List<String> instanceTypes;
 
         /**
-         * <p>The minimum number of instances to be delivered within the scope of InstanceTypes.</p>
+         * <p>The minimum number of instances to be delivered within the scope of <code>InstanceTypes</code>.</p>
          * <blockquote>
-         * <p>sum(MinTargetCapacity) &lt;= TotalTargetCapacity. The sum of MinTargetCapacity for all instance type sets cannot exceed TotalTargetCapacity. If any instance type set fails to meet the MinTargetCapacity requirement due to inventory or other reasons, the entire request fails.</p>
+         * <p><code>sum(MinTargetCapacity) &lt;= TotalTargetCapacity</code>. The sum of MinTargetCapacity for all instance type sets cannot exceed TotalTargetCapacity. If any instance type set fails to meet the MinTargetCapacity requirement due to inventory or other reasons, the entire request fails.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2554,7 +2556,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
 
     public static class CreateAutoProvisioningGroupShrinkRequestPrePaidOptions extends TeaModel {
         /**
-         * <p>The minimum capacity set for different instance types. This parameter is supported only when AutoProvisioningGroupType is set to request.</p>
+         * <p>The set of minimum capacities for different instance types. This parameter is supported only when <code>AutoProvisioningGroupType</code> is set to <code>request</code>.</p>
          */
         @NameInMap("SpecifyCapacityDistribution")
         public java.util.List<CreateAutoProvisioningGroupShrinkRequestPrePaidOptionsSpecifyCapacityDistribution> specifyCapacityDistribution;
@@ -2576,7 +2578,7 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
 
     public static class CreateAutoProvisioningGroupShrinkRequestSystemDiskConfig extends TeaModel {
         /**
-         * <p>The system disk type of the instance. You can specify multiple candidate disk types by using this parameter. The specified order determines the priority of the disk types. If a specified disk type is not active, the system automatically switches to the next active disk type. Valid values:</p>
+         * <p>The category of the system disk for the instance. You can use this parameter to specify multiple candidate disk categories. The specified order determines the priority of the disk categories. If a disk category is not active, the system automatically switches to the next disk category. Valid values:</p>
          * <ul>
          * <li>cloud_efficiency: ultra disk.</li>
          * <li>cloud_ssd: standard SSD.</li>
@@ -2607,8 +2609,8 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
 
     public static class CreateAutoProvisioningGroupShrinkRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the auto provisioning group.</p>
-         * <p>Valid values of N: 1 to 20. If this parameter is specified, it cannot be left empty. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
+         * <p>The key of tag N of the auto provisioning group.</p>
+         * <p>Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length, cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -2617,8 +2619,8 @@ public class CreateAutoProvisioningGroupShrinkRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the auto provisioning group.</p>
-         * <p>Valid values of N: 1 to 20. If this parameter is specified, it can be left empty. The tag value can be up to 128 characters in length and cannot contain http:// or https://.</p>
+         * <p>The value of tag N of the auto provisioning group.</p>
+         * <p>Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>
