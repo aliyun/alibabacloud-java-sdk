@@ -14,7 +14,7 @@ public class UpdateChunksResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The asset processing status. A synchronous return of COMPLETED indicates that the current write operation is complete, which does not change the original processing status of the asset. SUCCEEDED or FAILED is returned for each item. Partial success is allowed. Atomicity of the entire batch or inheritance of the current modification by concurrently published new results is not guaranteed. Polling is not required.</p>
+     * <p>A synchronous return value of COMPLETED indicates that the current write operation is complete, which does not change the original processing status of the asset. SUCCEEDED or FAILED is returned for each item. Partial success is allowed. Atomicity of the entire batch or inheritance of the current modification by concurrently published new results is not guaranteed. Polling is not required.</p>
      */
     @NameInMap("data")
     public UpdateChunksResponseBodyData data;
@@ -47,11 +47,7 @@ public class UpdateChunksResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values:</p>
-     * <ul>
-     * <li>true: The request has been processed, but this does not mean that every item is successful. Check results and failedCount.</li>
-     * <li>false: The entire request is rejected due to token expiration or resource status.</li>
-     * </ul>
+     * <p>Indicates whether the request is successful. A value of true indicates that the request has been processed, but not that every item is successful. Check results and failedCount. A value of false indicates that the entire request is rejected due to token expiration or resource status.</p>
      */
     @NameInMap("success")
     public Boolean success;
@@ -111,7 +107,7 @@ public class UpdateChunksResponseBody extends TeaModel {
 
     public static class UpdateChunksResponseBodyDataChunkUpdateResults extends TeaModel {
         /**
-         * <p>The target sequence number for this update.</p>
+         * <p>The target sequence number for the current update.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -120,7 +116,7 @@ public class UpdateChunksResponseBody extends TeaModel {
         public Integer chunkSeq;
 
         /**
-         * <p>The desensitized reason for the failure. It does not contain internal task, execution, or physical storage identifiers.</p>
+         * <p>The desensitized reason for failure. It does not contain internal task, execution, or physical storage identifiers.</p>
          * 
          * <strong>example:</strong>
          * <p>The target chunk does not exist</p>
@@ -129,12 +125,7 @@ public class UpdateChunksResponseBody extends TeaModel {
         public String failureReason;
 
         /**
-         * <p>The status of the item. Valid values:</p>
-         * <ul>
-         * <li>ACCEPTED: The content editing has been accepted but not completed.</li>
-         * <li>SUCCEEDED: The pure enablement or disablement has been written to the target determined at the start of the request, or the content editing has been published. It is not guaranteed that concurrently published new results inherit the enablement or disablement.</li>
-         * <li>FAILED: The item is not completed.</li>
-         * </ul>
+         * <p>ACCEPTED indicates that the content editing has been accepted but not completed. SUCCEEDED indicates that pure enablement or disablement has been written to the target determined at the start of the request, or the content editing has been published. It is not guaranteed that concurrently published new results inherit the enablement or disablement. FAILED indicates that the item is not completed.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCEEDED</p>
@@ -143,12 +134,7 @@ public class UpdateChunksResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>Indicates whether the item is executed successfully. This is returned only in the final state. Valid values:</p>
-         * <ul>
-         * <li>true: The status is SUCCEEDED.</li>
-         * <li>false: The status is FAILED.
-         * This field is not returned when the status is ACCEPTED. An accepted status cannot be regarded as a successful write. This field is independent of the top-level success that indicates request acceptance or query success.</li>
-         * </ul>
+         * <p>Indicates whether the item is executed successfully. Returned only in the final state. The value is true for SUCCEEDED and false for FAILED. This field is not returned for ACCEPTED, and an accepted state cannot be considered a successful write. This field is independent of the top-level success that indicates request acceptance or query success.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -197,7 +183,7 @@ public class UpdateChunksResponseBody extends TeaModel {
 
     public static class UpdateChunksResponseBodyDataChunkUpdate extends TeaModel {
         /**
-         * <p>The client token of the original UpdateChunk. This is returned only for asynchronous content editing and is used for idempotent retries. GetAsset does not receive or return clientToken. Pure enablement or disablement does not create asynchronous receipts. If the same token is reused for different parameters within the same asset, IdempotencyConflict is returned.</p>
+         * <p>Only asynchronous content editing returns the clientToken of the original UpdateChunk for idempotent retries. GetAsset does not receive or return clientToken. Pure enablement or disablement does not create asynchronous receipts. Reusing the same token for different parameters within the same asset returns IdempotencyConflict.</p>
          * 
          * <strong>example:</strong>
          * <p>chunk-update-001</p>
@@ -206,7 +192,7 @@ public class UpdateChunksResponseBody extends TeaModel {
         public String clientToken;
 
         /**
-         * <p>The reserved expiration time for idempotent result retention. This field is not currently output and cannot be used as the basis for document status queries or automatic retries.</p>
+         * <p>The reserved expiration time for idempotent result retention. This field is not currently output and is not used as the basis for document status queries or automatic retries.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-03T02:05:00Z</p>
@@ -215,7 +201,7 @@ public class UpdateChunksResponseBody extends TeaModel {
         public String expiresAt;
 
         /**
-         * <p>The number of FAILED items in this request. When the asynchronous content editing is still ACCEPTED, 0 cannot be regarded as a successful modification.</p>
+         * <p>The number of FAILED items in the current request. When asynchronous content editing is still ACCEPTED, 0 cannot be considered as a successful modification.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -224,13 +210,13 @@ public class UpdateChunksResponseBody extends TeaModel {
         public Integer failedCount;
 
         /**
-         * <p>The item-by-item results of the current UpdateChunk or UpdateChunks. Pure enablement or disablement synchronously returns SUCCEEDED or FAILED, and partial success is allowed for batch operations. Content editing first returns ACCEPTED, and idempotent replay may return the recorded processing results. You can determine whether the current document is completed based on the status returned by GetAsset. The item-by-item results are independent of the top-level success.</p>
+         * <p>The item-by-item results of the current UpdateChunk or UpdateChunks request. Pure enablement or disablement synchronously returns SUCCEEDED or FAILED, and partial success is allowed for batches. Content editing first returns ACCEPTED, and idempotent replay may return recorded processing results. Whether the current document is complete is determined by the status in GetAsset. The item-by-item results are independent of the top-level success.</p>
          */
         @NameInMap("results")
         public java.util.List<UpdateChunksResponseBodyDataChunkUpdateResults> results;
 
         /**
-         * <p>The number of chunks submitted in this request. The value is 1 for UpdateChunk, and 1 to 100 for UpdateChunks.</p>
+         * <p>The number of chunks submitted in the current request. The value is 1 for UpdateChunk, and 1 to 100 for UpdateChunks.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -338,7 +324,7 @@ public class UpdateChunksResponseBody extends TeaModel {
         public String assetId;
 
         /**
-         * <p>The item-by-item results returned by UpdateChunk or UpdateChunks. Synchronous enablement or disablement directly returns the final results. Asynchronous content editing returns the acceptance results, and idempotent replay returns the recorded request results. You can query the current status of the document by calling GetAsset. GetAsset does not return this field. The item-by-item results are not represented by the top-level success of the API operation.</p>
+         * <p>The item-by-item results returned by UpdateChunk or UpdateChunks. Synchronous enablement or disablement directly returns the final results. Asynchronous content editing returns the acceptance results, and idempotent replay returns the recorded request results. The current status of the document is queried by using GetAsset. GetAsset does not return this field. The item-by-item results are not represented by the top-level success of the operation.</p>
          */
         @NameInMap("chunkUpdate")
         public UpdateChunksResponseBodyDataChunkUpdate chunkUpdate;
@@ -353,13 +339,13 @@ public class UpdateChunksResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The desensitized error summary of the current processing.</p>
+         * <p>The desensitized summary of the current processing error.</p>
          */
         @NameInMap("lastError")
         public UpdateChunksResponseBodyDataLastError lastError;
 
         /**
-         * <p>Indicates whether the published result is available after considering disablement and tombstones.</p>
+         * <p>The availability of published results after considering disablement and tombstoning.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -368,7 +354,7 @@ public class UpdateChunksResponseBody extends TeaModel {
         public Boolean publishedResultAvailable;
 
         /**
-         * <p>The acceptance or execution result of UpdateChunk or UpdateChunks. The COMPLETED status in the synchronous chunk enablement or disablement response only indicates that the current write operation is complete, which does not change the original processing status of the asset. The acceptance and idempotent replay results of asynchronous content editing do not represent the current status of the document. You can query the document status by calling GetAsset.</p>
+         * <p>The acceptance or execution result of UpdateChunk or UpdateChunks. A synchronous response of COMPLETED for chunk enablement or disablement only indicates that the current write operation is complete, which does not change the original processing status of the asset. The acceptance and idempotent replay results of asynchronous content editing do not represent the current status of the document. Query the document status by using GetAsset.</p>
          * 
          * <strong>example:</strong>
          * <p>COMPLETED</p>

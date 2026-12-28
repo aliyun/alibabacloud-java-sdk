@@ -11,7 +11,7 @@ public class CreateManagedAgentShrinkRequest extends TeaModel {
     public String bodyShrink;
 
     /**
-     * <p>The reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or restoring original acceptance results based on this identifier.</p>
+     * <p>A reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or recovery of original acceptance results based on this identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>client-token-1</p>

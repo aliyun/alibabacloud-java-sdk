@@ -540,10 +540,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.</p>
+     * <p>After a PUT upload succeeds, use the assetId and uploadId returned by BeginAssetUpload to confirm the upload. The system verifies the file size and content type, and then processes the file asynchronously. The maximum size for document originals in a standard platform library is 150 MiB (157,286,400 bytes). Documents with images are counted as documents. The maximum size for standalone image, audio, and video originals is 1 GiB (1,073,741,824 bytes). Repeatedly confirming the current session returns the existing status and does not trigger duplicate processing. After a session is replaced, confirming with the original uploadId returns a status conflict. If processing fails, upload the file again.</p>
      * 
      * <b>summary</b> : 
-     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.</p>
+     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership. It requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch. The server then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. The system uses the metadata and chunking configuration saved during acceptance to enter the pending state through a compare-and-swap (CAS) operation. This operation includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status. It does not increment the generation or create a new task. If the scheduling acceptance result is unknown, the system resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict. It must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.</p>
      * 
      * @param tmpReq CompleteAssetUploadRequest
      * @param headers map
@@ -583,10 +583,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.</p>
+     * <p>After a PUT upload succeeds, use the assetId and uploadId returned by BeginAssetUpload to confirm the upload. The system verifies the file size and content type, and then processes the file asynchronously. The maximum size for document originals in a standard platform library is 150 MiB (157,286,400 bytes). Documents with images are counted as documents. The maximum size for standalone image, audio, and video originals is 1 GiB (1,073,741,824 bytes). Repeatedly confirming the current session returns the existing status and does not trigger duplicate processing. After a session is replaced, confirming with the original uploadId returns a status conflict. If processing fails, upload the file again.</p>
      * 
      * <b>summary</b> : 
-     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.</p>
+     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership. It requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch. The server then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. The system uses the metadata and chunking configuration saved during acceptance to enter the pending state through a compare-and-swap (CAS) operation. This operation includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status. It does not increment the generation or create a new task. If the scheduling acceptance result is unknown, the system resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict. It must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.</p>
      * 
      * @param request CompleteAssetUploadRequest
      * @return CompleteAssetUploadResponse
@@ -1174,23 +1174,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an apiKey or mcpHeader credential in a workspace for agents or MCP to access external services.</p>
+     * <p>Creates an apiKey or mcpHeader credential in a workspace to allow agents or MCP to access external services.</p>
      * <h3>Credential types</h3>
      * <ul>
-     * <li><code>apiKey</code>: <code>credentialMetadata</code> is a JSON string that contains only a non-empty <code>apiKey</code>. Do not submit <code>resourceScope</code> and <code>resourceRefs</code>.</li>
-     * <li><code>mcpHeader</code>: <code>credentialMetadata</code> is a JSON string that contains a non-empty <code>headers</code> array. Each item contains a non-empty <code>name</code> and <code>value</code>, which are used to configure MCP request headers.</li>
+     * <li>apiKey: credentialMetadata is a JSON string that contains only a non-empty apiKey. Do not submit resourceScope and resourceRefs.</li>
+     * <li>mcpHeader: credentialMetadata is a JSON string that contains a non-empty headers array. Each item contains a non-empty name and value, which are used to configure MCP request headers.</li>
      * </ul>
      * <h3>MCP header scope</h3>
-     * <p>You must specify <code>resourceScope</code> when creating an <code>mcpHeader</code> credential:</p>
+     * <p>You must specify resourceScope when creating an mcpHeader credential:</p>
      * <ul>
-     * <li><code>ALL</code>: Applies to all MCP services. Omit <code>resourceRefs</code>.</li>
-     * <li><code>SPECIFIED</code>: Applies to specified MCP services. <code>resourceRefs</code> must be a non-empty array. For each item, set <code>resourceType=mcpServer</code> and specify <code>resourceId</code>.</li>
+     * <li>ALL: Applies to all MCP services. Omit resourceRefs.</li>
+     * <li>SPECIFIED: Applies to specified MCP services. resourceRefs must be a non-empty array. For each item, set resourceType=mcpServer and specify the resourceId.</li>
      * </ul>
      * <h3>Subsequent queries</h3>
-     * <p>Use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials">ListCredentials</a> to query credentials. For <code>apiKey</code>, a masked value is returned. For <code>mcpHeader</code>, only the header names are returned, and the header values are not returned.</p>
+     * <p>Use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials">ListCredentials</a> to query credentials. For apiKey, a masked value is returned. For mcpHeader, only the header names are returned, and the header values are not returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an apiKey or mcpHeader credential in a workspace for agents or MCP to access external services. The credential content is submitted as a JSON string, and masked results are returned when queried.</p>
+     * <p>Creates an apiKey or mcpHeader credential in a workspace to allow agents or MCP to access external services. The credential content is submitted as a JSON string, and masked results are returned upon query.</p>
      * 
      * @param tmpReq CreateCredentialRequest
      * @param headers map
@@ -1236,23 +1236,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an apiKey or mcpHeader credential in a workspace for agents or MCP to access external services.</p>
+     * <p>Creates an apiKey or mcpHeader credential in a workspace to allow agents or MCP to access external services.</p>
      * <h3>Credential types</h3>
      * <ul>
-     * <li><code>apiKey</code>: <code>credentialMetadata</code> is a JSON string that contains only a non-empty <code>apiKey</code>. Do not submit <code>resourceScope</code> and <code>resourceRefs</code>.</li>
-     * <li><code>mcpHeader</code>: <code>credentialMetadata</code> is a JSON string that contains a non-empty <code>headers</code> array. Each item contains a non-empty <code>name</code> and <code>value</code>, which are used to configure MCP request headers.</li>
+     * <li>apiKey: credentialMetadata is a JSON string that contains only a non-empty apiKey. Do not submit resourceScope and resourceRefs.</li>
+     * <li>mcpHeader: credentialMetadata is a JSON string that contains a non-empty headers array. Each item contains a non-empty name and value, which are used to configure MCP request headers.</li>
      * </ul>
      * <h3>MCP header scope</h3>
-     * <p>You must specify <code>resourceScope</code> when creating an <code>mcpHeader</code> credential:</p>
+     * <p>You must specify resourceScope when creating an mcpHeader credential:</p>
      * <ul>
-     * <li><code>ALL</code>: Applies to all MCP services. Omit <code>resourceRefs</code>.</li>
-     * <li><code>SPECIFIED</code>: Applies to specified MCP services. <code>resourceRefs</code> must be a non-empty array. For each item, set <code>resourceType=mcpServer</code> and specify <code>resourceId</code>.</li>
+     * <li>ALL: Applies to all MCP services. Omit resourceRefs.</li>
+     * <li>SPECIFIED: Applies to specified MCP services. resourceRefs must be a non-empty array. For each item, set resourceType=mcpServer and specify the resourceId.</li>
      * </ul>
      * <h3>Subsequent queries</h3>
-     * <p>Use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials">ListCredentials</a> to query credentials. For <code>apiKey</code>, a masked value is returned. For <code>mcpHeader</code>, only the header names are returned, and the header values are not returned.</p>
+     * <p>Use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials">ListCredentials</a> to query credentials. For apiKey, a masked value is returned. For mcpHeader, only the header names are returned, and the header values are not returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an apiKey or mcpHeader credential in a workspace for agents or MCP to access external services. The credential content is submitted as a JSON string, and masked results are returned when queried.</p>
+     * <p>Creates an apiKey or mcpHeader credential in a workspace to allow agents or MCP to access external services. The credential content is submitted as a JSON string, and masked results are returned upon query.</p>
      * 
      * @param request CreateCredentialRequest
      * @return CreateCredentialResponse
@@ -2306,10 +2306,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a knowledge base in a specified workspace. Multimodal capabilities are enabled by default for standard platform libraries. The creation process is asynchronous. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.</p>
+     * <p>Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use independent media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.</p>
+     * <p>Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenant ID and workspace ID. The creation process is asynchronous and the response returns the resource status. Query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.</p>
      * 
      * @param tmpReq CreateKnowledgeBaseRequest
      * @param headers map
@@ -2355,10 +2355,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a knowledge base in a specified workspace. Multimodal capabilities are enabled by default for standard platform libraries. The creation process is asynchronous. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.</p>
+     * <p>Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use independent media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.</p>
+     * <p>Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenant ID and workspace ID. The creation process is asynchronous and the response returns the resource status. Query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.</p>
      * 
      * @param request CreateKnowledgeBaseRequest
      * @return CreateKnowledgeBaseResponse
@@ -2371,9 +2371,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an agent by using a platform-managed runtime framework. This corresponds to the Managed Harness creation method in the console, where you can configure models, instructions, and skills.</p>
+     * <p>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure models, instructions, and skills.</p>
      * <h3>Required configurations</h3>
-     * <p>Submit <code>name</code>, <code>model</code>, and <code>runtime</code>. The <code>runtime</code> parameter must include both <code>compute</code> and <code>sessionPolicy</code>. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</p>
+     * <p>Submit <code>name</code>, <code>model</code>, and <code>runtime</code>. The <code>runtime</code> parameter must include both <code>compute</code> and <code>sessionPolicy</code>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</p>
      * <h3>Harness and models</h3>
      * <table>
      * <thead>
@@ -2391,7 +2391,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td>The qodercli connector must be enabled in the workspace. Set <code>model.modelConnectionId</code> to the model identifier returned by <code>ListConnectorModels</code>. <code>model.modelName</code> can be omitted.</td>
      * </tr>
      * <tr>
-     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <code>ListConnectors</code>, not the original service account key. This field can be omitted if there is only one key record, but it must be specified if there are multiple records. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <code>ListConnectors</code>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
      * <td></td>
      * </tr>
      * <tr>
@@ -2400,17 +2400,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Instructions, templates, and skills</h3>
-     * <p><code>skills</code> uses the skill names in the workspace AI Registry. If <code>sourceType=REFERENCE</code>, versions are referenced by <code>versionSelector</code>: use <code>LABEL</code> with a tag name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files included in the package are used, and no version selector is provided.
+     * <p><code>skills</code> uses the skill names in the workspace AI registry. If <code>sourceType=REFERENCE</code>, versions are referenced by <code>versionSelector</code>: use <code>LABEL</code> with a label name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files bundled with the package are used, and no version selector is provided.
      * For <code>template.aiRegistry</code>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <code>instruction</code>, <code>promptVariables</code>, and <code>subAgents</code> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <code>configuredSkills</code> and <code>skills</code>.
-     * If no template is used, you can set instructions by using <code>instruction</code>, declare variables by using <code>promptVariables</code>, and configure up to 20 sub-agents by using <code>subAgents</code>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <code>tools[].type=MCP</code>.</p>
+     * If no template is used, you can set instructions by using <code>instruction</code>, declare variables by using <code>promptVariables</code>, and configure up to 20 sub-agents by using <code>subAgents</code>. The name and instruction of a sub-agent cannot be empty, and each sub-agent name must be unique. Tools currently use <code>tools[].type=MCP</code>.</p>
      * <h3>Runtime configurations and mounts</h3>
-     * <p>Fields omitted in <code>runtime.hpa</code> use the following default values:</p>
+     * <p>Omitted fields in <code>runtime.hpa</code> use the following default values:</p>
      * <table>
      * <thead>
      * <tr>
      * <th>Field</th>
      * <th>Default value</th>
-     * <th>Valid values and description</th>
+     * <th>Valid values and descriptions</th>
      * </tr>
      * </thead>
      * <tbody><tr>
@@ -2439,7 +2439,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td>The maximum idle time for a session, in seconds. Valid values: 20 to 86400.</td>
      * </tr>
      * <tr>
-     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must provide <code>headerName</code>. Do not specify this field for other policies.</td>
+     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must provide <code>headerName</code>. Do not specify this parameter for other policies.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -2449,12 +2449,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, and it cannot be duplicated or form parent-child directory overwrites.</td>
+     * <td>The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete access point authorization by using <code>GetWorkspaceAgenticFsMountRamAuthorizeUrl</code>.</td>
+     * <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first call <code>GetWorkspaceAgenticFsMountRamAuthorizeUrl</code> to complete access point authorization.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -2470,10 +2470,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Query deployment results</h3>
-     * <p>A successful response indicates that the request is accepted. Save the <code>agentId</code> and use <code>GetManagedAgent</code> to query <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> is a reserved query parameter and currently does not provide idempotency guarantees.</p>
+     * <p>A successful response indicates that the request is accepted. Save the <code>agentId</code> and call <code>GetManagedAgent</code> to query <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> is a reserved query parameter and does not provide idempotency guarantees.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.</p>
+     * <p>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</p>
      * 
      * @param tmpReq CreateManagedAgentRequest
      * @param headers map
@@ -2519,9 +2519,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an agent by using a platform-managed runtime framework. This corresponds to the Managed Harness creation method in the console, where you can configure models, instructions, and skills.</p>
+     * <p>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure models, instructions, and skills.</p>
      * <h3>Required configurations</h3>
-     * <p>Submit <code>name</code>, <code>model</code>, and <code>runtime</code>. The <code>runtime</code> parameter must include both <code>compute</code> and <code>sessionPolicy</code>. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</p>
+     * <p>Submit <code>name</code>, <code>model</code>, and <code>runtime</code>. The <code>runtime</code> parameter must include both <code>compute</code> and <code>sessionPolicy</code>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</p>
      * <h3>Harness and models</h3>
      * <table>
      * <thead>
@@ -2539,7 +2539,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td>The qodercli connector must be enabled in the workspace. Set <code>model.modelConnectionId</code> to the model identifier returned by <code>ListConnectorModels</code>. <code>model.modelName</code> can be omitted.</td>
      * </tr>
      * <tr>
-     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <code>ListConnectors</code>, not the original service account key. This field can be omitted if there is only one key record, but it must be specified if there are multiple records. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <code>ListConnectors</code>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
      * <td></td>
      * </tr>
      * <tr>
@@ -2548,17 +2548,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Instructions, templates, and skills</h3>
-     * <p><code>skills</code> uses the skill names in the workspace AI Registry. If <code>sourceType=REFERENCE</code>, versions are referenced by <code>versionSelector</code>: use <code>LABEL</code> with a tag name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files included in the package are used, and no version selector is provided.
+     * <p><code>skills</code> uses the skill names in the workspace AI registry. If <code>sourceType=REFERENCE</code>, versions are referenced by <code>versionSelector</code>: use <code>LABEL</code> with a label name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files bundled with the package are used, and no version selector is provided.
      * For <code>template.aiRegistry</code>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <code>instruction</code>, <code>promptVariables</code>, and <code>subAgents</code> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <code>configuredSkills</code> and <code>skills</code>.
-     * If no template is used, you can set instructions by using <code>instruction</code>, declare variables by using <code>promptVariables</code>, and configure up to 20 sub-agents by using <code>subAgents</code>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <code>tools[].type=MCP</code>.</p>
+     * If no template is used, you can set instructions by using <code>instruction</code>, declare variables by using <code>promptVariables</code>, and configure up to 20 sub-agents by using <code>subAgents</code>. The name and instruction of a sub-agent cannot be empty, and each sub-agent name must be unique. Tools currently use <code>tools[].type=MCP</code>.</p>
      * <h3>Runtime configurations and mounts</h3>
-     * <p>Fields omitted in <code>runtime.hpa</code> use the following default values:</p>
+     * <p>Omitted fields in <code>runtime.hpa</code> use the following default values:</p>
      * <table>
      * <thead>
      * <tr>
      * <th>Field</th>
      * <th>Default value</th>
-     * <th>Valid values and description</th>
+     * <th>Valid values and descriptions</th>
      * </tr>
      * </thead>
      * <tbody><tr>
@@ -2587,7 +2587,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td>The maximum idle time for a session, in seconds. Valid values: 20 to 86400.</td>
      * </tr>
      * <tr>
-     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must provide <code>headerName</code>. Do not specify this field for other policies.</td>
+     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must provide <code>headerName</code>. Do not specify this parameter for other policies.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -2597,12 +2597,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, and it cannot be duplicated or form parent-child directory overwrites.</td>
+     * <td>The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete access point authorization by using <code>GetWorkspaceAgenticFsMountRamAuthorizeUrl</code>.</td>
+     * <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first call <code>GetWorkspaceAgenticFsMountRamAuthorizeUrl</code> to complete access point authorization.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -2618,10 +2618,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Query deployment results</h3>
-     * <p>A successful response indicates that the request is accepted. Save the <code>agentId</code> and use <code>GetManagedAgent</code> to query <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> is a reserved query parameter and currently does not provide idempotency guarantees.</p>
+     * <p>A successful response indicates that the request is accepted. Save the <code>agentId</code> and call <code>GetManagedAgent</code> to query <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> is a reserved query parameter and does not provide idempotency guarantees.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.</p>
+     * <p>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</p>
      * 
      * @param request CreateManagedAgentRequest
      * @return CreateManagedAgentResponse
@@ -2637,10 +2637,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Creates an MCP service in a workspace for agents to use the tools provided by the service.
      * The creation process is executed asynchronously. After submission, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp">GetMcp</a> to check whether the service is ready.
      * When deploying with a local code package, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcpCodePackageUploadUrl">GetMcpCodePackageUploadUrl</a> to obtain the URL and upload the file, and then fill the returned code package token into the deployment configuration.
-     * The clientToken parameter does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to create a new one.</p>
+     * The clientToken parameter does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to recreate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or use the query API to confirm whether the service is ready.</p>
+     * <p>Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or call the query API to confirm whether the service is ready.</p>
      * 
      * @param tmpReq CreateMcpRequest
      * @param headers map
@@ -2689,10 +2689,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Creates an MCP service in a workspace for agents to use the tools provided by the service.
      * The creation process is executed asynchronously. After submission, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp">GetMcp</a> to check whether the service is ready.
      * When deploying with a local code package, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcpCodePackageUploadUrl">GetMcpCodePackageUploadUrl</a> to obtain the URL and upload the file, and then fill the returned code package token into the deployment configuration.
-     * The clientToken parameter does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to create a new one.</p>
+     * The clientToken parameter does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to recreate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or use the query API to confirm whether the service is ready.</p>
+     * <p>Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or call the query API to confirm whether the service is ready.</p>
      * 
      * @param request CreateMcpRequest
      * @return CreateMcpResponse
@@ -3843,11 +3843,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes an access credential that is no longer used in a workspace.
-     * If the credential is still bound to an MCP service, dissociate it before deletion.</p>
+     * <p>Deletes access credentials that are no longer used in a workspace.
+     * If the credential is still bound to an MCP service, you must unbind it before deletion.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a credential in a specified workspace and the ciphertext hosted in the credential service. After the credential is deleted, agents bound to the credential can no longer access its content.</p>
+     * <p>Deletes a credential in a specified workspace and deletes the ciphertext hosted in the credential service. After deletion, agents bound to the credential can no longer obtain the credential content.</p>
      * 
      * @param request DeleteCredentialRequest
      * @param headers map
@@ -3881,11 +3881,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes an access credential that is no longer used in a workspace.
-     * If the credential is still bound to an MCP service, dissociate it before deletion.</p>
+     * <p>Deletes access credentials that are no longer used in a workspace.
+     * If the credential is still bound to an MCP service, you must unbind it before deletion.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a credential in a specified workspace and the ciphertext hosted in the credential service. After the credential is deleted, agents bound to the credential can no longer access its content.</p>
+     * <p>Deletes a credential in a specified workspace and deletes the ciphertext hosted in the credential service. After deletion, agents bound to the credential can no longer obtain the credential content.</p>
      * 
      * @param request DeleteCredentialRequest
      * @return DeleteCredentialResponse
@@ -6331,10 +6331,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.</p>
+     * <p>Queries asset information and processing status. After uploading, re-chunking, or editing content, you can poll the status parameter until it reaches COMPLETED or FAILED. For the cause of failure, refer to lastError. To check whether the published result is available, refer to publishedResultAvailable. After a deletion request is accepted, the asset can no longer be queried.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.</p>
+     * <p>Queries the asset management properties and current processing status. After uploading, rebuilding, or editing chunk content, you can poll the status parameter of this API until it returns COMPLETED or FAILED. For the cause of failure, refer to lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept the clientToken parameter and does not return receipts for chunk updates or historical modifications. If a deletion request is accepted, querying the asset returns a resource not found error.</p>
      * 
      * @param request GetAssetRequest
      * @param headers map
@@ -6362,10 +6362,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.</p>
+     * <p>Queries asset information and processing status. After uploading, re-chunking, or editing content, you can poll the status parameter until it reaches COMPLETED or FAILED. For the cause of failure, refer to lastError. To check whether the published result is available, refer to publishedResultAvailable. After a deletion request is accepted, the asset can no longer be queried.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.</p>
+     * <p>Queries the asset management properties and current processing status. After uploading, rebuilding, or editing chunk content, you can poll the status parameter of this API until it returns COMPLETED or FAILED. For the cause of failure, refer to lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept the clientToken parameter and does not return receipts for chunk updates or historical modifications. If a deletion request is accepted, querying the asset returns a resource not found error.</p>
      * 
      * @param request GetAssetRequest
      * @return GetAssetResponse
@@ -6474,21 +6474,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Procedure</h2>
      * <ol>
-     * <li>Obtain the <code>mediaToken</code> of the target chunk from <code>data.chunks[]</code> in <code>SearchKnowledgeBase</code>, <code>data</code> in <code>GetChunk</code>, or <code>items[]</code> in <code>ListChunks</code>. This token is not returned for text chunks.</li>
-     * <li>Call this operation in the original workspace and knowledge base, and pass <code>mediaToken</code> as a query parameter. If <code>mediaVariant</code> is omitted, image chunks return images, and audio and video chunks return their corresponding clips. To obtain a representative frame image of a video clip, set <code>mediaVariant</code> to <code>FRAME</code>.</li>
-     * <li>Send an HTTPS GET request to <code>data.mediaUrl</code> to download the media before the time specified by <code>data.expiresAt</code>. To download the original asset, call <code>GetAssetDownloadUrl</code>.</li>
+     * <li>Obtain the mediaToken of the target chunk from data.chunks[] of SearchKnowledgeBase, data of GetChunk, or items[] of ListChunks. This token is not returned for text chunks.</li>
+     * <li>Call this operation in the original workspace and knowledge base, and pass mediaToken as a query parameter. If mediaVariant is omitted, image chunks return images, and audio and video chunks return the corresponding clips. To obtain a representative frame image of a video clip, set mediaVariant to FRAME.</li>
+     * <li>Before the time specified by data.expiresAt, send an HTTPS GET request to data.mediaUrl to download the media. To download the original asset, call GetAssetDownloadUrl.</li>
      * </ol>
      * <h2>Permissions and validity period</h2>
      * <ul>
-     * <li>Both Alibaba Cloud accounts and RAM users can call this operation. RAM users must have the <code>agentcore:GetChunkMediaUrl</code> permission on the target knowledge base. If you only have search permissions, you can set <code>mediaReturnMode=URL</code> when calling <code>SearchKnowledgeBase</code> to directly obtain the download URLs of media in the search results.</li>
-     * <li>A <code>mediaToken</code> is valid for 15 minutes from the time it is signed. The download URL has an independent timer starting from its generation and is valid for up to 15 minutes, subject to <code>data.expiresAt</code>.</li>
+     * <li>Both Alibaba Cloud accounts and RAM users can call this operation. RAM users must have the agentcore:GetChunkMediaUrl permission on the target knowledge base. If you only have search permissions, you can set mediaReturnMode=URL when calling SearchKnowledgeBase to directly obtain the download URLs of the media in the search results.</li>
+     * <li>A mediaToken is valid for 15 minutes from the time it is signed. The download URL has an independent timer starting from its generation and is valid for up to 15 minutes, subject to data.expiresAt.</li>
      * <li>After a new version is released, tokens of the old version become invalid. If an asset or chunk is disabled or deleted, you can no longer obtain its download URL, although previously issued URLs may remain available until they expire. Do not log tokens, full request URLs, or download URLs.</li>
      * </ul>
      * <h2>FAQ</h2>
      * <ul>
-     * <li><code>400 InvalidParameter</code> indicates an invalid parameter. Check whether <code>mediaToken</code> is empty or exceeds 512 characters, whether query parameters are duplicated, and the value and case of <code>mediaVariant</code>.</li>
-     * <li><code>403 Forbidden.AccessDenied</code> or <code>403 NoPermission</code> indicates that the system will deny access. Check whether the caller has the permission to invoke the <code>agentcore:GetChunkMediaUrl</code> operation on the target knowledge base.</li>
-     * <li>If you receive <code>404 Resource.NotFound</code>, verify the workspace and knowledge base, re-query published and enabled chunks, and use a new token. If the request failed only when <code>FRAME</code> is requested, confirm that the video has a representative frame, or use <code>CLIP</code> to obtain the video clip.</li>
+     * <li>400 InvalidParameter indicates an invalid parameter. Check whether mediaToken is empty or exceeds 512 characters, whether query parameters are duplicated, and the value and case of mediaVariant.</li>
+     * <li>403 Forbidden.AccessDenied or 403 NoPermission indicates an access deny. Check whether the invoker has the agentcore:GetChunkMediaUrl permission on the target knowledge base.</li>
+     * <li>If you receive 404 Resource.NotFound, verify the workspace and knowledge base, re-query the published and enabled chunks, and use a new token. If the request failed only when FRAME is requested, confirm that the video has a representative frame, or use CLIP to obtain the video clip.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6532,21 +6532,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Procedure</h2>
      * <ol>
-     * <li>Obtain the <code>mediaToken</code> of the target chunk from <code>data.chunks[]</code> in <code>SearchKnowledgeBase</code>, <code>data</code> in <code>GetChunk</code>, or <code>items[]</code> in <code>ListChunks</code>. This token is not returned for text chunks.</li>
-     * <li>Call this operation in the original workspace and knowledge base, and pass <code>mediaToken</code> as a query parameter. If <code>mediaVariant</code> is omitted, image chunks return images, and audio and video chunks return their corresponding clips. To obtain a representative frame image of a video clip, set <code>mediaVariant</code> to <code>FRAME</code>.</li>
-     * <li>Send an HTTPS GET request to <code>data.mediaUrl</code> to download the media before the time specified by <code>data.expiresAt</code>. To download the original asset, call <code>GetAssetDownloadUrl</code>.</li>
+     * <li>Obtain the mediaToken of the target chunk from data.chunks[] of SearchKnowledgeBase, data of GetChunk, or items[] of ListChunks. This token is not returned for text chunks.</li>
+     * <li>Call this operation in the original workspace and knowledge base, and pass mediaToken as a query parameter. If mediaVariant is omitted, image chunks return images, and audio and video chunks return the corresponding clips. To obtain a representative frame image of a video clip, set mediaVariant to FRAME.</li>
+     * <li>Before the time specified by data.expiresAt, send an HTTPS GET request to data.mediaUrl to download the media. To download the original asset, call GetAssetDownloadUrl.</li>
      * </ol>
      * <h2>Permissions and validity period</h2>
      * <ul>
-     * <li>Both Alibaba Cloud accounts and RAM users can call this operation. RAM users must have the <code>agentcore:GetChunkMediaUrl</code> permission on the target knowledge base. If you only have search permissions, you can set <code>mediaReturnMode=URL</code> when calling <code>SearchKnowledgeBase</code> to directly obtain the download URLs of media in the search results.</li>
-     * <li>A <code>mediaToken</code> is valid for 15 minutes from the time it is signed. The download URL has an independent timer starting from its generation and is valid for up to 15 minutes, subject to <code>data.expiresAt</code>.</li>
+     * <li>Both Alibaba Cloud accounts and RAM users can call this operation. RAM users must have the agentcore:GetChunkMediaUrl permission on the target knowledge base. If you only have search permissions, you can set mediaReturnMode=URL when calling SearchKnowledgeBase to directly obtain the download URLs of the media in the search results.</li>
+     * <li>A mediaToken is valid for 15 minutes from the time it is signed. The download URL has an independent timer starting from its generation and is valid for up to 15 minutes, subject to data.expiresAt.</li>
      * <li>After a new version is released, tokens of the old version become invalid. If an asset or chunk is disabled or deleted, you can no longer obtain its download URL, although previously issued URLs may remain available until they expire. Do not log tokens, full request URLs, or download URLs.</li>
      * </ul>
      * <h2>FAQ</h2>
      * <ul>
-     * <li><code>400 InvalidParameter</code> indicates an invalid parameter. Check whether <code>mediaToken</code> is empty or exceeds 512 characters, whether query parameters are duplicated, and the value and case of <code>mediaVariant</code>.</li>
-     * <li><code>403 Forbidden.AccessDenied</code> or <code>403 NoPermission</code> indicates that the system will deny access. Check whether the caller has the permission to invoke the <code>agentcore:GetChunkMediaUrl</code> operation on the target knowledge base.</li>
-     * <li>If you receive <code>404 Resource.NotFound</code>, verify the workspace and knowledge base, re-query published and enabled chunks, and use a new token. If the request failed only when <code>FRAME</code> is requested, confirm that the video has a representative frame, or use <code>CLIP</code> to obtain the video clip.</li>
+     * <li>400 InvalidParameter indicates an invalid parameter. Check whether mediaToken is empty or exceeds 512 characters, whether query parameters are duplicated, and the value and case of mediaVariant.</li>
+     * <li>403 Forbidden.AccessDenied or 403 NoPermission indicates an access deny. Check whether the invoker has the agentcore:GetChunkMediaUrl permission on the target knowledge base.</li>
+     * <li>If you receive 404 Resource.NotFound, verify the workspace and knowledge base, re-query the published and enabled chunks, and use a new token. If the request failed only when FRAME is requested, confirm that the video has a representative frame, or use CLIP to obtain the video clip.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6565,7 +6565,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Queries the details of a specified credential and returns the list of agents bound to the credential.</p>
      * <h3>Response content</h3>
-     * <p>Queries the credential type, description, scope of application, and binding information. The <code>apiKey</code> and <code>mcpHeader</code> types are supported.</p>
+     * <p>Queries the credential type, description, applicable scope, and binding information. The <code>apiKey</code> and <code>mcpHeader</code> types are supported.</p>
      * <ul>
      * <li><code>apiKey</code>: The key value is returned in a masked format.</li>
      * <li><code>mcpHeader</code>: The configured header name is returned, but the header value is not returned. The <code>resourceType</code> of the applicable resource is <code>mcpServer</code>.
@@ -6603,7 +6603,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Queries the details of a specified credential and returns the list of agents bound to the credential.</p>
      * <h3>Response content</h3>
-     * <p>Queries the credential type, description, scope of application, and binding information. The <code>apiKey</code> and <code>mcpHeader</code> types are supported.</p>
+     * <p>Queries the credential type, description, applicable scope, and binding information. The <code>apiKey</code> and <code>mcpHeader</code> types are supported.</p>
      * <ul>
      * <li><code>apiKey</code>: The key value is returned in a masked format.</li>
      * <li><code>mcpHeader</code>: The configured header name is returned, but the header value is not returned. The <code>resourceType</code> of the applicable resource is <code>mcpServer</code>.
@@ -7788,7 +7788,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and refer to the lastError field for why it failed. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.</p>
+     * <p>Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and the lastError field to identify the causes of failed operations. Specific model, vector dimensions, and chunking configurations are not returned in the intelligent pattern.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.</p>
@@ -7819,7 +7819,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and refer to the lastError field for why it failed. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.</p>
+     * <p>Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and the lastError field to identify the causes of failed operations. Specific model, vector dimensions, and chunking configurations are not returned in the intelligent pattern.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.</p>
@@ -7950,10 +7950,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a specified MCP service, such as the address, type, status, authentication configuration, and protocol.</p>
+     * <p>Queries the details of a specified MCP service, including the address, type, status, authentication configuration, and protocol.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a specified MCP service, such as the address, type, status, authentication configuration, and protocol.</p>
+     * <p>Queries the details of a specified MCP service, including the address, type, status, authentication configuration, and protocol.</p>
      * 
      * @param request GetMcpRequest
      * @param headers map
@@ -7981,10 +7981,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a specified MCP service, such as the address, type, status, authentication configuration, and protocol.</p>
+     * <p>Queries the details of a specified MCP service, including the address, type, status, authentication configuration, and protocol.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a specified MCP service, such as the address, type, status, authentication configuration, and protocol.</p>
+     * <p>Queries the details of a specified MCP service, including the address, type, status, authentication configuration, and protocol.</p>
      * 
      * @param request GetMcpRequest
      * @return GetMcpResponse
@@ -9892,13 +9892,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for credentials in a specified workspace.</p>
+     * <p>Performs a paging query for credentials in a specified workspace.</p>
      * <h3>Query and paging</h3>
-     * <p>Filters by <code>apiKey</code> or <code>mcpHeader</code> type using <code>credentialType</code>, and performs fuzzy filtering by name using <code>nameLike</code>.
-     * Uses <code>maxResults</code> to specify the number of records per page and uses <code>nextToken</code> in the response to retrieve the next page. The returned credential content is desensitized. To query the details of a single credential, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a>.</p>
+     * <p>Filter by apiKey or mcpHeader type using credentialType, and perform fuzzy filtering by name using nameLike.
+     * Use maxResults to specify the number of records per page, and use nextToken in the response to retrieve the next page. The returned credential content is desensitized. For details about a single credential, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query for credentials in a specified workspace. Filters credentials by type using credentialType and by name using fuzzy match with nameLike. Specifies the maximum number of records per page using maxResults and retrieves the next page using nextToken. If maxResults is not specified, the server returns 10 records by default.</p>
+     * <p>Performs a paging query for credentials in a specified workspace. Filters by type using credentialType, performs fuzzy filtering by credential name using nameLike, specifies the maximum number of records per page using maxResults, and retrieves the next page using nextToken. If maxResults is not specified, the server returns 10 records by default.</p>
      * 
      * @param request ListCredentialsRequest
      * @param headers map
@@ -9928,6 +9928,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("nextToken", request.nextToken);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.skip)) {
+            query.put("skip", request.skip);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers),
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
@@ -9948,13 +9952,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for credentials in a specified workspace.</p>
+     * <p>Performs a paging query for credentials in a specified workspace.</p>
      * <h3>Query and paging</h3>
-     * <p>Filters by <code>apiKey</code> or <code>mcpHeader</code> type using <code>credentialType</code>, and performs fuzzy filtering by name using <code>nameLike</code>.
-     * Uses <code>maxResults</code> to specify the number of records per page and uses <code>nextToken</code> in the response to retrieve the next page. The returned credential content is desensitized. To query the details of a single credential, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a>.</p>
+     * <p>Filter by apiKey or mcpHeader type using credentialType, and perform fuzzy filtering by name using nameLike.
+     * Use maxResults to specify the number of records per page, and use nextToken in the response to retrieve the next page. The returned credential content is desensitized. For details about a single credential, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query for credentials in a specified workspace. Filters credentials by type using credentialType and by name using fuzzy match with nameLike. Specifies the maximum number of records per page using maxResults and retrieves the next page using nextToken. If maxResults is not specified, the server returns 10 records by default.</p>
+     * <p>Performs a paging query for credentials in a specified workspace. Filters by type using credentialType, performs fuzzy filtering by credential name using nameLike, specifies the maximum number of records per page using maxResults, and retrieves the next page using nextToken. If maxResults is not specified, the server returns 10 records by default.</p>
      * 
      * @param request ListCredentialsRequest
      * @return ListCredentialsResponse
@@ -10548,10 +10552,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query of knowledge bases in a specified workspace. You can use the status field to check the creation progress and the lastError field to identify the cause of a failed operation. In intelligent mode, specific models, vector dimensions, and chunking configurations are not returned.</p>
+     * <p>Performs a paging query on knowledge bases in a specified workspace. Use the status field to check the creation progress, and refer to lastError for the reasons for failed operations. The intelligent mode does not return specific models, vector dimensions, or chunking configurations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query of knowledge bases in a specified workspace of the current tenant. Each returned item includes the status and lastError fields, which can be used to query the progress of knowledge base creation and deletion, and the cause of any failures.</p>
+     * <p>Performs a paging query on knowledge bases in a specified workspace of the current tenant. Each item returns the status and lastError fields, which can be used to query the progress of knowledge base creation and deletion and the reasons for failures.</p>
      * 
      * @param request ListKnowledgeBasesRequest
      * @param headers map
@@ -10589,10 +10593,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query of knowledge bases in a specified workspace. You can use the status field to check the creation progress and the lastError field to identify the cause of a failed operation. In intelligent mode, specific models, vector dimensions, and chunking configurations are not returned.</p>
+     * <p>Performs a paging query on knowledge bases in a specified workspace. Use the status field to check the creation progress, and refer to lastError for the reasons for failed operations. The intelligent mode does not return specific models, vector dimensions, or chunking configurations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query of knowledge bases in a specified workspace of the current tenant. Each returned item includes the status and lastError fields, which can be used to query the progress of knowledge base creation and deletion, and the cause of any failures.</p>
+     * <p>Performs a paging query on knowledge bases in a specified workspace of the current tenant. Each item returns the status and lastError fields, which can be used to query the progress of knowledge base creation and deletion and the reasons for failures.</p>
      * 
      * @param request ListKnowledgeBasesRequest
      * @return ListKnowledgeBasesResponse
@@ -10853,10 +10857,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.</p>
+     * <p>Performs a paged query of MCP services and their configurations and statuses in a specified workspace by using paging.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.</p>
+     * <p>Performs a paged query of MCP services and their configurations and statuses in a specified workspace by using paging.</p>
      * 
      * @param request ListMcpsRequest
      * @param headers map
@@ -10922,10 +10926,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.</p>
+     * <p>Performs a paged query of MCP services and their configurations and statuses in a specified workspace by using paging.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.</p>
+     * <p>Performs a paged query of MCP services and their configurations and statuses in a specified workspace by using paging.</p>
      * 
      * @param request ListMcpsRequest
      * @return ListMcpsResponse
@@ -13322,10 +13326,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</p>
+     * <p>Performs keyword, vector, or hybrid search in a knowledge base. Returns only published and accessible results. The actual number of results may be less than the topK value. You may need to wait briefly before newly published results are searchable. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Try again later. If a 409 VersionConflict error is returned, retry the request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</p>
+     * <p>Performs keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. The initial search phase provides eventual consistency. Newly published results are searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</p>
      * 
      * @param tmpReq SearchKnowledgeBaseRequest
      * @param headers map
@@ -13365,10 +13369,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</p>
+     * <p>Performs keyword, vector, or hybrid search in a knowledge base. Returns only published and accessible results. The actual number of results may be less than the topK value. You may need to wait briefly before newly published results are searchable. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Try again later. If a 409 VersionConflict error is returned, retry the request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</p>
+     * <p>Performs keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. The initial search phase provides eventual consistency. Newly published results are searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</p>
      * 
      * @param request SearchKnowledgeBaseRequest
      * @return SearchKnowledgeBaseResponse
@@ -13871,10 +13875,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</p>
+     * <p>Updates the content or enabled status of a single chunk. You must pass back the latest chunkToken. If Chunk.VersionConflict occurs, query the chunk again. Modifying only the enabled status takes effect synchronously, but retrieval may experience a brief delay. Modifying the content is only allowed for assets in the COMPLETED state. Content editing is processed asynchronously and can be retried with the same clientToken and parameters.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</p>
+     * <p>Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query. When only the enabled status is modified, the system synchronously writes to the underlying storage after reading the currently published results, validating the token, and locking the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute. New results published during this process are not followed, rolled back, or appended, and no version conflicts occur after additional writes. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete results. You can call the GetAsset operation to query the current status, lastError, and publishedResultAvailable of the document. Content editing with the same clientToken idempotently replays the original result. If the token expires at the beginning of the request, Chunk.VersionConflict is returned. Execution generations are managed only on the backend.</p>
      * 
      * @param tmpReq UpdateChunkRequest
      * @param headers map
@@ -13920,10 +13924,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</p>
+     * <p>Updates the content or enabled status of a single chunk. You must pass back the latest chunkToken. If Chunk.VersionConflict occurs, query the chunk again. Modifying only the enabled status takes effect synchronously, but retrieval may experience a brief delay. Modifying the content is only allowed for assets in the COMPLETED state. Content editing is processed asynchronously and can be retried with the same clientToken and parameters.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</p>
+     * <p>Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query. When only the enabled status is modified, the system synchronously writes to the underlying storage after reading the currently published results, validating the token, and locking the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute. New results published during this process are not followed, rolled back, or appended, and no version conflicts occur after additional writes. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete results. You can call the GetAsset operation to query the current status, lastError, and publishedResultAvailable of the document. Content editing with the same clientToken idempotently replays the original result. If the token expires at the beginning of the request, Chunk.VersionConflict is returned. Execution generations are managed only on the backend.</p>
      * 
      * @param request UpdateChunkRequest
      * @return UpdateChunkResponse
@@ -13936,10 +13940,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Synchronously enables or disables 1 to 100 chunks within the same asset. Each item requires chunkSeq, chunkToken, and enabled. Sequence numbers must be unique, and the request body is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled if they have published results and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.</p>
+     * <p>Enables or disables 1 to 100 chunks within the same asset in batches. Body text, images, and audio or video clips are supported. Only the enabled field can be modified. To edit body text, use UpdateChunk. If a token expires, the entire batch returns Chunk.VersionConflict. Query the chunks again. Partial success is allowed for writes. Check results and failedCount. Retrieval may experience brief delays.</p>
      * 
      * <b>summary</b> : 
-     * <p>Synchronously enables or disables 1 to 100 chunks within the same asset. Each item requires chunkSeq, chunkToken, and enabled. Sequence numbers must be unique, and the request body is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled if they have published results and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.</p>
+     * <p>Synchronously enables or disables 1 to 100 chunks within the same asset. chunkSeq, chunkToken, and enabled are required for each item. Sequence numbers must be unique, and body content is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled as long as published results exist and are not deleted, including those in PENDING, PROCESSING, or FAILED states, without waiting for Function Compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.</p>
      * 
      * @param tmpReq UpdateChunksRequest
      * @param headers map
@@ -13979,10 +13983,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Synchronously enables or disables 1 to 100 chunks within the same asset. Each item requires chunkSeq, chunkToken, and enabled. Sequence numbers must be unique, and the request body is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled if they have published results and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.</p>
+     * <p>Enables or disables 1 to 100 chunks within the same asset in batches. Body text, images, and audio or video clips are supported. Only the enabled field can be modified. To edit body text, use UpdateChunk. If a token expires, the entire batch returns Chunk.VersionConflict. Query the chunks again. Partial success is allowed for writes. Check results and failedCount. Retrieval may experience brief delays.</p>
      * 
      * <b>summary</b> : 
-     * <p>Synchronously enables or disables 1 to 100 chunks within the same asset. Each item requires chunkSeq, chunkToken, and enabled. Sequence numbers must be unique, and the request body is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled if they have published results and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.</p>
+     * <p>Synchronously enables or disables 1 to 100 chunks within the same asset. chunkSeq, chunkToken, and enabled are required for each item. Sequence numbers must be unique, and body content is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled as long as published results exist and are not deleted, including those in PENDING, PROCESSING, or FAILED states, without waiting for Function Compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.</p>
      * 
      * @param request UpdateChunksRequest
      * @return UpdateChunksResponse
@@ -14058,19 +14062,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Updates the content, description, or MCP header application scope of a specified credential.</p>
      * <h3>Update rules</h3>
-     * <p>You must modify at least one of the following: credential content, description, or application scope. If you only modify the application scope, you do not need to submit <code>credentialMetadata</code> or <code>description</code>.</p>
+     * <p>You must modify at least one of the following: credential content, description, or application scope. If you only modify the application scope, you do not need to submit credentialMetadata or description.</p>
      * <ul>
-     * <li>Omit <code>credentialMetadata</code>: The original credential content is retained. If provided, submit a JSON string based on the original credential type.</li>
-     * <li>Omit <code>description</code>: The original description is retained.</li>
-     * <li>The credential name and <code>credentialType</code> cannot be modified.</li>
+     * <li>Omit credentialMetadata: The original credential content is retained. If provided, submit a JSON string based on the original credential type.</li>
+     * <li>Omit description: The original description is retained.</li>
+     * <li>The credential name and credentialType cannot be modified.</li>
      * </ul>
      * <h3>MCP header application scope</h3>
-     * <p>Only <code>mcpHeader</code> supports updating the application scope. Do not submit <code>resourceScope</code> or <code>resourceRefs</code> for <code>apiKey</code>.</p>
+     * <p>Only mcpHeader supports updating the application scope. For apiKey, do not submit resourceScope or resourceRefs.</p>
      * <ul>
      * <li>Omit both the scope and the resource list: The original configuration is retained.</li>
-     * <li>Submit <code>resourceRefs</code>: You must also submit <code>resourceScope</code>.</li>
-     * <li><code>resourceScope=ALL</code>: Omit <code>resourceRefs</code>.</li>
-     * <li><code>resourceScope=SPECIFIED</code>: Submit <code>resourceRefs</code>. An empty array <code>[]</code> is allowed during updates. For each item, specify <code>resourceType=mcpServer</code> and <code>resourceId</code>.</li>
+     * <li>Submit resourceRefs: You must also submit resourceScope.</li>
+     * <li>resourceScope=ALL: Omit resourceRefs.</li>
+     * <li>resourceScope=SPECIFIED: Submit resourceRefs. An empty array [] is allowed during updates. For each item, specify resourceType=mcpServer and resourceId.</li>
      * </ul>
      * <h3>Query results</h3>
      * <p>After the update, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a> to query the current configuration and the masked credential content.</p>
@@ -14124,19 +14128,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Updates the content, description, or MCP header application scope of a specified credential.</p>
      * <h3>Update rules</h3>
-     * <p>You must modify at least one of the following: credential content, description, or application scope. If you only modify the application scope, you do not need to submit <code>credentialMetadata</code> or <code>description</code>.</p>
+     * <p>You must modify at least one of the following: credential content, description, or application scope. If you only modify the application scope, you do not need to submit credentialMetadata or description.</p>
      * <ul>
-     * <li>Omit <code>credentialMetadata</code>: The original credential content is retained. If provided, submit a JSON string based on the original credential type.</li>
-     * <li>Omit <code>description</code>: The original description is retained.</li>
-     * <li>The credential name and <code>credentialType</code> cannot be modified.</li>
+     * <li>Omit credentialMetadata: The original credential content is retained. If provided, submit a JSON string based on the original credential type.</li>
+     * <li>Omit description: The original description is retained.</li>
+     * <li>The credential name and credentialType cannot be modified.</li>
      * </ul>
      * <h3>MCP header application scope</h3>
-     * <p>Only <code>mcpHeader</code> supports updating the application scope. Do not submit <code>resourceScope</code> or <code>resourceRefs</code> for <code>apiKey</code>.</p>
+     * <p>Only mcpHeader supports updating the application scope. For apiKey, do not submit resourceScope or resourceRefs.</p>
      * <ul>
      * <li>Omit both the scope and the resource list: The original configuration is retained.</li>
-     * <li>Submit <code>resourceRefs</code>: You must also submit <code>resourceScope</code>.</li>
-     * <li><code>resourceScope=ALL</code>: Omit <code>resourceRefs</code>.</li>
-     * <li><code>resourceScope=SPECIFIED</code>: Submit <code>resourceRefs</code>. An empty array <code>[]</code> is allowed during updates. For each item, specify <code>resourceType=mcpServer</code> and <code>resourceId</code>.</li>
+     * <li>Submit resourceRefs: You must also submit resourceScope.</li>
+     * <li>resourceScope=ALL: Omit resourceRefs.</li>
+     * <li>resourceScope=SPECIFIED: Submit resourceRefs. An empty array [] is allowed during updates. For each item, specify resourceType=mcpServer and resourceId.</li>
      * </ul>
      * <h3>Query results</h3>
      * <p>After the update, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a> to query the current configuration and the masked credential content.</p>
@@ -15107,10 +15111,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), upload type, metadata definition, embedding model, and embedding dimensions cannot be modified after creation. Modifying the chunking configuration is not supported in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.</p>
+     * <p>Updates the name, description, chunking, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, embedding model, and dimensions cannot be modified after creation. Chunking configuration modifications are not supported in intelligent mode. In custom mode, new chunking configurations apply only to subsequently uploaded or reprocessed assets and do not automatically reprocess existing assets.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</p>
+     * <p>Updates the name, description, chunking, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. Chunking configurations apply only to subsequently uploaded assets and do not implicitly rebuild existing assets.</p>
      * 
      * @param tmpReq UpdateKnowledgeBaseRequest
      * @param headers map
@@ -15156,10 +15160,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), upload type, metadata definition, embedding model, and embedding dimensions cannot be modified after creation. Modifying the chunking configuration is not supported in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.</p>
+     * <p>Updates the name, description, chunking, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, embedding model, and dimensions cannot be modified after creation. Chunking configuration modifications are not supported in intelligent mode. In custom mode, new chunking configurations apply only to subsequently uploaded or reprocessed assets and do not automatically reprocess existing assets.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</p>
+     * <p>Updates the name, description, chunking, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. Chunking configurations apply only to subsequently uploaded assets and do not implicitly rebuild existing assets.</p>
      * 
      * @param request UpdateKnowledgeBaseRequest
      * @return UpdateKnowledgeBaseResponse
@@ -15448,7 +15452,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Updates the address, description, authentication, or Swagger configuration of an MCP service. The service type and protocol cannot be modified after creation.
-     * The update process is executed asynchronously. After submission, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp">GetMcp</a> to query the processing result. The clientToken parameter does not currently provide idempotency guarantees. If the request result is not confirmed, query the current configuration and status first.</p>
+     * The update process is executed asynchronously. After submission, call GetMcp to query the processing result. The clientToken parameter does not currently provide idempotency guarantees. If the request result is not confirmed, query the current configuration and status first.
+     * <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp">GetMcp</a></p>
      * 
      * <b>summary</b> : 
      * <p>Updates the address, description, authentication, or Swagger configuration of a specified MCP service. The MCP type and protocol cannot be modified after creation. The update process is asynchronous.</p>
@@ -15498,7 +15503,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Updates the address, description, authentication, or Swagger configuration of an MCP service. The service type and protocol cannot be modified after creation.
-     * The update process is executed asynchronously. After submission, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp">GetMcp</a> to query the processing result. The clientToken parameter does not currently provide idempotency guarantees. If the request result is not confirmed, query the current configuration and status first.</p>
+     * The update process is executed asynchronously. After submission, call GetMcp to query the processing result. The clientToken parameter does not currently provide idempotency guarantees. If the request result is not confirmed, query the current configuration and status first.
+     * <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp">GetMcp</a></p>
      * 
      * <b>summary</b> : 
      * <p>Updates the address, description, authentication, or Swagger configuration of a specified MCP service. The MCP type and protocol cannot be modified after creation. The update process is asynchronous.</p>

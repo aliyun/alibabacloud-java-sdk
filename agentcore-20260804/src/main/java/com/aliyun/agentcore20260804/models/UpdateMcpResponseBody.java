@@ -14,7 +14,7 @@ public class UpdateMcpResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>For the VIRTUAL type, the update status, revision number, and publish task ID are returned. For a standard MCP, the original empty data response is retained.</p>
+     * <p>The update result.</p>
      */
     @NameInMap("data")
     public UpdateMcpResponseBodyData data;
@@ -107,7 +107,7 @@ public class UpdateMcpResponseBody extends TeaModel {
 
     public static class UpdateMcpResponseBodyData extends TeaModel {
         /**
-         * <p>The currently applied revision number of the virtual MCP.</p>
+         * <p>The applied revision.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -116,7 +116,7 @@ public class UpdateMcpResponseBody extends TeaModel {
         public Long appliedRevision;
 
         /**
-         * <p>The ID of the MCP service updated in this request.</p>
+         * <p>The MCP service ID.</p>
          * 
          * <strong>example:</strong>
          * <p>mcp-server-virtual-1</p>
@@ -125,7 +125,7 @@ public class UpdateMcpResponseBody extends TeaModel {
         public String mcpServerId;
 
         /**
-         * <p>The ID of the most recent publish task for the virtual MCP.</p>
+         * <p>The publish task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>task-1234567890</p>
@@ -134,7 +134,7 @@ public class UpdateMcpResponseBody extends TeaModel {
         public String operationTaskId;
 
         /**
-         * <p>The target revision number of the virtual MCP.</p>
+         * <p>The target revision.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -143,7 +143,7 @@ public class UpdateMcpResponseBody extends TeaModel {
         public Long revision;
 
         /**
-         * <p>The resource status after the update is accepted. The UPDATING status does not indicate that the update has taken effect.</p>
+         * <p>The resource status.</p>
          * 
          * <strong>example:</strong>
          * <p>UPDATING</p>

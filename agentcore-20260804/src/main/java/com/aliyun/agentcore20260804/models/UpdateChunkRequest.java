@@ -12,7 +12,7 @@ public class UpdateChunkRequest extends TeaModel {
     public UpdateChunkRequestBody body;
 
     /**
-     * <p>Required when modifying the content. Used for idempotent retries of asynchronous editing. Not used as a query parameter for GetAsset. If the same token is used with different parameters, IdempotencyConflict is returned. Can be omitted when only modifying the enabled status, and no asynchronous receipt is created.</p>
+     * <p>Required when modifying the content. It is used for idempotent retries of asynchronous editing and is not used as a query parameter for GetAsset. If the same token is used with different parameters, IdempotencyConflict is returned. This parameter can be omitted when only the enabled status is modified, and no asynchronous receipt is created.</p>
      * 
      * <strong>example:</strong>
      * <p>chunk-update-001</p>
@@ -43,7 +43,7 @@ public class UpdateChunkRequest extends TeaModel {
 
     public static class UpdateChunkRequestBody extends TeaModel {
         /**
-         * <p>Pass back the chunkToken returned by GetChunk, ListChunks, or SearchKnowledgeBase as is. Do not parse or generate it yourself. If the token has expired at the beginning of the request, Chunk.VersionConflict is returned.</p>
+         * <p>Pass back the chunkToken returned by GetChunk, ListChunks, or SearchKnowledgeBase as is. Do not parse or generate it yourself. If the token expires at the beginning of the request, Chunk.VersionConflict is returned.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class UpdateChunkRequest extends TeaModel {
         public String chunkToken;
 
         /**
-         * <p>Replaces the chunk content. The maximum length is 32,768 characters. Affected vectors are regenerated before the new generation is published. If omitted, the original content is retained.</p>
+         * <p>Replaces the chunk content. The maximum length is 32,768 characters. Affected vectors are regenerated before a new generation is published. If this parameter is omitted, the original content is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>Welcome to the product</p>
@@ -62,7 +62,12 @@ public class UpdateChunkRequest extends TeaModel {
         public String content;
 
         /**
-         * <p>Specifies whether to enable the chunk. A value of true indicates that the chunk is enabled, and a value of false indicates that the chunk is disabled. A pure enable or disable operation only modifies the published result determined at the beginning of the request, and does not follow new results during the process. Indexes are synchronized asynchronously, and retrieval may experience brief delays. If omitted, the original enabled status is retained.</p>
+         * <p>Specifies whether to enable the chunk. Valid values:</p>
+         * <ul>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.
+         * Enabling or disabling only modifies the published results determined at the beginning of the request. New results published during this process are not followed. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. If this parameter is omitted, the original enabled status is retained.</li>
+         * </ul>
          */
         @NameInMap("enabled")
         public Boolean enabled;

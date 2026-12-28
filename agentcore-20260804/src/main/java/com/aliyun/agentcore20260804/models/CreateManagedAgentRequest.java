@@ -11,7 +11,7 @@ public class CreateManagedAgentRequest extends TeaModel {
     public CreateManagedAgentRequestBody body;
 
     /**
-     * <p>The reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or restoring original acceptance results based on this identifier.</p>
+     * <p>A reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or recovery of original acceptance results based on this identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>client-token-1</p>
@@ -42,6 +42,8 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyAgenticFsMounts extends TeaModel {
         /**
+         * <p>The ID of the NAS access point. This field is optional and must be provided in pairs with fileSystemId. It must correspond to the server and is used for display during editing and RAM authorization.</p>
+         * 
          * <strong>example:</strong>
          * <p>ap-0123456789abcdef0</p>
          */
@@ -49,6 +51,8 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String accessPointId;
 
         /**
+         * <p>The ID of the NAS file system. This field is optional and must be provided in pairs with accessPointId. It must correspond to the server and is used for display during editing and RAM authorization.</p>
+         * 
          * <strong>example:</strong>
          * <p>0123456789</p>
          */
@@ -56,7 +60,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String fileSystemId;
 
         /**
-         * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.</p>
+         * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/agenticfs/data</p>
@@ -65,7 +69,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The existing non-empty relative directory under the access point. This parameter is required for each mount item and validated by the backend. Root directories, absolute paths, and parent directory segments are not allowed.</p>
+         * <p>The existing non-empty relative directory under the access point. This field is required and validated by the backend for each mount item. Root directories, absolute paths, and parent directory segments are not allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>workspace/data</p>
@@ -74,7 +78,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String path;
 
         /**
-         * <p>Specifies whether the mount is read-only. If omitted, the default value is false. This does not represent a RAM role read-only policy.</p>
+         * <p>Specifies whether to mount the directory in read-only mode. If omitted, the default value is false. This does not apply a read-only policy to the RAM role.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -83,7 +87,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public Boolean readOnly;
 
         /**
-         * <p>The domain name of the access point. This parameter is required for each mount item and validated by the backend. It must not include the protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.</p>
+         * <p>The domain name of the access point. This field is required and validated by the backend for each mount item. Do not include the protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.</p>
          * 
          * <strong>example:</strong>
          * <p>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</p>
@@ -148,7 +152,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyContextConfigurationBindings extends TeaModel {
         /**
-         * <p>The context resource ID in the current workspace.</p>
+         * <p>The ID of the context resource in the current workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>kb-example</p>
@@ -322,7 +326,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies extends TeaModel {
         /**
-         * <p>The validity end time.</p>
+         * <p>The end time of the validity period.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T00:00:00</p>
@@ -358,7 +362,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String repeat;
 
         /**
-         * <p>The validity start time.</p>
+         * <p>The start time of the validity period.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-01T00:00:00</p>
@@ -472,7 +476,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The complete dynamic policy list.</p>
+         * <p>The complete list of dynamic policies.</p>
          */
         @NameInMap("policies")
         public java.util.List<CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies> policies;
@@ -502,7 +506,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy extends TeaModel {
         /**
-         * <p>The dynamic policy configuration.</p>
+         * <p>The dynamic policy configurations.</p>
          */
         @NameInMap("dynamicPolicy")
         public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy dynamicPolicy;
@@ -609,7 +613,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyEnvironmentCredentialReferences extends TeaModel {
         /**
-         * <p>The credential ID.</p>
+         * <p>The ID of the credential.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -715,7 +719,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyHarnessConfiguration extends TeaModel {
         /**
-         * <p>The ID of the account key record in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. If there is only one record, this parameter can be omitted. If there are multiple records, this parameter is required. Do not specify this parameter for qwenpaw.</p>
+         * <p>The ID of the account key record in the qodercli connector. You can query this ID by calling the ListConnectors operation. Do not use the original key. This field can be omitted if there is only one record, but must be specified if there are multiple records. Leave this field empty for qwenpaw.</p>
          * 
          * <strong>example:</strong>
          * <p>key-example</p>
@@ -724,7 +728,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String connectorServiceAccountKey;
 
         /**
-         * <p>The name of the connector account bound to qodercli. Do not specify this parameter for qwenpaw.</p>
+         * <p>The name of the connector account bound to qodercli. Leave this field empty for qwenpaw.</p>
          * 
          * <strong>example:</strong>
          * <p>my-connector-key</p>
@@ -763,7 +767,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public CreateManagedAgentRequestBodyHarnessConfiguration configuration;
 
         /**
-         * <p>The type of the runtime framework. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.</p>
+         * <p>The type of the runtime framework. This field is required when the harness object is provided. Valid values are qwenpaw and qodercli.</p>
          * 
          * <strong>example:</strong>
          * <p>qodercli</p>
@@ -796,7 +800,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyHitlAskUser extends TeaModel {
         /**
-         * <p>Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.</p>
+         * <p>Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -824,7 +828,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyHitl extends TeaModel {
         /**
-         * <p>The optional agent question configuration. An empty object or null is allowed. The default value of <code>enabled</code> is not automatically populated.</p>
+         * <p>The optional agent question configurations. An empty object or null is allowed. The default value of <code>enabled</code> is not automatically populated.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -849,7 +853,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyMemoryScopeMapping extends TeaModel {
         /**
-         * <p>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 agentId；未配置或未命中时省略。</p>
+         * <p>The optional single-value JSONPath that starts with <code>$</code> and is up to 256 bytes in length. It is used to extract the <code>agentId</code> for memory isolation from the request body. If it is not configured or does not match, it is omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>$.forwardedProps.customer.agentId</p>
@@ -858,7 +862,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String agentId;
 
         /**
-         * <p>预留字段，当前运行时不消费（sessionId 由系统自动管理）。可选的单值 JSONPath（以 $ 开头，≤ 256 字节）；控制面校验格式并保留存储与返回，不投影到运行时配置。</p>
+         * <p>The reserved field that is not consumed by the current runtime. The <code>sessionId</code> is automatically managed by the system. This is an optional single-value JSONPath that starts with <code>$</code> and is up to 256 bytes in length. The control plane validates the format, retains the storage and return values, and does not project it to the runtime configurations.</p>
          * 
          * <strong>example:</strong>
          * <p>$.threadId</p>
@@ -867,7 +871,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 teamId；未配置或未命中时省略。</p>
+         * <p>The optional single-value JSONPath that starts with <code>$</code> and is up to 256 bytes in length. It is used to extract the <code>teamId</code> for memory isolation from the request body. If it is not configured or does not match, it is omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>$.forwardedProps.customer.teamId</p>
@@ -876,7 +880,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String teamId;
 
         /**
-         * <p>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 userId；未配置或未命中时省略。</p>
+         * <p>The optional single-value JSONPath that starts with <code>$</code> and is up to 256 bytes in length. It is used to extract the <code>userId</code> for memory isolation from the request body. If it is not configured or does not match, it is omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>$.forwardedProps.customer.uid</p>
@@ -925,7 +929,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyMemoryScope extends TeaModel {
         /**
-         * <p>仅在 mode 为 custom_mapping 时有效（其他模式包括 custom 禁止传入）。通过单值 JSONPath 从请求体提取 agentId、userId、teamId（sessionId 为预留字段，当前运行时不消费，由系统自动管理）；省略、传 null 或 {} 时按 none 默认模式处理。</p>
+         * <p>This parameter is valid only when <code>mode</code> is set to <code>custom_mapping</code>. It is prohibited to pass this parameter in other modes, including <code>custom</code>. It extracts <code>agentId</code>, <code>userId</code>, and <code>teamId</code> from the request body by using a single-value JSONPath. <code>sessionId</code> is a reserved field, is not consumed by the current runtime, and is automatically managed by the system. If this parameter is omitted, set to null, or set to <code>{}</code>, the default <code>none</code> mode is used.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -934,7 +938,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public CreateManagedAgentRequestBodyMemoryScopeMapping mapping;
 
         /**
-         * <p>记忆范围策略模式，支持 none（默认模式）、agent_identity（用户认证）、appflow（IM 集成）、custom（显式传参）、custom_mapping（参数指定）。</p>
+         * <p>The memory scope policy mode. Valid values: <code>none</code> (default mode), <code>agent_identity</code> (user authentication), <code>appflow</code> (IM integration), <code>custom</code> (explicit parameter passing), and <code>custom_mapping</code> (parameter specification).</p>
          * 
          * <strong>example:</strong>
          * <p>custom</p>
@@ -967,7 +971,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyMemory extends TeaModel {
         /**
-         * <p>托管智能体的记忆范围配置，投影输出到 agent.yaml 的 spec.memory.scope。</p>
+         * <p>The memory scope configurations for the managed agent, which are projected to <code>spec.memory.scope</code> in <code>agent.yaml</code>.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -1001,7 +1005,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The type of the quota limit. This parameter is required and validated by the backend when the quota is enabled. Valid value: token.</p>
+         * <p>The quota limit type. This field is required and validated by the backend when the quota is enabled. Fixed value: token.</p>
          * 
          * <strong>example:</strong>
          * <p>token</p>
@@ -1010,7 +1014,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String limitType;
 
         /**
-         * <p>The statistical period of the quota. This parameter is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).</p>
+         * <p>The statistical period for the quota. This field is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).</p>
          * 
          * <strong>example:</strong>
          * <p>day</p>
@@ -1019,7 +1023,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String periodType;
 
         /**
-         * <p>The maximum number of tokens that can be consumed in a single period. This parameter is required and validated by the backend when the quota is enabled. The value must be greater than 0.</p>
+         * <p>The maximum number of tokens allowed to be consumed in a single period. This field is required and validated by the backend when the quota is enabled. The value must be greater than 0.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000</p>
@@ -1068,7 +1072,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyModel extends TeaModel {
         /**
-         * <p>For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by ListConnectorModels.</p>
+         * <p>For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by the ListConnectorModels operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1078,7 +1082,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String modelConnectionId;
 
         /**
-         * <p>For qwenpaw, use the name of the upstream model created under the model connection. This parameter is required for qwenpaw. For qodercli, this parameter can be omitted.</p>
+         * <p>For qwenpaw, use the name of the upstream model created under the model connection. This field is required for qwenpaw and can be omitted for qodercli.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen-max</p>
@@ -1087,7 +1091,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The model token quota configuration. If this parameter is not provided, no quota is configured.</p>
+         * <p>The model token quota configuration. If this field is not passed, no quota is configured.</p>
          */
         @NameInMap("quota")
         public CreateManagedAgentRequestBodyModelQuota quota;
@@ -1142,7 +1146,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyNetworkAccessInternet extends TeaModel {
         /**
-         * <p>Specifies whether to allow Internet access.</p>
+         * <p>Specifies whether to allow access to the Internet.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1167,7 +1171,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyNetworkAccessVpc extends TeaModel {
         /**
-         * <p>Specifies whether to allow VPC access.</p>
+         * <p>Specifies whether to allow access to the VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1237,7 +1241,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.</p>
+         * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/oss/datasets</p>
@@ -1255,7 +1259,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String path;
 
         /**
-         * <p>Specifies whether to mount the directory as read-only. Default value: false.</p>
+         * <p>Specifies whether to mount the directory in read-only mode. Default value: false.</p>
          */
         @NameInMap("readOnly")
         public Boolean readOnly;
@@ -1310,7 +1314,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String defaultValue;
 
         /**
-         * <p>The description of the variable.</p>
+         * <p>The variable description.</p>
          * 
          * <strong>example:</strong>
          * <p>desc</p>
@@ -1319,7 +1323,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the variable.</p>
+         * <p>The variable name.</p>
          * 
          * <strong>example:</strong>
          * <p>brand</p>
@@ -1360,7 +1364,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyRuntimeCompute extends TeaModel {
         /**
-         * <p>The compute specification.</p>
+         * <p>The compute specifications.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1485,7 +1489,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String headerName;
 
         /**
-         * <p>The session policy type.</p>
+         * <p>The type of the session policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1526,7 +1530,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public CreateManagedAgentRequestBodyRuntimeCompute compute;
 
         /**
-         * <p>The elasticity and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa or omit the entire runtime.</p>
+         * <p>The elasticity and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.</p>
          */
         @NameInMap("hpa")
         public CreateManagedAgentRequestBodyRuntimeHpa hpa;
@@ -1571,7 +1575,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodySkillsVersionSelector extends TeaModel {
         /**
-         * <p>The type of the version selector. Valid values: LABEL (select by tag) and VERSION (select by specific version).</p>
+         * <p>The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.</p>
          * 
          * <strong>example:</strong>
          * <p>LABEL</p>
@@ -1623,7 +1627,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The source type of the skill. Valid values: REFERENCE (references the AI Registry) and STATIC (statically provided with the package).</p>
+         * <p>The source type of the skill. REFERENCE references an AI Registry asset, and STATIC is statically provided with the deployment artifact.</p>
          * 
          * <strong>example:</strong>
          * <p>REFERENCE</p>
@@ -1632,7 +1636,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this parameter in combination with sourceType.</p>
+         * <p>The skill version field for backward compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -1733,7 +1737,7 @@ public class CreateManagedAgentRequest extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Review the code</p>
+         * <p>Please review the code</p>
          */
         @NameInMap("instruction")
         public String instruction;
@@ -1787,7 +1791,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyTemplateAiRegistry extends TeaModel {
         /**
-         * <p>The name of the template in the AI registry.</p>
+         * <p>The name of the template in the AI Registry.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1797,7 +1801,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The version of the template in the AI registry.</p>
+         * <p>The version of the template in the AI Registry.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -1830,7 +1834,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyTemplate extends TeaModel {
         /**
-         * <p>The AI registry template configuration.</p>
+         * <p>The AI Registry template configuration.</p>
          */
         @NameInMap("aiRegistry")
         public CreateManagedAgentRequestBodyTemplateAiRegistry aiRegistry;
@@ -1852,7 +1856,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyTools extends TeaModel {
         /**
-         * <p>The name of the tool.</p>
+         * <p>The tool name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1862,7 +1866,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The type of the tool.</p>
+         * <p>The tool type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1914,7 +1918,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String accessScope;
 
         /**
-         * <p>The NAS storage mount configuration. Currently supports the AgenticFS type, which is used to mount file directories from access points to agent runtime instances. This is a list of AgenticFS directory mounts. The total number of AgenticFS and OSS mounts cannot exceed 10. If omitted or set to [] during creation, no mounts are configured. If omitted during an update, the existing mounts are retained. If set to [] during an update, the mounts are cleared. Null is not accepted.</p>
+         * <p>The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories from access points to agent runtime instances. This is a list of AgenticFS directory mounts. The total number of AgenticFS and OSS mounts cannot exceed 10. If omitted or set to an empty array [] during creation, no mounts are configured. If omitted during an update, the existing mounts are retained. If set to an empty array [] during an update, the mounts are cleared. Null values are not accepted.</p>
          */
         @NameInMap("agenticFsMounts")
         public java.util.List<CreateManagedAgentRequestBodyAgenticFsMounts> agenticFsMounts;
@@ -1929,7 +1933,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public CreateManagedAgentRequestBodyContextConfiguration contextConfiguration;
 
         /**
-         * <p>The initial elastic policy of the default endpoint.</p>
+         * <p>The initial elastic policy for the default endpoint.</p>
          */
         @NameInMap("defaultEndpointElasticityPolicy")
         public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy defaultEndpointElasticityPolicy;
@@ -1956,7 +1960,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public CreateManagedAgentRequestBodyHarness harness;
 
         /**
-         * <p>The optional human-in-the-loop (HITL) configuration. You can set <code>hitl.askUser.enabled</code> to specify whether to allow the agent to ask questions. Valid values: true and false. If <code>hitl</code> is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.</p>
+         * <p>The optional human-in-the-loop (HITL) configurations. You can set <code>hitl.askUser.enabled</code> to specify whether to allow the agent to ask questions. Valid values: true and false. If <code>hitl</code> is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -1974,7 +1978,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String instruction;
 
         /**
-         * <p>可选的记忆范围配置（memory.scope）。支持 mode（none | agent_identity | appflow | custom | custom_mapping）及 custom_mapping 下的 JSONPath 参数映射（mapping，消费 agentId/userId/teamId；sessionId 为预留字段，当前运行时不消费）；省略或传 null 时不设置该配置。</p>
+         * <p>The optional memory scope configurations (<code>memory.scope</code>). Supported modes include <code>none</code>, <code>agent_identity</code>, <code>appflow</code>, <code>custom</code>, and <code>custom_mapping</code>. For <code>custom_mapping</code>, JSONPath parameter mapping is supported in the <code>mapping</code> field, which consumes <code>agentId</code>, <code>userId</code>, and <code>teamId</code>. <code>sessionId</code> is a reserved field and is not consumed by the current runtime. If this parameter is omitted or set to null, the configuration is not set.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>

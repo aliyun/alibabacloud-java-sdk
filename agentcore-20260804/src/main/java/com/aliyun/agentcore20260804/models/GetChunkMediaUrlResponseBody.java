@@ -14,7 +14,7 @@ public class GetChunkMediaUrlResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The media download information returned when the request is successful, including the signed download URL, URL expiration time, and MIME type of the media file.</p>
+     * <p>The media download information returned when the request is successful, including the signed download URL, the expiration time of the URL, and the MIME type of the media file.</p>
      */
     @NameInMap("data")
     public GetChunkMediaUrlResponseBodyData data;
@@ -47,7 +47,7 @@ public class GetChunkMediaUrlResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the download URL is successfully obtained. A value of true indicates success, and a value of false indicates failure.</p>
+     * <p>Indicates whether the download URL is successfully obtained. true indicates success, and false indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

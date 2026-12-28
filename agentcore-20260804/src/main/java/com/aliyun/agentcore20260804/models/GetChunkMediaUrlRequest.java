@@ -15,13 +15,13 @@ public class GetChunkMediaUrlRequest extends TeaModel {
     public String mediaToken;
 
     /**
-     * <p>The media format to download. This parameter is optional. If specified, only one uppercase value is allowed.</p>
+     * <p>The media variant to download. This parameter is optional. If specified, only one uppercase value is allowed.</p>
      * <ul>
-     * <li><code>IMAGE</code>: Applicable to image chunks. Returns an image by default.</li>
-     * <li><code>CLIP</code>: Applicable to audio and video chunks. Returns an audio or video clip by default.</li>
-     * <li><code>FRAME</code>: Applicable only to video chunks with representative frames. Returns a representative frame image, which may not correspond to the exact timestamp of the search hit.</li>
+     * <li>IMAGE: Applies to image chunks and returns an image by default.</li>
+     * <li>CLIP: Applies to audio and video chunks and returns an audio or video clip by default.</li>
+     * <li>FRAME: Applies only to video chunks with representative frames and returns a representative frame image. The image may not correspond to the exact time point matched in the search.</li>
      * </ul>
-     * <p>If the specified media format does not match the chunk type, or if no representative frame is available for the video clip when <code>FRAME</code> is requested, the operation returns <code>404 Resource.NotFound</code>.</p>
+     * <p>If the specified media variant does not match the chunk type, or if a video clip has no available representative frame when FRAME is requested, the operation returns 404 Resource.NotFound.</p>
      * 
      * <strong>example:</strong>
      * <p>FRAME</p>

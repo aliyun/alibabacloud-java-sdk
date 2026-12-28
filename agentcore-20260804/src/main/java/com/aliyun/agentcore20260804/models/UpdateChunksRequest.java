@@ -26,7 +26,7 @@ public class UpdateChunksRequest extends TeaModel {
 
     public static class UpdateChunksRequestBodyChunks extends TeaModel {
         /**
-         * <p>The logical sequence number of the chunk within the asset, starting from 1. This number must be returned together with the chunkToken of the item.</p>
+         * <p>The logical sequence number of the chunk within the asset, starting from 1. This number must be passed back together with the chunkToken of the item.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class UpdateChunksRequest extends TeaModel {
         public Integer chunkSeq;
 
         /**
-         * <p>The chunk token returned by the query. Pass this value back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.</p>
+         * <p>The chunkToken returned by the query, passed back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -46,7 +46,7 @@ public class UpdateChunksRequest extends TeaModel {
         public String chunkToken;
 
         /**
-         * <p>Specifies whether to enable the chunk. Valid values:</p>
+         * <p>Specifies whether the chunk is enabled. Valid values:</p>
          * <ul>
          * <li>true: Enabled.</li>
          * <li>false: Disabled.
@@ -93,7 +93,7 @@ public class UpdateChunksRequest extends TeaModel {
 
     public static class UpdateChunksRequestBody extends TeaModel {
         /**
-         * <p>The list of chunks. 1 to 100 items are supported, and chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.</p>
+         * <p>1 to 100 items. chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("chunks")

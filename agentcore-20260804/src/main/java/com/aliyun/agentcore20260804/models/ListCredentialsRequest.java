@@ -32,7 +32,7 @@ public class ListCredentialsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The fuzzy match condition for filtering credentials by name.</p>
+     * <p>The filter condition for fuzzy matching by credential name.</p>
      * 
      * <strong>example:</strong>
      * <p>model</p>
@@ -41,13 +41,22 @@ public class ListCredentialsRequest extends TeaModel {
     public String nameLike;
 
     /**
-     * <p>The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned in the previous response.</p>
+     * <p>The cursor for querying the next page. Do not specify this parameter in the first call. In subsequent calls, specify the nextToken value returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
      */
     @NameInMap("nextToken")
     public String nextToken;
+
+    /**
+     * <p>The number of records to skip during a paging query. For example, a value of 10 indicates that the first 10 records are skipped and the response starts from the 11th record.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
+    @NameInMap("skip")
+    public Integer skip;
 
     public static ListCredentialsRequest build(java.util.Map<String, ?> map) throws Exception {
         ListCredentialsRequest self = new ListCredentialsRequest();
@@ -92,6 +101,14 @@ public class ListCredentialsRequest extends TeaModel {
     }
     public String getNextToken() {
         return this.nextToken;
+    }
+
+    public ListCredentialsRequest setSkip(Integer skip) {
+        this.skip = skip;
+        return this;
+    }
+    public Integer getSkip() {
+        return this.skip;
     }
 
 }

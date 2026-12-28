@@ -110,7 +110,7 @@ public class UpdateCredentialRequest extends TeaModel {
         public String credentialMetadata;
 
         /**
-         * <p>The new description of the credential. The description can be up to 256 characters in length. If omitted, the original description is retained. You can update the description independently of the credential content or application scope.</p>
+         * <p>The new credential description. The description can be up to 256 characters in length. If omitted, the original description is retained. You can update the description independently of the credential content or application scope.</p>
          * 
          * <strong>example:</strong>
          * <p>API key used to call the model service in the production environment</p>

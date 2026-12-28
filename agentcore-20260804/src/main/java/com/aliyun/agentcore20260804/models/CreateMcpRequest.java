@@ -11,7 +11,7 @@ public class CreateMcpRequest extends TeaModel {
     public CreateMcpRequestBody body;
 
     /**
-     * <p>The reserved query request identifier. The current console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original processing result based on this identifier.</p>
+     * <p>The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original processing result based on this identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426614174000</p>
@@ -42,7 +42,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyAuthCodePackage extends TeaModel {
         /**
-         * <p>The API key used to validate the MCP caller.</p>
+         * <p>The API key used to verify MCP callers.</p>
          * 
          * <strong>example:</strong>
          * <p>example-api-key</p>
@@ -162,7 +162,7 @@ public class CreateMcpRequest extends TeaModel {
         public String position;
 
         /**
-         * <p>The type.</p>
+         * <p>The type. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), CODE_PACKAGE (code deployment), and VIRTUAL (virtual aggregation).</p>
          * 
          * <strong>example:</strong>
          * <p>basic</p>
@@ -219,13 +219,22 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyAuth extends TeaModel {
         /**
-         * <p>The caller API key authentication configuration for the code package MCP.</p>
+         * <p>The direct authentication method.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OAUTH2</p>
+         */
+        @NameInMap("authenticationType")
+        public String authenticationType;
+
+        /**
+         * <p>The API key authentication configuration for callers of the code deployment MCP.</p>
          */
         @NameInMap("codePackage")
         public CreateMcpRequestBodyAuthCodePackage codePackage;
 
         /**
-         * <p>The authentication configuration for the direct proxy.</p>
+         * <p>The authentication configuration for direct proxy.</p>
          */
         @NameInMap("directProxy")
         public CreateMcpRequestBodyAuthDirectProxy directProxy;
@@ -242,9 +251,26 @@ public class CreateMcpRequest extends TeaModel {
         @NameInMap("httpToMcp")
         public java.util.List<CreateMcpRequestBodyAuthHttpToMcp> httpToMcp;
 
+        /**
+         * <p>The ID of the OAuth2 credential.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cred-123456789d3c4efbbc7db5677856744a</p>
+         */
+        @NameInMap("oauth2CredentialId")
+        public String oauth2CredentialId;
+
         public static CreateMcpRequestBodyAuth build(java.util.Map<String, ?> map) throws Exception {
             CreateMcpRequestBodyAuth self = new CreateMcpRequestBodyAuth();
             return TeaModel.build(map, self);
+        }
+
+        public CreateMcpRequestBodyAuth setAuthenticationType(String authenticationType) {
+            this.authenticationType = authenticationType;
+            return this;
+        }
+        public String getAuthenticationType() {
+            return this.authenticationType;
         }
 
         public CreateMcpRequestBodyAuth setCodePackage(CreateMcpRequestBodyAuthCodePackage codePackage) {
@@ -279,11 +305,19 @@ public class CreateMcpRequest extends TeaModel {
             return this.httpToMcp;
         }
 
+        public CreateMcpRequestBodyAuth setOauth2CredentialId(String oauth2CredentialId) {
+            this.oauth2CredentialId = oauth2CredentialId;
+            return this;
+        }
+        public String getOauth2CredentialId() {
+            return this.oauth2CredentialId;
+        }
+
     }
 
     public static class CreateMcpRequestBodyDeploymentConfigAccessControl extends TeaModel {
         /**
-         * <p>The AgentCore credential referenced when mode is CREDENTIAL.</p>
+         * <p>References an AgentCore credential when the mode is set to CREDENTIAL.</p>
          * 
          * <strong>example:</strong>
          * <p>credential-id</p>
@@ -293,14 +327,14 @@ public class CreateMcpRequest extends TeaModel {
         public String credentialId;
 
         /**
-         * <p>Specifies whether to enable entry access control.</p>
+         * <p>Specifies whether ingress access control is enabled.</p>
          */
         @NameInMap("enabled")
         @Deprecated
         public Boolean enabled;
 
         /**
-         * <p>The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.</p>
+         * <p>ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.</p>
          * 
          * <strong>example:</strong>
          * <p>CREDENTIAL</p>
@@ -345,13 +379,13 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigAgentIdentityConfiguration extends TeaModel {
         /**
-         * <p>Specifies whether to enable authorization.</p>
+         * <p>Specifies whether authorization is enabled.</p>
          */
         @NameInMap("authorizationEnabled")
         public Boolean authorizationEnabled;
 
         /**
-         * <p>The ARN of the credential provider.</p>
+         * <p>The credential provider ARN.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:agentidentity:cn-hangzhou:1234567890123456:provider/example</p>
@@ -360,7 +394,7 @@ public class CreateMcpRequest extends TeaModel {
         public String credentialProviderArn;
 
         /**
-         * <p>The type of the credential provider.</p>
+         * <p>The credential provider type.</p>
          * 
          * <strong>example:</strong>
          * <p>oauth2</p>
@@ -369,7 +403,7 @@ public class CreateMcpRequest extends TeaModel {
         public String credentialProviderType;
 
         /**
-         * <p>Specifies whether to enable Agent Identity.</p>
+         * <p>Specifies whether Agent Identity is enabled.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -415,7 +449,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigCodeConfiguration extends TeaModel {
         /**
-         * <p>The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create a code deployment after a presigned upload is completed. You must specify either this parameter or CodePackageUrl.</p>
+         * <p>The temporary code package token returned by GetMcpCodePackageUploadUrl. Used to create a code deployment after a presigned upload is completed. Mutually exclusive with CodePackageUrl.</p>
          * 
          * <strong>example:</strong>
          * <p>upload-token</p>
@@ -424,7 +458,7 @@ public class CreateMcpRequest extends TeaModel {
         public String codePackageToken;
 
         /**
-         * <p>The public Alibaba Cloud OSS HTTP(S) URL that can be directly passed when creating a code deployment. You must specify either this parameter or CodePackageToken. This parameter is only supported by CreateMcp, and is not supported for update and query operations.</p>
+         * <p>The public Alibaba Cloud OSS HTTP(S) URL that can be directly passed when creating a code deployment. Mutually exclusive with CodePackageToken. Only supported by CreateMcp, not supported for update and query operations.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example-bucket.oss-cn-hangzhou.aliyuncs.com/server.zip">https://example-bucket.oss-cn-hangzhou.aliyuncs.com/server.zip</a></p>
@@ -439,7 +473,7 @@ public class CreateMcpRequest extends TeaModel {
         public java.util.List<String> command;
 
         /**
-         * <p>The runtime of the code package. Valid values: python3.13, nodejs22, and java17.</p>
+         * <p>The runtime environment for the code package: python3.13, nodejs22, or java17.</p>
          * 
          * <strong>example:</strong>
          * <p>python3.13</p>
@@ -448,7 +482,7 @@ public class CreateMcpRequest extends TeaModel {
         public String language;
 
         /**
-         * <p>The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. This parameter must be provided in pairs with ossObjectName and is mutually exclusive with codePackageToken and codePackageUrl. Function Compute directly pulls the code for deployment, and the platform does not retain a copy.</p>
+         * <p>The name of the self-managed OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>agentcore-my-bucket-hz</p>
@@ -457,7 +491,7 @@ public class CreateMcpRequest extends TeaModel {
         public String ossBucketName;
 
         /**
-         * <p>The relative object key of the ZIP code package in the customer-owned same-region OSS bucket. The key must end with .zip and cannot start with / or . This parameter must be provided in pairs with ossBucketName.</p>
+         * <p>The object key of the code package in the self-managed OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>mcp/releases/server-v1.zip</p>
@@ -522,7 +556,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig extends TeaModel {
         /**
-         * <p>The password for the image registry. The password is encrypted and stored on the server, and is not returned in query responses. If you omit this parameter during an update, the existing password is retained.</p>
+         * <p>The password for the image registry.</p>
          * 
          * <strong>example:</strong>
          * <p>example-password</p>
@@ -564,7 +598,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig extends TeaModel {
         /**
-         * <p>Specifies whether to skip the verification of the TLS certificate of the image registry. A value of true indicates that the verification is skipped. Default value: false.</p>
+         * <p>Specifies whether to skip certificate verification.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -573,7 +607,7 @@ public class CreateMcpRequest extends TeaModel {
         public Boolean insecure;
 
         /**
-         * <p>The Base64-encoded root CA certificate of the image registry, which is used to verify self-signed certificates.</p>
+         * <p>The root certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>LS0tLS1CRUdJTi...</p>
@@ -606,7 +640,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig extends TeaModel {
         /**
-         * <p>The ID of the security group used to pull images.</p>
+         * <p>The ID of the security group.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-example</p>
@@ -615,7 +649,7 @@ public class CreateMcpRequest extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The ID of the vSwitch used to pull images.</p>
+         * <p>The ID of the vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-example</p>
@@ -624,7 +658,7 @@ public class CreateMcpRequest extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The ID of the VPC where the image registry resides.</p>
+         * <p>VPC ID</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-example</p>
@@ -665,19 +699,19 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig extends TeaModel {
         /**
-         * <p>The authentication configuration of the image registry. Specify this parameter when the image registry requires username and password authentication.</p>
+         * <p>The authentication configuration for the image registry.</p>
          */
         @NameInMap("authConfig")
         public CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig authConfig;
 
         /**
-         * <p>The TLS certificate verification configuration of the image registry.</p>
+         * <p>The certificate configuration for the image registry.</p>
          */
         @NameInMap("certConfig")
         public CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig certConfig;
 
         /**
-         * <p>The network configuration for image pulling. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.</p>
+         * <p>The network configuration for pulling images.</p>
          */
         @NameInMap("networkConfig")
         public CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig networkConfig;
@@ -754,7 +788,7 @@ public class CreateMcpRequest extends TeaModel {
         public String imageRegistryType;
 
         /**
-         * <p>The MCP runtime mode. Custom containers must expose the standard MCP by themselves. Set the value to SELF_HOSTED.</p>
+         * <p>The MCP runtime mode for the custom container. Currently, the container must expose the standard MCP itself. Set the value to SELF_HOSTED.</p>
          * 
          * <strong>example:</strong>
          * <p>SELF_HOSTED</p>
@@ -763,13 +797,13 @@ public class CreateMcpRequest extends TeaModel {
         public String mcpRuntimeMode;
 
         /**
-         * <p>The custom image registry configuration. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.</p>
+         * <p>The configuration of the custom image registry.</p>
          */
         @NameInMap("registryConfig")
         public CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig registryConfig;
 
         /**
-         * <p>The source type of the container. This parameter is fixed to CONTAINER_IMAGE.</p>
+         * <p>The source type of the container. Currently fixed to CONTAINER_IMAGE.</p>
          * 
          * <strong>example:</strong>
          * <p>CONTAINER_IMAGE</p>
@@ -850,7 +884,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigHookConfigurationHooks extends TeaModel {
         /**
-         * <p>The API version of the hook.</p>
+         * <p>The hook API version.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>
@@ -859,16 +893,16 @@ public class CreateMcpRequest extends TeaModel {
         public String apiVersion;
 
         /**
-         * <p>The description of the hook.</p>
+         * <p>The hook description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Record MCP tool invocation</p>
+         * <p>Log MCP tool invoke</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
-         * <p>Specifies whether to enable the hook.</p>
+         * <p>Specifies whether the hook is enabled.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -883,7 +917,7 @@ public class CreateMcpRequest extends TeaModel {
         public String event;
 
         /**
-         * <p>The request headers of the hook.</p>
+         * <p>The hook request headers.</p>
          */
         @NameInMap("headers")
         public java.util.Map<String, String> headers;
@@ -898,7 +932,7 @@ public class CreateMcpRequest extends TeaModel {
         public Integer timeout;
 
         /**
-         * <p>The callback URL of the hook.</p>
+         * <p>The hook callback URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/mcp-hook">https://example.com/mcp-hook</a></p>
@@ -971,7 +1005,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigHookConfiguration extends TeaModel {
         /**
-         * <p>The list of hooks executed in array order, including PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks.</p>
+         * <p>Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order they appear in the array.</p>
          */
         @NameInMap("hooks")
         public java.util.List<CreateMcpRequestBodyDeploymentConfigHookConfigurationHooks> hooks;
@@ -1080,7 +1114,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigMcpConfiguration extends TeaModel {
         /**
-         * <p>Example: /mcp or /sse.</p>
+         * <p>The endpoint path, such as /mcp or /sse.</p>
          * 
          * <strong>example:</strong>
          * <p>/mcp</p>
@@ -1089,7 +1123,7 @@ public class CreateMcpRequest extends TeaModel {
         public String endpointPath;
 
         /**
-         * <p>Currently fixed at 1.</p>
+         * <p>The value is currently fixed at 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1098,7 +1132,7 @@ public class CreateMcpRequest extends TeaModel {
         public Integer sessionConcurrencyPerInstance;
 
         /**
-         * <p>Unit: seconds. Default value: 1800.</p>
+         * <p>The unit is seconds. Default value: 1800.</p>
          * 
          * <strong>example:</strong>
          * <p>1800</p>
@@ -1107,7 +1141,7 @@ public class CreateMcpRequest extends TeaModel {
         public Integer sessionIdleTimeoutSeconds;
 
         /**
-         * <p>Unit: seconds. Default value: 21600.</p>
+         * <p>The unit is seconds. Default value: 21600.</p>
          * 
          * <strong>example:</strong>
          * <p>21600</p>
@@ -1116,7 +1150,7 @@ public class CreateMcpRequest extends TeaModel {
         public Integer sessionMaxLifetimeSeconds;
 
         /**
-         * <p>Applicable only to StreamableHTTP. The default value is STATEFUL when created. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP themselves.</p>
+         * <p>The session mode.</p>
          * 
          * <strong>example:</strong>
          * <p>STATEFUL</p>
@@ -1188,7 +1222,7 @@ public class CreateMcpRequest extends TeaModel {
         public String mountDir;
 
         /**
-         * <p>The service address of the NAS file system.</p>
+         * <p>The NAS server address.</p>
          * 
          * <strong>example:</strong>
          * <p>example.cn-hangzhou.nas.aliyuncs.com</p>
@@ -1229,7 +1263,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigNasConfiguration extends TeaModel {
         /**
-         * <p>The group ID.</p>
+         * <p>The user group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1238,7 +1272,7 @@ public class CreateMcpRequest extends TeaModel {
         public Integer groupId;
 
         /**
-         * <p>The list of NAS mount targets.</p>
+         * <p>The list of NAS mount points.</p>
          */
         @NameInMap("mountPoints")
         public java.util.List<CreateMcpRequestBodyDeploymentConfigNasConfigurationMountPoints> mountPoints;
@@ -1309,7 +1343,7 @@ public class CreateMcpRequest extends TeaModel {
         public java.util.List<String> vSwitchIds;
 
         /**
-         * <p>The ID of the virtual private cloud (VPC).</p>
+         * <p>The VPC ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-example</p>
@@ -1376,7 +1410,7 @@ public class CreateMcpRequest extends TeaModel {
         public String bucketPath;
 
         /**
-         * <p>The endpoint of the OSS service.</p>
+         * <p>The OSS endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://oss-cn-hangzhou.aliyuncs.com">https://oss-cn-hangzhou.aliyuncs.com</a></p>
@@ -1394,7 +1428,7 @@ public class CreateMcpRequest extends TeaModel {
         public String mountDir;
 
         /**
-         * <p>Specifies whether the mount target is read-only.</p>
+         * <p>Specifies whether the mount point is read-only.</p>
          */
         @NameInMap("readOnly")
         public Boolean readOnly;
@@ -1448,7 +1482,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigOssMountConfiguration extends TeaModel {
         /**
-         * <p>The list of OSS mount targets.</p>
+         * <p>The list of OSS mount points.</p>
          */
         @NameInMap("mountPoints")
         public java.util.List<CreateMcpRequestBodyDeploymentConfigOssMountConfigurationMountPoints> mountPoints;
@@ -1470,13 +1504,13 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigParameterTransformConfiguration extends TeaModel {
         /**
-         * <p>Specifies whether to enable parameter transformation and result augmentation.</p>
+         * <p>Specifies whether parameter transformation and result enhancement are enabled.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
 
         /**
-         * <p>The reference to the reserved parameter transformation and result augmentation rule set.</p>
+         * <p>The reserved reference for the parameter transformation and result enhancement rule set.</p>
          * 
          * <strong>example:</strong>
          * <p>rules-1</p>
@@ -1485,7 +1519,7 @@ public class CreateMcpRequest extends TeaModel {
         public String ruleSetId;
 
         /**
-         * <p>The version of the transformation rule.</p>
+         * <p>The transformation rule version.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>
@@ -1526,7 +1560,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigProxyConfiguration extends TeaModel {
         /**
-         * <p>Specifies whether to enable the MCP proxy.</p>
+         * <p>Specifies whether the MCP proxy is enabled.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -1548,7 +1582,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfigRuntimeConfiguration extends TeaModel {
         /**
-         * <p>The CPU specification. Unit: cores. Default value: 0.25.</p>
+         * <p>The CPU specification, in cores. Default value: 0.25.</p>
          * 
          * <strong>example:</strong>
          * <p>0.25</p>
@@ -1557,7 +1591,7 @@ public class CreateMcpRequest extends TeaModel {
         public Double cpu;
 
         /**
-         * <p>The size of the ephemeral disk. Unit: MB. Valid values: 512 and 10240.</p>
+         * <p>The size of the ephemeral disk, in MB. Valid values: 512 and 10240.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -1581,7 +1615,7 @@ public class CreateMcpRequest extends TeaModel {
         public String executionRoleArn;
 
         /**
-         * <p>The maximum number of concurrent requests per instance. Default value: 200.</p>
+         * <p>Default value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -1590,7 +1624,7 @@ public class CreateMcpRequest extends TeaModel {
         public Integer instanceConcurrency;
 
         /**
-         * <p>The memory specification. Unit: MB. Default value: 512.</p>
+         * <p>The memory specification, in MB. Default value: 512.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -1608,7 +1642,7 @@ public class CreateMcpRequest extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The timeout period of the function. Unit: seconds. Default value: 300.</p>
+         * <p>The timeout period for the function, in seconds. Default value: 300.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -1689,7 +1723,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyDeploymentConfig extends TeaModel {
         /**
-         * <p>The MCP entry access control.</p>
+         * <p>The MCP ingress access control configuration.</p>
          */
         @NameInMap("accessControl")
         @Deprecated
@@ -1702,7 +1736,7 @@ public class CreateMcpRequest extends TeaModel {
         public CreateMcpRequestBodyDeploymentConfigAgentIdentityConfiguration agentIdentityConfiguration;
 
         /**
-         * <p>The artifact type. A value of Code indicates a ZIP code package, and a value of Container indicates a custom container.</p>
+         * <p>The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.</p>
          * 
          * <strong>example:</strong>
          * <p>Code</p>
@@ -1759,7 +1793,7 @@ public class CreateMcpRequest extends TeaModel {
         public CreateMcpRequestBodyDeploymentConfigOssMountConfiguration ossMountConfiguration;
 
         /**
-         * <p>The configuration for parameter transformation and result augmentation.</p>
+         * <p>The parameter transformation and result enhancement configuration.</p>
          */
         @NameInMap("parameterTransformConfiguration")
         public CreateMcpRequestBodyDeploymentConfigParameterTransformConfiguration parameterTransformConfiguration;
@@ -1896,9 +1930,45 @@ public class CreateMcpRequest extends TeaModel {
 
     }
 
+    public static class CreateMcpRequestBodyHeaderPassthrough extends TeaModel {
+        /**
+         * <p>Specifies whether to enable request header passthrough for direct MCP. A value of true indicates that the request headers specified in headerNames are passed through. A value of false indicates that passthrough is disabled. This switch is independent of the backend authentication switch.</p>
+         */
+        @NameInMap("enabled")
+        public Boolean enabled;
+
+        /**
+         * <p>The names of the headers to be passed through.</p>
+         */
+        @NameInMap("headerNames")
+        public java.util.List<String> headerNames;
+
+        public static CreateMcpRequestBodyHeaderPassthrough build(java.util.Map<String, ?> map) throws Exception {
+            CreateMcpRequestBodyHeaderPassthrough self = new CreateMcpRequestBodyHeaderPassthrough();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateMcpRequestBodyHeaderPassthrough setEnabled(Boolean enabled) {
+            this.enabled = enabled;
+            return this;
+        }
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        public CreateMcpRequestBodyHeaderPassthrough setHeaderNames(java.util.List<String> headerNames) {
+            this.headerNames = headerNames;
+            return this;
+        }
+        public java.util.List<String> getHeaderNames() {
+            return this.headerNames;
+        }
+
+    }
+
     public static class CreateMcpRequestBodyVirtualConfigSourcesTools extends TeaModel {
         /**
-         * <p>Required for virtual MCP. The definition digest obtained from the ListMcpTools operation or validation result of the source MCP. The client passes this value back as-is without calculating it. This value is used only as a baseline for manual update validation and does not freeze the runtime schema.</p>
+         * <p>The SHA-256 definition digest returned by ListMcpTools or the verification result. This parameter is required for virtual MCP.</p>
          * 
          * <strong>example:</strong>
          * <p>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</p>
@@ -1907,7 +1977,7 @@ public class CreateMcpRequest extends TeaModel {
         public String expectedDigest;
 
         /**
-         * <p>Required for virtual MCP. The name of the source tool.</p>
+         * <p>The name of the source tool. This parameter is required for virtual MCP.</p>
          * 
          * <strong>example:</strong>
          * <p>get-current-time</p>
@@ -1940,7 +2010,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyVirtualConfigSources extends TeaModel {
         /**
-         * <p>Required for virtual MCP. The ID of the source MCP in the current workspace.</p>
+         * <p>The ID of the source MCP in the current workspace. This parameter is required for virtual MCP.</p>
          * 
          * <strong>example:</strong>
          * <p>mcp-server-source-1</p>
@@ -1949,7 +2019,7 @@ public class CreateMcpRequest extends TeaModel {
         public String mcpServerId;
 
         /**
-         * <p>Required for virtual MCP. The manually selected tools. Specify at least one tool for each source, and up to 100 tools in total across all sources.</p>
+         * <p>The manually selected tools. At least one tool is required for each source, and a maximum of 100 tools are allowed across all sources. This parameter is required for virtual MCP.</p>
          */
         @NameInMap("tools")
         public java.util.List<CreateMcpRequestBodyVirtualConfigSourcesTools> tools;
@@ -1979,7 +2049,7 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBodyVirtualConfig extends TeaModel {
         /**
-         * <p>Required for virtual MCP. Specify 1 to 10 different source MCPs.</p>
+         * <p>The source MCPs selected for the virtual MCP.</p>
          */
         @NameInMap("sources")
         public java.util.List<CreateMcpRequestBodyVirtualConfigSources> sources;
@@ -2001,19 +2071,19 @@ public class CreateMcpRequest extends TeaModel {
 
     public static class CreateMcpRequestBody extends TeaModel {
         /**
-         * <p>The list of MCP service addresses.</p>
+         * <p>The list of MCP service addresses. This parameter is required when Type is DIRECT_PROXY or HTTP_TO_MCP. Do not specify this parameter when Type is CODE_PACKAGE or VIRTUAL.</p>
          */
         @NameInMap("addresses")
         public java.util.List<String> addresses;
 
         /**
-         * <p>The backend authentication configuration. When enabled is set to true: for DIRECT_PROXY, specify directProxy (name and value); for HTTP_TO_MCP, specify the httpToMcp array (each item includes id, type, and credential; apiKey also requires position and name). Multiple authentication objects are supported, and the first one is the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of the Swagger document.</p>
+         * <p>The backend authentication configuration. When enabled is set to true: for DIRECT_PROXY, specify directProxy (name/value) or OAuth2 credentials; for HTTP_TO_MCP, specify the httpToMcp array (each item includes id, type, and credential; apiKey also requires position and name). Multiple authentication objects are supported, and the first one is the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of Swagger. For CODE_PACKAGE, specify codePackage (headerName/apiKey) to verify MCP callers.</p>
          */
         @NameInMap("auth")
         public CreateMcpRequestBodyAuth auth;
 
         /**
-         * <p>Optional. Valid values: legacy and modern. This parameter is used only for DIRECT_PROXY. If omitted for direct proxy, the existing default behavior is maintained and no automatic upgrade is performed. The modern value does not support Server-Sent Events (SSE). You can use the backendMcpProtocol and protocol recommended by ProbeMcpOrigin to configure backend access, which does not limit the external protocol conversion compatibility of the gateway. This parameter is not required for CODE_PACKAGE. Valid inputs are ignored and not saved. Function Compute (FC) session affinity is configured only based on protocol and DeploymentConfig.McpConfiguration.SessionMode, and the gateway protocol is determined by the successful probing result after FC deployment. Valid values for HTTP_TO_MCP are ignored and not saved.</p>
+         * <p>The backend MCP protocol policy.</p>
          * 
          * <strong>example:</strong>
          * <p>modern</p>
@@ -2028,7 +2098,7 @@ public class CreateMcpRequest extends TeaModel {
         public java.util.List<String> customTags;
 
         /**
-         * <p>The code deployment configuration. Required when Type is CODE_PACKAGE. When creating a Code artifact, you must specify exactly one of CodeConfiguration.CodePackageToken and CodePackageUrl. CodePackageUrl only supports public Alibaba Cloud OSS HTTP(S) URLs.</p>
+         * <p>The code deployment configuration. Required when Type is CODE_PACKAGE. When creating a Code artifact, you must specify exactly one of CodeConfiguration.CodePackageToken or CodePackageUrl. CodePackageUrl only supports public Alibaba Cloud OSS HTTP(S) URLs.</p>
          */
         @NameInMap("deploymentConfig")
         public CreateMcpRequestBodyDeploymentConfig deploymentConfig;
@@ -2037,10 +2107,16 @@ public class CreateMcpRequest extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>A sample description to illustrate the purpose of the resource</p>
+         * <p>A sample description to explain the purpose of the resource</p>
          */
         @NameInMap("description")
         public String description;
+
+        /**
+         * <p>The header passthrough configuration for direct MCP.</p>
+         */
+        @NameInMap("headerPassthrough")
+        public CreateMcpRequestBodyHeaderPassthrough headerPassthrough;
 
         /**
          * <p>The name of the MCP service.</p>
@@ -2053,7 +2129,7 @@ public class CreateMcpRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>Optional. The format is YYYY-MM-DD. You can use the originProtocolVersion recommended by ProbeMcpOrigin. You can specify this parameter during creation and modify it during updates. If omitted during an update, the current value is retained. This parameter only saves and displays the origin protocol date metadata. It is not a software version, does not limit the external protocol of the gateway, and does not control backend requests. If omitted during creation, the value is null, no default value is set, and the date is not restricted by legacy or modern. Valid dates for HTTP_TO_MCP are ignored and not saved.</p>
+         * <p>The origin server MCP protocol date version.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-03-26</p>
@@ -2062,7 +2138,7 @@ public class CreateMcpRequest extends TeaModel {
         public String originProtocolVersion;
 
         /**
-         * <p>The access permission mode. PUBLIC indicates public access, and CONTROLLED indicates that access is controlled based on permission rules.</p>
+         * <p>PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.</p>
          * 
          * <strong>example:</strong>
          * <p>CONTROLLED</p>
@@ -2080,7 +2156,7 @@ public class CreateMcpRequest extends TeaModel {
         public String protocol;
 
         /**
-         * <p>Specify this field if the type is HTTP_TO_MCP.</p>
+         * <p>This parameter is required when Type is HTTP_TO_MCP.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;type&quot;:&quot;object&quot;}</p>
@@ -2089,7 +2165,7 @@ public class CreateMcpRequest extends TeaModel {
         public String swaggerConfig;
 
         /**
-         * <p>The type.</p>
+         * <p>The type. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), CODE_PACKAGE (code deployment), and VIRTUAL (virtual aggregation).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -2099,7 +2175,7 @@ public class CreateMcpRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The source and tool selection for a virtual MCP. This is used only when the type is VIRTUAL. The tool list can only be updated manually.</p>
+         * <p>The source and tool selection for virtual MCP. This parameter is used only for the VIRTUAL type, and the tool list is updated only manually.</p>
          */
         @NameInMap("virtualConfig")
         public CreateMcpRequestBodyVirtualConfig virtualConfig;
@@ -2155,6 +2231,14 @@ public class CreateMcpRequest extends TeaModel {
         }
         public String getDescription() {
             return this.description;
+        }
+
+        public CreateMcpRequestBody setHeaderPassthrough(CreateMcpRequestBodyHeaderPassthrough headerPassthrough) {
+            this.headerPassthrough = headerPassthrough;
+            return this;
+        }
+        public CreateMcpRequestBodyHeaderPassthrough getHeaderPassthrough() {
+            return this.headerPassthrough;
         }
 
         public CreateMcpRequestBody setName(String name) {

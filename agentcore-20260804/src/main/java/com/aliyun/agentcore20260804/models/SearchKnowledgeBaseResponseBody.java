@@ -14,7 +14,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Contains only published results that the caller is authorized to access.</p>
+     * <p>The published results that the caller has permission to access.</p>
      */
     @NameInMap("data")
     public SearchKnowledgeBaseResponseBodyData data;
@@ -38,7 +38,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -107,7 +107,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
 
     public static class SearchKnowledgeBaseResponseBodyDataChunksLocation extends TeaModel {
         /**
-         * <p>相对于页面左上角，依次为左、上、右、下边界，无法定位时省略。</p>
+         * <p>The left, top, right, and bottom boundaries relative to the upper-left corner of the page. This field is omitted if the image cannot be located.</p>
          * 
          * <strong>example:</strong>
          * <p>[50,80,850,620]</p>
@@ -116,7 +116,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public java.util.List<Integer> boxPx;
 
         /**
-         * <p>相对原始媒体起点的毫秒数。</p>
+         * <p>The start time of the segment in milliseconds relative to the beginning of the original media.</p>
          * 
          * <strong>example:</strong>
          * <p>768000</p>
@@ -125,7 +125,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Long endMs;
 
         /**
-         * <p>图片在对应位置的序号，从 1 开始。</p>
+         * <p>The sequence number of the image at the corresponding location, starting from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -134,7 +134,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Integer figure;
 
         /**
-         * <p>page 表示页，slide 表示幻灯片，paragraph 表示段落，image 表示整图，time 表示时间区间。</p>
+         * <p>The location type, where page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.</p>
          * 
          * <strong>example:</strong>
          * <p>page</p>
@@ -143,7 +143,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String kind;
 
         /**
-         * <p>视觉检索命中视频画面的毫秒位置。</p>
+         * <p>The timestamp in milliseconds of the video frame matched by visual retrieval.</p>
          * 
          * <strong>example:</strong>
          * <p>754000</p>
@@ -152,7 +152,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Long matchedFrameMs;
 
         /**
-         * <p>从 1 开始，仅在 kind 为 page 时返回。</p>
+         * <p>The page number starting from 1. This field is returned only when kind is page.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -161,7 +161,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Integer page;
 
         /**
-         * <p>依次为宽和高，无法定位页面时省略。</p>
+         * <p>The width and height of the page in pixels. This field is omitted if the page cannot be located.</p>
          * 
          * <strong>example:</strong>
          * <p>[1200,1600]</p>
@@ -170,7 +170,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public java.util.List<Integer> pageSizePx;
 
         /**
-         * <p>从 1 开始，仅在 kind 为 paragraph 时返回。</p>
+         * <p>The paragraph number starting from 1. This field is returned only when kind is paragraph.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -179,7 +179,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Integer paragraph;
 
         /**
-         * <p>从 1 开始，仅在 kind 为 slide 时返回。</p>
+         * <p>The slide number starting from 1. This field is returned only when kind is slide.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -188,7 +188,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Integer slide;
 
         /**
-         * <p>相对原始媒体起点的毫秒数。</p>
+         * <p>The start time of the segment in milliseconds relative to the beginning of the original media.</p>
          * 
          * <strong>example:</strong>
          * <p>750000</p>
@@ -285,7 +285,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
 
     public static class SearchKnowledgeBaseResponseBodyDataChunksScores extends TeaModel {
         /**
-         * <p>The normalized score for the fusion stage. It is not returned if this stage is not involved.</p>
+         * <p>The normalized score of the fusion stage. This score is not returned if the stage is not involved.</p>
          * 
          * <strong>example:</strong>
          * <p>0.85</p>
@@ -294,7 +294,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Double fusion;
 
         /**
-         * <p>The normalized score for the keyword channel. It is not returned if this stage is not involved.</p>
+         * <p>The normalized score of the keyword channel. This score is not returned if the channel is not involved.</p>
          * 
          * <strong>example:</strong>
          * <p>0.8</p>
@@ -303,7 +303,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Double keyword;
 
         /**
-         * <p>The normalized score for the reranking stage. It is not returned if this stage is not involved.</p>
+         * <p>The normalized score of the reranking stage. This score is not returned if the stage is not involved.</p>
          * 
          * <strong>example:</strong>
          * <p>0.92</p>
@@ -312,7 +312,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Double rerank;
 
         /**
-         * <p>The normalized score for the vector channel. It is not returned if this stage is not involved.</p>
+         * <p>The normalized score of the vector channel. This field is not returned if the vector stage is not involved.</p>
          * 
          * <strong>example:</strong>
          * <p>0.9</p>
@@ -321,7 +321,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Double vector;
 
         /**
-         * <p>图文模型的视觉向量通道归一化分数，仅视觉向量命中时返回。</p>
+         * <p>The normalized score of the visual vector channel for the image-text model. This score is returned only when a visual vector match occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>0.85</p>
@@ -396,7 +396,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String assetName;
 
         /**
-         * <p>The 1-based logical sequence number within the published asset.</p>
+         * <p>The logical sequence number starting from 1 within the published asset.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -405,7 +405,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Integer chunkSeq;
 
         /**
-         * <p>An opaque token to be passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is returned if it has expired. It does not track concurrently published new results after pure start-stop operations, and must not be parsed or generated manually.</p>
+         * <p>The opaque token passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start-stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.</p>
          * 
          * <strong>example:</strong>
          * <p>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
@@ -414,7 +414,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String chunkToken;
 
         /**
-         * <p>TEXT 表示正文，IMAGE 表示独立图片或文档中的图片，AUDIO 和 VIDEO 表示音视频片段。省略时按 TEXT 处理。</p>
+         * <p>The type of the chunk. TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video segments. If omitted, it is processed as TEXT.</p>
          * 
          * <strong>example:</strong>
          * <p>IMAGE</p>
@@ -423,7 +423,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String chunkType;
 
         /**
-         * <p>The chunk content that has passed permission, enablement status, and published version validations.</p>
+         * <p>The chunk content that has passed the permission, enablement status, and published version validations.</p>
          * 
          * <strong>example:</strong>
          * <p>Welcome to the product</p>
@@ -432,7 +432,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>OCR 为识别文字，CAPTION 为图注，OCR_AND_CAPTION 为两者合并，ASR 为转写，SUBTITLE 为字幕，MIXED 为多来源，NONE 为无文字。</p>
+         * <p>The source of the text. Valid values: OCR for recognized text, CAPTION for image captions, OCR_AND_CAPTION for a combination of both, ASR for transcribed text, SUBTITLE for subtitles, MIXED for multiple sources, and NONE for no text.</p>
          * 
          * <strong>example:</strong>
          * <p>OCR</p>
@@ -441,7 +441,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String contentSource;
 
         /**
-         * <p>签名地址对应媒体文件的 MIME 类型。</p>
+         * <p>The MIME type of the media file corresponding to the signed URL.</p>
          * 
          * <strong>example:</strong>
          * <p>video/mp4</p>
@@ -450,7 +450,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String contentType;
 
         /**
-         * <p>媒体签名地址过期的 UTC 时间。</p>
+         * <p>The UTC time when the signed media URL expires.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-17T10:00:45Z</p>
@@ -459,7 +459,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String expiresAt;
 
         /**
-         * <p>The file name that matches the published original file. It is not affected by changes to the asset display name.</p>
+         * <p>The file name that matches the published original file, which is not affected by changes to the asset display name.</p>
          * 
          * <strong>example:</strong>
          * <p>guide.pdf</p>
@@ -468,13 +468,13 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>文档页码、段落、整图或音视频起止时间。</p>
+         * <p>The location of the chunk, such as the document page number, paragraph, full image, or the start and end time of an audio or video segment.</p>
          */
         @NameInMap("location")
         public SearchKnowledgeBaseResponseBodyDataChunksLocation location;
 
         /**
-         * <p>有效期 15 分钟。拥有目标知识库 agentcore:GetChunkMediaUrl 权限的用户可将此令牌原样传给 GetChunkMediaUrl，获取该切片的媒体签名地址。过期后请重新查询。</p>
+         * <p>The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.</p>
          * 
          * <strong>example:</strong>
          * <p>mt-example</p>
@@ -483,7 +483,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String mediaToken;
 
         /**
-         * <p>URL 模式直返的媒体签名地址，有效期 15 分钟，以 expiresAt 为准。请勿持久保存或写入日志。</p>
+         * <p>The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to the expiresAt field. Do not persist or log this URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/media/clip.mp4">https://example.com/media/clip.mp4</a></p>
@@ -492,7 +492,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String mediaUrl;
 
         /**
-         * <p>The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.</p>
+         * <p>The ranking score interpreted by scoreType. Normalization is not guaranteed, and scores cannot be directly compared across different modes or queries.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0325</p>
@@ -501,13 +501,13 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Double score;
 
         /**
-         * <p>Retains the detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages not involved are not returned.</p>
+         * <p>The detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages that are not involved are not returned.</p>
          */
         @NameInMap("scores")
         public SearchKnowledgeBaseResponseBodyDataChunksScores scores;
 
         /**
-         * <p>The source location, such as p.3 for PDF pages, s.2 for PPT slides, or a worksheet name. It is not returned if it cannot be mapped.</p>
+         * <p>The source location, such as p.3 for a PDF page, s.2 for a PPT slide, or a worksheet name. This field is not returned if the location cannot be mapped.</p>
          * 
          * <strong>example:</strong>
          * <p>p.3</p>
@@ -516,7 +516,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String sourceLocation;
 
         /**
-         * <p>The title hierarchy to which the matched chunk belongs. It is not returned if it cannot be located.</p>
+         * <p>The title hierarchy to which the matched chunk belongs. This field is not returned if the hierarchy cannot be located.</p>
          * 
          * <strong>example:</strong>
          * <p>Product Guide &gt; Configuration</p>
@@ -669,13 +669,13 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
 
     public static class SearchKnowledgeBaseResponseBodyData extends TeaModel {
         /**
-         * <p>The final authorized and published candidates, which may be fewer than topK. Backend failures return an error rather than faking success with empty results.</p>
+         * <p>The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of a fake success with empty results.</p>
          */
         @NameInMap("chunks")
         public java.util.List<SearchKnowledgeBaseResponseBodyDataChunks> chunks;
 
         /**
-         * <p>Specifies the actual final ranking stage: keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.</p>
+         * <p>The actual final ranking stage, which can be keyword, vector, rrf, weighted, or rerank. This does not replace the score details.</p>
          * 
          * <strong>example:</strong>
          * <p>rrf</p>

@@ -166,7 +166,7 @@ public class UpdateCredentialResponseBody extends TeaModel {
 
     public static class UpdateCredentialResponseBodyData extends TeaModel {
         /**
-         * <p>The creation time, in UTC format compliant with RFC 3339.</p>
+         * <p>The creation time in UTC format based on RFC 3339.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T03:04:05Z</p>
@@ -211,7 +211,7 @@ public class UpdateCredentialResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.</p>
+         * <p>The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.</p>
          * 
          * <strong>example:</strong>
          * <p>model-api-key</p>
@@ -229,7 +229,7 @@ public class UpdateCredentialResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The list of MCP services to which the credential applies.</p>
+         * <p>The list of MCP services applicable to the credential.</p>
          */
         @NameInMap("resourceRefs")
         public java.util.List<UpdateCredentialResponseBodyDataResourceRefs> resourceRefs;
@@ -244,7 +244,7 @@ public class UpdateCredentialResponseBody extends TeaModel {
         public String resourceScope;
 
         /**
-         * <p>The time of the last modification, in UTC format compliant with RFC 3339.</p>
+         * <p>The time of the last modification in UTC format based on RFC 3339.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T03:04:05Z</p>

@@ -29,7 +29,7 @@ public class DeleteCredentialResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The response message. Returns an error description if the request fails.</p>
+     * <p>The response message. Returns an error description when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -105,7 +105,75 @@ public class DeleteCredentialResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class DeleteCredentialResponseBodyDataResourceRefs extends TeaModel {
+        /**
+         * <p>The resource ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>agent-xxxx</p>
+         */
+        @NameInMap("resourceId")
+        public String resourceId;
+
+        /**
+         * <p>The resource name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-agent</p>
+         */
+        @NameInMap("resourceName")
+        public String resourceName;
+
+        /**
+         * <p>The resource type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>agent</p>
+         */
+        @NameInMap("resourceType")
+        public String resourceType;
+
+        public static DeleteCredentialResponseBodyDataResourceRefs build(java.util.Map<String, ?> map) throws Exception {
+            DeleteCredentialResponseBodyDataResourceRefs self = new DeleteCredentialResponseBodyDataResourceRefs();
+            return TeaModel.build(map, self);
+        }
+
+        public DeleteCredentialResponseBodyDataResourceRefs setResourceId(String resourceId) {
+            this.resourceId = resourceId;
+            return this;
+        }
+        public String getResourceId() {
+            return this.resourceId;
+        }
+
+        public DeleteCredentialResponseBodyDataResourceRefs setResourceName(String resourceName) {
+            this.resourceName = resourceName;
+            return this;
+        }
+        public String getResourceName() {
+            return this.resourceName;
+        }
+
+        public DeleteCredentialResponseBodyDataResourceRefs setResourceType(String resourceType) {
+            this.resourceType = resourceType;
+            return this;
+        }
+        public String getResourceType() {
+            return this.resourceType;
+        }
+
+    }
+
     public static class DeleteCredentialResponseBodyData extends TeaModel {
+        /**
+         * <p>The time when the credential was created. The time is in RFC 3339 format and UTC time zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-08-12T03:04:05Z</p>
+         */
+        @NameInMap("createdAt")
+        public String createdAt;
+
         /**
          * <p>The credential ID.</p>
          * 
@@ -116,13 +184,73 @@ public class DeleteCredentialResponseBody extends TeaModel {
         public String credentialId;
 
         /**
-         * <p>The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.</p>
+         * <p>The desensitized credential metadata in JSON string format. The client secret is not returned for OAuth 2.0 credentials.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;credentialProviderVendor&quot;:&quot;AliyunOAuth2&quot;,&quot;clientId&quot;:&quot;example-client-id&quot;}</p>
+         */
+        @NameInMap("credentialMetadata")
+        public String credentialMetadata;
+
+        /**
+         * <p>The credential type. apiKey indicates an API key, mcpHeader indicates an MCP request header credential, and oauth2 indicates an OAuth 2.0 credential.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oauth2</p>
+         */
+        @NameInMap("credentialType")
+        public String credentialType;
+
+        /**
+         * <p>The purpose description provided when the credential is created or updated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Used to access the order query service</p>
+         */
+        @NameInMap("description")
+        public String description;
+
+        /**
+         * <p>The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.</p>
          * 
          * <strong>example:</strong>
          * <p>model-api-key</p>
          */
         @NameInMap("name")
         public String name;
+
+        /**
+         * <p>The ID of the region to which the credential belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
+        @NameInMap("regionId")
+        public String regionId;
+
+        /**
+         * <p>The list of resources to which the credential can be applied.</p>
+         */
+        @NameInMap("resourceRefs")
+        public java.util.List<DeleteCredentialResponseBodyDataResourceRefs> resourceRefs;
+
+        /**
+         * <p>The application scope of the credential resource.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ALL</p>
+         */
+        @NameInMap("resourceScope")
+        public String resourceScope;
+
+        /**
+         * <p>The time when the credential was last updated. The time is in RFC 3339 format and UTC time zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-08-13T06:30:00Z</p>
+         */
+        @NameInMap("updatedAt")
+        public String updatedAt;
 
         /**
          * <p>The workspace ID.</p>
@@ -138,6 +266,14 @@ public class DeleteCredentialResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        public DeleteCredentialResponseBodyData setCreatedAt(String createdAt) {
+            this.createdAt = createdAt;
+            return this;
+        }
+        public String getCreatedAt() {
+            return this.createdAt;
+        }
+
         public DeleteCredentialResponseBodyData setCredentialId(String credentialId) {
             this.credentialId = credentialId;
             return this;
@@ -146,12 +282,68 @@ public class DeleteCredentialResponseBody extends TeaModel {
             return this.credentialId;
         }
 
+        public DeleteCredentialResponseBodyData setCredentialMetadata(String credentialMetadata) {
+            this.credentialMetadata = credentialMetadata;
+            return this;
+        }
+        public String getCredentialMetadata() {
+            return this.credentialMetadata;
+        }
+
+        public DeleteCredentialResponseBodyData setCredentialType(String credentialType) {
+            this.credentialType = credentialType;
+            return this;
+        }
+        public String getCredentialType() {
+            return this.credentialType;
+        }
+
+        public DeleteCredentialResponseBodyData setDescription(String description) {
+            this.description = description;
+            return this;
+        }
+        public String getDescription() {
+            return this.description;
+        }
+
         public DeleteCredentialResponseBodyData setName(String name) {
             this.name = name;
             return this;
         }
         public String getName() {
             return this.name;
+        }
+
+        public DeleteCredentialResponseBodyData setRegionId(String regionId) {
+            this.regionId = regionId;
+            return this;
+        }
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        public DeleteCredentialResponseBodyData setResourceRefs(java.util.List<DeleteCredentialResponseBodyDataResourceRefs> resourceRefs) {
+            this.resourceRefs = resourceRefs;
+            return this;
+        }
+        public java.util.List<DeleteCredentialResponseBodyDataResourceRefs> getResourceRefs() {
+            return this.resourceRefs;
+        }
+
+        public DeleteCredentialResponseBodyData setResourceScope(String resourceScope) {
+            this.resourceScope = resourceScope;
+            return this;
+        }
+        public String getResourceScope() {
+            return this.resourceScope;
+        }
+
+        public DeleteCredentialResponseBodyData setUpdatedAt(String updatedAt) {
+            this.updatedAt = updatedAt;
+            return this;
+        }
+        public String getUpdatedAt() {
+            return this.updatedAt;
         }
 
         public DeleteCredentialResponseBodyData setWorkspaceId(String workspaceId) {
