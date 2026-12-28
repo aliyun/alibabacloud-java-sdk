@@ -48,7 +48,7 @@ public class DescribeAIAgentInstanceResponseBody extends TeaModel {
         public AIAgentConfig agentConfig;
 
         /**
-         * <p>The PSTN call details. This parameter may be empty if the call has not ended.</p>
+         * <p>The PSTN call details. This may be empty if the call has not ended.</p>
          */
         @NameInMap("CallInfo")
         public AIAgentCallInfo callInfo;
@@ -72,7 +72,7 @@ public class DescribeAIAgentInstanceResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The modification time (UTC).</p>
+         * <p>The update time (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2025-07-18T06:40:12.000+00:00</p>
@@ -99,7 +99,7 @@ public class DescribeAIAgentInstanceResponseBody extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>The status of the agent instance, such as Finished and Executing.</p>
+         * <p>The status of the agent instance, such as Finished or Executing.</p>
          * 
          * <strong>example:</strong>
          * <p>Finished</p>

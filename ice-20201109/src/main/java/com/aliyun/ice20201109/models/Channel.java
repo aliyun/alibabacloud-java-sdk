@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Channel extends TeaModel {
     /**
-     * <p>Specifies whether to enable access control.</p>
+     * <p>Specifies whether access control is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,16 +14,18 @@ public class Channel extends TeaModel {
     public Boolean accessPolicy;
 
     /**
-     * <p>The token for accessing the channel.</p>
+     * <p>The authentication token for channel playback.
+     * This field takes effect when access control is enabled (AccessPolicy is set to <strong>true</strong>). The token carried in the playback request must exactly match this field. Otherwise, authentication fails. If AccessPolicy is set to <strong>false</strong>, no validation is performed.
+     * Limits: The value cannot be empty. It supports only uppercase and lowercase letters, digits, and the following characters: - . : + @ = % _. The length cannot exceed 64 characters.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p>token-xxxxx</p>
      */
     @NameInMap("AccessToken")
     public String accessToken;
 
     /**
-     * <p>The ARN of the channel.</p>
+     * <p>The ARN of the resource.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ims:mediaweaver:<regionId>:<userId>:channel/myChannel</p>
@@ -32,7 +34,7 @@ public class Channel extends TeaModel {
     public String arn;
 
     /**
-     * <p>The name of the channel.</p>
+     * <p>The channel name.</p>
      * 
      * <strong>example:</strong>
      * <p>MyChannel</p>
@@ -41,7 +43,7 @@ public class Channel extends TeaModel {
     public String channelName;
 
     /**
-     * <p>The tier of the channel.</p>
+     * <p>The channel tier.</p>
      * 
      * <strong>example:</strong>
      * <p>basic</p>
@@ -50,7 +52,7 @@ public class Channel extends TeaModel {
     public String channelTier;
 
     /**
-     * <p>The source location of the filler slate.</p>
+     * <p>The filler source location name.</p>
      * 
      * <strong>example:</strong>
      * <p>MySourceLocation</p>
@@ -59,7 +61,7 @@ public class Channel extends TeaModel {
     public String fillerSourceLocationName;
 
     /**
-     * <p>The source name of the filler slate.</p>
+     * <p>The filler source name.</p>
      * 
      * <strong>example:</strong>
      * <p>MySource</p>
@@ -77,7 +79,7 @@ public class Channel extends TeaModel {
     public String gmtCreate;
 
     /**
-     * <p>The modification time.</p>
+     * <p>The modification date.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-09-01T10:09Z</p>
@@ -86,7 +88,7 @@ public class Channel extends TeaModel {
     public String gmtModified;
 
     /**
-     * <p>The output configurations.</p>
+     * <p>The output configuration list.</p>
      */
     @NameInMap("OutPutConfigList")
     public java.util.List<ChannelOutPutConfigList> outPutConfigList;
@@ -101,7 +103,7 @@ public class Channel extends TeaModel {
     public String playbackMode;
 
     /**
-     * <p>The state of the channel.</p>
+     * <p>The channel state.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -212,7 +214,7 @@ public class Channel extends TeaModel {
 
     public static class ChannelOutPutConfigList extends TeaModel {
         /**
-         * <p>The name of the channel.</p>
+         * <p>The channel name.</p>
          * 
          * <strong>example:</strong>
          * <p>MyChannel</p>
@@ -257,7 +259,7 @@ public class Channel extends TeaModel {
         public String playbackUrl;
 
         /**
-         * <p>The name of the source group.</p>
+         * <p>The source group name.</p>
          * 
          * <strong>example:</strong>
          * <p>group1</p>

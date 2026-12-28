@@ -120,7 +120,7 @@ public class AddAdInsertionResponseBody extends TeaModel {
 
     public static class AddAdInsertionResponseBodyConfig extends TeaModel {
         /**
-         * <p>Indicates whether ad markers are passed through.</p>
+         * <p>Indicates whether ad marker passthrough is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>ON</p>
@@ -129,7 +129,7 @@ public class AddAdInsertionResponseBody extends TeaModel {
         public String adMarkerPassthrough;
 
         /**
-         * <p>The URL of the ad decision server.</p>
+         * <p>The ad decision server URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://ads.com/ad1?param1=%5Bpalyer_params.p1%5D">http://ads.com/ad1?param1=[palyer_params.p1]</a></p>
@@ -153,7 +153,7 @@ public class AddAdInsertionResponseBody extends TeaModel {
         public String configAliases;
 
         /**
-         * <p>The prefix of the content URL.</p>
+         * <p>The content URL prefix.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://source.com/">https://source.com/</a></p>
@@ -162,7 +162,7 @@ public class AddAdInsertionResponseBody extends TeaModel {
         public String contentUrlPrefix;
 
         /**
-         * <p>The time when the configuration was created. The time follows the ISO 8601 standard and is in UTC (ending with Z).</p>
+         * <p>The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
          * 
          * <strong>example:</strong>
          * <p>2024-06-13T08:26:09Z</p>
@@ -171,7 +171,7 @@ public class AddAdInsertionResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The time when the configuration was last modified.</p>
+         * <p>The last modified time.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-06-13T08:26:09Z</p>
@@ -195,7 +195,7 @@ public class AddAdInsertionResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The personalization threshold.</p>
+         * <p>The personalization configuration threshold.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -204,7 +204,7 @@ public class AddAdInsertionResponseBody extends TeaModel {
         public Integer personalizationThreshold;
 
         /**
-         * <p>The URL of the slate ad.</p>
+         * <p>The slate ad URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://storage.com/slate1.mp4">http://storage.com/slate1.mp4</a></p>

@@ -23,13 +23,14 @@ public class ListCustomizedVoiceJobsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The type (edition) of the voice cloning task. Valid values:</p>
+     * <p>The type of the voice cloning task. Valid values:</p>
      * <ul>
      * <li>Basic: Basic Edition.</li>
      * <li>Standard: Standard Edition.</li>
+     * <li>CosyVoice: CosyVoice Edition.</li>
      * </ul>
      * <blockquote>
-     * <p>Notice: If you leave this parameter empty, Basic Edition tasks are queried by default.</p>
+     * <p>Notice: If you do not specify this parameter, Basic Edition tasks are queried by default.</notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>

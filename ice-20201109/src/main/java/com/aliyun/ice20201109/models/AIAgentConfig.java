@@ -23,7 +23,7 @@ public class AIAgentConfig extends TeaModel {
     public AIAgentConfigAutoSpeechConfig autoSpeechConfig;
 
     /**
-     * <p>The digital human configuration. This configuration takes effect only when the workflow includes a digital human node.</p>
+     * <p>The digital human configuration. This configuration takes effect only when the workflow contains a digital human node.</p>
      */
     @NameInMap("AvatarConfig")
     public AIAgentConfigAvatarConfig avatarConfig;
@@ -47,22 +47,20 @@ public class AIAgentConfig extends TeaModel {
     public String avatarUrlType;
 
     /**
-     * <blockquote>
-     * <p>Notice: <strong>[Deprecated]</strong> Use BackChannelingConfigs instead.</notice></p>
-     * </blockquote>
+     * <p><strong>[Deprecated]</strong> Use BackChannelingConfigs instead.</p>
      */
     @NameInMap("BackChannelingConfig")
     @Deprecated
     public java.util.List<AIAgentConfigBackChannelingConfig> backChannelingConfig;
 
     /**
-     * <p>The backchanneling configuration module. When enabled, the system randomly broadcasts short backchanneling phrases at specific trigger points.</p>
+     * <p>The backchanneling feature configuration module. When enabled, the system randomly broadcasts short backchanneling phrases at specific trigger points.</p>
      */
     @NameInMap("BackChannelingConfigs")
     public java.util.List<AIAgentConfigBackChannelingConfigs> backChannelingConfigs;
 
     /**
-     * <p>Specifies whether to enable intelligent segmentation. When enabled, fragmented sentences spoken by the user are intelligently merged into a single sentence. Default value: true.</p>
+     * <p>Specifies whether to enable intelligent segmentation. When enabled, the segmented sentences spoken by the user are intelligently merged into a single sentence. Default value: true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -80,7 +78,7 @@ public class AIAgentConfig extends TeaModel {
     public Boolean enablePushToTalk;
 
     /**
-     * <p>The experimental feature parameters. Contact technical support if you have any requirements.</p>
+     * <p>The experimental feature parameters. Contact technical support for assistance.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -89,8 +87,8 @@ public class AIAgentConfig extends TeaModel {
     public String experimentalConfig;
 
     /**
-     * <p>Specifies whether to enable graceful shutdown. Default value: false.</p>
-     * <p>Graceful shutdown: When the agent is stopped, it finishes speaking the current sentence before shutting down, with a maximum speaking time of 10 seconds.</p>
+     * <p>Specifies whether to enable graceful shutdown. Default value: false.
+     * Graceful shutdown: When the agent is stopped, it finishes speaking the current sentence before stopping. The maximum speaking time is 10 seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -129,7 +127,7 @@ public class AIAgentConfig extends TeaModel {
     public Integer maxIdleTime;
 
     /**
-     * <p>The RTC call transfer configuration. When you call the ForwardAIAgentCall operation to transfer an RTC call (CallMode=0) to a regular phone call, this configuration specifies the line and the caller number. The transfer is allowed only if CallerNumber is configured. If CallerNumber is not configured, calling the transfer operation returns a 400 error. This configuration is read only once when the instance starts. Modifications during a call do not take effect. This configuration does not apply to inbound or outbound call transfers. For inbound and outbound call transfers, use InboundCallConfig and OutboundCallConfig respectively.</p>
+     * <p>The RTC call transfer configuration. When you call ForwardAIAgentCall to transfer an RTC call (CallMode=0) to a regular phone number, this configuration specifies the route and caller number. Transfer is available only if CallerNumber is configured. If CallerNumber is not configured, calling the transfer API returns a 400 error. This configuration is read only once when the instance starts. Modifications during a call do not take effect. This configuration does not apply to inbound or outbound call transfers. Use InboundCallConfig and OutboundCallConfig for inbound and outbound calls.</p>
      */
     @NameInMap("TransferCallConfig")
     public AIAgentConfigTransferCallConfig transferCallConfig;
@@ -165,7 +163,7 @@ public class AIAgentConfig extends TeaModel {
     public Integer userOnlineTimeout;
 
     /**
-     * <p>The video content recognition configuration, which supports sending callbacks to the client with the content recognized by the algorithm in the video.</p>
+     * <p>The video content recognition configuration. It supports callbacks to the client for content recognized by algorithms in the video.</p>
      */
     @NameInMap("VcrConfig")
     public AIAgentConfigVcrConfig vcrConfig;
@@ -179,18 +177,13 @@ public class AIAgentConfig extends TeaModel {
     /**
      * <p>The volume of the agent&quot;s voice.</p>
      * <ul>
-     * <li><p>If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.</p>
-     * </li>
-     * <li><p>If specified: The valid range is 0 to 400. Output volume = Voice output volume in the workflow × volume/100. Examples:</p>
-     * </li>
+     * <li>If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.</li>
+     * <li>If specified: The valid range is 0 to 400. The output volume equals the voice output volume in the workflow multiplied by volume/100. Examples:</li>
      * </ul>
      * <ol>
-     * <li><p>If volume=0, the output volume is 0.</p>
-     * </li>
-     * <li><p>If volume=100, the output volume is the original volume.</p>
-     * </li>
-     * <li><p>If volume=200, the output volume is twice the original volume.</p>
-     * </li>
+     * <li>If volume is set to 0, the output volume is 0.</li>
+     * <li>If volume is set to 100, the output volume is the original volume.</li>
+     * <li>If volume is set to 200, the output volume is twice the original volume.</li>
      * </ol>
      * 
      * <strong>example:</strong>
@@ -200,7 +193,7 @@ public class AIAgentConfig extends TeaModel {
     public Long volume;
 
     /**
-     * <p>The user instruction before the call starts. The agent responds to this instruction immediately after the call starts.</p>
+     * <p>The instruction from the user before the call starts. The agent responds to this instruction immediately after the call starts.</p>
      * 
      * <strong>example:</strong>
      * <p>How’s the weather today?</p>
@@ -433,7 +426,7 @@ public class AIAgentConfig extends TeaModel {
 
     public static class AIAgentConfigAmbientSoundConfig extends TeaModel {
         /**
-         * <p>The ID of the ambient sound resource. You can obtain the ID from the advanced settings of the agent configuration in the console.</p>
+         * <p>The ID of the ambient sound resource. You can obtain this ID from the advanced settings of the agent configuration in the console.</p>
          * 
          * <strong>example:</strong>
          * <p>f67901c595834************</p>
@@ -484,6 +477,21 @@ public class AIAgentConfig extends TeaModel {
         public String asrContext;
 
         /**
+         * <p>The content source for automatically updating the ASR contextual content when the instance starts. Supported models include Qwen-Audio-ASR-Streaming 3.0 and 3.1. The actual model support is determined by the DPI engine. The value is determined when the instance starts, and updating the agent does not change the running instances. The value is case-sensitive and uses the English period as the separator. Valid values:</p>
+         * <ul>
+         * <li>&quot;&quot;: Performs a shutdown of automatic dynamic updates and retains only the original fixed contextual logic.      </li>
+         * <li>&quot;user&quot;: Uses the final recognized content of the user from the previous turn as the dynamic contextual source.      </li>
+         * <li>&quot;LLM&quot;: Uses the model reply content from the previous turn as the dynamic contextual source.        </li>
+         * <li>&quot;user.LLM&quot;: Uses both the recognized content of the user and the model reply content from the previous turn as the dynamic contextual source.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>user</p>
+         */
+        @NameInMap("AsrDynamicContext")
+        public String asrDynamicContext;
+
+        /**
          * <p>The ASR hot word list. The list supports a maximum of 128 hot words.</p>
          */
         @NameInMap("AsrHotWords")
@@ -492,16 +500,11 @@ public class AIAgentConfig extends TeaModel {
         /**
          * <p>The ASR language ID. Valid values:</p>
          * <ul>
-         * <li><p>zh_mandarin: Chinese.</p>
-         * </li>
-         * <li><p>en: English.</p>
-         * </li>
-         * <li><p>zh_en: Mixed Chinese and English.</p>
-         * </li>
-         * <li><p>es: Spanish.</p>
-         * </li>
-         * <li><p>jp: Japanese.</p>
-         * </li>
+         * <li>zh_mandarin: Chinese.</li>
+         * <li>en: English.</li>
+         * <li>zh_en: Mixed Chinese and English.</li>
+         * <li>es: Spanish.</li>
+         * <li>jp: Japanese.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -511,7 +514,7 @@ public class AIAgentConfig extends TeaModel {
         public String asrLanguageId;
 
         /**
-         * <p>The silence duration threshold for speech segmentation. Silence exceeding this threshold is considered a pause. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.</p>
+         * <p>The silence duration threshold for speech segmentation. Silence exceeding this threshold is considered a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.</p>
          * 
          * <strong>example:</strong>
          * <p>400</p>
@@ -538,7 +541,7 @@ public class AIAgentConfig extends TeaModel {
         public String customParams;
 
         /**
-         * <p>The minimum duration threshold for voice activity detection, used to control the sensitivity of interruptions. A value of 0 disables this feature. Valid values: 200 to 2000. Unit: milliseconds. Common values: 200 to 500, which correspond to 1 to 4 words. Default value: empty (does not take effect).</p>
+         * <p>The minimum duration threshold for voice activity detection, which is used to control the interruption sensitivity. A value of 0 disables this feature. Valid values: 200 to 2000. Unit: milliseconds. Common values: 200 to 500, which correspond to 1 to 4 words. Default value: empty. This feature does not take effect when the value is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -551,7 +554,7 @@ public class AIAgentConfig extends TeaModel {
          * <ul>
          * <li>0: Disables the voice activity detection (VAD) feature.</li>
          * <li>1 to 10: A higher value indicates that it is more difficult to interrupt the agent.</li>
-         * <li>11: Significantly different from previous values, providing lower voice damage during pre-processing and stronger anti-interference capability.</li>
+         * <li>11: Significantly different from previous values, providing lower voice damage in pre-processing and stronger anti-interference capabilities.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -561,7 +564,7 @@ public class AIAgentConfig extends TeaModel {
         public Integer vadLevel;
 
         /**
-         * <p>The near-field or far-field VAD model for speech recognition. If not specified, the default value <code>far_field_meeting_16k</code> is used. The value is case-sensitive and cannot contain leading or trailing spaces.</p>
+         * <p>The near-field or far-field VAD model for speech recognition. If not specified, the default value far_field_meeting_16k is used. The value is case-sensitive and must not contain leading or trailing spaces. Valid values:</p>
          * <ul>
          * <li>near_meeting_16k</li>
          * <li>far_field_meeting_16k</li>
@@ -584,6 +587,14 @@ public class AIAgentConfig extends TeaModel {
         }
         public String getAsrContext() {
             return this.asrContext;
+        }
+
+        public AIAgentConfigAsrConfig setAsrDynamicContext(String asrDynamicContext) {
+            this.asrDynamicContext = asrDynamicContext;
+            return this;
+        }
+        public String getAsrDynamicContext() {
+            return this.asrDynamicContext;
         }
 
         public AIAgentConfigAsrConfig setAsrHotWords(java.util.List<String> asrHotWords) {
@@ -702,11 +713,9 @@ public class AIAgentConfig extends TeaModel {
         public java.util.List<AIAgentConfigAutoSpeechConfigLlmPendingMessages> messages;
 
         /**
-         * <p>The mode for selecting a soothing message from LlmPending.Messages to broadcast while waiting for the agent to reply. Valid values:</p>
-         * <ul>
-         * <li>ai_select: The AI selects the most appropriate message from Messages based on the current conversation. This mode does not check whether the sum of Probability values is 1, but WaitTime must not be less than 800 milliseconds. This is the default value.</li>
-         * <li>probability: A message is randomly selected based on the Probability weight of each message. The sum of all Probability values must be exactly 1.0.</li>
-         * </ul>
+         * <p>The mode for selecting the soothing message (LlmPending.Messages) to broadcast while waiting for the agent to reply. Valid values:
+         * ai_select (default): The AI selects the most appropriate message from Messages based on the current conversation. This mode does not check whether the sum of Probability values equals 1, but WaitTime must not be less than 800 milliseconds.
+         * probability: A message is randomly selected based on the Probability weight of each message. The sum of all Probability values must equal 1.0.</p>
          * 
          * <strong>example:</strong>
          * <p>ai_select</p>
@@ -715,7 +724,7 @@ public class AIAgentConfig extends TeaModel {
         public String mode;
 
         /**
-         * <p>The wait time threshold for LLM responses. A broadcast prompt is triggered when the wait time exceeds this threshold. This parameter is required. Unit: milliseconds. Valid values: 500 to 10000. Set this parameter based on the actual usage of the LLM.</p>
+         * <p>The wait time threshold for LLM responses. A broadcast prompt is triggered when the wait time exceeds this threshold. This parameter is required. Unit: milliseconds. Valid values: 500 to 10000. Set this value based on the actual usage of the LLM.</p>
          * 
          * <strong>example:</strong>
          * <p>3000</p>
@@ -798,7 +807,7 @@ public class AIAgentConfig extends TeaModel {
 
     public static class AIAgentConfigAutoSpeechConfigUserIdle extends TeaModel {
         /**
-         * <p>The closing remark played before hanging up due to prolonged user unresponsiveness. Maximum length: 200 characters.</p>
+         * <p>The hang-up closing remark. This remark is broadcast before the call is disconnected due to prolonged user unresponsiveness. Maximum length: 200 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>I&quot;m hanging up, bye</p>
@@ -807,7 +816,7 @@ public class AIAgentConfig extends TeaModel {
         public String hangupEndWord;
 
         /**
-         * <p>The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If the number of inquiries exceeds this value, no more inquiries are triggered and the call is disconnected.</p>
+         * <p>The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If the limit is exceeded, no more inquiries are triggered and the call is terminated.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -822,7 +831,7 @@ public class AIAgentConfig extends TeaModel {
         public java.util.List<AIAgentConfigAutoSpeechConfigUserIdleMessages> messages;
 
         /**
-         * <p>The silence duration threshold. Unit: milliseconds. This parameter is required. An inquiry is triggered when the silence duration exceeds this threshold. Valid values: 5000 to 600000.</p>
+         * <p>The silence duration threshold. Unit: milliseconds. This parameter is required. An inquiry is triggered when the silence exceeds this duration. Valid values: 5000 to 600000.</p>
          * 
          * <strong>example:</strong>
          * <p>5000</p>
@@ -916,7 +925,7 @@ public class AIAgentConfig extends TeaModel {
         public String avatarId;
 
         /**
-         * <p>The resolution of the digital human video stream. The value must be strictly lowercase and must be passed together with <code>AvatarId</code>. Valid values:</p>
+         * <p>The resolution of the digital human video stream. The value must be strictly in lowercase and must be passed together with AvatarId. Valid values:</p>
          * <ul>
          * <li>360p</li>
          * <li>480p</li>
@@ -931,7 +940,7 @@ public class AIAgentConfig extends TeaModel {
         public String resolution;
 
         /**
-         * <p>The digital human template ID, used to specify the template used when the digital human starts. The template is provided by the digital human service provider, and the validity of the value is also verified by the provider.</p>
+         * <p>The digital human template ID, which is used to specify the template used when the digital human starts. The template is provided by the digital human service provider, and the validity of the value is also checked by the service provider.</p>
          * 
          * <strong>example:</strong>
          * <p>tpl-9527</p>
@@ -1223,9 +1232,9 @@ public class AIAgentConfig extends TeaModel {
         public java.util.List<String> interruptWords;
 
         /**
-         * <p>Specifies whether to retain the interruption words and send them to the LLM. Default value: discard.</p>
+         * <p>Specifies whether to retain the interruption words and send them to the LLM. Default value: false.</p>
          * <blockquote>
-         * <p>Example: If the interruption word is &quot;wait&quot;, the sentence &quot;wait how is the weather today&quot; becomes &quot;how is the weather today&quot; after the interruption word is discarded and sent to the LLM.</p>
+         * <p>Example: The interruption word is &quot;wait&quot;. &quot;Wait, how is the weather today&quot; becomes &quot;how is the weather today&quot; after the interruption word is discarded and sent to the LLM.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1235,14 +1244,12 @@ public class AIAgentConfig extends TeaModel {
         public Boolean keepInterruptWordsForLLM;
 
         /**
-         * <p>The ASR processing policy in <No Interrupting> mode.</p>
+         * <p>The ASR processing policy in <No Interrupting> mode. Valid values:</p>
          * <ul>
-         * <li><p>cache: Caches the ASR text. After the current turn ends, the cached ASR text is processed together in the next turn.</p>
-         * </li>
-         * <li><p>discard: Directly discards the ASR text.</p>
-         * </li>
+         * <li>cache: Caches the ASR text. After the current turn ends, the cached ASR text is processed together in the next turn.</li>
+         * <li>discard: Directly discards the ASR text.
+         * Default value: cache.</li>
          * </ul>
-         * <p>Default value: cache.</p>
          * 
          * <strong>example:</strong>
          * <p>cache</p>
@@ -1291,7 +1298,7 @@ public class AIAgentConfig extends TeaModel {
 
     public static class AIAgentConfigLlmConfigFunctionMap extends TeaModel {
         /**
-         * <p>The name of the built-in feature provided by the Alibaba Cloud agent system. Currently, only hangup (hang up the call) is supported.</p>
+         * <p>The name of the built-in feature provided by the Alibaba Cloud agent system. Currently, only hangup is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>hangup</p>
@@ -1300,7 +1307,7 @@ public class AIAgentConfig extends TeaModel {
         public String function;
 
         /**
-         * <p>The name of the LLM function that corresponds to this feature. This name is user-defined and used to call the corresponding feature in the LLM. For user-defined LLM protocols, refer to <a href="https://help.aliyun.com/document_detail/2839094.html">LLM standard API</a>.</p>
+         * <p>The name of the LLM function that corresponds to this feature. This name is customized by the user and is used to call the corresponding feature in the LLM. For the user-defined LLM protocol, refer to <a href="https://help.aliyun.com/document_detail/2839094.html">LLM standard API</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>hangup</p>
@@ -1344,18 +1351,12 @@ public class AIAgentConfig extends TeaModel {
         /**
          * <p>The role of the conversation participant. Valid values:</p>
          * <ul>
-         * <li><p>user: User</p>
-         * </li>
-         * <li><p>assistant: Assistant</p>
-         * </li>
-         * <li><p>system: System</p>
-         * </li>
-         * <li><p>function: Function</p>
-         * </li>
-         * <li><p>plugin: Plugin</p>
-         * </li>
-         * <li><p>tool: Tool</p>
-         * </li>
+         * <li>user: User</li>
+         * <li>assistant: Assistant</li>
+         * <li>system: System</li>
+         * <li>function: Function</li>
+         * <li>plugin: Plugin</li>
+         * <li>tool: Tool</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1389,8 +1390,8 @@ public class AIAgentConfig extends TeaModel {
 
     public static class AIAgentConfigLlmConfig extends TeaModel {
         /**
-         * <p>The parameters for Alibaba Cloud Model Studio Application Center. The type is a JSON string. For the parameter format, refer to:
-         * <a href="https://help.aliyun.com/document_detail/2858132.html">Alibaba Cloud Model Studio Application Center parameters</a></p>
+         * <p>The parameters for Alibaba Cloud Model Studio. The type is a JSON string. For the parameter format, refer to:
+         * <a href="https://help.aliyun.com/document_detail/2858132.html">Alibaba Cloud Model Studio parameters</a></p>
          * 
          * <strong>example:</strong>
          * <p>&quot;{&quot;biz_params&quot;:{&quot;user_defined_params&quot;:{&quot;your_plugin_id&quot;:{&quot;article_index&quot;:2}}},&quot;memory_id&quot;:&quot;your_memory_id&quot;,&quot;image_list&quot;:[&quot;<a href="https://your_image_url%5C%22%5D,%5C%22rag_options%5C%22:%7B%5C%22pipeline_ids%5C%22:%5B%5C%22your_id%5C%22%5D,%5C%22file_ids%5C%22:%5B%5C%22DocumentID1%5C%22,%5C%22DocumentID2%5C%22%5D,%5C%22metadata_filter%5C%22:%7B%5C%22name%5C%22:%5C%22ZhangSan%5C%22%7D,%5C%22structured_filter%5C%22:%7B%5C%22key1%5C%22:%5C%22value1%5C%22,%5C%22key2%5C%22:%5C%22value2%5C%22%7D,%5C%22tags%5C%22:%5B%5C%22Tag1%5C%22,%5C%22Tag2%5C%22%5D%7D%7D">https://your_image_url\&quot;],\&quot;rag_options\&quot;:{\&quot;pipeline_ids\&quot;:[\&quot;your_id\&quot;],\&quot;file_ids\&quot;:[\&quot;DocumentID1\&quot;,\&quot;DocumentID2\&quot;],\&quot;metadata_filter\&quot;:{\&quot;name\&quot;:\&quot;ZhangSan\&quot;},\&quot;structured_filter\&quot;:{\&quot;key1\&quot;:\&quot;value1\&quot;,\&quot;key2\&quot;:\&quot;value2\&quot;},\&quot;tags\&quot;:[\&quot;Tag1\&quot;,\&quot;Tag2\&quot;]}}</a>&quot;</p>
@@ -1399,19 +1400,19 @@ public class AIAgentConfig extends TeaModel {
         public String bailianAppParams;
 
         /**
-         * <p>The function mapping list, used to map agent capabilities to LLM functions. Currently, only function calling with user-defined OpenAI-compatible LLMs is supported.</p>
+         * <p>The function mapping list, which is used to map agent capabilities to LLM functions. Currently, only function calling with user-defined OpenAI-compatible LLMs is supported.</p>
          */
         @NameInMap("FunctionMap")
         public java.util.List<AIAgentConfigLlmConfigFunctionMap> functionMap;
 
         /**
-         * <p>Specifies whether to keep the LLM message history consistent with the TTS playback content. Default value: false. When enabled, the saved LLM messages match the TTS playback content.</p>
+         * <p>Specifies whether the message history of the large model is consistent with the TTS playback content. Default value: false. When enabled, the saved large model messages are consistent with the TTS playback content.</p>
          * <blockquote>
-         * <p>In the LLM message history, when the user interrupts the agent, the next message sent to the LLM will include the <code>&lt;ims_agent_interrupted&gt;</code> tag inserted at the interruption point. Example:</p>
+         * <p>In the message history of the large model, when the user interrupts the agent, the next message sent to the large model will insert the <ims_agent_interrupted> tag at the interruption position. Example:</p>
          * </blockquote>
          * <pre><code>[
          *   {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Tell me a story.&quot;},
-         *   {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;Sure, let me tell you a story about the Romance of the Three Kingdoms. Do&lt;ims_agent_interrupted&gt; you want to listen?&quot;},
+         *   {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;Okay, let me tell you a story about Romance of the Three Kingdoms. Do&lt;ims_agent_interrupted&gt; you want to listen?&quot;},
          *   {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Tell me another one.&quot;}
          * ]
          * </code></pre>
@@ -1423,7 +1424,7 @@ public class AIAgentConfig extends TeaModel {
         public Boolean historySyncWithTTS;
 
         /**
-         * <p>Specifies whether to send the complete LLM response to the client after the LLM finishes generating the response. Enabling this feature does not affect the streaming generation of subtitles.</p>
+         * <p>Specifies whether to send the complete LLM result to the client after the LLM finishes generating the complete reply. This switch does not affect the streaming generation of subtitles.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1432,13 +1433,13 @@ public class AIAgentConfig extends TeaModel {
         public Boolean llmCompleteReply;
 
         /**
-         * <p>The LLM or MLLM historical conversation context.</p>
+         * <p>The historical conversation context of the LLM or multimodal LLM.</p>
          */
         @NameInMap("LlmHistory")
         public java.util.List<AIAgentConfigLlmConfigLlmHistory> llmHistory;
 
         /**
-         * <p>The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.</p>
+         * <p>The maximum number of retained turns for the historical conversation context of the LLM or multimodal LLM. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1456,7 +1457,7 @@ public class AIAgentConfig extends TeaModel {
         public String llmSystemPrompt;
 
         /**
-         * <p>The additional query parameters for the OpenAI-compatible LLM. Parameters must be in the key=value format. Multiple parameters are connected with an ampersand (&amp;). All values must be of the string type.</p>
+         * <p>The additional query parameters for the OpenAI-compatible LLM. The parameters must use the key=value format. Multiple parameters are connected by an ampersand (&amp;). All values must be of the string type.</p>
          * 
          * <strong>example:</strong>
          * <p>api-version=2024-02-01&amp;api-key=sk-xxx</p>
@@ -1571,7 +1572,7 @@ public class AIAgentConfig extends TeaModel {
 
     public static class AIAgentConfigTransferCallConfig extends TeaModel {
         /**
-         * <p>The default callee number. This is a backup number. You must still explicitly specify the callee number when you call the transfer operation.</p>
+         * <p>The default transfer number. This is a backup number. You must still explicitly specify the called number when initiating a call transfer.</p>
          * 
          * <strong>example:</strong>
          * <p>0571xxxxxxx</p>
@@ -1580,7 +1581,7 @@ public class AIAgentConfig extends TeaModel {
         public String calledNumber;
 
         /**
-         * <p>The caller number used for call transfers. Configuring this parameter enables the RTC call transfer capability. If this parameter is not configured, the behavior remains the same as before the modification.</p>
+         * <p>The caller number used for call transfers. Configuring this field enables the RTC call transfer capability. If this field is not configured, the behavior remains unchanged.</p>
          * 
          * <strong>example:</strong>
          * <p>0571xxxxxxx</p>
@@ -1589,9 +1590,9 @@ public class AIAgentConfig extends TeaModel {
         public String callerNumber;
 
         /**
-         * <p>Specifies whether to perform real-time speech recognition for both parties (the RTC user and the transferred phone user) after the transfer is connected. When enabled, the recognition results are pushed to the client as subtitles through the RTC message channel and written to the call record. Valid values:</p>
+         * <p>Specifies whether to perform real-time speech recognition for both parties (the RTC user and the transferred phone user) after the transfer is connected. If enabled, the recognition results are pushed to the client as subtitles through the RTC message channel and written to the call record. Valid values:</p>
          * <ul>
-         * <li>true: Enabled. This is the default value.</li>
+         * <li>true (default): Enabled.</li>
          * <li>false: Disabled. Subtitles and call records are not generated during the transfer.</li>
          * </ul>
          * 
@@ -1611,10 +1612,10 @@ public class AIAgentConfig extends TeaModel {
         public String sipDomain;
 
         /**
-         * <p>The line type. Valid values:</p>
+         * <p>Valid values:</p>
          * <ul>
-         * <li>0: Alibaba Cloud communication line. This is the default value.</li>
-         * <li>1: Custom SIP line.</li>
+         * <li>0 (default): Alibaba Cloud communication route.</li>
+         * <li>1: Custom SIP route.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1672,7 +1673,7 @@ public class AIAgentConfig extends TeaModel {
 
     public static class AIAgentConfigTtsConfigPronunciationRules extends TeaModel {
         /**
-         * <p>The target pronunciation. The length must be less than 10 characters. It must consist of Chinese characters and cannot contain spaces.</p>
+         * <p>The target pronunciation. The length must be less than 10 characters. The pronunciation must consist of Chinese characters and cannot contain spaces.</p>
          * 
          * <strong>example:</strong>
          * <p>110</p>
@@ -1681,10 +1682,9 @@ public class AIAgentConfig extends TeaModel {
         public String pronunciation;
 
         /**
-         * <p>The specific pronunciation rule type.
-         * Valid values:</p>
+         * <p>The specific pronunciation rule type. Valid values:</p>
          * <ul>
-         * <li>replacement: Directly replaces the Word with the Pronunciation.</li>
+         * <li>replacement: Directly replaces the word with the pronunciation.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1694,7 +1694,7 @@ public class AIAgentConfig extends TeaModel {
         public String type;
 
         /**
-         * <p>The word to be replaced. The length must be less than 10 characters. It must consist of Chinese characters and cannot contain spaces.</p>
+         * <p>The word to be replaced. The length must be less than 10 characters. The word must consist of Chinese characters and cannot contain spaces.</p>
          * 
          * <strong>example:</strong>
          * <p>110</p>
@@ -1756,7 +1756,7 @@ public class AIAgentConfig extends TeaModel {
          * <p>The TTS pronunciation correction and text replacement.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;pronunciation&quot;:[{&quot;weather&quot;:&quot;wea-ther&quot;}],&quot;replace&quot;:[{&quot;today&quot;:&quot;toda&quot;}]}</p>
+         * <p>{&quot;pronunciation&quot;:[{&quot;天气&quot;:&quot;tian1 qi4&quot;}],&quot;replace&quot;:[{&quot;今天&quot;:&quot;金天&quot;}]}</p>
          */
         @NameInMap("HotFix")
         public String hotFix;
@@ -1771,37 +1771,35 @@ public class AIAgentConfig extends TeaModel {
         public String instruction;
 
         /**
-         * <p>The language ID. Currently, only minimax is supported. Default value: empty. This parameter enhances the recognition capability for specified minority languages and dialects, improving voice performance in those scenarios. If the specific minority language is unknown, you can set this parameter to &quot;auto&quot;, and the model will automatically determine the language. Valid values:</p>
+         * <p>The language ID. Currently, only minimax is supported. Default value: empty. This parameter enhances the recognition capability for specified minor languages and dialects. Setting this parameter can improve the voice performance in specified minor language or dialect scenarios. If the minor language type is not clear, you can set this parameter to &quot;auto&quot;, and the model will automatically determine the minor language type. Valid values:</p>
          * <details>
          * <summary>Supported languages</summary>
-         * 
-         * <ul>
-         * <li>Chinese: Chinese</li>
-         * <li>Chinese,Yue: Cantonese</li>
-         * <li>English: English</li>
-         * <li>Arabic: Arabic</li>
-         * <li>Russian: Russian</li>
-         * <li>Spanish: Spanish</li>
-         * <li>French: French</li>
-         * <li>Portuguese: Portuguese</li>
-         * <li>German: German</li>
-         * <li>Turkish: Turkish</li>
-         * <li>Dutch: Dutch</li>
-         * <li>Ukrainian: Ukrainian</li>
-         * <li>Vietnamese: Vietnamese</li>
-         * <li>Indonesian: Indonesian</li>
-         * <li>Japanese: Japanese</li>
-         * <li>Italian: Italian</li>
-         * <li>Korean: Korean</li>
-         * <li>Thai: Thai</li>
-         * <li>Polish: Polish</li>
-         * <li>Romanian: Romanian</li>
-         * <li>Greek: Greek</li>
-         * <li>Czech: Czech</li>
-         * <li>Finnish: Finnish</li>
-         * <li>Hindi: Hindi</li>
-         * <li>auto: Automatic detection</details></li>
-         * </ul>
+         * - Chinese: Chinese
+         * - Chinese,Yue: Cantonese
+         * - English: English
+         * - Arabic: Arabic
+         * - Russian: Russian
+         * - Spanish: Spanish
+         * - French: French
+         * - Portuguese: Portuguese
+         * - German: German
+         * - Turkish: Turkish
+         * - Dutch: Dutch
+         * - Ukrainian: Ukrainian
+         * - Vietnamese: Vietnamese
+         * - Indonesian: Indonesian
+         * - Japanese: Japanese
+         * - Italian: Italian
+         * - Korean: Korean
+         * - Thai: Thai
+         * - Polish: Polish
+         * - Romanian: Romanian
+         * - Greek: Greek
+         * - Czech: Czech
+         * - Finnish: Finnish
+         * - Hindi: Hindi
+         * - auto: Automatic detection
+         * </details>
          * 
          * <strong>example:</strong>
          * <p>Chinese</p>
@@ -1810,7 +1808,7 @@ public class AIAgentConfig extends TeaModel {
         public String languageId;
 
         /**
-         * <p>The TTS model ID. Currently, only minimax is supported. Valid values:
+         * <p>The model ID. Currently, only minimax is supported. Valid values:
          * speech-01-turbo and speech-02-turbo.</p>
          * 
          * <strong>example:</strong>
@@ -1826,7 +1824,7 @@ public class AIAgentConfig extends TeaModel {
         public java.util.List<AIAgentConfigTtsConfigPronunciationRules> pronunciationRules;
 
         /**
-         * <p>The speech rate. Supported on all platforms.
+         * <p>The speech rate. This parameter is supported on all platforms.
          * For cosyvoice, the default value is 1.0, and the valid range is 0.5 to 2.0.
          * For minimax, the default value is 1.0, and the valid range is 0.5 to 2.0.</p>
          * 
@@ -1837,7 +1835,7 @@ public class AIAgentConfig extends TeaModel {
         public Double speechRate;
 
         /**
-         * <p>The voice ID. Changes take effect in the next sentence. If not specified, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent speech effect examples</a>.</p>
+         * <p>The voice ID. Changes take effect in the next sentence. If not specified, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. The input length cannot exceed 64 characters. For valid values, refer to <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent speech effect examples</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>longcheng_v2</p>
@@ -1932,13 +1930,13 @@ public class AIAgentConfig extends TeaModel {
 
     public static class AIAgentConfigTurnDetectionConfig extends TeaModel {
         /**
-         * <p>The eagerness level. This parameter takes effect only in Semantic mode. It controls how quickly the AI starts responding after detecting a pause:</p>
+         * <p>The eagerness level. This parameter takes effect only in Semantic mode. It controls the speed at which the AI starts responding after detecting a pause. Valid values:</p>
          * <ul>
-         * <li>&quot;Low&quot;: Patient waiting, with a maximum waiting time of 6 seconds, reducing the risk of being interrupted.</li>
-         * <li>&quot;Medium&quot;: Balanced waiting, with a maximum waiting time of 4 seconds, suitable for most scenarios.</li>
-         * <li>&quot;High&quot;: Fast response, with a maximum waiting time of 2 seconds, improving speed but potentially increasing the risk of false cuts.</li>
+         * <li>&quot;Low&quot;: Patient waiting. The maximum waiting time is 6 seconds, which reduces the risk of being interrupted.</li>
+         * <li>&quot;Medium&quot;: Balanced waiting. The maximum waiting time is 4 seconds, which is suitable for most scenarios.</li>
+         * <li>&quot;High&quot;: Fast response. The maximum waiting time is 2 seconds, which improves speed but may increase the risk of false cuts.
+         * Default value: empty.</li>
          * </ul>
-         * <p>Default value: empty.</p>
          * 
          * <strong>example:</strong>
          * <p>High</p>
@@ -1947,12 +1945,10 @@ public class AIAgentConfig extends TeaModel {
         public String eagerness;
 
         /**
-         * <p>The turn detection mode.</p>
+         * <p>The turn detection mode. Valid values:</p>
          * <ul>
-         * <li><p>Normal (default): Normal mode, which does not use AI to determine semantics.</p>
-         * </li>
-         * <li><p>Semantic: Semantic mode, which uses AI to determine whether the user has finished speaking based on the context semantics.</p>
-         * </li>
+         * <li>Normal (default): Normal mode. AI is not used to determine semantics.</li>
+         * <li>Semantic: Semantic mode. AI is used to determine whether the user has finished speaking based on the context semantics.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1962,16 +1958,14 @@ public class AIAgentConfig extends TeaModel {
         public String mode;
 
         /**
-         * <p>The pause determination time in AI mode. Unit: milliseconds. Default value: -1.</p>
+         * <p>The pause determination time in AI mode. Unit: milliseconds. Default value: -1. Valid values:</p>
          * <ul>
-         * <li><p>-1: AI automatically determines the appropriate waiting time.</p>
-         * </li>
-         * <li><p>0 to 10000: Custom waiting time. We recommend setting it to 0 to 1500 milliseconds.</p>
+         * <li>-1: AI automatically determines the appropriate waiting time.</li>
+         * <li>0 to 10000: A custom waiting time. Set this value to 0 to 1500 milliseconds.<blockquote>
+         * <p>This parameter is invalid in normal mode.</p>
+         * </blockquote>
          * </li>
          * </ul>
-         * <blockquote>
-         * <p>This parameter is invalid in Normal mode.</p>
-         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>-1</p>
@@ -2076,7 +2070,7 @@ public class AIAgentConfig extends TeaModel {
 
     public static class AIAgentConfigVcrConfigInvalidFrameMotion extends TeaModel {
         /**
-         * <p>The delay for sending an invalid frame detection notification. After this parameter is set, the notification is triggered only after an invalid frame lasts for the specified duration. Unit: milliseconds. Default value: null. If this parameter is left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.</p>
+         * <p>The delay for invalid frame detection notifications. If set, the notification is triggered after an invalid frame persists for the specified duration. Unit: milliseconds. Default value: null. If left empty, the console configuration is used during the call. Valid values: 200 to 5000.</p>
          * 
          * <strong>example:</strong>
          * <p>3000</p>
@@ -2143,7 +2137,7 @@ public class AIAgentConfig extends TeaModel {
 
     public static class AIAgentConfigVcrConfigPeopleCount extends TeaModel {
         /**
-         * <p>Specifies whether to enable people counting. Default value: false.</p>
+         * <p>Specifies whether to enable the feature. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -2168,7 +2162,7 @@ public class AIAgentConfig extends TeaModel {
 
     public static class AIAgentConfigVcrConfigStillFrameMotion extends TeaModel {
         /**
-         * <p>The delay for sending a still frame detection notification. After this parameter is set, the notification is triggered only after a still frame lasts for the specified duration. Unit: milliseconds. Default value: null. If this parameter is left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.</p>
+         * <p>The delay for still frame detection notifications. If set, the notification is triggered after a still frame persists for the specified duration. Unit: milliseconds. Default value: null. If left empty, the console configuration is used during the call. Valid values: 200 to 5000.</p>
          * 
          * <strong>example:</strong>
          * <p>3000</p>
@@ -2222,7 +2216,7 @@ public class AIAgentConfig extends TeaModel {
         public AIAgentConfigVcrConfigHeadMotion headMotion;
 
         /**
-         * <p>The invalid frame detection parameter settings.</p>
+         * <p>The parameter settings for invalid frame detection.</p>
          */
         @NameInMap("InvalidFrameMotion")
         public AIAgentConfigVcrConfigInvalidFrameMotion invalidFrameMotion;
@@ -2234,7 +2228,7 @@ public class AIAgentConfig extends TeaModel {
         public AIAgentConfigVcrConfigLookAway lookAway;
 
         /**
-         * <p>The people counting configuration.</p>
+         * <p>The people counting feature configuration.</p>
          */
         @NameInMap("PeopleCount")
         public AIAgentConfigVcrConfigPeopleCount peopleCount;
@@ -2302,7 +2296,7 @@ public class AIAgentConfig extends TeaModel {
 
     public static class AIAgentConfigVoiceprintConfig extends TeaModel {
         /**
-         * <p>The voiceprint registration mode. Default value: Explicit.</p>
+         * <p>The voiceprint registration mode. Default value: Explicit. Valid values:</p>
          * <table>
          * <thead>
          * <tr>
@@ -2312,11 +2306,11 @@ public class AIAgentConfig extends TeaModel {
          * </thead>
          * <tbody><tr>
          * <td>Explicit</td>
-         * <td>Explicit registration mode. Users must upload audio through the voiceprint registration API in advance to complete the registration.</td>
+         * <td>Explicit registration mode. The user must upload audio through the voiceprint registration API in advance to complete the registration.</td>
          * </tr>
          * <tr>
          * <td>Implicit</td>
-         * <td>Implicit registration mode. User voice is automatically collected and voiceprint features are generated during the conversation.</td>
+         * <td>Implicit registration mode. The user&quot;s voice is automatically collected during the conversation to generate voiceprint features.</td>
          * </tr>
          * </tbody></table>
          * 
@@ -2327,7 +2321,7 @@ public class AIAgentConfig extends TeaModel {
         public String registrationMode;
 
         /**
-         * <p>Specifies whether to enable voiceprint recognition. Default value: false. When voiceprint recognition is enabled, a valid voiceprint ID must be provided.</p>
+         * <p>Specifies whether to use voiceprint recognition. Default value: false. When voiceprint recognition is enabled, a valid voiceprint ID must be passed.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -2336,7 +2330,7 @@ public class AIAgentConfig extends TeaModel {
         public Boolean useVoiceprint;
 
         /**
-         * <p>The unique identity ID for voiceprint recognition. Default value: empty. The provided voiceprint ID must be registered through the voiceprint registration API. For API documentation, refer to <a href="https://help.aliyun.com/document_detail/2964738.html">Register voiceprint</a>.</p>
+         * <p>The unique identity ID for voiceprint recognition. Default value: empty. The passed voiceprint ID must have been registered through the voiceprint registration API. For the API documentation, refer to <a href="https://help.aliyun.com/document_detail/2964738.html">Register voiceprint</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>zhixiaoxia</p>

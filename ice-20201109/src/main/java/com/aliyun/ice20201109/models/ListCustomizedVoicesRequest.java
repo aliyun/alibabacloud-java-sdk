@@ -25,9 +25,10 @@ public class ListCustomizedVoicesRequest extends TeaModel {
     /**
      * <p>The voice type. Valid values:</p>
      * <ul>
-     * <li>Basic: Basic edition.</li>
-     * <li>Standard: Standard edition.
-     * Default value: Basic. If you do not specify this parameter, voices of the basic edition are queried.</li>
+     * <li>Basic: Basic Edition.</li>
+     * <li>Standard: Standard Edition.</li>
+     * <li>CosyVoice: CosyVoice Edition.
+     * Default value: Basic. If this parameter is not specified, voices of the Basic Edition are queried.</li>
      * </ul>
      * 
      * <strong>example:</strong>

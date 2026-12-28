@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddAdInsertionRequest extends TeaModel {
     /**
-     * <p>Specifies whether to pass through ad markers. Default value: OFF.</p>
+     * <p>Specifies whether ad marker passthrough is enabled. Valid values: ON and OFF. Default value: OFF.</p>
      * 
      * <strong>example:</strong>
      * <p>ON</p>
@@ -14,7 +14,7 @@ public class AddAdInsertionRequest extends TeaModel {
     public String adMarkerPassthrough;
 
     /**
-     * <p>The URL of the ad decision server. The URL supports the HTTP and HTTPS protocols. It can be up to 2,048 characters in length.</p>
+     * <p>The ad decision server URL. It supports the HTTP and HTTPS protocols and can be up to 2,048 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class AddAdInsertionRequest extends TeaModel {
     public String adsUrl;
 
     /**
-     * <p>The CDN prefix for ad segments. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.</p>
+     * <p>The CDN prefix for ad segments. It supports the HTTP and HTTPS protocols and can be up to 512 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://cdn.com/">http://cdn.com/</a></p>
@@ -33,7 +33,7 @@ public class AddAdInsertionRequest extends TeaModel {
     public String cdnAdSegmentUrlPrefix;
 
     /**
-     * <p>The CDN prefix for video content segments. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.</p>
+     * <p>The CDN prefix for video content segments. It supports the HTTP and HTTPS protocols and can be up to 512 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://cdn.com/">http://cdn.com/</a></p>
@@ -42,7 +42,7 @@ public class AddAdInsertionRequest extends TeaModel {
     public String cdnContentSegmentUrlPrefix;
 
     /**
-     * <p>The client token that is used to ensure idempotence. The token must be unique for each request to prevent duplicate submissions. It can be up to 200 characters in length.</p>
+     * <p>The client token that is used to ensure idempotency. Each submission must use a unique token to prevent duplicate form submissions. It can be up to 200 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p><strong><strong>0311a423d11a5f7dee713535</strong></strong></p>
@@ -51,7 +51,7 @@ public class AddAdInsertionRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The dynamic configuration aliases. The value is a JSON string. You can add up to 20 player_params.{name} entries. The name part can be up to 150 characters in length. Under each player_params.xxx, you can add up to 50 key-value pairs. The key can be up to 150 characters in length, and the value can be up to 500 characters in length. Example:
+     * <p>The dynamic configuration aliases. This parameter is a JSON string. You can add up to 20 player_params.{name} entries. The name part can be up to 150 characters in length. Under each player_params.xxx, you can add up to 50 key-value pairs. The key can be up to 150 characters in length, and the value can be up to 500 characters in length. Example:
      * {
      *   &quot;player_params.{name}&quot;: {
      *     &quot;{key}&quot;: &quot;{value}&quot;
@@ -65,7 +65,7 @@ public class AddAdInsertionRequest extends TeaModel {
     public String configAliases;
 
     /**
-     * <p>The prefix of the content URL. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.</p>
+     * <p>The content URL prefix. It supports the HTTP and HTTPS protocols and can be up to 512 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -75,7 +75,7 @@ public class AddAdInsertionRequest extends TeaModel {
     public String contentUrlPrefix;
 
     /**
-     * <p>The name of the configuration. The name must be unique within the same account. It can be up to 128 characters in length and must match the regular expression [A-Za-z0-9_-]+.</p>
+     * <p>The configuration name. The name must be unique within the same account. It can be up to 128 characters in length and can contain only letters, digits, underscores (_), and hyphens (-).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -85,7 +85,7 @@ public class AddAdInsertionRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The personalization threshold. Unit: seconds. Default value: 8.</p>
+     * <p>The personalization configuration threshold. Unit: seconds. Default value: 8.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -94,7 +94,7 @@ public class AddAdInsertionRequest extends TeaModel {
     public Integer personalizationThreshold;
 
     /**
-     * <p>The URL of the slate ad. The URL supports the HTTP and HTTPS protocols and only MP4 files (.mp4). It can be up to 2,048 characters in length.</p>
+     * <p>The slate ad URL. It supports the HTTP and HTTPS protocols and only MP4 files (.mp4). It can be up to 2,048 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://storage.com/slate1.mp4">http://storage.com/slate1.mp4</a></p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAIAgentInstanceResponseBody extends TeaModel {
     /**
-     * <p>The list of agent instance structs.</p>
+     * <p>The list of agent instances.</p>
      */
     @NameInMap("Instances")
     public java.util.List<ListAIAgentInstanceResponseBodyInstances> instances;
@@ -48,7 +48,7 @@ public class ListAIAgentInstanceResponseBody extends TeaModel {
         public AIAgentConfig agentConfig;
 
         /**
-         * <p>The URL of the conversation call log file for the agent. The file contains the CallLog struct in JSON format.</p>
+         * <p>The URL of the agent conversation call log file. The file contains the CallLog struct in JSON format.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/call_logs/12345.json">https://example.com/call_logs/12345.json</a></p>
@@ -57,7 +57,7 @@ public class ListAIAgentInstanceResponseBody extends TeaModel {
         public String callLogUrl;
 
         /**
-         * <p>The runtime configuration required for the agent.</p>
+         * <p>The configuration required for the agent runtime.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;VoiceChat&quot;:{&quot;AgentUserId&quot;:&quot;voice_agent_001&quot;,&quot;ChannelId&quot;:&quot;voice_channel_001&quot;,&quot;AuthToken&quot;:&quot;your_voice_chat_auth_token&quot;}}</p>
@@ -68,11 +68,11 @@ public class ListAIAgentInstanceResponseBody extends TeaModel {
         /**
          * <p>The instance status. Valid values:</p>
          * <ul>
-         * <li><p>Created: The call is initiated, but the connection between the two parties is not established.</p>
+         * <li><p>Created: The call is initiated but the connection between both ends is not established.</p>
          * </li>
-         * <li><p>Executing: The call is being executed, and the connection between the two parties is established.</p>
+         * <li><p>Executing: The call is in progress and the connection between both ends is established.</p>
          * </li>
-         * <li><p>Finished: The call is finished.</p>
+         * <li><p>Finished: The call is ended.</p>
          * </li>
          * </ul>
          * 
