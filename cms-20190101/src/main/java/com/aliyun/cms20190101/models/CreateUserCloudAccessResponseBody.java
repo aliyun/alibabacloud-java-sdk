@@ -5,16 +5,23 @@ import com.aliyun.tea.*;
 
 public class CreateUserCloudAccessResponseBody extends TeaModel {
     /**
+     * <p>The business status code for this call. <code>200</code> indicates that the call succeeded.</p>
+     * 
      * <strong>example:</strong>
      * <p>200</p>
      */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The third-party cloud access record returned after a successful call.</p>
+     */
     @NameInMap("Data")
     public CreateUserCloudAccessResponseBodyData data;
 
     /**
+     * <p>The result message for this call. <code>success</code> is returned if the call succeeds.</p>
+     * 
      * <strong>example:</strong>
      * <p>success</p>
      */
@@ -22,6 +29,8 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
     public String message;
 
     /**
+     * <p>Id of the request</p>
+     * 
      * <strong>example:</strong>
      * <p>f12ab3e8-76a9-4f2b-8c10-2d31ae479006</p>
      */
@@ -29,6 +38,8 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the call succeeded. <code>true</code> indicates success, and <code>false</code> indicates failure.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -82,13 +93,17 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
 
     public static class CreateUserCloudAccessResponseBodyData extends TeaModel {
         /**
+         * <p>The description provided when the access record was created.</p>
+         * 
          * <strong>example:</strong>
-         * <p>AWS 业务监控接入</p>
+         * <p>AWS business monitoring access</p>
          */
         @NameInMap("CloudAccessDesc")
         public String cloudAccessDesc;
 
         /**
+         * <p>The ID assigned by CloudMonitor to the new access record.</p>
+         * 
          * <strong>example:</strong>
          * <p>uoo5ql3lmh1hnbditdlpsl3026</p>
          */
@@ -96,6 +111,8 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
         public String cloudAccessId;
 
         /**
+         * <p>The desensitized display value of the third-party cloud AccessKey ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>AKI***LE</p>
          */
@@ -103,6 +120,8 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
         public String cloudAccessKeyIdDigest;
 
         /**
+         * <p>The desensitized display value of the third-party cloud AccessKey Secret.</p>
+         * 
          * <strong>example:</strong>
          * <p>wJa***EY</p>
          */
@@ -110,6 +129,8 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
         public String cloudAccessSecretDigest;
 
         /**
+         * <p>The identifier of the third-party cloud vendor specified when the access record was created.</p>
+         * 
          * <strong>example:</strong>
          * <p>aws</p>
          */
@@ -117,6 +138,8 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
         public String cloudType;
 
         /**
+         * <p>The identifier of the third-party cloud user corresponding to this access record.</p>
+         * 
          * <strong>example:</strong>
          * <p>123456</p>
          */
@@ -124,6 +147,8 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
         public String cloudUserId;
 
         /**
+         * <p>The region ID of the Alibaba Cloud KMS master key used when the access record was created.</p>
+         * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
          */
@@ -131,6 +156,8 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
         public String kmsKeyRegion;
 
         /**
+         * <p>The desensitized value of the Alibaba Cloud KMS master key ID used when the access record was created.</p>
+         * 
          * <strong>example:</strong>
          * <p>d20***fe930</p>
          */

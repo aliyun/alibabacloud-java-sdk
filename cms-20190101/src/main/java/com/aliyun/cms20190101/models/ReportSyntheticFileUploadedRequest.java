@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ReportSyntheticFileUploadedRequest extends TeaModel {
     /**
-     * <p>The <code>fileName</code> returned when you obtain the upload URL for the site monitoring file. Pass this value exactly as returned after the upload is complete. You must call this operation within 15 minutes after the file name is generated.</p>
+     * <p>The <code>fileName</code> returned when you obtain the upload URL for the site monitoring file. Pass this value as is after the upload is complete, and call this operation within 15 minutes after the file name is generated.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

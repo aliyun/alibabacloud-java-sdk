@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ReportSyntheticFileUploadedResponseBody extends TeaModel {
     /**
-     * <p>The report result of the site monitoring CA certificate file. A value of <code>true</code> indicates that the uploaded file passed the check and was transferred and registered. A value of <code>false</code> indicates that the file check, transfer, or registration failed.</p>
+     * <p>The report result of the CA certificate file for site monitoring. A value of <code>true</code> indicates that the uploaded file passed the check and was stored and registered. A value of <code>false</code> indicates that the file check, storage, or registration failed.</p>
      */
     @NameInMap("FileReportResult")
     public Boolean fileReportResult;

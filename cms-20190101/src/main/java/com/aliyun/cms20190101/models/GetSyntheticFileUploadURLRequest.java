@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSyntheticFileUploadURLRequest extends TeaModel {
     /**
+     * <p>The original name of the file to be uploaded, which can include an extension.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class GetSyntheticFileUploadURLRequest extends TeaModel {
     public String fileName;
 
     /**
+     * <p>The type code of the file to be uploaded. The server recognizes <code>0</code> (<code>NOOP</code>), <code>1</code> (CA certificate), and <code>2</code> (user certificate).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

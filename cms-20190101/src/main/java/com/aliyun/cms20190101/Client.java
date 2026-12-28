@@ -77,6 +77,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Activates the corresponding alert notification method by using the site identifier and verification code.</p>
+     * 
+     * @param request ActiveContactChannelRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ActiveContactChannelResponse
+     */
+    public ActiveContactChannelResponse activeContactChannelWithOptions(ActiveContactChannelRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.activeCode)) {
+            query.put("ActiveCode", request.activeCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.channel)) {
+            query.put("Channel", request.channel);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ActiveContactChannel"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ActiveContactChannelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Activates the corresponding alert notification method by using the site identifier and verification code.</p>
+     * 
+     * @param request ActiveContactChannelRequest
+     * @return ActiveContactChannelResponse
+     */
+    public ActiveContactChannelResponse activeContactChannel(ActiveContactChannelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.activeContactChannelWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>This topic provides an example to attach a tag to the application group <code>7301****</code>. The tag key is <code>key1</code> and the tag value is <code>value1</code>.</p>
      * 
@@ -1606,7 +1654,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>用户在云监控注册其他云的AK信息</p>
+     * <p>Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.</p>
      * 
      * @param request CreateUserCloudAccessRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1662,7 +1710,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>用户在云监控注册其他云的AK信息</p>
+     * <p>Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.</p>
      * 
      * @param request CreateUserCloudAccessRequest
      * @return CreateUserCloudAccessResponse
@@ -1756,6 +1804,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CursorResponse cursor(CursorRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.cursorWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Dissociates an alert from a notification policy.</p>
+     * 
+     * @param request DeleteAlertStrategyRelationRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteAlertStrategyRelationResponse
+     */
+    public DeleteAlertStrategyRelationResponse deleteAlertStrategyRelationWithOptions(DeleteAlertStrategyRelationRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.alertName)) {
+            query.put("AlertName", request.alertName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteAlertStrategyRelation"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteAlertStrategyRelationResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Dissociates an alert from a notification policy.</p>
+     * 
+     * @param request DeleteAlertStrategyRelationRequest
+     * @return DeleteAlertStrategyRelationResponse
+     */
+    public DeleteAlertStrategyRelationResponse deleteAlertStrategyRelation(DeleteAlertStrategyRelationRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteAlertStrategyRelationWithOptions(request, runtime);
     }
 
     /**
@@ -2950,7 +3042,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.</p>
+     * <p>Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.</p>
      * 
      * @param request DeleteResourceReportTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2982,7 +3074,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.</p>
+     * <p>Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.</p>
      * 
      * @param request DeleteResourceReportTaskRequest
      * @return DeleteResourceReportTaskResponse
@@ -3592,6 +3684,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeAlertLogListResponse describeAlertLogList(DescribeAlertLogListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.describeAlertLogListWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries association records by alert rule name to retrieve the corresponding notification policy UUID.</p>
+     * 
+     * @param request DescribeAlertStrategyRelationAttributeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeAlertStrategyRelationAttributeResponse
+     */
+    public DescribeAlertStrategyRelationAttributeResponse describeAlertStrategyRelationAttributeWithOptions(DescribeAlertStrategyRelationAttributeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.alertName)) {
+            query.put("AlertName", request.alertName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeAlertStrategyRelationAttribute"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeAlertStrategyRelationAttributeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries association records by alert rule name to retrieve the corresponding notification policy UUID.</p>
+     * 
+     * @param request DescribeAlertStrategyRelationAttributeRequest
+     * @return DescribeAlertStrategyRelationAttributeResponse
+     */
+    public DescribeAlertStrategyRelationAttributeResponse describeAlertStrategyRelationAttribute(DescribeAlertStrategyRelationAttributeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeAlertStrategyRelationAttributeWithOptions(request, runtime);
     }
 
     /**
@@ -4854,6 +4990,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeHybridMonitorTaskListResponse describeHybridMonitorTaskList(DescribeHybridMonitorTaskListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.describeHybridMonitorTaskListWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.</p>
+     * 
+     * @param request DescribeIntelligentGuardTaskInstanceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeIntelligentGuardTaskInstanceResponse
+     */
+    public DescribeIntelligentGuardTaskInstanceResponse describeIntelligentGuardTaskInstanceWithOptions(DescribeIntelligentGuardTaskInstanceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.guardType)) {
+            query.put("GuardType", request.guardType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            query.put("TaskId", request.taskId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeIntelligentGuardTaskInstance"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeIntelligentGuardTaskInstanceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.</p>
+     * 
+     * @param request DescribeIntelligentGuardTaskInstanceRequest
+     * @return DescribeIntelligentGuardTaskInstanceResponse
+     */
+    public DescribeIntelligentGuardTaskInstanceResponse describeIntelligentGuardTaskInstance(DescribeIntelligentGuardTaskInstanceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeIntelligentGuardTaskInstanceWithOptions(request, runtime);
     }
 
     /**
@@ -6612,6 +6808,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Lists alert policies.</p>
+     * 
+     * @param request DescribeNotificationStrategyListRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeNotificationStrategyListResponse
+     */
+    public DescribeNotificationStrategyListResponse describeNotificationStrategyListWithOptions(DescribeNotificationStrategyListRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.page)) {
+            query.put("Page", request.page);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.uuid)) {
+            query.put("Uuid", request.uuid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeNotificationStrategyList"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeNotificationStrategyListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Lists alert policies.</p>
+     * 
+     * @param request DescribeNotificationStrategyListRequest
+     * @return DescribeNotificationStrategyListResponse
+     */
+    public DescribeNotificationStrategyListResponse describeNotificationStrategyList(DescribeNotificationStrategyListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeNotificationStrategyListWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Call the DescribeProductResourceTagKeyList operation to query all tag keys of cloud resources in a specified region.</p>
      * 
      * @param request DescribeProductResourceTagKeyListRequest
@@ -8307,7 +8559,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取拨测使用的文件的上传URL</p>
+     * <p>Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.</p>
      * 
      * @param request GetSyntheticFileUploadURLRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8343,7 +8595,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取拨测使用的文件的上传URL</p>
+     * <p>Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.</p>
      * 
      * @param request GetSyntheticFileUploadURLRequest
      * @return GetSyntheticFileUploadURLResponse
@@ -9188,6 +9440,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public OpenCmsServiceResponse openCmsService(OpenCmsServiceRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.openCmsServiceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>upsert 报警通知策略关联</p>
+     * 
+     * @param request PutAlertStrategyRelationRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return PutAlertStrategyRelationResponse
+     */
+    public PutAlertStrategyRelationResponse putAlertStrategyRelationWithOptions(PutAlertStrategyRelationRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.alertName)) {
+            query.put("AlertName", request.alertName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.strategyUuid)) {
+            query.put("StrategyUuid", request.strategyUuid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "PutAlertStrategyRelation"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new PutAlertStrategyRelationResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>upsert 报警通知策略关联</p>
+     * 
+     * @param request PutAlertStrategyRelationRequest
+     * @return PutAlertStrategyRelationResponse
+     */
+    public PutAlertStrategyRelationResponse putAlertStrategyRelation(PutAlertStrategyRelationRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.putAlertStrategyRelationWithOptions(request, runtime);
     }
 
     /**
@@ -10632,7 +10932,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.</p>
+     * <p>Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.</p>
      * 
      * @param request ReportSyntheticFileUploadedRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10668,7 +10968,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.</p>
+     * <p>Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.</p>
      * 
      * @param request ReportSyntheticFileUploadedRequest
      * @return ReportSyntheticFileUploadedResponse

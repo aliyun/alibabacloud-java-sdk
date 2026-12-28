@@ -11,7 +11,7 @@ public class DescribeSiteMonitorExecutionPackageResponseBody extends TeaModel {
     public DescribeSiteMonitorExecutionPackageResponseBodyData data;
 
     /**
-     * <p>The ID of the request, which is used to troubleshoot issues.</p>
+     * <p>The ID of the request. You can use the ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>A701C2B3-945D-472A-93CB-5EF617D890AB</p>
@@ -20,7 +20,7 @@ public class DescribeSiteMonitorExecutionPackageResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API request was processed successfully. A value of true indicates success, and a value of false indicates failure. The download links for the packet capture files are returned in Data.Urls.</p>
+     * <p>Indicates whether the request was processed successfully. A value of true indicates success, and a value of false indicates failure. The download links for the packet capture files are returned in Data.Urls.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -56,7 +56,7 @@ public class DescribeSiteMonitorExecutionPackageResponseBody extends TeaModel {
 
     public static class DescribeSiteMonitorExecutionPackageResponseBodyDataUrls extends TeaModel {
         /**
-         * <p>The download link for the packet capture file.</p>
+         * <p>The download link for a packet capture file.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://packet-download.docs.example.com/site-monitor/execution.pcap">https://packet-download.docs.example.com/site-monitor/execution.pcap</a></p>

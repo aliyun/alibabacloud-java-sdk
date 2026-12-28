@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSiteMonitorExecutionPackageRequest extends TeaModel {
     /**
-     * <p>The end time of the query interval, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data from the last 10 minutes is queried.</p>
+     * <p>The end time of the query time range, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data of the last 10 minutes is queried.</p>
      * 
      * <strong>example:</strong>
      * <p>1798011060000</p>
@@ -23,7 +23,7 @@ public class DescribeSiteMonitorExecutionPackageRequest extends TeaModel {
     public String probeIp;
 
     /**
-     * <p>The start time of the query interval, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data from the last 10 minutes is queried.</p>
+     * <p>The start time of the query time range, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data of the last 10 minutes is queried.</p>
      * 
      * <strong>example:</strong>
      * <p>1798011000000</p>

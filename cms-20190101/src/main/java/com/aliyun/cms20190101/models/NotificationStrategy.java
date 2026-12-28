@@ -4,42 +4,97 @@ package com.aliyun.cms20190101.models;
 import com.aliyun.tea.*;
 
 public class NotificationStrategy extends TeaModel {
+    /**
+     * <p>The creation time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1735689600000</p>
+     */
     @NameInMap("CreateTime")
     public String createTime;
 
+    /**
+     * <p>The description.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Sends critical alerts in the production environment to on-call personnel</p>
+     */
     @NameInMap("Description")
     public String description;
 
+    /**
+     * <p>The escalation settings.</p>
+     */
     @NameInMap("EscalationSetting")
     public NotificationStrategyEscalationSetting escalationSetting;
 
+    /**
+     * <p>The filter settings.</p>
+     */
     @NameInMap("FilterSetting")
     public NotificationStrategyFilterSetting filterSetting;
 
+    /**
+     * <p>The grouping settings.</p>
+     */
     @NameInMap("GroupingSetting")
     public NotificationStrategyGroupingSetting groupingSetting;
 
     /**
+     * <p>The name.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Production environment alert notification</p>
      */
     @NameInMap("Name")
     public String name;
 
+    /**
+     * <p>The associated product.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Cms</p>
+     */
     @NameInMap("Product")
     public String product;
 
+    /**
+     * <p>The push settings.</p>
+     */
     @NameInMap("PushingSetting")
     public NotificationStrategyPushingSetting pushingSetting;
 
+    /**
+     * <p>The routing settings.</p>
+     */
     @NameInMap("RouteSetting")
     public NotificationStrategyRouteSetting routeSetting;
 
+    /**
+     * <p>The update time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1735776000000</p>
+     */
     @NameInMap("UpdateTime")
     public String updateTime;
 
+    /**
+     * <p>The user ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123456789012****</p>
+     */
     @NameInMap("UserId")
     public String userId;
 
+    /**
+     * <p>The universally unique identifier (UUID) of the notification policy.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>a85cf0de7b5042cf91e368c97b026be4</p>
+     */
     @NameInMap("Uuid")
     public String uuid;
 
@@ -146,14 +201,27 @@ public class NotificationStrategy extends TeaModel {
 
     public static class NotificationStrategyEscalationSettingCustomChannels extends TeaModel {
         /**
+         * <p>The channel type.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MAIL</p>
          */
         @NameInMap("ChannelType")
         public String channelType;
 
+        /**
+         * <p>The severity list.</p>
+         */
         @NameInMap("Severities")
         public java.util.List<String> severities;
 
+        /**
+         * <p>The UUID of the notification template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>811cd1300d02443daf6802fd11700002</p>
+         */
         @NameInMap("TemplateUuid")
         public String templateUuid;
 
@@ -189,21 +257,54 @@ public class NotificationStrategy extends TeaModel {
     }
 
     public static class NotificationStrategyEscalationSetting extends TeaModel {
+        /**
+         * <p>The auto-resolve duration in minutes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
+         */
         @NameInMap("AutoResolveMin")
         public Long autoResolveMin;
 
+        /**
+         * <p>The custom notification channels.</p>
+         */
         @NameInMap("CustomChannels")
         public java.util.List<NotificationStrategyEscalationSettingCustomChannels> customChannels;
 
+        /**
+         * <p>The minimum escalation level.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CRITICAL</p>
+         */
         @NameInMap("EscalationLevel")
         public String escalationLevel;
 
+        /**
+         * <p>The UUID of the escalation rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3b59e0423b444d729f8e2a1bc4400001</p>
+         */
         @NameInMap("EscalationUuid")
         public String escalationUuid;
 
+        /**
+         * <p>The data range.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>GROUPPED</p>
+         */
         @NameInMap("Range")
         public String range;
 
+        /**
+         * <p>The retrigger interval in minutes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
+         */
         @NameInMap("RetriggerMin")
         public Long retriggerMin;
 
@@ -264,19 +365,31 @@ public class NotificationStrategy extends TeaModel {
 
     public static class NotificationStrategyFilterSettingBlackList extends TeaModel {
         /**
+         * <p>The filter field.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>severity</p>
          */
         @NameInMap("Field")
         public String field;
 
         /**
+         * <p>The filter type.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EQ</p>
          */
         @NameInMap("Op")
         public String op;
 
         /**
+         * <p>The filter data.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>INFO</p>
          */
         @NameInMap("Value")
         public String value;
@@ -314,19 +427,31 @@ public class NotificationStrategy extends TeaModel {
 
     public static class NotificationStrategyFilterSettingWhiteList extends TeaModel {
         /**
+         * <p>The filter field.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>severity</p>
          */
         @NameInMap("Field")
         public String field;
 
         /**
+         * <p>The filter type.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EQ</p>
          */
         @NameInMap("Op")
         public String op;
 
         /**
+         * <p>The filter data.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CRITICAL</p>
          */
         @NameInMap("Value")
         public String value;
@@ -363,9 +488,15 @@ public class NotificationStrategy extends TeaModel {
     }
 
     public static class NotificationStrategyFilterSetting extends TeaModel {
+        /**
+         * <p>The blacklist.</p>
+         */
         @NameInMap("BlackList")
         public java.util.List<java.util.List<NotificationStrategyFilterSettingBlackList>> blackList;
 
+        /**
+         * <p>The whitelist.</p>
+         */
         @NameInMap("WhiteList")
         public java.util.List<java.util.List<NotificationStrategyFilterSettingWhiteList>> whiteList;
 
@@ -393,9 +524,18 @@ public class NotificationStrategy extends TeaModel {
     }
 
     public static class NotificationStrategyGroupingSettingGroupingItems extends TeaModel {
+        /**
+         * <p>The grouping keys.</p>
+         */
         @NameInMap("Keys")
         public java.util.List<String> keys;
 
+        /**
+         * <p>The grouping type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONTENT</p>
+         */
         @NameInMap("Type")
         public String type;
 
@@ -423,18 +563,42 @@ public class NotificationStrategy extends TeaModel {
     }
 
     public static class NotificationStrategyGroupingSetting extends TeaModel {
+        /**
+         * <p>Specifies whether to enable direct forwarding of raw alert data.</p>
+         */
         @NameInMap("EnableRawAlertDispatching")
         public Boolean enableRawAlertDispatching;
 
+        /**
+         * <p>The grouping items.</p>
+         */
         @NameInMap("GroupingItems")
         public java.util.List<NotificationStrategyGroupingSettingGroupingItems> groupingItems;
 
+        /**
+         * <p>The check period in minutes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
         @NameInMap("PeriodMin")
         public Integer periodMin;
 
+        /**
+         * <p>The silence duration in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
+         */
         @NameInMap("SilenceSec")
         public Integer silenceSec;
 
+        /**
+         * <p>The number of triggers.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("Times")
         public Integer times;
 
@@ -486,15 +650,36 @@ public class NotificationStrategy extends TeaModel {
     }
 
     public static class NotificationStrategyPushingSetting extends TeaModel {
+        /**
+         * <p>The push message format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>LEGACY</p>
+         */
         @NameInMap("PushingDataFormat")
         public String pushingDataFormat;
 
+        /**
+         * <p>The data range.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RAW</p>
+         */
         @NameInMap("Range")
         public String range;
 
+        /**
+         * <p>The list of push target UUIDs.</p>
+         */
         @NameInMap("TargetUuids")
         public java.util.List<String> targetUuids;
 
+        /**
+         * <p>The UUID of the template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>315bf288b63c469a868401e50de00003</p>
+         */
         @NameInMap("TemplateUuid")
         public String templateUuid;
 
@@ -538,12 +723,30 @@ public class NotificationStrategy extends TeaModel {
     }
 
     public static class NotificationStrategyRouteSettingRoutesConditions extends TeaModel {
+        /**
+         * <p>The field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>severity</p>
+         */
         @NameInMap("Field")
         public String field;
 
+        /**
+         * <p>The comparison operator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EQ</p>
+         */
         @NameInMap("Op")
         public String op;
 
+        /**
+         * <p>The comparison value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CRITICAL</p>
+         */
         @NameInMap("Value")
         public String value;
 
@@ -579,9 +782,18 @@ public class NotificationStrategy extends TeaModel {
     }
 
     public static class NotificationStrategyRouteSettingRoutes extends TeaModel {
+        /**
+         * <p>The routing conditions.</p>
+         */
         @NameInMap("Conditions")
         public java.util.List<NotificationStrategyRouteSettingRoutesConditions> conditions;
 
+        /**
+         * <p>The route notification configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>40598c7555df49a38f89494911c00004</p>
+         */
         @NameInMap("EscalationUuid")
         public String escalationUuid;
 
@@ -609,6 +821,9 @@ public class NotificationStrategy extends TeaModel {
     }
 
     public static class NotificationStrategyRouteSetting extends TeaModel {
+        /**
+         * <p>The list of routing branches.</p>
+         */
         @NameInMap("Routes")
         public java.util.List<NotificationStrategyRouteSettingRoutes> routes;
 
