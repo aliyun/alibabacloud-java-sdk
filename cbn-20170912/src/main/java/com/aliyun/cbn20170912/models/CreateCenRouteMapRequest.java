@@ -7,9 +7,9 @@ public class CreateCenRouteMapRequest extends TeaModel {
     /**
      * <p>The match mode of the AS path list. Valid values:</p>
      * <ul>
-     * <li><p><strong>Include</strong>: fuzzy match. A route meets the match condition if the AS path in the match condition overlaps with the AS path of the route. </p>
+     * <li><p><strong>Include</strong>: fuzzy match. A route is matched if the AS path in the match condition overlaps with the AS path of the evaluated route. </p>
      * </li>
-     * <li><p><strong>Complete</strong>: exact match. A route meets the match condition only if the AS path in the match condition is exactly the same as the AS path of the route.</p>
+     * <li><p><strong>Complete</strong>: exact match. A route is matched only if the AS path in the match condition is exactly the same as the AS path of the evaluated route.</p>
      * </li>
      * </ul>
      * 
@@ -43,13 +43,13 @@ public class CreateCenRouteMapRequest extends TeaModel {
     /**
      * <p>The match mode of the prefix list. Valid values:</p>
      * <ul>
-     * <li><strong>Include</strong>: fuzzy match. A route meets the match condition if the route prefix in the match condition contains the prefix of the route.</li>
+     * <li><strong>Include</strong>: fuzzy match. A route is matched if the route prefix in the match condition contains the route prefix of the evaluated route.</li>
      * </ul>
-     * <p> For example, if the match condition is 10.10.0.0/16, a route with the prefix 10.10.1.0/24 meets the condition.</p>
+     * <p> For example, a policy with 10.10.0.0/16 can fuzzy match the route 10.10.1.0/24.</p>
      * <ul>
-     * <li><strong>Complete</strong>: exact match. A route meets the match condition only if the route prefix in the match condition is exactly the same as the prefix of the route.</li>
+     * <li><strong>Complete</strong>: exact match. A route is matched only if the route prefix in the match condition is exactly the same as the route prefix of the evaluated route.</li>
      * </ul>
-     * <p> For example, if the match condition is 10.10.0.0/16, only a route with the prefix 10.10.0.0/16 meets the condition.</p>
+     * <p> For example, a policy with 10.10.0.0/16 can only exact match the route 10.10.0.0/16.</p>
      * 
      * <strong>example:</strong>
      * <p>Include</p>
@@ -60,11 +60,11 @@ public class CreateCenRouteMapRequest extends TeaModel {
     /**
      * <p>The match mode of the community. Valid values:</p>
      * <ul>
-     * <li><p><strong>Include</strong>: fuzzy match. A route meets the match condition if the community in the match condition overlaps with the community of the route. </p>
+     * <li><p><strong>Include</strong>: fuzzy match. A route is matched if the community in the match condition overlaps with the community of the evaluated route. </p>
      * </li>
-     * <li><p><strong>Complete</strong>: exact match. A route meets the match condition only if the community in the match condition is exactly the same as the community of the route.</p>
+     * <li><p><strong>Complete</strong>: exact match. A route is matched only if the community in the match condition is exactly the same as the community of the evaluated route.</p>
      * </li>
-     * <li><p><strong>Contain</strong>: contain match. A route meets the match condition only if the community of the route contains all communities specified in the match condition.</p>
+     * <li><p><strong>Contain</strong>: contain match. A route is matched only if the community of the evaluated route contains all communities specified in the match condition.</p>
      * </li>
      * </ul>
      * 
@@ -75,14 +75,14 @@ public class CreateCenRouteMapRequest extends TeaModel {
     public String communityMatchMode;
 
     /**
-     * <p>The action mode of the community. Valid values:</p>
+     * <p>The execution mode of the community. Valid values:</p>
      * <ul>
      * <li><p><strong>Additive</strong>: adds a community to the route.</p>
      * </li>
-     * <li><p><strong>Replace</strong>: replaces the existing community of the route.</p>
+     * <li><p><strong>Replace</strong>: replaces the original community of the route.</p>
      * </li>
      * </ul>
-     * <p>This parameter specifies the action to be performed after a route meets the match conditions.</p>
+     * <p>This parameter specifies the action to perform after a route meets the match conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>Additive</p>
@@ -91,7 +91,8 @@ public class CreateCenRouteMapRequest extends TeaModel {
     public String communityOperateMode;
 
     /**
-     * <p>The description of the route map. The description must be 1 to 256 characters in length, and cannot start with http:// or https://. The description can be left empty.</p>
+     * <p>The description of the route map.</p>
+     * <p>The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>desctest</p>
@@ -102,56 +103,56 @@ public class CreateCenRouteMapRequest extends TeaModel {
     /**
      * <p>The list of destination instance types to be matched. The following instance types are supported:</p>
      * <ul>
-     * <li><p><strong>VPC</strong>: VPC instance.</p>
+     * <li><p><strong>VPC</strong>: VPC instances.</p>
      * </li>
-     * <li><p><strong>VBR</strong>: VBR instance.</p>
+     * <li><p><strong>VBR</strong>: VBR instances.</p>
      * </li>
-     * <li><p><strong>CCN</strong>: CCN instance.</p>
+     * <li><p><strong>CCN</strong>: CCN instances.</p>
      * </li>
-     * <li><p><strong>VPN</strong>: IPsec connection.</p>
+     * <li><p><strong>VPN</strong>: IPsec connections.</p>
      * <blockquote>
-     * <p>If an IPsec connection or SSL server is associated with a VPN gateway instance and connected to a transit router instance through the VPC associated with the VPN gateway instance, this parameter does not take effect. This parameter takes effect only when an IPsec connection is directly associated with a transit router instance.</p>
+     * <p>If an IPsec connection or SSL server is bound to a VPN gateway instance and connected to a transit router instance through the VPC associated with the VPN gateway instance, this parameter does not take effect. This parameter takes effect only when an IPsec connection is directly bound to a transit router instance.</p>
      * </blockquote>
      * </li>
      * </ul>
      * <p>You can enter multiple instance types.</p>
      * <blockquote>
-     * <p>The destination instance type list takes effect only when the application direction of the route map is set to RegionOut and the destination instance types are the types of instances in the local region.</p>
+     * <p>The destination instance type list takes effect only when the application direction of the route map is outbound from the regional gateway and the destination instance types belong to instances in the local region.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>VPC</p>
+     * <p>[&quot;VPC&quot;]</p>
      */
     @NameInMap("DestinationChildInstanceTypes")
     public java.util.List<String> destinationChildInstanceTypes;
 
     /**
-     * <p>The prefix list to be matched.</p>
-     * <p>The CIDR blocks in the prefix list must be in CIDR format. You can enter up to 64 CIDR blocks.</p>
+     * <p>The prefix list of the routes to be matched.</p>
+     * <p>The IP address ranges in the prefix list use the CIDR format. You can enter up to 64 IP address ranges.</p>
      * <p>Both IPv4 and IPv6 formats are supported.</p>
      * 
      * <strong>example:</strong>
-     * <p>10.10.10.0/24</p>
+     * <p>[&quot;10.10.10.0/24&quot;]</p>
      */
     @NameInMap("DestinationCidrBlocks")
     public java.util.List<String> destinationCidrBlocks;
 
     /**
-     * <p>The list of destination instance IDs to be matched. You can enter the IDs of the following types of instances:</p>
+     * <p>The list of destination instance IDs to be matched. You can enter the following types of instance IDs:</p>
      * <ul>
-     * <li>Virtual Private Cloud (VPC) instance IDs</li>
-     * <li>Virtual Border Router (VBR) instance IDs</li>
-     * <li>Cloud Connect Network (CCN) instance IDs</li>
-     * <li>Smart Access Gateway (SAG) instance IDs</li>
+     * <li>VPC instance IDs</li>
+     * <li>VBR instance IDs</li>
+     * <li>CCN instance IDs</li>
+     * <li>SAG instance IDs</li>
      * <li>IPsec connection IDs</li>
      * </ul>
      * <p>You can enter up to 64 instance IDs.</p>
      * <blockquote>
-     * <p>The destination instance ID list takes effect only when the application direction of the route map is set to RegionOut and the destination instance IDs are the IDs of instances in the local region.</p>
+     * <p>The destination instance ID list takes effect only when the application direction of the route map is outbound from the regional gateway and the destination instance IDs belong to instances in the local region.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>vpc-afrfs434465fdf****</p>
+     * <p>[&quot;vpc-afrfs434465fdf****&quot;]</p>
      */
     @NameInMap("DestinationInstanceIds")
     public java.util.List<String> destinationInstanceIds;
@@ -159,9 +160,9 @@ public class CreateCenRouteMapRequest extends TeaModel {
     /**
      * <p>Specifies whether to use the exclude match mode for the destination instance ID list. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong> (default): no. A route meets the match condition if the destination instance ID of the route is in <strong>DestinationInstanceIds.N</strong>.</p>
+     * <li><p><strong>false</strong> (default): no. A route is matched if the destination instance ID of the route is in <strong>DestinationInstanceIds.N</strong>.</p>
      * </li>
-     * <li><p><strong>true</strong>: yes. A route meets the match condition if the destination instance ID of the route is not in <strong>DestinationInstanceIds.N</strong>.</p>
+     * <li><p><strong>true</strong>: yes. A route is matched if the destination instance ID of the route is not in <strong>DestinationInstanceIds.N</strong>.</p>
      * </li>
      * </ul>
      * 
@@ -180,21 +181,21 @@ public class CreateCenRouteMapRequest extends TeaModel {
     /**
      * <p>The list of destination route table IDs to be matched. You can enter up to 64 route table IDs.</p>
      * <blockquote>
-     * <p>The destination route table ID list takes effect only when the application direction of the route map is set to RegionOut and the destination route table IDs are the IDs of route tables of network instances in the local region.</p>
+     * <p>The destination route table ID list takes effect only when the application direction of the route map is outbound from the regional gateway and the destination route table IDs belong to route tables of network instances in the local region.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>vtb-adefrgtr144vf****</p>
+     * <p>[&quot;vtb-adefrgtr144vf****&quot;]</p>
      */
     @NameInMap("DestinationRouteTableIds")
     public java.util.List<String> destinationRouteTableIds;
 
     /**
-     * <p>The action to be performed when a route meets all match conditions. Valid values:</p>
+     * <p>The action to perform when all conditions are met. Valid values:</p>
      * <ul>
-     * <li><p><strong>Permit</strong>: permits the matched route.</p>
+     * <li><p><strong>Permit</strong>: allows the matched routes.</p>
      * </li>
-     * <li><p><strong>Deny</strong>: denies the matched route.</p>
+     * <li><p><strong>Deny</strong>: denies the matched routes.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -211,7 +212,7 @@ public class CreateCenRouteMapRequest extends TeaModel {
      * <li><strong>IPv4</strong>: matches only IPv4 routes.</li>
      * <li><strong>IPv6</strong>: matches only IPv6 routes.</li>
      * </ul>
-     * <p>If this parameter is left empty, all types of routes are matched.</p>
+     * <p>This parameter can be left empty, which indicates that all types of routes are matched.</p>
      * 
      * <strong>example:</strong>
      * <p>IPv4</p>
@@ -220,28 +221,28 @@ public class CreateCenRouteMapRequest extends TeaModel {
     public String matchAddressType;
 
     /**
-     * <p>The AS path list to be matched.</p>
+     * <p>The AS path list of the routes to be matched.</p>
      * <p>You can enter up to 64 AS numbers.</p>
      * <blockquote>
-     * <p>Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means only AS number lists are supported, and sets and sub-lists are not supported.</p>
+     * <p>Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means only AS number lists are supported, and sets and sublists are not supported.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>65501</p>
+     * <p>[65501]</p>
      */
     @NameInMap("MatchAsns")
     public java.util.List<Long> matchAsns;
 
     /**
-     * <p>The community set to be matched.</p>
-     * <p>Each community must be in the format of n:m, where n and m are integers from <strong>1</strong> to <strong>65535</strong>. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.</p>
+     * <p>The community set of the routes to be matched.</p>
+     * <p>Each community is in the format of n:m, where n and m range from <strong>1</strong> to <strong>65535</strong>. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.</p>
      * <p>You can enter up to 64 communities.</p>
      * <blockquote>
      * <p>Incorrect community configurations may prevent routes from being advertised to the on-premises data center.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>65501:1</p>
+     * <p>[&quot;65501:1&quot;]</p>
      */
     @NameInMap("MatchCommunitySet")
     public java.util.List<String> matchCommunitySet;
@@ -249,9 +250,9 @@ public class CreateCenRouteMapRequest extends TeaModel {
     /**
      * <p>Policy priority of the next route map to be associated.</p>
      * <ul>
-     * <li>You can set this parameter only when <strong>MapResult</strong> is set to <strong>Permit</strong>. Only permitted routes are matched against the next associated route map.</li>
-     * <li>The next route map to be associated must be applied to the same region and in the same direction as the current route map.</li>
-     * <li>Policy priority of the next route map to be associated must be lower than that of the current route map.</li>
+     * <li>You can set this parameter only when <strong>MapResult</strong> is set to <strong>Permit</strong>. Only allowed routes are matched against the next associated route map.</li>
+     * <li>The next route map to be associated must be in the same region and have the same application direction as the current route map.</li>
+     * <li>Policy priority of the next associated route map must be lower than that of the current route map.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -261,15 +262,15 @@ public class CreateCenRouteMapRequest extends TeaModel {
     public Integer nextPriority;
 
     /**
-     * <p>The community set to be operated.</p>
-     * <p>Each community must be in the format of n:m, where n and m are integers from <strong>1</strong> to <strong>65535</strong>. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.</p>
+     * <p>The community set to be applied.</p>
+     * <p>Each community is in the format of n:m, where n and m range from <strong>1</strong> to <strong>65535</strong>. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.</p>
      * <p>You can enter up to 32 communities.</p>
      * <blockquote>
      * <p>Incorrect community configurations may prevent routes from being advertised to the on-premises data center.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>65501:1</p>
+     * <p>[&quot;65501:1&quot;]</p>
      */
     @NameInMap("OperateCommunitySet")
     public java.util.List<String> operateCommunitySet;
@@ -281,9 +282,9 @@ public class CreateCenRouteMapRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The priority of the route to be modified.</p>
+     * <p>The new priority of the route.</p>
      * <p>Valid values: <strong>1</strong> to <strong>100</strong>. The default priority of a route is <strong>50</strong>. A smaller value indicates a higher priority.</p>
-     * <p>This parameter specifies the action to be performed after a route meets the match conditions.</p>
+     * <p>This parameter specifies the action to perform after a route meets the match conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -292,26 +293,26 @@ public class CreateCenRouteMapRequest extends TeaModel {
     public Integer preference;
 
     /**
-     * <p>The AS path to be prepended when the regional gateway receives or performs publish route entry.</p>
-     * <p>The requirements for configuring the prepended AS path vary based on the application direction of the policy:</p>
+     * <p>The AS path to be prepended when the regional gateway receives or publishes a route entry.</p>
+     * <p>The requirements for configuring the prepended AS path vary based on the application direction of the routing policy:</p>
      * <ul>
-     * <li><p>If the application direction is RegionIn, you must configure the source instance ID list and source region in the match conditions, and the source region must be the same as the region where the policy is applied.</p>
+     * <li><p>When the application direction is inbound to the regional gateway, you must configure the source instance ID list and source region in the match conditions, and the source region must be the same as the region where the routing policy is applied.</p>
      * </li>
-     * <li><p>If the application direction is RegionOut, you must configure the destination instance ID list in the match conditions.</p>
+     * <li><p>When the application direction is outbound from the regional gateway, you must configure the destination instance ID list in the match conditions.</p>
      * </li>
      * </ul>
-     * <p>This parameter specifies the action to be executed after routing meets the match conditions. You can enter up to 32 AS numbers.</p>
+     * <p>This parameter specifies the action to execute after routing meets the match conditions. You can enter up to 32 AS numbers.</p>
      * 
      * <strong>example:</strong>
-     * <p>65501</p>
+     * <p>[65501]</p>
      */
     @NameInMap("PrependAsPath")
     public java.util.List<Long> prependAsPath;
 
     /**
-     * <p>The policy priority of the route map. Valid values: <strong>1</strong> to <strong>100</strong>. A smaller value indicates a higher priority.</p>
+     * <p>The policy priority. Valid values: <strong>1</strong> to <strong>100</strong>. A smaller value indicates a higher priority.</p>
      * <blockquote>
-     * <p>The policy priority of each route map applied to the same region in the same direction must be unique. When the policy is executed, the system matches routing against the conditional statements of the policy with the smallest priority value first. Therefore, specify the policy priority based on the expected match order.</p>
+     * <p>The priority of each routing policy in the same region and application direction must be unique. When a routing policy is executed, the system matches routing against the conditional statements of the routing policy with the smallest priority value first. Specify the priority based on the expected match order.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -328,19 +329,19 @@ public class CreateCenRouteMapRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The list of route types to be matched. The following route types are supported:</p>
+     * <p>The list of routing types to be matched. The following routing types are supported:</p>
      * <ul>
-     * <li><p><strong>System</strong>: system routing, which is automatically generated by the system.</p>
+     * <li><p><strong>System</strong>: system route, which is automatically generated by the system.</p>
      * </li>
-     * <li><p><strong>Custom</strong>: custom routing, which is manually added by a user.</p>
+     * <li><p><strong>Custom</strong>: custom route, which is manually added by users.</p>
      * </li>
-     * <li><p><strong>BGP</strong>: BGP routing, which is propagated through the BGP routable protocol.</p>
+     * <li><p><strong>BGP</strong>: BGP route, which is propagated through the BGP routing protocol.</p>
      * </li>
      * </ul>
-     * <p>You can enter multiple route types.</p>
+     * <p>You can enter multiple routing types.</p>
      * 
      * <strong>example:</strong>
-     * <p>System</p>
+     * <p>[&quot;System&quot;]</p>
      */
     @NameInMap("RouteTypes")
     public java.util.List<String> routeTypes;
@@ -348,29 +349,29 @@ public class CreateCenRouteMapRequest extends TeaModel {
     /**
      * <p>The list of source instance types to be matched. The following instance types are supported:</p>
      * <ul>
-     * <li><p><strong>VPC</strong>: VPC instance.</p>
+     * <li><p><strong>VPC</strong>: VPC instances.</p>
      * </li>
-     * <li><p><strong>VBR</strong>: border router instance.</p>
+     * <li><p><strong>VBR</strong>: Border router instances.</p>
      * </li>
-     * <li><p><strong>CCN</strong>: CCN instance.</p>
+     * <li><p><strong>CCN</strong>: CCN instances.</p>
      * </li>
-     * <li><p><strong>VPN</strong>: VPN gateway instance or IPsec connection.</p>
+     * <li><p><strong>VPN</strong>: VPN gateway instances or IPsec connections.</p>
      * <ul>
-     * <li>If an IPsec connection or SSL server is attached to a VPN gateway instance, the VPC associated with the VPN gateway instance must be connected to a forward router instance, and the VPN gateway instance must run the BGP dynamic routing routable protocol for this parameter to take effect.</li>
-     * <li>If an IPsec connection is directly attached to a forward router instance, this parameter takes effect.</li>
+     * <li>If an IPsec connection or SSL server is attached to a VPN gateway instance, the VPC associated with the VPN gateway instance must be connected to a forwarding router instance, and the VPN gateway instance must run the BGP dynamic routing protocol for this parameter to take effect.</li>
+     * <li>If an IPsec connection is directly attached to a forwarding router instance, this parameter takes effect.</li>
      * </ul>
      * </li>
      * </ul>
      * <p>You can enter multiple instance types.</p>
      * 
      * <strong>example:</strong>
-     * <p>VPC</p>
+     * <p>[&quot;VPC&quot;]</p>
      */
     @NameInMap("SourceChildInstanceTypes")
     public java.util.List<String> sourceChildInstanceTypes;
 
     /**
-     * <p>The list of source instance IDs to be matched. You can enter the IDs of the following types of instances:</p>
+     * <p>The list of source instance IDs to be matched. You can enter the following types of instance IDs:</p>
      * <ul>
      * <li>Virtual Private Cloud (VPC) instance IDs</li>
      * <li>Virtual Border Router (VBR) instance IDs</li>
@@ -381,7 +382,7 @@ public class CreateCenRouteMapRequest extends TeaModel {
      * <p>You can enter up to 64 instance IDs.</p>
      * 
      * <strong>example:</strong>
-     * <p>vpc-adeg3544fdf34vf****</p>
+     * <p>[&quot;vpc-adeg3544fdf34vf****&quot;]</p>
      */
     @NameInMap("SourceInstanceIds")
     public java.util.List<String> sourceInstanceIds;
@@ -389,9 +390,9 @@ public class CreateCenRouteMapRequest extends TeaModel {
     /**
      * <p>Specifies whether to use the exclude match mode for the source instance ID list. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong> (default): no. A route meets the match condition if the source instance ID of the route is in <strong>SourceInstanceIds.N</strong>.</p>
+     * <li><p><strong>false</strong> (default): no. A route is matched if the source instance ID of the route is in <strong>SourceInstanceIds.N</strong>.</p>
      * </li>
-     * <li><p><strong>true</strong>: yes. A route meets the match condition if the source instance ID of the route is not in <strong>SourceInstanceIds.N</strong>.</p>
+     * <li><p><strong>true</strong>: yes. A route is matched if the source instance ID of the route is not in <strong>SourceInstanceIds.N</strong>.</p>
      * </li>
      * </ul>
      * 
@@ -406,7 +407,7 @@ public class CreateCenRouteMapRequest extends TeaModel {
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/132080.html">DescribeChildInstanceRegions</a> operation to query region IDs.</p>
      * 
      * <strong>example:</strong>
-     * <p>cn-beijing</p>
+     * <p>[&quot;cn-beijing&quot;]</p>
      */
     @NameInMap("SourceRegionIds")
     public java.util.List<String> sourceRegionIds;
@@ -415,7 +416,7 @@ public class CreateCenRouteMapRequest extends TeaModel {
      * <p>The list of source route table IDs to be matched. You can enter up to 64 route table IDs.</p>
      * 
      * <strong>example:</strong>
-     * <p>vtb-adfr233vf34rvd4****</p>
+     * <p>[&quot;vtb-adfr233vf34rvd4****&quot;]</p>
      */
     @NameInMap("SourceRouteTableIds")
     public java.util.List<String> sourceRouteTableIds;
@@ -433,11 +434,13 @@ public class CreateCenRouteMapRequest extends TeaModel {
     /**
      * <p>The application direction of the route map. Valid values:</p>
      * <ul>
-     * <li><p><strong>RegionIn</strong>: the direction in which routes are transmitted to the regional gateway of the CEN instance. For example, routes are advertised from a network instance in a region to the regional gateway in the same region, or routes are advertised from another region to the regional gateway.</p>
-     * </li>
-     * <li><p><strong>RegionOut</strong>: the direction in which routes are transmitted from the regional gateway of the CEN instance. For example, routes are advertised from the regional gateway to a network instance in the same region, or to a regional gateway in another region.</p>
-     * </li>
+     * <li><strong>RegionIn</strong>: the direction in which routes are transmitted to the regional gateway of the CEN instance.</li>
      * </ul>
+     * <p> For example, routes are advertised from a network instance in the local region to the regional gateway in the local region, or routes from other regions are advertised to the regional gateway in the local region.</p>
+     * <ul>
+     * <li><strong>RegionOut</strong>: the direction in which routes are transmitted from the regional gateway of the CEN instance.</li>
+     * </ul>
+     * <p> For example, routes are advertised from the regional gateway in the local region to a network instance in the local region, or to a regional gateway in another region.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

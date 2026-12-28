@@ -27,17 +27,17 @@ public class UpdateRouteMapRuleShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to only precheck the request. Valid values:</p>
+     * <p>Specifies whether to precheck only this request. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: prechecks the request without updating the route map rule. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li><strong>false</strong> (default): sends the request. If the request passes the precheck, the route map rule is updated.</li>
+     * <li><strong>true</strong>: prechecks the request without updating the route map rule. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the DryRunOperation error code.</li>
+     * <li><strong>false</strong> (default): sends the request. If the request passes the precheck, the system updates the route map rule.</li>
      * </ul>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
     /**
-     * <p>The match conditions of the route map rule. The system executes the actions defined in <strong>SetActions</strong> only after a route meets all the match conditions defined in this parameter.</p>
+     * <p>The match conditions of the route map rule. The system performs the actions defined in <strong>SetActions</strong> only when a route meets all the match conditions defined in this parameter.</p>
      * 
      * <strong>if can be null:</strong>
      * <p>false</p>
@@ -64,7 +64,7 @@ public class UpdateRouteMapRuleShrinkRequest extends TeaModel {
     public Integer priority;
 
     /**
-     * <p>The ID of the route map rule to be updated.</p>
+     * <p>The ID of the route map rule to update.</p>
      * 
      * <strong>example:</strong>
      * <p>rmr-0a1b2c3d4e5f6a7b8</p>
@@ -73,7 +73,7 @@ public class UpdateRouteMapRuleShrinkRequest extends TeaModel {
     public String routeMapRuleId;
 
     /**
-     * <p>The actions to be executed for the route map rule. After a route meets all the match conditions defined in <strong>MatchConditions</strong>, the system processes the route based on the actions defined in this parameter.</p>
+     * <p>The actions to perform for the route map rule. After a route meets all the match conditions defined in <strong>MatchConditions</strong>, the system processes the route based on the actions defined in this parameter.</p>
      * 
      * <strong>if can be null:</strong>
      * <p>false</p>

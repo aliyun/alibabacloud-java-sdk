@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeTransitRouterPolicyTableAssociationsResponseBody extends TeaModel {
     /**
-     * <p>The associate relationships between the policy routing table and network connectivity instances.</p>
+     * <p>The associate relationships between the policy route table and network connectivity instances.</p>
      */
     @NameInMap("Associations")
     public java.util.List<DescribeTransitRouterPolicyTableAssociationsResponseBodyAssociations> associations;
 
     /**
-     * <p>The number of entries returned per page in a paginated query.</p>
+     * <p>The number of entries returned per page in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class DescribeTransitRouterPolicyTableAssociationsResponseBody extends Te
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query in a paginated query.</p>
+     * <p>The token for the next query in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
@@ -111,7 +111,7 @@ public class DescribeTransitRouterPolicyTableAssociationsResponseBody extends Te
         public String attachmentId;
 
         /**
-         * <p>The instance ID of the policy routing table.</p>
+         * <p>The instance ID of the policy route table.</p>
          * 
          * <strong>example:</strong>
          * <p>ptbl-123adfzcx</p>
@@ -122,9 +122,9 @@ public class DescribeTransitRouterPolicyTableAssociationsResponseBody extends Te
         /**
          * <p>The status of the association. Valid values:</p>
          * <ul>
-         * <li><strong>Active</strong>: Active.</li>
-         * <li><strong>Associating</strong>: Associating.</li>
-         * <li><strong>Dissociating</strong>: Dissociating.</li>
+         * <li><strong>Active</strong>: active.</li>
+         * <li><strong>Associating</strong>: associating.</li>
+         * <li><strong>Dissociating</strong>: dissociating.</li>
          * </ul>
          * 
          * <strong>example:</strong>

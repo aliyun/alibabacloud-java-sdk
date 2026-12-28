@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class CreateTransitRouterPrefixListAssociationRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> may be different for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,13 +18,13 @@ public class CreateTransitRouterPrefixListAssociationRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run. Valid values:</p>
+     * <p>Specifies whether to only precheck the request. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: performs a dry run without creating the association. The system checks the required parameters, request syntax, and business restrictions. If the check fails, the corresponding error is returned. If the check succeeds, the error code <code>DryRunOperation</code> is returned.</li>
-     * <li><strong>false</strong> (default): performs a dry run and creates the association after the check is passed.</li>
+     * <li><strong>true</strong>: prechecks the request without creating the association. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, an error message is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</li>
+     * <li><strong>false</strong> (default): sends the request. If the request passes the precheck, the association is created.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is currently not available.</p>
+     * <p>This parameter does not take effect.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class CreateTransitRouterPrefixListAssociationRequest extends TeaModel {
 
     /**
      * <p>The ID of the next hop connection.</p>
-     * <p>To configure all CIDR blocks in the prefix list as blackhole routes, set this parameter to <strong>BlackHole</strong>.</p>
+     * <p>If you want to configure all CIDR blocks in the prefix list as blackhole routes, set this parameter to <strong>BlackHole</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,11 +47,11 @@ public class CreateTransitRouterPrefixListAssociationRequest extends TeaModel {
     /**
      * <p>The next hop type. Valid values:</p>
      * <ul>
-     * <li><strong>BlackHole</strong>: All CIDR blocks in the prefix list are blackhole routes. All traffic destined for the CIDR blocks in the prefix list is dropped.</li>
-     * <li><strong>VPC</strong>: The next hop of the CIDR blocks in the prefix list is a Virtual Private Cloud (VPC) connection.</li>
-     * <li><strong>VBR</strong>: The next hop of the CIDR blocks in the prefix list is a Virtual Border Router (VBR) connection.</li>
-     * <li><strong>TR</strong>: The next hop of the CIDR blocks in the prefix list is an inter-region connection.</li>
-     * <li><strong>ECR</strong>: The next hop of the CIDR blocks in the prefix list is an Express Connect Router (ECR) instance.</li>
+     * <li><strong>BlackHole</strong>: specifies that all CIDR blocks in the prefix list are blackhole routes. All traffic destined for the CIDR blocks in the prefix list is dropped.</li>
+     * <li><strong>VPC</strong>: specifies that the next hop of the CIDR blocks in the prefix list is a virtual private cloud (VPC) connection.</li>
+     * <li><strong>VBR</strong>: specifies that the next hop of the CIDR blocks in the prefix list is a virtual border router (VBR) connection.</li>
+     * <li><strong>TR</strong>: specifies that the next hop of the CIDR blocks in the prefix list is an inter-region connection.</li>
+     * <li><strong>ECR</strong>: specifies that the next hop of the CIDR blocks in the prefix list is an Express Connect Router (ECR) instance.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -67,7 +67,7 @@ public class CreateTransitRouterPrefixListAssociationRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the Alibaba Cloud account that owns the prefix list.</p>
+     * <p>The ID of the Alibaba Cloud account to which the prefix list belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>1210123456123456</p>
@@ -86,8 +86,8 @@ public class CreateTransitRouterPrefixListAssociationRequest extends TeaModel {
     public String prefixListId;
 
     /**
-     * <p>The region ID of the transit router instance.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/132080.html">DescribeChildInstanceRegions</a> operation to query the region ID.</p>
+     * <p>The region ID of the transit router.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/132080.html">DescribeChildInstanceRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class CreateTransitRouterPrefixListAssociationRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The ID of the transit router instance.</p>
+     * <p>The transit router instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

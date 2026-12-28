@@ -14,7 +14,7 @@ public class CreateTransitRouterPeerAttachmentResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the inter-region connection.</p>
+     * <p>The ID of the cross-region connection.</p>
      * 
      * <strong>example:</strong>
      * <p>tr-attach-nwkiqfvw22qesz****</p>

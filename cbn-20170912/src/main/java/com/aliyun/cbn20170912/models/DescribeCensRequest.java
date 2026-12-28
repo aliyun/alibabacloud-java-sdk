@@ -18,7 +18,7 @@ public class DescribeCensRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>The page number. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -27,7 +27,7 @@ public class DescribeCensRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return per page during paging in a paged query. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries to return on each page in a paging query. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -141,7 +141,7 @@ public class DescribeCensRequest extends TeaModel {
          * <li><strong>CenId</strong>: the instance ID of the CEN.</li>
          * <li><strong>Name</strong>: the name of the CEN instance.</li>
          * </ul>
-         * <p>By default, multiple filter conditions have an <strong>AND</strong> relationship. A CEN instance is matched only when it meets all the filter conditions.</p>
+         * <p>By default, multiple filter conditions are connected by the <strong>AND</strong> operator. A CEN instance is matched only when it meets all the filter conditions.</p>
          * <p>You can specify up to 5 filter conditions at a time.</p>
          * 
          * <strong>example:</strong>
@@ -152,11 +152,11 @@ public class DescribeCensRequest extends TeaModel {
 
         /**
          * <p>The value of the filter condition.</p>
-         * <p>Specify the filter value based on the <strong>Key</strong>. You can specify multiple filter values for a single <strong>Key</strong>. Multiple filter values have an <strong>OR</strong> relationship. A CEN instance is matched if it meets any of the filter values.</p>
-         * <p>You can specify up to 5 filter values for a single filter condition.</p>
+         * <p>Specify the filter value based on the <strong>Key</strong>. You can specify multiple filter values for a single <strong>Key</strong>. Multiple filter values are connected by the <strong>OR</strong> operator. A CEN instance is matched when it meets any of the filter values.</p>
+         * <p>You can specify up to 5 filter values for each filter condition.</p>
          * 
          * <strong>example:</strong>
-         * <p>cen-0xyeagctz5sfg9****</p>
+         * <p>[&quot;cen-44m0p68spvlrqq****&quot;]</p>
          */
         @NameInMap("Value")
         public java.util.List<String> value;
@@ -198,7 +198,7 @@ public class DescribeCensRequest extends TeaModel {
 
         /**
          * <p>The tag value of the resource.</p>
-         * <p>The tag value can be an empty string or a string up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value can be an empty string or a string of up to 128 characters. It cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * <p>Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</p>
          * 
          * <strong>example:</strong>

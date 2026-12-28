@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
     /**
-     * <p>Specifies whether the Enterprise Edition transit router automatically publishes route entries to the VPC instance.</p>
+     * <p>Specifies whether to allow the Enterprise Edition transit router to automatically publish routes to the VPC instance. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong> (default): does not automatically publish route entries.</li>
-     * <li><strong>true</strong>: automatically publishes route entries.</li>
+     * <li><strong>false</strong> (default): no.</li>
+     * <li><strong>true</strong>: yes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
     public Boolean autoPublishRouteEnabled;
 
     /**
-     * <p>The instance ID of the Cloud Enterprise Network (CEN).</p>
+     * <p>The Cloud Enterprise Network (CEN) instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cen-j3jzhw1zpau2km****</p>
@@ -27,7 +27,7 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
     public String cenId;
 
     /**
-     * <p>The billing method. Default value: <strong>POSTPAY</strong>, which indicates the pay-as-you-go billing method.</p>
+     * <p>The billing method. Default value: <strong>POSTPAY</strong>, which specifies the pay-as-you-go billing method.</p>
      * 
      * <strong>example:</strong>
      * <p>POSTPAY</p>
@@ -37,9 +37,9 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>Generate a unique value from your client for this parameter. ClientToken supports only ASCII characters.</p>
+     * <p>You can generate the value from your client. Make sure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -49,10 +49,10 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run on the request, including permission checks and instance status validation. Valid values:</p>
+     * <p>Specifies whether to perform a dry run on the request. The dry run includes checks on permissions and instance status. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong> (default): sends a normal request and creates a VPC after the check passes. Use this value to create a VPC.</li>
-     * <li><strong>true</strong>: sends a dry run request for validation only without creating the VPC attachment. The check includes whether required parameters are specified and whether the request format is valid. If the check fails, the corresponding error is returned. If the check passes, the error code <code>DryRunOperation</code> is returned.</li>
+     * <li><strong>false</strong> (default): sends a normal request. If the request passes the check, the system creates the VPC connection.</li>
+     * <li><strong>true</strong>: sends a dry run request. The system only checks the request and does not create the VPC connection. The system checks whether required parameters are specified and whether the request format is valid. If the request fails the check, an error is returned. If the request passes the check, the DryRunOperation error code is returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -74,8 +74,8 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the region where the VPC instance is deployed.</p>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/132080.html">DescribeChildInstanceRegions</a> to query region IDs.</p>
+     * <p>The region ID of the VPC instance.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/132080.html">DescribeChildInstanceRegions</a> operation to query the region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -97,8 +97,8 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
     public java.util.List<CreateTransitRouterVpcAttachmentShrinkRequestTag> tag;
 
     /**
-     * <p>The description of the VPC attachment.</p>
-     * <p>The description can be left empty or can contain 1 to 256 characters. It cannot start with http:// or https://.</p>
+     * <p>The description of the VPC connection.</p>
+     * <p>The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>testname</p>
@@ -107,8 +107,8 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
     public String transitRouterAttachmentDescription;
 
     /**
-     * <p>The name of the VPC attachment.</p>
-     * <p>The name can be left empty or can contain 1 to 128 characters. It cannot start with http:// or https://.</p>
+     * <p>The name of the VPC connection.</p>
+     * <p>The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>testname</p>
@@ -117,7 +117,7 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
     public String transitRouterAttachmentName;
 
     /**
-     * <p>The instance ID of the Enterprise Edition transit router.</p>
+     * <p>The ID of the Enterprise Edition transit router instance.</p>
      * 
      * <strong>example:</strong>
      * <p>tr-bp1su1ytdxtataupl****</p>
@@ -126,13 +126,16 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
     public String transitRouterId;
 
     /**
-     * <p>The list of feature attributes for the VPC attachment (to be deprecated — use the new Options parameter instead).</p>
+     * <p>The list of feature attributes for the VPC connection. This parameter is deprecated. Use the Options parameter instead.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;ipv6Support&quot;:&quot;disable&quot;}</p>
      */
     @NameInMap("TransitRouterVPCAttachmentOptions")
     public String transitRouterVPCAttachmentOptionsShrink;
 
     /**
-     * <p>The instance ID of the VPC.</p>
+     * <p>The ID of the VPC instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -142,9 +145,9 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The ID of the Alibaba Cloud account to which the VPC instance belongs. The default value is the ID of the current logon Alibaba Cloud account.</p>
+     * <p>The ID of the Alibaba Cloud account to which the VPC instance belongs. The default value is the ID of the current Alibaba Cloud account.</p>
      * <blockquote>
-     * <p>This parameter is required if you want to attach a network instance that belongs to a different account.</p>
+     * <p>If you want to attach a network instance that belongs to another Alibaba Cloud account, this parameter is required.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -154,8 +157,8 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
     public Long vpcOwnerId;
 
     /**
-     * <p>Select a vSwitch instance in a zone supported by the Enterprise Edition transit router.</p>
-     * <p>You can add up to 10 entries at a time.</p>
+     * <p>Select a vSwitch in a zone supported by the Enterprise Edition transit router.</p>
+     * <p>You can specify up to 10 zone mappings at a time.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ZoneMappings")
@@ -321,7 +324,7 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
     public static class CreateTransitRouterVpcAttachmentShrinkRequestTag extends TeaModel {
         /**
          * <p>The tag key of the resource.</p>
-         * <p>If this parameter is specified, it cannot be an empty string. The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * <p>You can specify up to 20 tag keys at a time.</p>
          * 
          * <strong>example:</strong>
@@ -332,8 +335,8 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
 
         /**
          * <p>The tag value of the resource.</p>
-         * <p>If this parameter is specified, it cannot be empty. The tag value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
-         * <p>Each tag key corresponds to one tag value. You can specify up to 20 tag key-value pairs at a time.</p>
+         * <p>The tag value cannot be empty. It can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>tagtest</p>
@@ -366,8 +369,8 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
 
     public static class CreateTransitRouterVpcAttachmentShrinkRequestZoneMappings extends TeaModel {
         /**
-         * <p>The vSwitch instance in a zone supported by the Enterprise Edition transit router.</p>
-         * <p>You can select vSwitch instances for up to 10 zones at a time.</p>
+         * <p>The ID of the vSwitch in a zone supported by the Enterprise Edition transit router.</p>
+         * <p>You can specify vSwitches for up to 10 zones at a time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -377,9 +380,9 @@ public class CreateTransitRouterVpcAttachmentShrinkRequest extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The ID of a zone supported by the Enterprise Edition transit router.</p>
-         * <p>You can call <a href="https://help.aliyun.com/document_detail/36064.html">DescribeZones</a> to query zone IDs.</p>
-         * <p>You can select up to 10 zones at a time.</p>
+         * <p>The ID of the zone supported by the Enterprise Edition transit router.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36064.html">DescribeZones</a> operation to query the zone ID.</p>
+         * <p>You can specify up to 10 zones at a time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

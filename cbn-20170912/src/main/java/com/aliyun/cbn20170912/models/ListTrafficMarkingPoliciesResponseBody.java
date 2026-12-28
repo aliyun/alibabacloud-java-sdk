@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTrafficMarkingPoliciesResponseBody extends TeaModel {
     /**
-     * <p>The number of entries per page for a paged query.</p>
+     * <p>The number of entries returned on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,10 +14,10 @@ public class ListTrafficMarkingPoliciesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token.</p>
+     * <p>The pagination token that is used to start the next query.</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no subsequent query exists.</li>
-     * <li>If <strong>NextToken</strong> is returned, the value indicates the token for the next query.</li>
+     * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
+     * <li>If <strong>NextToken</strong> is returned, the value is the token that is used to start the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class ListTrafficMarkingPoliciesResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>699989E4-64A0-5F78-8B93-CDB32D98971F</p>
@@ -36,7 +36,7 @@ public class ListTrafficMarkingPoliciesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -97,7 +97,7 @@ public class ListTrafficMarkingPoliciesResponseBody extends TeaModel {
 
     public static class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRules extends TeaModel {
         /**
-         * <p>The address type. Valid values: IPv4, IPv6, or empty.</p>
+         * <p>The address family. Valid values: IPv4, IPv6, or empty.</p>
          * 
          * <strong>example:</strong>
          * <p>IPv4</p>
@@ -106,7 +106,7 @@ public class ListTrafficMarkingPoliciesResponseBody extends TeaModel {
         public String addressFamily;
 
         /**
-         * <p>The destination CIDR block of the traffic packet. IPv4 and IPv6 addresses are supported.</p>
+         * <p>The destination CIDR block of the traffic packet. Both IPv4 and IPv6 addresses are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.120.0/24</p>
@@ -123,7 +123,7 @@ public class ListTrafficMarkingPoliciesResponseBody extends TeaModel {
         /**
          * <p>The DSCP value of the traffic packet.</p>
          * <blockquote>
-         * <p>If the <strong>MatchDscp</strong> value is -1, any DSCP value is matched.</p>
+         * <p>If the value of <strong>MatchDscp</strong> is -1, it indicates that any DSCP value is matched.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -135,7 +135,7 @@ public class ListTrafficMarkingPoliciesResponseBody extends TeaModel {
         /**
          * <p>The protocol type of the traffic packet.</p>
          * <blockquote>
-         * <p>The traffic marking policy supports matching multiple protocol types. For details about each protocol type, refer to the relevant documentation.</p>
+         * <p>A traffic marking policy supports matching multiple protocol types. For details about each protocol type, refer to the relevant documentation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -145,7 +145,7 @@ public class ListTrafficMarkingPoliciesResponseBody extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The source CIDR block of the traffic packet. IPv4 and IPv6 addresses are supported.</p>
+         * <p>The source CIDR block of the traffic packet. Both IPv4 and IPv6 addresses are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.10.0/24</p>
@@ -187,11 +187,11 @@ public class ListTrafficMarkingPoliciesResponseBody extends TeaModel {
         public String trafficMatchRuleName;
 
         /**
-         * <p>The status of the traffic classification rule.</p>
+         * <p>The status of the traffic classification rule. Valid values:</p>
          * <ul>
-         * <li><strong>Creating</strong>: The rule is being created.</li>
-         * <li><strong>Active</strong>: The rule is active.</li>
-         * <li><strong>Deleting</strong>: The rule is being deleted.</li>
+         * <li><strong>Creating</strong>: The traffic classification rule is being created.</li>
+         * <li><strong>Active</strong>: The traffic classification rule is available.</li>
+         * <li><strong>Deleting</strong>: The traffic classification rule is being deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -343,12 +343,12 @@ public class ListTrafficMarkingPoliciesResponseBody extends TeaModel {
         public String trafficMarkingPolicyName;
 
         /**
-         * <p>The status of the traffic marking policy.</p>
+         * <p>The status of the traffic marking policy. Valid values:</p>
          * <ul>
-         * <li><strong>Creating</strong>: The policy is being created.</li>
-         * <li><strong>Active</strong>: The policy is active.</li>
-         * <li><strong>Modifying</strong>: The policy is being modified.</li>
-         * <li><strong>Deleting</strong>: The policy is being deleted.</li>
+         * <li><strong>Creating</strong>: The traffic marking policy is being created.</li>
+         * <li><strong>Active</strong>: The traffic marking policy is available.</li>
+         * <li><strong>Modifying</strong>: The traffic marking policy is being modified.</li>
+         * <li><strong>Deleting</strong>: The traffic marking policy is being deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -364,7 +364,7 @@ public class ListTrafficMarkingPoliciesResponseBody extends TeaModel {
         public java.util.List<ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRules> trafficMatchRules;
 
         /**
-         * <p>The ID of the transit router instance.</p>
+         * <p>The ID of the transit router instance, which is used to forward traffic and handle routing.</p>
          * 
          * <strong>example:</strong>
          * <p>tr-ccni***</p>

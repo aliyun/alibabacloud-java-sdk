@@ -16,7 +16,7 @@ public class ListTransitRouterRouteTablesResponseBody extends TeaModel {
     /**
      * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no next query is to be sent.</li>
+     * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
      * <li>If <strong>NextToken</strong> returns a value, the value is the token for the next query.</li>
      * </ul>
      * 
@@ -99,7 +99,7 @@ public class ListTransitRouterRouteTablesResponseBody extends TeaModel {
         /**
          * <p>The multi-region equal-cost multi-path (ECMP) routing feature. Valid values:</p>
          * <ul>
-         * <li><strong>disable</strong>: disables multi-region ECMP routing. After you disable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, the transit router with the smallest region ID (in alphabetical order) is preferred as the next hop. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you disable this feature.</li>
+         * <li><strong>disable</strong>: disables multi-region ECMP routing. After you disable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, the transit router with the smallest region ID (sorted alphabetically) is preferred as the next hop. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you disable this feature.</li>
          * <li><strong>enable</strong>: enables multi-region ECMP routing. After you enable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, ECMP routing is formed. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you enable this feature.</li>
          * </ul>
          * 
@@ -169,7 +169,7 @@ public class ListTransitRouterRouteTablesResponseBody extends TeaModel {
     public static class ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTables extends TeaModel {
         /**
          * <p>The time when the route table was created.</p>
-         * <p>The time is displayed in ISO 8601 standard format in UTC. Format: YYYY-MM-DDThh:mmZ.</p>
+         * <p>The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-03-15T09:39Z</p>
@@ -187,7 +187,7 @@ public class ListTransitRouterRouteTablesResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The route table feature options.</p>
+         * <p>The route table options.</p>
          */
         @NameInMap("RouteTableOptions")
         public ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTablesRouteTableOptions routeTableOptions;
@@ -199,7 +199,7 @@ public class ListTransitRouterRouteTablesResponseBody extends TeaModel {
         public java.util.List<ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTablesTags> tags;
 
         /**
-         * <p>The instance ID of the transit router, which is used to forward routing information.</p>
+         * <p>The instance ID of the transit router, which provides forward routing capabilities.</p>
          * 
          * <strong>example:</strong>
          * <p>tr-8vb8bie2koduo5awz****</p>
@@ -217,7 +217,7 @@ public class ListTransitRouterRouteTablesResponseBody extends TeaModel {
         public String transitRouterRouteTableDescription;
 
         /**
-         * <p>The route table ID.</p>
+         * <p>The ID of the route table.</p>
          * 
          * <strong>example:</strong>
          * <p>vtb-bp1dudbh2d5na6b50****</p>

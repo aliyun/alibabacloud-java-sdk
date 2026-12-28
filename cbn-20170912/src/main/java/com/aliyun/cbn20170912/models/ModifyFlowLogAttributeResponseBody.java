@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyFlowLogAttributeResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9A411874-2EC8-4633-9D30-9012DCE89DD1</p>
@@ -14,11 +14,11 @@ public class ModifyFlowLogAttributeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful.</p>
+     * <p>Indicates whether the call was successful.</p>
      * <ul>
-     * <li><p><strong>true</strong>: successful.</p>
+     * <li><p><strong>true</strong>: The call was successful.</p>
      * </li>
-     * <li><p><strong>false</strong>: failed.</p>
+     * <li><p><strong>false</strong>: The call failed.</p>
      * </li>
      * </ul>
      * 

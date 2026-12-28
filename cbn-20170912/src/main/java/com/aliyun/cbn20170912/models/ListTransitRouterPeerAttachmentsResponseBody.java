@@ -141,8 +141,8 @@ public class ListTransitRouterPeerAttachmentsResponseBody extends TeaModel {
         /**
          * <p>Specifies whether the Enterprise Edition transit router automatically advertises routes of the inter-region connection to the peer region. Valid values:</p>
          * <ul>
-         * <li><strong>false</strong> (default): no.</li>
-         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong> (default): No.</li>
+         * <li><strong>true</strong>: Yes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -154,7 +154,7 @@ public class ListTransitRouterPeerAttachmentsResponseBody extends TeaModel {
         /**
          * <p>The bandwidth of the inter-region connection. Unit: Mbit/s.</p>
          * <ul>
-         * <li>If <strong>BandwidthType</strong> is set to <strong>BandwidthPackage</strong>, this parameter indicates the bandwidth available for the inter-region connection.</li>
+         * <li>If <strong>BandwidthType</strong> is set to <strong>BandwidthPackage</strong>, this parameter indicates the bandwidth that is available for the inter-region connection.</li>
          * <li>If <strong>BandwidthType</strong> is set to <strong>DataTransfer</strong>, this parameter indicates the bandwidth limit of the inter-region connection.</li>
          * </ul>
          * 
@@ -169,7 +169,7 @@ public class ListTransitRouterPeerAttachmentsResponseBody extends TeaModel {
          * <ul>
          * <li><p><strong>BandwidthPackage</strong>: Bandwidth is allocated from a bandwidth plan.</p>
          * </li>
-         * <li><p><strong>DataTransfer</strong>: No bandwidth is allocated to the inter-region connection. You are charged based on the data transfer.</p>
+         * <li><p><strong>DataTransfer</strong>: No bandwidth is allocated to the inter-region connection, and you are charged based on the data transfer.</p>
          * </li>
          * </ul>
          * 
@@ -189,7 +189,7 @@ public class ListTransitRouterPeerAttachmentsResponseBody extends TeaModel {
         public String cenBandwidthPackageId;
 
         /**
-         * <p>The Cloud Enterprise Network (CEN) instance ID.</p>
+         * <p>The CEN instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cen-j3jzhw1zpau2km****</p>
@@ -210,8 +210,8 @@ public class ListTransitRouterPeerAttachmentsResponseBody extends TeaModel {
         /**
          * <p>The default link type. Valid values:</p>
          * <ul>
-         * <li><strong>Gold</strong> (default): gold.</li>
-         * <li><strong>Platinum</strong>: platinum.</li>
+         * <li><strong>Gold</strong> (default): Gold.</li>
+         * <li><strong>Platinum</strong>: Platinum.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -230,7 +230,7 @@ public class ListTransitRouterPeerAttachmentsResponseBody extends TeaModel {
         public String geographicSpanId;
 
         /**
-         * <p>The instance ID of the peer transit router, which is used to forward traffic and manage routing.</p>
+         * <p>The peer transit router instance ID. The transit router is used to forward routing traffic.</p>
          * 
          * <strong>example:</strong>
          * <p>tr-m5eq27g6bndum7e88****</p>
@@ -268,10 +268,10 @@ public class ListTransitRouterPeerAttachmentsResponseBody extends TeaModel {
         /**
          * <p>The type of the resource that is associated with the connection. Valid values:</p>
          * <ul>
-         * <li><strong>VPC</strong>: virtual private cloud (VPC).</li>
+         * <li><strong>VPC</strong>: Virtual private cloud (VPC).</li>
          * <li><strong>CCN</strong>: Cloud Connect Network (CCN).</li>
-         * <li><strong>VBR</strong>: virtual border router (VBR).</li>
-         * <li><strong>TR</strong>: transit router.</li>
+         * <li><strong>VBR</strong>: Virtual border router (VBR).</li>
+         * <li><strong>TR</strong>: Transit router.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -329,7 +329,7 @@ public class ListTransitRouterPeerAttachmentsResponseBody extends TeaModel {
         public String transitRouterAttachmentName;
 
         /**
-         * <p>The instance ID of the Enterprise Edition transit router, which is used to forward traffic and manage routing.</p>
+         * <p>The Enterprise Edition transit router instance ID. The transit router is used to forward routing traffic.</p>
          * 
          * <strong>example:</strong>
          * <p>tr-bp1su1ytdxtataupl****</p>

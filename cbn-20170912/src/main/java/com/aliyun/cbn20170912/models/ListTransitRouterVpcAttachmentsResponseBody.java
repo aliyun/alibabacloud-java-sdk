@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
     /**
-     * <p>The number of entries per page for a paged query.</p>
+     * <p>The number of entries returned per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -16,8 +16,8 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
     /**
      * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no next query exists.</li>
-     * <li>If <strong>NextToken</strong> is returned, the value indicates the token for the next query.</li>
+     * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
+     * <li>If <strong>NextToken</strong> returns a value, the value is the token used to start the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
 
     public static class ListTransitRouterVpcAttachmentsResponseBodyTransitRouterAttachmentsOptions extends TeaModel {
         /**
-         * <p>Indicates whether the appliance mode is enabled.</p>
+         * <p>Specifies whether the appliance mode is enabled. Valid values:</p>
          * <ul>
          * <li><strong>disable</strong> (default): No.</li>
          * <li><strong>enable</strong>: Yes.</li>
@@ -110,7 +110,7 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         public String applianceModeSupport;
 
         /**
-         * <p>Indicates whether IPv6 is supported.</p>
+         * <p>Specifies whether IPv6 is supported. Valid values:</p>
          * <ul>
          * <li><strong>disable</strong> (default): No.</li>
          * <li><strong>enable</strong>: Yes.</li>
@@ -189,7 +189,7 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
 
     public static class ListTransitRouterVpcAttachmentsResponseBodyTransitRouterAttachmentsZoneMappings extends TeaModel {
         /**
-         * <p>The ID of the network interface controller (NIC) that the Enterprise Edition transit router created in the vSwitch for forwarding and routing traffic.</p>
+         * <p>The ID of the elastic network interfaces (ENIs) (network interface controller (NIC)) created by the Enterprise Edition transit router (forward routing) in the vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>eni-bp149hmyaqegerml****</p>
@@ -248,10 +248,10 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
 
     public static class ListTransitRouterVpcAttachmentsResponseBodyTransitRouterAttachments extends TeaModel {
         /**
-         * <p>Indicates whether the Enterprise Edition transit router automatically publishes route entries to the VPC instance.</p>
+         * <p>Specifies whether the Enterprise Edition transit router (forward routing) automatically performs publish route entry to the VPC-connected instance. Valid values:</p>
          * <ul>
-         * <li><strong>false</strong>: The forward router does not automatically publish route entries.</li>
-         * <li><strong>true</strong>: The forward router automatically publishes route entries.</li>
+         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: Yes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -261,7 +261,7 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         public Boolean autoPublishRouteEnabled;
 
         /**
-         * <p>The CEN instance ID.</p>
+         * <p>The instance ID of the Cloud Enterprise Network (CEN).</p>
          * 
          * <strong>example:</strong>
          * <p>cen-j3jzhw1zpau2km****</p>
@@ -270,8 +270,10 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         public String cenId;
 
         /**
-         * <p>The billing type of the VPC connection.</p>
-         * <p>The value is <strong>POSTPAY</strong>, which indicates pay-as-you-go.</p>
+         * <p>The billing method of the VPC connection. Valid value:</p>
+         * <ul>
+         * <li><strong>POSTPAY</strong>: Pay-as-you-go.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>POSTPAY</p>
@@ -281,7 +283,7 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
 
         /**
          * <p>The time when the VPC connection was created.</p>
-         * <p>The time is displayed in the ISO 8601 standard in UTC. Format: YYYY-MM-DDThh:mmZ.</p>
+         * <p>The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-06-15T02:14Z</p>
@@ -290,7 +292,7 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         public String creationTime;
 
         /**
-         * <p>The cloud service to which the connection belongs.</p>
+         * <p>The cloud service to which the VPC connection belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>SAS</p>
@@ -307,8 +309,8 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         /**
          * <p>The payer of the network instance. Valid values:</p>
          * <ul>
-         * <li><strong>PayByCenOwner</strong>: The fees generated by the network instance are paid by the account that owns the CEN instance.</li>
-         * <li><strong>PayByResourceOwner</strong>: The fees generated by the network instance are paid by the account that owns the network instance.</li>
+         * <li><strong>PayByCenOwner</strong>: The Alibaba Cloud account to which the CEN instance belongs pays the fees.</li>
+         * <li><strong>PayByResourceOwner</strong>: The Alibaba Cloud account to which the network instance belongs pays the fees.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -318,8 +320,10 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         public String orderType;
 
         /**
-         * <p>The resource type of the connection.</p>
-         * <p>The value is <strong>VPC</strong>, which indicates a VPC instance.</p>
+         * <p>The resource type of the connection. Valid value:</p>
+         * <ul>
+         * <li><strong>VPC</strong>: VPC.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>VPC</p>
@@ -328,11 +332,11 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The status of the VPC connection.</p>
+         * <p>The status of the VPC connection. Valid values:</p>
          * <ul>
-         * <li><strong>Attached</strong>: attached.</li>
-         * <li><strong>Attaching</strong>: being attached.</li>
-         * <li><strong>Detaching</strong>: being detached.</li>
+         * <li><strong>Attached</strong>: Attached.</li>
+         * <li><strong>Attaching</strong>: Attaching.</li>
+         * <li><strong>Detaching</strong>: Detaching.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -357,7 +361,7 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         public String transitRouterAttachmentDescription;
 
         /**
-         * <p>The VPC connection ID.</p>
+         * <p>The ID of the VPC connection.</p>
          * 
          * <strong>example:</strong>
          * <p>tr-attach-nls9fzkfat8934****</p>
@@ -375,7 +379,7 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         public String transitRouterAttachmentName;
 
         /**
-         * <p>The Enterprise Edition transit router instance ID.</p>
+         * <p>The instance ID of the Enterprise Edition transit router (forward routing).</p>
          * 
          * <strong>example:</strong>
          * <p>tr-bp1su1ytdxtataupl****</p>
@@ -384,13 +388,16 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         public String transitRouterId;
 
         /**
-         * <p>The list of feature attributes of the VPC connection (to be deprecated. Use the new parameter Options instead).</p>
+         * <p><strong>[Deprecated]</strong> The list of feature attributes of the VPC connection. Use the Options parameter instead.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;ipv6Support&quot;:&quot;disable&quot;}</p>
          */
         @NameInMap("TransitRouterVPCAttachmentOptions")
         public java.util.Map<String, String> transitRouterVPCAttachmentOptions;
 
         /**
-         * <p>The VPC instance ID.</p>
+         * <p>The instance ID of the VPC-connected instance.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1h8vbrbcgohcju5****</p>
@@ -399,7 +406,7 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         public String vpcId;
 
         /**
-         * <p>The ID of the account that owns the VPC instance.</p>
+         * <p>The ID of the Alibaba Cloud account to which the VPC-connected instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>1250123456123456</p>
@@ -408,7 +415,7 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         public Long vpcOwnerId;
 
         /**
-         * <p>The region ID of the VPC instance.</p>
+         * <p>The region ID of the VPC-connected instance.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -417,7 +424,7 @@ public class ListTransitRouterVpcAttachmentsResponseBody extends TeaModel {
         public String vpcRegionId;
 
         /**
-         * <p>The zone information of the VPC connection and the vSwitch and network interface controller (NIC) information of the associated VPC instance that are active for forwarding and routing traffic.</p>
+         * <p>The active zone information of the VPC connection and the information about the vSwitches and elastic network interfaces (ENIs) (network interface controller (NIC)) associated with the VPC-connected instance.</p>
          */
         @NameInMap("ZoneMappings")
         public java.util.List<ListTransitRouterVpcAttachmentsResponseBodyTransitRouterAttachmentsZoneMappings> zoneMappings;

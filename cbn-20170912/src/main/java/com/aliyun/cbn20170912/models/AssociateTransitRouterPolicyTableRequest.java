@@ -16,7 +16,7 @@ public class AssociateTransitRouterPolicyTableRequest extends TeaModel {
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can generate the value from your client. Make sure that the value is unique across different requests. The client token can contain only ASCII characters.</p>
+     * <p>You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
      * </blockquote>
@@ -28,10 +28,10 @@ public class AssociateTransitRouterPolicyTableRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run on the request. The dry run includes checks on permissions and instance status. Valid values:</p>
+     * <p>Specifies whether to perform a dry run on the request. The dry run includes permission and instance status checks. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong> (default): sends a normal request. The system performs the check and directly associates the policy route table if the check passes.</li>
-     * <li><strong>true</strong>: sends a dry run request. The system only performs the check and does not associate the policy route table. Check items include whether required parameters are specified and the request format. If the check fails, an error is returned. If the check passes, the request ID is returned.</li>
+     * <li><strong>false</strong> (default): sends a normal request. The system only performs the check. If the check succeeds, the policy route table is associated.</li>
+     * <li><strong>true</strong>: sends a check request. The system only performs the check and does not associate the policy route table. Check items include whether required parameters are specified and the request format. If the check fails, the corresponding error is returned. If the check succeeds, the corresponding request ID is returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>

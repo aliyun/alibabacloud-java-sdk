@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTrafficMarkingPoliciesRequest extends TeaModel {
     /**
-     * <p>The number of entries per page for a paged query. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The number of entries to return on each page. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,10 +14,10 @@ public class ListTrafficMarkingPoliciesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Valid values:</p>
+     * <p>The pagination token that is used to start the next query. Valid values:</p>
      * <ul>
-     * <li>You do not need to specify this parameter for the first request or if no subsequent query exists.</li>
-     * <li>If a subsequent query exists, set the value to the <strong>NextToken</strong> value returned by the previous API call.</li>
+     * <li>If this is your first query or no next query is to be sent, leave this parameter empty.</li>
+     * <li>If a next query is to be sent, set the value to the <strong>NextToken</strong> value that is returned from the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class ListTrafficMarkingPoliciesRequest extends TeaModel {
 
     /**
      * <p>The description of the traffic marking policy.</p>
-     * <p>The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.</p>
+     * <p>The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>desctest</p>
@@ -59,7 +59,7 @@ public class ListTrafficMarkingPoliciesRequest extends TeaModel {
 
     /**
      * <p>The name of the traffic marking policy.</p>
-     * <p>The name can be empty or 1 to 128 characters in length and cannot start with http:// or https://.</p>
+     * <p>The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>nametest</p>
@@ -68,7 +68,7 @@ public class ListTrafficMarkingPoliciesRequest extends TeaModel {
     public String trafficMarkingPolicyName;
 
     /**
-     * <p>The ID of the transit router instance.</p>
+     * <p>The ID of the transit router instance, which is used to forward traffic and handle routing.</p>
      * 
      * <strong>example:</strong>
      * <p>tr-bp1rmwxnk221e3fas****</p>

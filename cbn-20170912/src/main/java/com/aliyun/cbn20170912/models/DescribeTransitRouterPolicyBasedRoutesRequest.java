@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeTransitRouterPolicyBasedRoutesRequest extends TeaModel {
     /**
-     * <p>The filter conditions.</p>
+     * <p>The information about the filter conditions.</p>
      * <p>You can specify up to 5 filter conditions at a time.</p>
      */
     @NameInMap("Filter")

@@ -28,10 +28,10 @@ public class DisassociateTransitRouterPolicyTableRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run on the request. Checks include permissions and instance status. Valid values:</p>
+     * <p>Specifies whether to perform a dry run on the request. A dry run includes checks on permissions and instance status. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong> (default): sends a normal request. If the request passes the check, the transit router policy table association is removed.</li>
-     * <li><strong>true</strong>: sends a dry run request. The system only performs the check and does not remove the transit router policy table association. The system checks whether required parameters are specified and whether the request format is valid. If the request fails the check, an error is returned. If the request passes the check, the corresponding request ID is returned.</li>
+     * <li><strong>false</strong> (default): sends a normal request. After the request passes the check, the transit router policy table association is disassociated.</li>
+     * <li><strong>true</strong>: sends a dry run request. The system only checks the request and does not disassociate the transit router policy table association. The system checks items such as whether required parameters are specified and the request format. If the request fails the check, an error is returned. If the request passes the check, the corresponding request ID is returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>

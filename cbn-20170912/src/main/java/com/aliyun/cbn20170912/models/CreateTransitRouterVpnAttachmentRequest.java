@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
     /**
-     * <p>Specifies whether to allow the transit router instance to automatically publish route entries to the IPsec connection. Valid values:</p>
+     * <p>Specifies whether to allow the transit router instance to automatically publish a route entry to the IPsec connection. The transit router is used to forward traffic and perform routing. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong> (default): allowed.</li>
-     * <li><strong>false</strong>: not allowed.</li>
+     * <li><strong>true</strong> (default): yes.</li>
+     * <li><strong>false</strong>: no.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
 
     /**
      * <p>The billing method.</p>
-     * <p>Set the value to <strong>POSTPAY</strong> (default), which specifies the pay-as-you-go billable method based on usage.</p>
+     * <p>Valid value: <strong>POSTPAY</strong> (default), which indicates that you are charged based on usage.</p>
      * 
      * <strong>example:</strong>
      * <p>POSTPAY</p>
@@ -38,9 +38,9 @@ public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> may be different for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -50,10 +50,10 @@ public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run. Valid values:</p>
+     * <p>Specifies whether to only precheck the request. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: performs a dry run. The system checks the required parameters, request syntax, and limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li><strong>false</strong> (default): performs a dry run and sends the request. If the request passes the dry run, the VPN connection is created.</li>
+     * <li><strong>true</strong>: prechecks the request without creating the VPN connection. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</li>
+     * <li><strong>false</strong> (default): sends the request. If the request passes the precheck, the VPN connection is created.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -69,7 +69,7 @@ public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the transit router instance.</p>
+     * <p>The region ID of the transit router.</p>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/132080.html">DescribeChildInstanceRegions</a> operation to query region IDs.</p>
      * 
      * <strong>example:</strong>
@@ -85,7 +85,7 @@ public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The tag information list.</p>
+     * <p>The tags.</p>
      * <p>You can specify up to 20 tags at a time.</p>
      */
     @NameInMap("Tag")
@@ -93,7 +93,7 @@ public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
 
     /**
      * <p>The description of the VPN connection.</p>
-     * <p>The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.</p>
+     * <p>The description must be 1 to 256 characters in length, and cannot start with http:// or https://. It can be left empty.</p>
      * 
      * <strong>example:</strong>
      * <p>desctest</p>
@@ -103,7 +103,7 @@ public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
 
     /**
      * <p>The name of the VPN connection.</p>
-     * <p>The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.</p>
+     * <p>The name must be 1 to 128 characters in length, and cannot start with http:// or https://. It can be left empty.</p>
      * 
      * <strong>example:</strong>
      * <p>nametest</p>
@@ -112,7 +112,7 @@ public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
     public String transitRouterAttachmentName;
 
     /**
-     * <p>The transit router instance ID.</p>
+     * <p>The ID of the transit router instance. The transit router is used to forward traffic and perform routing.</p>
      * 
      * <strong>example:</strong>
      * <p>tr-p0wm740vjnbaprv0m****</p>
@@ -131,10 +131,10 @@ public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
     public String vpnId;
 
     /**
-     * <p>The Alibaba Cloud account ID of the Alibaba Cloud account to which the IPsec connection belongs.</p>
+     * <p>The ID of the Alibaba Cloud account to which the IPsec connection belongs.</p>
      * <ul>
-     * <li>If you do not specify this parameter, the Alibaba Cloud account ID of the current logon account is used by default.</li>
-     * <li>This parameter is required if you want to connect to an IPsec connection that belongs to a different account.</li>
+     * <li>If you do not specify this parameter, the current logon Alibaba Cloud account ID is used by default.</li>
+     * <li>This parameter is required if you want to connect to an IPsec connection that belongs to a different Alibaba Cloud account.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -144,10 +144,10 @@ public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
     public Long vpnOwnerId;
 
     /**
-     * <p>The zone ID in the current region.</p>
-     * <p>The system creates resources in the zone that you specify.</p>
+     * <p>The zone ID of the current region.</p>
+     * <p>The system creates resources in the specified zone.</p>
      * <blockquote>
-     * <p>If the bindeded IPsec connection uses the dual-tunnel mode, leave this parameter empty.</p>
+     * <p>If the associated IPsec connection uses the dual-tunnel mode, leave this parameter empty.</p>
      * </blockquote>
      */
     @NameInMap("Zone")
@@ -296,8 +296,8 @@ public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
 
     public static class CreateTransitRouterVpnAttachmentRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the resource.</p>
-         * <p>Once specified, the tag key cannot be an empty string. The tag key can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key.</p>
+         * <p>The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * <p>You can specify up to 20 tag keys at a time.</p>
          * 
          * <strong>example:</strong>
@@ -307,9 +307,9 @@ public class CreateTransitRouterVpnAttachmentRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the resource.</p>
-         * <p>Once specified, the tag value cannot be empty. The tag value can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
-         * <p>Each tag key corresponds to one tag value. You can specify up to 20 tag values at a time.</p>
+         * <p>The tag value.</p>
+         * <p>The tag value cannot be empty. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
+         * <p>Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>TagValue</p>

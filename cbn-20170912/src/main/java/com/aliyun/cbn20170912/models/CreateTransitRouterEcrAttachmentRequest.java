@@ -27,10 +27,10 @@ public class CreateTransitRouterEcrAttachmentRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run. Valid values:</p>
+     * <p>Specifies whether to only precheck the request. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: performs a dry run without modifying the configurations of the VPN connection. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li><strong>false</strong> (default): sends a normal request. After the request passes the dry run, the configurations of the VPN connection are modified.</li>
+     * <li><strong>true</strong>: prechecks the request without modifying the configurations of the ECR connection. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the error code <code>DryRunOperation</code>.</li>
+     * <li><strong>false</strong> (default): sends the request. If the request passes the precheck, the system modifies the configurations of the ECR connection.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class CreateTransitRouterEcrAttachmentRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The associated Express Connect Router (ECR) instance ID.</p>
+     * <p>The instance ID of the associated Express Connect Router (ECR).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,9 +50,9 @@ public class CreateTransitRouterEcrAttachmentRequest extends TeaModel {
     public String ecrId;
 
     /**
-     * <p>The Alibaba Cloud account ID to which the ECR instance belongs. The default value is the current logon Alibaba Cloud account ID.</p>
+     * <p>The Alibaba Cloud account ID to which the ECR instance belongs. The default value is the Alibaba Cloud account ID of the current logon user.</p>
      * <blockquote>
-     * <p>If you want to load a cross-account network instance, this parameter is required.</p>
+     * <p>This parameter is required if you want to attach a network instance that belongs to a different account.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -69,7 +69,7 @@ public class CreateTransitRouterEcrAttachmentRequest extends TeaModel {
 
     /**
      * <p>The region ID of the transit router.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/132080.html">DescribeChildInstanceRegions</a> operation to query region IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/132080.html">DescribeChildInstanceRegions</a> operation to query the region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>eu-central-1</p>
@@ -92,7 +92,7 @@ public class CreateTransitRouterEcrAttachmentRequest extends TeaModel {
 
     /**
      * <p>The description of the ECR connection.</p>
-     * <p>The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.</p>
+     * <p>The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>testdesc</p>
@@ -102,7 +102,7 @@ public class CreateTransitRouterEcrAttachmentRequest extends TeaModel {
 
     /**
      * <p>The name of the ECR connection.</p>
-     * <p>The name can be empty or 1 to 128 characters in length. It cannot start with http:// or https://.</p>
+     * <p>The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>nametest</p>
@@ -239,7 +239,7 @@ public class CreateTransitRouterEcrAttachmentRequest extends TeaModel {
     public static class CreateTransitRouterEcrAttachmentRequestTag extends TeaModel {
         /**
          * <p>The tag key of the resource.</p>
-         * <p>The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>, or contain <code>http://</code> or <code>https://</code>.</p>
          * <p>You can specify up to 20 tag keys at a time.</p>
          * 
          * <strong>example:</strong>
@@ -250,8 +250,8 @@ public class CreateTransitRouterEcrAttachmentRequest extends TeaModel {
 
         /**
          * <p>The tag value of the resource.</p>
-         * <p>The tag value cannot be an empty string. It can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
-         * <p>Each tag key must be paired with a tag value. You can specify up to 20 tag values at a time.</p>
+         * <p>The tag value cannot be empty. It can be up to 128 characters in length, and cannot start with aliyun or acs:, or contain http:// or https://.</p>
+         * <p>Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>tagtest</p>

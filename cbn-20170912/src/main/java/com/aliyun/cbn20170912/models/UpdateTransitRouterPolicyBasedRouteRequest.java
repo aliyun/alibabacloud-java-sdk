@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class UpdateTransitRouterPolicyBasedRouteRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can generate the value of this parameter on the client side. Make sure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <p>You can generate the parameter value on your client to ensure that the value is unique across different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
      * </blockquote>
@@ -30,8 +30,8 @@ public class UpdateTransitRouterPolicyBasedRouteRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform only a dry run on the request. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Performs only a dry run and does not update the policy-based routing rule. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li><strong>false</strong> (default): Performs a dry run and updates the policy-based routing rule if the request passes the dry run.</li>
+     * <li><strong>true</strong>: sends a dry run request and does not update the policy-based routing rule. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the check, the corresponding error is returned. If the request passes the check, the <code>DryRunOperation</code> error code is returned.</li>
+     * <li><strong>false</strong> (default): sends a normal request and updates the policy-based routing rule if the request passes the check.</li>
      * </ul>
      * 
      * <strong>example:</strong>

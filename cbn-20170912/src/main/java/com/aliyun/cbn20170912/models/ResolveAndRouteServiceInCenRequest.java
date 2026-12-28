@@ -9,13 +9,13 @@ public class ResolveAndRouteServiceInCenRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>cn-hangzhou</p>
+     * <p>[&quot;cn-hangzhou&quot;]</p>
      */
     @NameInMap("AccessRegionIds")
     public java.util.List<String> accessRegionIds;
 
     /**
-     * <p>The instance ID of the CEN.</p>
+     * <p>The instance ID of the Cloud Enterprise Network (CEN).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

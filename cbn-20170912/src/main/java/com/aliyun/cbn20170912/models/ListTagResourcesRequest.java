@@ -9,7 +9,7 @@ public class ListTagResourcesRequest extends TeaModel {
      * <ul>
      * <li><p>If this is the first query or no next query is required, leave this parameter empty.</p>
      * </li>
-     * <li><p>If a next query is required, set the value to the NextToken value returned from the previous API call.</p>
+     * <li><p>If a next query is required, set this parameter to the NextToken value returned from the previous API call.</p>
      * </li>
      * </ul>
      * 
@@ -36,7 +36,7 @@ public class ListTagResourcesRequest extends TeaModel {
 
     /**
      * <p>The region ID of the resource instance.</p>
-     * <p>This parameter is not required when the resource type is Cen or BandwidthPackage. It is required for other resource types.</p>
+     * <p>This parameter is not required when the resource type is Cen or BandwidthPackage, but is required for other resource types.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -45,11 +45,11 @@ public class ListTagResourcesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the CEN instance.</p>
-     * <p>You can specify up to 20 CEN instance IDs at a time.</p>
+     * <p>The list of resource IDs.</p>
+     * <p>You can specify up to 20 resource IDs at a time.</p>
      * 
      * <strong>example:</strong>
-     * <p>cen-8z69wtwqel33lq****</p>
+     * <p>[&quot;cen-8z69wtwqel33lq****&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
@@ -62,16 +62,16 @@ public class ListTagResourcesRequest extends TeaModel {
 
     /**
      * <p>The resource type. Valid values:</p>
-     * <p><strong>Cen</strong>: CEN instance</p>
-     * <p><strong>BandwidthPackage</strong>: bandwidth plan instance</p>
-     * <p><strong>TransitRouter</strong>: transit router instance</p>
-     * <p><strong>TransitRouterVpcAttachment</strong>: VPC connection instance</p>
-     * <p><strong>TransitRouterVbrAttachment</strong>: VBR connection instance</p>
-     * <p><strong>TransitRouterPeerAttachment</strong>: inter-region connection instance</p>
-     * <p><strong>TransitRouterVpnAttachment</strong>: VPN connection instance</p>
-     * <p><strong>TransitRouterRouteTable</strong>: route table instance</p>
-     * <p><strong>Flowlog</strong>: flow log instance</p>
-     * <p><strong>TransitRouterMulticastDomain</strong>: multicast domain instance</p>
+     * <p><strong>Cen</strong>: CEN instance.</p>
+     * <p><strong>BandwidthPackage</strong>: bandwidth plan.</p>
+     * <p><strong>TransitRouter</strong>: transit router.</p>
+     * <p><strong>TransitRouterVpcAttachment</strong>: VPC connection.</p>
+     * <p><strong>TransitRouterVbrAttachment</strong>: VBR connection.</p>
+     * <p><strong>TransitRouterPeerAttachment</strong>: inter-region connection.</p>
+     * <p><strong>TransitRouterVpnAttachment</strong>: VPN connection.</p>
+     * <p><strong>TransitRouterRouteTable</strong>: route table.</p>
+     * <p><strong>Flowlog</strong>: flow log.</p>
+     * <p><strong>TransitRouterMulticastDomain</strong>: multicast domain.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -81,7 +81,7 @@ public class ListTagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tag information of the CEN instance.</p>
+     * <p>The list of tags attached to the resource.</p>
      * <p>You can query up to 20 tags at a time.</p>
      */
     @NameInMap("Tag")

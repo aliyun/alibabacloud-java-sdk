@@ -9,7 +9,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
      * <ul>
      * <li><p>If <strong>NextToken</strong> is empty, no next query is required.</p>
      * </li>
-     * <li><p>If <strong>NextToken</strong> has a return value, the value indicates the token for the next query.</p>
+     * <li><p>If <strong>NextToken</strong> is returned, the value indicates the token for the next query.</p>
      * </li>
      * </ul>
      * 

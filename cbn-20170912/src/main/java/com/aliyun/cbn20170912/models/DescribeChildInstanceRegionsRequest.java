@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeChildInstanceRegionsRequest extends TeaModel {
     /**
-     * <p>The supported language. Valid values: Chinese: zh-CN (default) English: en-US Japanese: ja.</p>
+     * <p>The supported language. Valid values: zh-CN (Chinese, default), en-US (English), and ja (Japanese).</p>
      * 
      * <strong>example:</strong>
      * <p>zh-CN</p>
@@ -22,7 +22,7 @@ public class DescribeChildInstanceRegionsRequest extends TeaModel {
     /**
      * <p>The type of the network instance. Valid values:</p>
      * <ul>
-     * <li><p><strong>VPC</strong>: virtual private cloud (VPC) instance.</p>
+     * <li><p><strong>VPC</strong>: VPC-connected instance.</p>
      * </li>
      * <li><p><strong>VBR</strong>: virtual border router (VBR) instance.</p>
      * </li>

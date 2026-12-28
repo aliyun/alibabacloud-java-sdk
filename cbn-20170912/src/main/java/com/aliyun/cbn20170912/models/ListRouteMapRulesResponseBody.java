@@ -17,7 +17,7 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
      * <p>The token that is used to retrieve the next page of results. Valid values:</p>
      * <ul>
      * <li>If <strong>NextToken</strong> is empty, no next page exists.</li>
-     * <li>If <strong>NextToken</strong> has a return value, the value indicates the token used to start the next query.</li>
+     * <li>If <strong>NextToken</strong> returns a value, the value is the token used to retrieve the next page.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,29 +97,29 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
 
     public static class ListRouteMapRulesResponseBodyRouteMapRulesMatchConditions extends TeaModel {
         /**
-         * <p>The list of routing prefixes for fuzzy match.</p>
-         * <p>A match is successful if the route prefix in the match condition contains the route prefix of the matched route.</p>
-         * <p>For example, a policy defined with 10.0.0.0/8 can fuzzy match a route with 10.10.10.0/24.</p>
-         * <p>The IP CIDR blocks are in CIDR format and support IPv4 and IPv6.</p>
-         * <p>This parameter and <strong>AddressPrefixesMatch</strong> are mutually exclusive and cannot be specified at the same time.</p>
+         * <p>The list of route prefixes for fuzzy matching.</p>
+         * <p>A route matches the condition if the route prefix in the match condition contains the route prefix of the route to be matched.</p>
+         * <p>For example, a policy defined with 10.0.0.0/8 can fuzzy match a route with the prefix 10.10.10.0/24.</p>
+         * <p>The IP address range uses the CIDR format and supports IPv4 and IPv6.</p>
+         * <p>This parameter is mutually exclusive with <strong>AddressPrefixesMatch</strong> and cannot be specified at the same time.</p>
          */
         @NameInMap("AddressPrefixesInclude")
         public java.util.List<String> addressPrefixesInclude;
 
         /**
-         * <p>The list of routing prefixes for exact match.</p>
-         * <p>A match is successful only if the route prefix in the match condition is exactly the same as the route prefix of the matched route.</p>
-         * <p>For example, a policy defined with 10.0.0.0/8 can only exact match a route with 10.0.0.0/8.</p>
-         * <p>The IP CIDR blocks are in CIDR format and support IPv4 and IPv6.</p>
-         * <p>This parameter and <strong>AddressPrefixesInclude</strong> are mutually exclusive and cannot be specified at the same time.</p>
+         * <p>The list of route prefixes for exact matching.</p>
+         * <p>A route matches the condition only if the route prefix in the match condition is exactly the same as the route prefix of the route to be matched.</p>
+         * <p>For example, a policy defined with 10.0.0.0/8 can only exactly match a route with the prefix 10.0.0.0/8.</p>
+         * <p>The IP address range uses the CIDR format and supports IPv4 and IPv6.</p>
+         * <p>This parameter is mutually exclusive with <strong>AddressPrefixesInclude</strong> and cannot be specified at the same time.</p>
          */
         @NameInMap("AddressPrefixesMatch")
         public java.util.List<String> addressPrefixesMatch;
 
         /**
-         * <p>The list of AS paths for fuzzy match.</p>
-         * <p>A match is successful if the AS path in the match condition overlaps with the AS path of the matched route.</p>
-         * <p>This parameter and <strong>AsPathsMatch</strong> are mutually exclusive and cannot be specified at the same time.</p>
+         * <p>The list of AS paths for fuzzy matching.</p>
+         * <p>A route matches the condition if the AS path in the match condition overlaps with the AS path of the route to be matched.</p>
+         * <p>This parameter is mutually exclusive with <strong>AsPathsMatch</strong> and cannot be specified at the same time.</p>
          * <blockquote>
          * <p>Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means that only a list of AS numbers is supported, and sets and sublists are not supported.</p>
          * </blockquote>
@@ -128,9 +128,9 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         public java.util.List<Long> asPathsInclude;
 
         /**
-         * <p>The list of AS paths for exact match.</p>
-         * <p>A match is successful only if the AS path in the match condition is exactly the same as the AS path of the matched route.</p>
-         * <p>This parameter and <strong>AsPathsInclude</strong> are mutually exclusive and cannot be specified at the same time.</p>
+         * <p>The list of AS paths for exact matching.</p>
+         * <p>A route matches the condition only if the AS path in the match condition is exactly the same as the AS path of the route to be matched.</p>
+         * <p>This parameter is mutually exclusive with <strong>AsPathsInclude</strong> and cannot be specified at the same time.</p>
          * <blockquote>
          * <p>Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means that only a list of AS numbers is supported, and sets and sublists are not supported.</p>
          * </blockquote>
@@ -139,10 +139,10 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         public java.util.List<Long> asPathsMatch;
 
         /**
-         * <p>The community set for fuzzy match.</p>
-         * <p>A match is successful if the community in the match condition overlaps with the community of the matched route.</p>
-         * <p>Each community is in the n:m format, where n and m range from <strong>1</strong> to <strong>65535</strong>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</p>
-         * <p>This parameter and <strong>CommunitySetMatch</strong> are mutually exclusive and cannot be specified at the same time.</p>
+         * <p>The community set for fuzzy matching.</p>
+         * <p>A route matches the condition if the community in the match condition overlaps with the community of the route to be matched.</p>
+         * <p>Each community is in the format of n:m, where n and m range from <strong>1</strong> to <strong>65535</strong>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</p>
+         * <p>This parameter is mutually exclusive with <strong>CommunitySetMatch</strong> and cannot be specified at the same time.</p>
          * <blockquote>
          * <p>Incorrect community configurations may prevent routes from being advertised to the on-premises data center.</p>
          * </blockquote>
@@ -151,10 +151,10 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         public java.util.List<String> communitySetInclude;
 
         /**
-         * <p>The community set for exact match.</p>
-         * <p>A match is successful only if the community in the match condition is exactly the same as the community of the matched route.</p>
-         * <p>Each community is in the n:m format, where n and m range from <strong>1</strong> to <strong>65535</strong>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</p>
-         * <p>This parameter and <strong>CommunitySetInclude</strong> are mutually exclusive and cannot be specified at the same time.</p>
+         * <p>The community set for exact matching.</p>
+         * <p>A route matches the condition only if the community in the match condition is exactly the same as the community of the route to be matched.</p>
+         * <p>Each community is in the format of n:m, where n and m range from <strong>1</strong> to <strong>65535</strong>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</p>
+         * <p>This parameter is mutually exclusive with <strong>CommunitySetInclude</strong> and cannot be specified at the same time.</p>
          * <blockquote>
          * <p>Incorrect community configurations may prevent routes from being advertised to the on-premises data center.</p>
          * </blockquote>
@@ -165,8 +165,8 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         /**
          * <p>The list of destination instance IDs to match. The following instance types are supported:</p>
          * <ul>
-         * <li>Virtual Private Cloud (VPC) instance IDs</li>
-         * <li>Virtual Border Router (VBR) instance IDs</li>
+         * <li>Virtual private cloud (VPC) instance IDs</li>
+         * <li>Virtual border router (VBR) instance IDs</li>
          * </ul>
          * <blockquote>
          * <p>The list of destination instance IDs takes effect only when the direction of the route map is outbound.</p>
@@ -178,8 +178,10 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         /**
          * <p>Specifies whether to use the reverse match mode for the list of destination instance IDs. Valid values:</p>
          * <ul>
-         * <li><strong>false</strong> (default): no. A match is successful if the destination instance ID of the route is in <strong>DestinationInstanceIds.N</strong>.</li>
-         * <li><strong>true</strong>: yes. A match is successful if the destination instance ID of the route is not in <strong>DestinationInstanceIds.N</strong>.</li>
+         * <li><p><strong>false</strong> (default): no. A route matches the condition if the destination instance ID of the route is included in <strong>DestinationInstanceIds.N</strong>.</p>
+         * </li>
+         * <li><p><strong>true</strong>: yes. A route matches the condition if the destination instance ID of the route is not included in <strong>DestinationInstanceIds.N</strong>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -191,8 +193,10 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         /**
          * <p>The list of destination instance types to match. The following instance types are supported:</p>
          * <ul>
-         * <li><strong>VPC</strong>: VPC instance.</li>
-         * <li><strong>VBR</strong>: VBR instance.</li>
+         * <li><p><strong>VPC</strong>: VPC instance.</p>
+         * </li>
+         * <li><p><strong>VBR</strong>: VBR instance.</p>
+         * </li>
          * </ul>
          * <blockquote>
          * <p>The list of destination instance types takes effect only when the direction of the route map is outbound.</p>
@@ -217,12 +221,12 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         public java.util.List<String> destinationRouteTableIds;
 
         /**
-         * <p>The IP address type to match. Valid values:</p>
+         * <p>The IP address type of the route to match. Valid values:</p>
          * <ul>
          * <li><strong>IPv4</strong>: matches only IPv4 routes.</li>
          * <li><strong>IPv6</strong>: matches only IPv6 routes.</li>
          * </ul>
-         * <p>If this parameter is left empty, all types of routes are matched.</p>
+         * <p>You can leave this parameter empty to match routes of all types.</p>
          * 
          * <strong>example:</strong>
          * <p>IPv4</p>
@@ -231,13 +235,13 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         public String matchAddressType;
 
         /**
-         * <p>The list of routing types to match. The following route types are supported:</p>
+         * <p>The list of route types to match. The following route types are supported:</p>
          * <ul>
          * <li><p><strong>System</strong>: system route, which is automatically generated by the system.</p>
          * </li>
-         * <li><p><strong>Custom</strong>: custom route, which is manually added by the user.</p>
+         * <li><p><strong>Custom</strong>: custom route, which is manually added by a user.</p>
          * </li>
-         * <li><p><strong>BGP</strong>: BGP route, which is propagated through the BGP routable protocol.</p>
+         * <li><p><strong>BGP</strong>: BGP route, which is propagated through the BGP routing protocol.</p>
          * </li>
          * </ul>
          * <p>You can specify multiple route types.</p>
@@ -248,8 +252,8 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         /**
          * <p>The list of source instance IDs to match. The following instance types are supported:</p>
          * <ul>
-         * <li>Virtual Private Cloud (VPC) instance IDs</li>
-         * <li>Virtual Border Router (VBR) instance IDs</li>
+         * <li>Virtual private cloud (VPC) instance IDs</li>
+         * <li>Virtual border router (VBR) instance IDs</li>
          * </ul>
          */
         @NameInMap("SourceInstanceIds")
@@ -258,8 +262,10 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         /**
          * <p>Specifies whether to use the reverse match mode for the list of source instance IDs. Valid values:</p>
          * <ul>
-         * <li><strong>false</strong> (default): no. A match is successful if the source instance ID of the route is in <strong>SourceInstanceIds.N</strong>.</li>
-         * <li><strong>true</strong>: yes. A match is successful if the source instance ID of the route is not in <strong>SourceInstanceIds.N</strong>.</li>
+         * <li><p><strong>false</strong> (default): no. A route matches the condition if the source instance ID of the route is included in <strong>SourceInstanceIds.N</strong>.</p>
+         * </li>
+         * <li><p><strong>true</strong>: yes. A route matches the condition if the source instance ID of the route is not included in <strong>SourceInstanceIds.N</strong>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -271,8 +277,10 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         /**
          * <p>The list of source instance types to match. The following instance types are supported:</p>
          * <ul>
-         * <li><strong>VPC</strong>: VPC instance.</li>
-         * <li><strong>VBR</strong>: VBR instance.</li>
+         * <li><p><strong>VPC</strong>: VPC instance.</p>
+         * </li>
+         * <li><p><strong>VBR</strong>: VBR instance.</p>
+         * </li>
          * </ul>
          */
         @NameInMap("SourceInstanceTypes")
@@ -443,16 +451,16 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
 
     public static class ListRouteMapRulesResponseBodyRouteMapRulesSetActions extends TeaModel {
         /**
-         * <p>The AS path to prepend when the regional gateway accepts or publishes routing entries.</p>
-         * <p>This parameter and <strong>AsPathReplace</strong> are mutually exclusive and cannot be specified at the same time.</p>
+         * <p>The AS path to prepend when the regional gateway receives a route or performs a publish route entry operation.</p>
+         * <p>This parameter is mutually exclusive with <strong>AsPathReplace</strong> and cannot be specified at the same time.</p>
          * <p>This parameter specifies the action to execute after a route meets the match conditions.</p>
          */
         @NameInMap("AsPathPrepend")
         public java.util.List<Long> asPathPrepend;
 
         /**
-         * <p>The AS path to replace when the regional gateway accepts or publishes routing entries. The original AS path of the route is replaced with the list of AS numbers specified in this parameter.</p>
-         * <p>This parameter and <strong>AsPathPrepend</strong> are mutually exclusive and cannot be specified at the same time.</p>
+         * <p>The AS path to replace when the regional gateway receives a route or performs a publish route entry operation. The original AS path of the route is replaced with the list of AS numbers specified in this parameter.</p>
+         * <p>This parameter is mutually exclusive with <strong>AsPathPrepend</strong> and cannot be specified at the same time.</p>
          * <p>This parameter specifies the action to execute after a route meets the match conditions.</p>
          */
         @NameInMap("AsPathReplace")
@@ -460,8 +468,8 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
 
         /**
          * <p>The community set to add to the route.</p>
-         * <p>Each community is in the n:m format, where n and m range from <strong>1</strong> to <strong>65535</strong>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</p>
-         * <p>This parameter and <strong>CommunityReplace</strong> are mutually exclusive and cannot be specified at the same time.</p>
+         * <p>Each community is in the format of n:m, where n and m range from <strong>1</strong> to <strong>65535</strong>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</p>
+         * <p>This parameter is mutually exclusive with <strong>CommunityReplace</strong> and cannot be specified at the same time.</p>
          * <p>This parameter specifies the action to perform after a route meets the match conditions.</p>
          * <blockquote>
          * <p>Incorrect community configurations may prevent routes from being advertised to the on-premises data center.</p>
@@ -472,8 +480,8 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
 
         /**
          * <p>The community set to replace the original community of the route.</p>
-         * <p>Each community is in the n:m format, where n and m range from <strong>1</strong> to <strong>65535</strong>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</p>
-         * <p>This parameter and <strong>CommunityAdd</strong> are mutually exclusive and cannot be specified at the same time.</p>
+         * <p>Each community is in the format of n:m, where n and m range from <strong>1</strong> to <strong>65535</strong>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</p>
+         * <p>This parameter is mutually exclusive with <strong>CommunityAdd</strong> and cannot be specified at the same time.</p>
          * <p>This parameter specifies the action to perform after a route meets the match conditions.</p>
          * <blockquote>
          * <p>Incorrect community configurations may prevent routes from being advertised to the on-premises data center.</p>
@@ -485,7 +493,7 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         /**
          * <p>Policy priority of the associated next route map rule.</p>
          * <ul>
-         * <li>You can set policy priority of the associated route map rule only when <strong>RouteAction</strong> is set to <strong>Permit</strong>. Only the permitted routes continue to match the associated next route map rule.</li>
+         * <li>You can set policy priority of the associated route map rule only when <strong>RouteAction</strong> is set to <strong>Permit</strong>. Only the routes that are permitted can continue to match the associated next route map rule.</li>
          * <li>Policy priority of the associated next route map rule must be lower than policy priority of the current route map rule.</li>
          * </ul>
          * 
@@ -496,10 +504,12 @@ public class ListRouteMapRulesResponseBody extends TeaModel {
         public Long nextPriority;
 
         /**
-         * <p>The policy action to perform after all conditions are met. Valid values:</p>
+         * <p>The action to perform after all conditions are met. Valid values:</p>
          * <ul>
-         * <li><strong>Permit</strong>: permits the matched routes.</li>
-         * <li><strong>Deny</strong>: denies the matched routes.</li>
+         * <li><p><strong>Permit</strong>: permits the matched route.</p>
+         * </li>
+         * <li><p><strong>Deny</strong>: denies the matched route.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

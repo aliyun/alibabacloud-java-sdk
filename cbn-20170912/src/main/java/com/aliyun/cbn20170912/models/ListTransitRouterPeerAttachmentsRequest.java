@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTransitRouterPeerAttachmentsRequest extends TeaModel {
     /**
-     * <p>The Cloud Enterprise Network (CEN) instance ID. If you specify this parameter, you must also specify RegionId.</p>
+     * <p>The CEN instance ID. If you specify this parameter, you must also specify RegionId.</p>
      * 
      * <strong>example:</strong>
      * <p>cen-j3jzhw1zpau2km****</p>
@@ -25,8 +25,8 @@ public class ListTransitRouterPeerAttachmentsRequest extends TeaModel {
     /**
      * <p>The token that is used for the next query. Valid values:</p>
      * <ul>
-     * <li>If this is your first query or no next query is to be sent, ignore this parameter.</li>
-     * <li>If a next query is to be sent, set the value to the value of <strong>NextToken</strong> that is returned from the last API call.</li>
+     * <li>If this is your first query or no next query is to be sent, you do not need to specify this parameter.</li>
+     * <li>If a next query is to be sent, set the value to the value of <strong>NextToken</strong> that is returned from the last call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -74,7 +74,7 @@ public class ListTransitRouterPeerAttachmentsRequest extends TeaModel {
     public String transitRouterAttachmentId;
 
     /**
-     * <p>The instance ID of the Enterprise Edition transit router, which is used to forward traffic and manage routing.</p>
+     * <p>The Enterprise Edition transit router instance ID. The transit router is used to forward routing traffic.</p>
      * 
      * <strong>example:</strong>
      * <p>tr-bp1su1ytdxtataupl****</p>
@@ -178,7 +178,7 @@ public class ListTransitRouterPeerAttachmentsRequest extends TeaModel {
     public static class ListTransitRouterPeerAttachmentsRequestTag extends TeaModel {
         /**
          * <p>The tag key of the resource.</p>
-         * <p>The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key cannot be an empty string. The tag key can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https:// </code>.</p>
          * <p>You can specify up to 20 tag keys at a time.</p>
          * 
          * <strong>example:</strong>
@@ -189,8 +189,8 @@ public class ListTransitRouterPeerAttachmentsRequest extends TeaModel {
 
         /**
          * <p>The tag value of the resource.</p>
-         * <p>The tag value can be an empty string or a string of up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
-         * <p>Each tag key is paired with a tag value. You can specify up to 20 tag values at a time.</p>
+         * <p>The tag value can be empty or a string of up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https:// </code>.</p>
+         * <p>Each tag key corresponds to one tag value. You can specify up to 20 tag values at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>tagtest</p>

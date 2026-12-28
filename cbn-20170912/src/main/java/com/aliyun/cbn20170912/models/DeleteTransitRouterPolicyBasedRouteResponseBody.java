@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteTransitRouterPolicyBasedRouteResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>E4B345CD-2CBA-4881-AF6D-E5D9BAE1CA7B</p>

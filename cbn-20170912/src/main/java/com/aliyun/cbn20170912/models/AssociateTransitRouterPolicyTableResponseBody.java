@@ -14,7 +14,7 @@ public class AssociateTransitRouterPolicyTableResponseBody extends TeaModel {
     public String associationId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>ADD98358-D265-4060-87CB-A2427F5A8944</p>

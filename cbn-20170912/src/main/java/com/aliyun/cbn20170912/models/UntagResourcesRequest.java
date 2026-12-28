@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UntagResourcesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to remove all tags. Valid values:</p>
+     * <p>Specifies whether to delete all tags. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: yes.</li>
-     * <li><strong>false</strong> (default): no.</li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No. This is the default value.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter takes effect only when <strong>TagKey.N</strong> is left empty.</p>
+     * <p>This parameter takes effect only when <strong>TagKey.N</strong> is empty.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class UntagResourcesRequest extends TeaModel {
 
     /**
      * <p>The region ID of the resource.</p>
-     * <p>This parameter is not required when the resource type is Cen or BandwidthPackage. This parameter is required for other resource types.</p>
+     * <p>This parameter is not required when the resource type is Cen or BandwidthPackage. It is required for other resource types.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -37,11 +37,11 @@ public class UntagResourcesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource ID. <strong>N</strong> ranges from <strong>1</strong> to <strong>50</strong>.</p>
+     * <p>The resource ID. Valid values of <strong>N</strong> are <strong>1</strong> to <strong>50</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>cen-7qthudw0ll6jmc****</p>
+     * <p>[&quot;cen-7qthudw0ll6jmc****&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
@@ -59,7 +59,7 @@ public class UntagResourcesRequest extends TeaModel {
      * <p><strong>TransitRouter</strong>: transit router instance.</p>
      * <p><strong>TransitRouterVpcAttachment</strong>: VPC connection instance.</p>
      * <p><strong>TransitRouterVbrAttachment</strong>: VBR connection instance.</p>
-     * <p><strong>TransitRouterPeerAttachment</strong>: cross-region connection instance.</p>
+     * <p><strong>TransitRouterPeerAttachment</strong>: inter-region connection instance.</p>
      * <p><strong>TransitRouterVpnAttachment</strong>: VPN connection instance.</p>
      * <p><strong>TransitRouterRouteTable</strong>: route table instance.</p>
      * <p><strong>Flowlog</strong>: flow log instance.</p>
@@ -75,10 +75,10 @@ public class UntagResourcesRequest extends TeaModel {
     /**
      * <p>The tag key.</p>
      * <p>A tag key can be up to 64 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
-     * <p>If you specify multiple tag keys, they are evaluated by using the <strong>OR</strong> logical operator. <strong>N</strong> ranges from <strong>1</strong> to <strong>20</strong>.</p>
+     * <p>If you specify multiple tag keys, the relationship between them is <strong>OR</strong>. Valid values of <strong>N</strong>: <strong>1</strong> to <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
-     * <p>FinanceDept</p>
+     * <p>[&quot;Name&quot;]</p>
      */
     @NameInMap("TagKey")
     public java.util.List<String> tagKey;

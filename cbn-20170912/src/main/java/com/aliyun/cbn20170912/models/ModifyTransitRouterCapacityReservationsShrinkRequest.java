@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class ModifyTransitRouterCapacityReservationsShrinkRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can generate the token on your client to ensure that the token is unique across different requests. The client token only supports ASCII characters.</p>
+     * <p>You can generate the token value on your client and ensure that the value is unique across different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the request ID of the API request as the client token. The request ID may be different for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,25 +18,25 @@ public class ModifyTransitRouterCapacityReservationsShrinkRequest extends TeaMod
     public String clientToken;
 
     /**
-     * <p>The deployment set information for the capacity reservation.</p>
+     * <p>The deployment sets specified for the capacity reservation.</p>
      */
     @NameInMap("DeploymentSets")
     public String deploymentSetsShrink;
 
     /**
-     * <p>The reserved capacity for each zone in the capacity reservation.</p>
+     * <p>The reserved capacity information for each zone.</p>
      */
     @NameInMap("MinimumTransitRouterCapacities")
     public String minimumTransitRouterCapacitiesShrink;
 
     /**
-     * <p>Cancels capacity reservations.</p>
+     * <p>The capacity reservations to be canceled.</p>
      */
     @NameInMap("ResetCapacityReservations")
     public String resetCapacityReservationsShrink;
 
     /**
-     * <p>The ID of the transit router instance for forward routing.</p>
+     * <p>The transit router instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

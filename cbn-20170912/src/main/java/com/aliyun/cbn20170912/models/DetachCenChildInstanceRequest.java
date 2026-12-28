@@ -43,7 +43,8 @@ public class DetachCenChildInstanceRequest extends TeaModel {
     public Long childInstanceOwnerId;
 
     /**
-     * <p>The region ID of the network instance. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
+     * <p>The region ID of the network instance.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -55,11 +56,11 @@ public class DetachCenChildInstanceRequest extends TeaModel {
     /**
      * <p>The type of the network instance. Valid values:</p>
      * <ul>
-     * <li><p><strong>VPC</strong>: virtual private cloud (VPC).</p>
+     * <li><p><strong>VPC</strong>: VPC.</p>
      * </li>
-     * <li><p><strong>VBR</strong>: virtual border router (VBR).</p>
+     * <li><p><strong>VBR</strong>: VBR.</p>
      * </li>
-     * <li><p><strong>CCN</strong>: Cloud Connect Network (CCN).</p>
+     * <li><p><strong>CCN</strong>: Cloud Connect Network.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>

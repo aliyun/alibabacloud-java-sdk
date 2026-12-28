@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCenInterRegionTrafficQosPoliciesResponseBody extends TeaModel {
     /**
-     * <p>The number of entries per page for a paged query.</p>
+     * <p>The number of entries returned on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,10 +14,10 @@ public class ListCenInterRegionTrafficQosPoliciesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the next request to retrieve a new page of results.</p>
+     * <p>The token used to start the next query.</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no next query exists.</li>
-     * <li>If <strong>NextToken</strong> is returned, the value indicates the token for the next query.</li>
+     * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
+     * <li>If <strong>NextToken</strong> has a return value, the value indicates the token used to start the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class ListCenInterRegionTrafficQosPoliciesResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>113BFD47-63DF-5D9D-972C-033FB9C360CD</p>
@@ -36,7 +36,7 @@ public class ListCenInterRegionTrafficQosPoliciesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -97,7 +97,7 @@ public class ListCenInterRegionTrafficQosPoliciesResponseBody extends TeaModel {
 
     public static class ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPoliciesTrafficQosQueues extends TeaModel {
         /**
-         * <p>The inter-region bandwidth allocated to the current queue when the bandwidth guarantee type is set to the absolute value mode.</p>
+         * <p>The inter-region bandwidth allocated to the current queue when the bandwidth guarantee mode is set to the absolute value mode.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -112,7 +112,7 @@ public class ListCenInterRegionTrafficQosPoliciesResponseBody extends TeaModel {
         public java.util.List<Integer> dscps;
 
         /**
-         * <p>The actual effective bandwidth of the current queue.</p>
+         * <p>The effective bandwidth of the current queue.</p>
          * 
          * <strong>example:</strong>
          * <p>1.35</p>
@@ -148,7 +148,7 @@ public class ListCenInterRegionTrafficQosPoliciesResponseBody extends TeaModel {
         public String qosQueueName;
 
         /**
-         * <p>The percentage of inter-region bandwidth occupied by the current queue when the bandwidth guarantee type is set to the percentage mode.</p>
+         * <p>The percentage of the inter-region bandwidth allocated to the current queue when the bandwidth guarantee mode is set to the percentage mode.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -221,10 +221,10 @@ public class ListCenInterRegionTrafficQosPoliciesResponseBody extends TeaModel {
 
     public static class ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPolicies extends TeaModel {
         /**
-         * <p>The bandwidth guarantee type. Valid values:</p>
+         * <p>The bandwidth guarantee mode.</p>
          * <ul>
-         * <li><strong>byBandwidth</strong>: configures QoS queues by absolute bandwidth value.</li>
-         * <li><strong>byBandwidthPercent</strong>: configures QoS queues by bandwidth percentage.</li>
+         * <li><strong>byBandwidth</strong>: Configures QoS queues based on the absolute bandwidth value.</li>
+         * <li><strong>byBandwidthPercent</strong>: Configures QoS queues based on the bandwidth percentage.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -263,10 +263,10 @@ public class ListCenInterRegionTrafficQosPoliciesResponseBody extends TeaModel {
         /**
          * <p>The status of the traffic scheduling policy.</p>
          * <ul>
-         * <li><strong>Creating</strong>: being created.</li>
-         * <li><strong>Active</strong>: active.</li>
-         * <li><strong>Modifying</strong>: being modified.</li>
-         * <li><strong>Deleting</strong>: being deleted.</li>
+         * <li><strong>Creating</strong>: The policy is being created.</li>
+         * <li><strong>Active</strong>: The policy is available.</li>
+         * <li><strong>Modifying</strong>: The policy is being modified.</li>
+         * <li><strong>Deleting</strong>: The policy is being deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -291,7 +291,7 @@ public class ListCenInterRegionTrafficQosPoliciesResponseBody extends TeaModel {
         public String transitRouterAttachmentId;
 
         /**
-         * <p>The transit router instance ID.</p>
+         * <p>The ID of the transit router instance, which is used to forward routing traffic.</p>
          * 
          * <strong>example:</strong>
          * <p>tr-2ze4ta4v32umj0rb***</p>

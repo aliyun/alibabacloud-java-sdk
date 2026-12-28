@@ -16,8 +16,8 @@ public class ListTransitRouterRouteTablesRequest extends TeaModel {
     /**
      * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li>If this is your first query or no next query is to be sent, ignore this parameter.</li>
-     * <li>If a next query is to be sent, set the value to the <strong>NextToken</strong> value returned from the last API call.</li>
+     * <li>If this is your first request or no subsequent request is to be made, you do not need to specify this parameter.</li>
+     * <li>If a subsequent request is to be made, set this parameter to the <strong>NextToken</strong> value returned from the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,7 +39,7 @@ public class ListTransitRouterRouteTablesRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The route table feature options.</p>
+     * <p>The route table options.</p>
      */
     @NameInMap("RouteTableOptions")
     public ListTransitRouterRouteTablesRequestRouteTableOptions routeTableOptions;
@@ -52,7 +52,7 @@ public class ListTransitRouterRouteTablesRequest extends TeaModel {
     public java.util.List<ListTransitRouterRouteTablesRequestTag> tag;
 
     /**
-     * <p>The instance ID of the Enterprise Edition transit router, which is used to forward routing information.</p>
+     * <p>The instance ID of the Enterprise Edition transit router, which provides forward routing capabilities.</p>
      * 
      * <strong>example:</strong>
      * <p>tr-uf654ttymmljlvh2x****</p>
@@ -65,7 +65,7 @@ public class ListTransitRouterRouteTablesRequest extends TeaModel {
      * <p>You can query multiple route tables at a time. Maximum value of <strong>N</strong>: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
-     * <p>vtb-bp1l8awdb4iuo9uwu****</p>
+     * <p>[&quot;vtb-bp1dudbh2d5na6b50****&quot;]</p>
      */
     @NameInMap("TransitRouterRouteTableIds")
     public java.util.List<String> transitRouterRouteTableIds;
@@ -74,11 +74,11 @@ public class ListTransitRouterRouteTablesRequest extends TeaModel {
      * <p>The names of the route tables.</p>
      * <p>You can query multiple route tables at a time. Maximum value of <strong>N</strong>: <strong>20</strong>.</p>
      * <blockquote>
-     * <p>If you specify both <strong>TransitRouterRouteTableNames.N</strong> and <strong>TransitRouterRouteTableIds.N</strong>, the names and IDs of the route tables must match.</p>
+     * <p>If you specify both <strong>TransitRouterRouteTableNames.N</strong> and <strong>TransitRouterRouteTableIds.N</strong>, the route table names must match the route table IDs.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>testname</p>
+     * <p>[&quot;testname&quot;]</p>
      */
     @NameInMap("TransitRouterRouteTableNames")
     public java.util.List<String> transitRouterRouteTableNames;
@@ -223,7 +223,7 @@ public class ListTransitRouterRouteTablesRequest extends TeaModel {
         /**
          * <p>The multi-region equal-cost multi-path (ECMP) routing feature. Valid values:</p>
          * <ul>
-         * <li><strong>disable</strong>: disables multi-region ECMP routing. After you disable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, the transit router with the smallest region ID (in alphabetical order) is preferred as the next hop. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you disable this feature.</li>
+         * <li><strong>disable</strong>: disables multi-region ECMP routing. After you disable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, the transit router with the smallest region ID (sorted alphabetically) is preferred as the next hop. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you disable this feature.</li>
          * <li><strong>enable</strong>: enables multi-region ECMP routing. After you enable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, ECMP routing is formed. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you enable this feature.</li>
          * </ul>
          * 

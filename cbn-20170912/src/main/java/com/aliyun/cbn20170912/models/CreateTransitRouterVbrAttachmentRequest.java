@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateTransitRouterVbrAttachmentRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable the Enterprise Edition transit router instance that can forward traffic to automatically publish route entry and routing information to the VBR instance.</p>
-     * <p>Valid values:</p>
+     * <p>Specifies whether to enable the Enterprise Edition transit router instance to automatically publish route entry to the VBR instance, allowing it to forward traffic and perform routing.</p>
      * <ul>
      * <li><strong>false</strong> (default): no.</li>
      * <li><strong>true</strong>: yes.</li>
@@ -19,7 +18,7 @@ public class CreateTransitRouterVbrAttachmentRequest extends TeaModel {
     public Boolean autoPublishRouteEnabled;
 
     /**
-     * <p>The Cloud Enterprise Network (CEN) instance ID. This parameter is required when TransitRouterId is not specified. The system performs automatic creation of an Enterprise Edition transit router instance that can forward and perform routing in the region specified by RegionId.</p>
+     * <p>The instance ID of the Cloud Enterprise Network (CEN). This parameter is required if TransitRouterId is not specified. The system will perform automatic creation of an Enterprise Edition transit router instance in the region specified by RegionId to forward traffic and handle routing.</p>
      * 
      * <strong>example:</strong>
      * <p>cen-j3jzhw1zpau2km****</p>
@@ -28,7 +27,8 @@ public class CreateTransitRouterVbrAttachmentRequest extends TeaModel {
     public String cenId;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request.</p>
+     * <p>You can generate the value from your client to ensure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
@@ -60,7 +60,7 @@ public class CreateTransitRouterVbrAttachmentRequest extends TeaModel {
 
     /**
      * <p>The region ID of the VBR. This parameter is required and must be used in combination with VbrId and CenId or TransitRouterId.</p>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> to query region IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -102,7 +102,7 @@ public class CreateTransitRouterVbrAttachmentRequest extends TeaModel {
     public String transitRouterAttachmentName;
 
     /**
-     * <p>The Enterprise Edition transit router instance ID. This parameter is required when CenId is not specified. It is used to create a VBR connection on an existing Enterprise Edition transit router instance that can forward and perform routing.</p>
+     * <p>The instance ID of the Enterprise Edition transit router. This parameter is required if CenId is not specified. This parameter is used to create a VBR connection on an existing Enterprise Edition transit router instance to forward traffic and handle routing.</p>
      * 
      * <strong>example:</strong>
      * <p>tr-bp1su1ytdxtataupl****</p>
@@ -111,7 +111,7 @@ public class CreateTransitRouterVbrAttachmentRequest extends TeaModel {
     public String transitRouterId;
 
     /**
-     * <p>The VBR instance ID.</p>
+     * <p>The instance ID of the VBR instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -121,7 +121,7 @@ public class CreateTransitRouterVbrAttachmentRequest extends TeaModel {
     public String vbrId;
 
     /**
-     * <p>The Alibaba Cloud account ID to which the VBR instance belongs. The default value is the Alibaba Cloud account ID of the current logon.</p>
+     * <p>The Alibaba Cloud account ID to which the VBR instance belongs. Default value: the Alibaba Cloud account ID of the current logon.</p>
      * <blockquote>
      * <p>This parameter is required if you want to load a cross-account network instance.</p>
      * </blockquote>

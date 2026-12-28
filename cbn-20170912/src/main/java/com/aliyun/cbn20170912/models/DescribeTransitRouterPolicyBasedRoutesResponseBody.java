@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeTransitRouterPolicyBasedRoutesResponseBody extends TeaModel {
     /**
-     * <p>The number of entries returned per page. Default value: <strong>20</strong>.</p>
+     * <p>The number of entries returned on each page. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -110,7 +110,7 @@ public class DescribeTransitRouterPolicyBasedRoutesResponseBody extends TeaModel
         public String addressFamily;
 
         /**
-         * <p>The description of the policy-based route table.</p>
+         * <p>The description of the policy route table instance.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -120,13 +120,13 @@ public class DescribeTransitRouterPolicyBasedRoutesResponseBody extends TeaModel
 
         /**
          * <p>The destination port. Valid values: <strong>-1</strong> or <strong>1</strong> to <strong>65535</strong>.</p>
-         * <p>Matches traffic whose port numbers fall within the destination port range. If this parameter is not specified, traffic to any destination port is matched.</p>
+         * <p>Matches traffic whose port number falls within the destination port range. If this parameter is not specified, traffic to any destination port is matched.</p>
          * <p>The port range format is described as follows:</p>
          * <ul>
-         * <li>80: port 80.</li>
-         * <li>80/80: port 80.</li>
-         * <li>1/200: ports 1 to 200.</li>
-         * <li>-1/-1: all ports.</li>
+         * <li>80: indicates port 80.</li>
+         * <li>80/80: indicates port 80.</li>
+         * <li>1/200: indicates ports 1 to 200.</li>
+         * <li>-1/-1: indicates all ports.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -145,11 +145,11 @@ public class DescribeTransitRouterPolicyBasedRoutesResponseBody extends TeaModel
         public String destinationCidr;
 
         /**
-         * <p>The Differentiated Services Code Point (DSCP) value of the traffic packets to match. Valid values: <strong>0</strong> to <strong>63</strong>.</p>
-         * <p>The DSCP value format is described as follows:</p>
+         * <p>The Differentiated Services Code Point (DSCP) value of the traffic packet to match. Valid values: <strong>0</strong> to <strong>63</strong>.</p>
+         * <p>The input format is described as follows:</p>
          * <ul>
          * <li>1: matches traffic with a DSCP value of 1.</li>
-         * <li>1/10: matches traffic with DSCP values from 1 to 10.</li>
+         * <li>1/10: matches traffic with a DSCP value from 1 to 10.</li>
          * <li>-1/-1: matches traffic with any DSCP value.</li>
          * </ul>
          * 
@@ -189,7 +189,7 @@ public class DescribeTransitRouterPolicyBasedRoutesResponseBody extends TeaModel
 
         /**
          * <p>The priority of the policy-based route. Valid values: <strong>1</strong> to <strong>100</strong>.</p>
-         * <p>The priority of each policy-based route in a policy-based route table of a transit router must be unique. A smaller value indicates a higher priority.</p>
+         * <p>The priority of each policy-based route in a transit router policy route table must be unique. A smaller value indicates a higher priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -198,7 +198,7 @@ public class DescribeTransitRouterPolicyBasedRoutesResponseBody extends TeaModel
         public Integer priority;
 
         /**
-         * <p>The protocol type of the traffic packets.</p>
+         * <p>The protocol type of the traffic packet.</p>
          * <p>Traffic classification rules support matching traffic of various protocol types, such as <strong>HTTP</strong>, <strong>HTTPS</strong>, <strong>TCP</strong>, <strong>UDP</strong>, <strong>SSH</strong>, and <strong>Telnet</strong>. For more protocol types, log on to the <a href="https://cen.console.aliyun.com/cen/list">Cloud Enterprise Network (CEN) console</a>.</p>
          * 
          * <strong>example:</strong>
@@ -218,13 +218,13 @@ public class DescribeTransitRouterPolicyBasedRoutesResponseBody extends TeaModel
 
         /**
          * <p>The source port. Valid values: <strong>-1</strong> or <strong>1</strong> to <strong>65535</strong>.</p>
-         * <p>Matches traffic whose port numbers fall within the source port range. If this parameter is not specified, traffic from any source port is matched.</p>
+         * <p>Matches traffic whose port number falls within the source port range. If this parameter is not specified, traffic from any source port is matched.</p>
          * <p>The port range format is described as follows:</p>
          * <ul>
-         * <li>80: port 80.</li>
-         * <li>80/80: port 80.</li>
-         * <li>1/200: ports 1 to 200.</li>
-         * <li>-1/-1: all ports.</li>
+         * <li>80: indicates port 80.</li>
+         * <li>80/80: indicates port 80.</li>
+         * <li>1/200: indicates ports 1 to 200.</li>
+         * <li>-1/-1: indicates all ports.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -236,9 +236,9 @@ public class DescribeTransitRouterPolicyBasedRoutesResponseBody extends TeaModel
         /**
          * <p>The status of the policy-based route. Valid values:</p>
          * <ul>
-         * <li><strong>Creating</strong>: The policy-based route is being created.</li>
-         * <li><strong>Active</strong>: The policy-based route is available.</li>
-         * <li><strong>Deleting</strong>: The policy-based route is being deleted.</li>
+         * <li><strong>Creating</strong>: The route is being created.</li>
+         * <li><strong>Active</strong>: The route is available.</li>
+         * <li><strong>Deleting</strong>: The route is being deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -248,7 +248,7 @@ public class DescribeTransitRouterPolicyBasedRoutesResponseBody extends TeaModel
         public String status;
 
         /**
-         * <p>The destination route table.</p>
+         * <p>The target route table.</p>
          * 
          * <strong>example:</strong>
          * <p>vtb-123adf</p>

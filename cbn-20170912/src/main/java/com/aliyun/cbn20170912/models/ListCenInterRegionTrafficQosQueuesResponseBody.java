@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListCenInterRegionTrafficQosQueuesResponseBody extends TeaModel {
     /**
-     * <p>The token that determines the start point of the next query. Valid values:</p>
+     * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no next query exists.</li>
-     * <li>If a value is returned for <strong>NextToken</strong>, the value indicates the token that is used for the next query.</li>
+     * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
+     * <li>If <strong>NextToken</strong> returns a value, the value is the token used for the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class ListCenInterRegionTrafficQosQueuesResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>1D1E15D2-416D-54F3-BDD9-BC27DE4C6352</p>
@@ -27,7 +27,7 @@ public class ListCenInterRegionTrafficQosQueuesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The queue information of the traffic scheduling policy.</p>
+     * <p>The queues of the traffic scheduling policy.</p>
      */
     @NameInMap("TrafficQosQueues")
     public java.util.List<ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues> trafficQosQueues;
@@ -64,7 +64,7 @@ public class ListCenInterRegionTrafficQosQueuesResponseBody extends TeaModel {
     public static class ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues extends TeaModel {
         /**
          * <p>The inter-region bandwidth allocated to the current queue when the bandwidth guarantee type is set to absolute value mode.</p>
-         * <p>For example, a value of <strong>1</strong> indicates that traffic packets matching the current queue can use up to 1 Mbit/s of inter-region bandwidth.</p>
+         * <p>For example, <strong>1</strong> indicates that traffic packets that match the current queue can use at most 1 Mbit/s of the inter-region bandwidth.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -79,7 +79,7 @@ public class ListCenInterRegionTrafficQosQueuesResponseBody extends TeaModel {
         public java.util.List<Integer> dscps;
 
         /**
-         * <p>The actual effective bandwidth value of the current queue.</p>
+         * <p>The actual effective bandwidth of the current queue.</p>
          * 
          * <strong>example:</strong>
          * <p>1.35</p>
@@ -88,8 +88,8 @@ public class ListCenInterRegionTrafficQosQueuesResponseBody extends TeaModel {
         public String effectiveBandwidth;
 
         /**
-         * <p>The percentage of inter-region bandwidth that the current queue can use when the bandwidth guarantee type is set to percentage mode.</p>
-         * <p>For example, a value of <strong>1</strong> indicates that traffic packets matching the current queue can use up to 1% of the inter-region bandwidth.</p>
+         * <p>The percentage of the inter-region bandwidth that can be used by the current queue when the bandwidth guarantee type is set to percentage mode.</p>
+         * <p>For example, <strong>1</strong> indicates that traffic packets that match the current queue can use at most 1% of the inter-region bandwidth.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -157,7 +157,7 @@ public class ListCenInterRegionTrafficQosQueuesResponseBody extends TeaModel {
         public String transitRouterAttachmentId;
 
         /**
-         * <p>The ID of the transit router instance.</p>
+         * <p>The ID of the transit router instance used for forward routing.</p>
          * 
          * <strong>example:</strong>
          * <p>tr-p0wwagjv6fvxt4b7y****</p>

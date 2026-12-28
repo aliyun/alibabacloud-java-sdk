@@ -14,10 +14,10 @@ public class ListTransitRouterVbrAttachmentsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that determines the start point of the query. Valid values:</p>
+     * <p>The token that is used to retrieve the next page of results. Valid values:</p>
      * <ul>
-     * <li>If this is the first query or no subsequent query is to be sent, you do not need to specify this parameter.</li>
-     * <li>If a subsequent query is to be sent, set the value to the NextToken value returned by the previous API call.</li>
+     * <li>If this is your first request or no subsequent request is required, you do not need to specify this parameter.</li>
+     * <li>If a subsequent request is required, set the value to the NextToken value returned from the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class ListTransitRouterVbrAttachmentsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -139,10 +139,10 @@ public class ListTransitRouterVbrAttachmentsResponseBody extends TeaModel {
 
     public static class ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments extends TeaModel {
         /**
-         * <p>Indicates whether the Enterprise Edition forward routing automatically publishes route entries to the VBR instance. Valid values:</p>
+         * <p>Specifies whether the Enterprise Edition transit router used for forward and routing will automatically publish route entry to the VBR instance. Valid values:</p>
          * <ul>
-         * <li><strong>false</strong>: The Enterprise Edition forward routing does not automatically publish route entries to the VBR instance.</li>
-         * <li><strong>true</strong>: The Enterprise Edition forward routing automatically publishes route entries to the VBR instance.</li>
+         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: Yes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -152,7 +152,7 @@ public class ListTransitRouterVbrAttachmentsResponseBody extends TeaModel {
         public Boolean autoPublishRouteEnabled;
 
         /**
-         * <p>The CEN instance ID.</p>
+         * <p>The Cloud Enterprise Network (CEN) instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cen-j3jzhw1zpau2km****</p>
@@ -162,7 +162,7 @@ public class ListTransitRouterVbrAttachmentsResponseBody extends TeaModel {
 
         /**
          * <p>The time when the VBR connection was created.</p>
-         * <p>The time is displayed in the ISO 8601 standard in UTC. Format: YYYY-MM-DDThh:mmZ.</p>
+         * <p>The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-06-15T15:20Z</p>
@@ -171,7 +171,10 @@ public class ListTransitRouterVbrAttachmentsResponseBody extends TeaModel {
         public String creationTime;
 
         /**
-         * <p>The cloud service that manages the VBR connection. This parameter is returned only when the VBR connection is managed by a cloud service. The standard code of the cloud service is returned. If the VBR connection is managed by you, this parameter is not returned.</p>
+         * <p>The cloud service that manages the VBR connection. This parameter is returned and set to the standard code of the cloud service only when the VBR connection is managed by a cloud service. If you manage the VBR connection yourself, this parameter is not returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>tr</p>
          */
         @NameInMap("ManagedService")
         public String managedService;
@@ -179,8 +182,8 @@ public class ListTransitRouterVbrAttachmentsResponseBody extends TeaModel {
         /**
          * <p>The payer of the network instance. Valid values:</p>
          * <ul>
-         * <li><strong>PayByCenOwner</strong>: The connection fee and data processing fee of the VBR instance are paid by the account to which the transit router instance belongs.</li>
-         * <li><strong>PayByResourceOwner</strong>: The connection fee and data processing fee of the VBR instance are paid by the account to which the VBR instance belongs.</li>
+         * <li><strong>PayByCenOwner</strong>: The connection fee and data transfer fee of the VBR instance are paid by the account to which the transit router instance belongs.</li>
+         * <li><strong>PayByResourceOwner</strong>: The connection fee and data transfer fee of the VBR instance are paid by the account to which the VBR instance belongs.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -190,8 +193,7 @@ public class ListTransitRouterVbrAttachmentsResponseBody extends TeaModel {
         public String orderType;
 
         /**
-         * <p>The type of resource to which the connection belongs.</p>
-         * <p>The value is <strong>VBR</strong>, which indicates a virtual border router instance.</p>
+         * <p>The resource type of the connection. Only <strong>VBR</strong> is returned, which indicates a virtual border router instance.</p>
          * 
          * <strong>example:</strong>
          * <p>VBR</p>
@@ -202,9 +204,9 @@ public class ListTransitRouterVbrAttachmentsResponseBody extends TeaModel {
         /**
          * <p>The status of the VBR connection. Valid values:</p>
          * <ul>
-         * <li><strong>Attached</strong>: The VBR connection is attached.</li>
-         * <li><strong>Attaching</strong>: The VBR connection is being attached.</li>
-         * <li><strong>Detaching</strong>: The VBR connection is being detached.</li>
+         * <li><strong>Attached</strong>: The VBR is attached.</li>
+         * <li><strong>Attaching</strong>: The VBR is being attached.</li>
+         * <li><strong>Detaching</strong>: The VBR is being detached.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -247,7 +249,7 @@ public class ListTransitRouterVbrAttachmentsResponseBody extends TeaModel {
         public String transitRouterAttachmentName;
 
         /**
-         * <p>The Enterprise Edition forward routing instance ID.</p>
+         * <p>The Enterprise Edition transit router instance ID used for forward and routing.</p>
          * 
          * <strong>example:</strong>
          * <p>tr-bp1su1ytdxtataupl****</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateTransitRouterPeerAttachmentRequest extends TeaModel {
     /**
-     * <p>Specifies whether to allow the Enterprise Edition transit router to automatically advertise routes of the inter-region connection to the peer region.</p>
+     * <p>Specifies whether to enable the Enterprise Edition transit router to automatically publish the routes of the cross-region connection to the peer region. Valid values:</p>
      * <ul>
      * <li><strong>false</strong> (default): no.</li>
      * <li><strong>true</strong>: yes.</li>
@@ -18,11 +18,11 @@ public class CreateTransitRouterPeerAttachmentRequest extends TeaModel {
     public Boolean autoPublishRouteEnabled;
 
     /**
-     * <p>The bandwidth value of the inter-region connection. Unit: Mbit/s.</p>
+     * <p>The bandwidth of the cross-inter-region connection. Unit: Mbit/s.</p>
      * <ul>
-     * <li><p>If <strong>BandwidthType</strong> is set to <strong>BandwidthPackage</strong>, this parameter specifies the bandwidth that can be used by the inter-region connection.</p>
+     * <li><p>If <strong>BandwidthType</strong> is set to <strong>BandwidthPackage</strong>, this parameter specifies the bandwidth available for the cross-inter-region connection.</p>
      * </li>
-     * <li><p>If <strong>BandwidthType</strong> is set to <strong>DataTransfer</strong>, this parameter specifies the bandwidth limit of the inter-region connection.</p>
+     * <li><p>If <strong>BandwidthType</strong> is set to <strong>DataTransfer</strong>, this parameter specifies the bandwidth limit for the cross-inter-region connection.</p>
      * </li>
      * </ul>
      * 
@@ -33,11 +33,11 @@ public class CreateTransitRouterPeerAttachmentRequest extends TeaModel {
     public Integer bandwidth;
 
     /**
-     * <p>The bandwidth allocation method of the inter-region connection. Valid values:</p>
+     * <p>The bandwidth allocation method for the cross-inter-region connection. Valid values:</p>
      * <ul>
-     * <li><p><strong>BandwidthPackage</strong>: allocates bandwidth from a bandwidth package.</p>
+     * <li><p><strong>BandwidthPackage</strong>: allocates bandwidth from a bandwidth plan.</p>
      * </li>
-     * <li><p><strong>DataTransfer</strong>: does not allocate bandwidth to the inter-region connection. The system charges you based on the actual traffic.</p>
+     * <li><p><strong>DataTransfer</strong>: does not allocate bandwidth for the cross-inter-region connection and bills based on data transfer.</p>
      * </li>
      * </ul>
      * 
@@ -48,7 +48,7 @@ public class CreateTransitRouterPeerAttachmentRequest extends TeaModel {
     public String bandwidthType;
 
     /**
-     * <p>The ID of the bandwidth package to be associated with the inter-region connection.</p>
+     * <p>The ID of the bandwidth plan to associate with the cross-region connection.</p>
      * <blockquote>
      * <p>If <strong>BandwidthType</strong> is set to <strong>DataTransfer</strong>, you do not need to configure this parameter.</p>
      * </blockquote>
@@ -70,9 +70,9 @@ public class CreateTransitRouterPeerAttachmentRequest extends TeaModel {
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <p>You can generate the token on your client and ensure that it is unique across different requests. The token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> may be different for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> is different for each API request.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -82,9 +82,8 @@ public class CreateTransitRouterPeerAttachmentRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The default link type.</p>
-     * <p>Valid values: Platinum and Gold. Default value: Gold.</p>
-     * <p>The link type can be set to Platinum only when the bandwidth allocation method is pay-by-data-transfer.</p>
+     * <p>The default link type. Valid values: Platinum and Gold. Default value: Gold.</p>
+     * <p>You can set this parameter to Platinum only when the bandwidth allocation method is pay-by-data-transfer.</p>
      * 
      * <strong>example:</strong>
      * <p>Gold</p>
@@ -93,10 +92,10 @@ public class CreateTransitRouterPeerAttachmentRequest extends TeaModel {
     public String defaultLinkType;
 
     /**
-     * <p>Specifies whether to perform a dry run, including permission and instance status verification. Valid values:</p>
+     * <p>Specifies whether to perform a dry run on the request, including permission and instance status checks. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong> (default): sends a normal request. If the request passes the verification, the inter-region connection is created.</li>
-     * <li><strong>true</strong>: sends a check request. Only the verification is performed. No inter-region connection is created. The system checks whether the required parameters are specified, and validates the request format. If the check fails, the corresponding error is returned. If the check succeeds, the corresponding request ID is returned.</li>
+     * <li><strong>false</strong> (default): sends a normal request and creates the cross-inter-region connection after the check passes.</li>
+     * <li><strong>true</strong>: sends a dry run request and performs only the check without creating the cross-inter-region connection. The check items include whether required parameters are specified and the request format. If the check fails, an error is returned. If the check passes, the request ID is returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -132,7 +131,7 @@ public class CreateTransitRouterPeerAttachmentRequest extends TeaModel {
 
     /**
      * <p>The region ID of the local Enterprise Edition transit router instance.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -154,8 +153,8 @@ public class CreateTransitRouterPeerAttachmentRequest extends TeaModel {
     public java.util.List<CreateTransitRouterPeerAttachmentRequestTag> tag;
 
     /**
-     * <p>The description of the inter-region connection.</p>
-     * <p>The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.</p>
+     * <p>The description of the cross-region connection.</p>
+     * <p>The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>testdesc</p>
@@ -164,8 +163,8 @@ public class CreateTransitRouterPeerAttachmentRequest extends TeaModel {
     public String transitRouterAttachmentDescription;
 
     /**
-     * <p>The name of the inter-region connection.</p>
-     * <p>The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.</p>
+     * <p>The name of the cross-region connection.</p>
+     * <p>The name can be empty or 1 to 128 characters in length. It cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>testname</p>
@@ -342,7 +341,7 @@ public class CreateTransitRouterPeerAttachmentRequest extends TeaModel {
     public static class CreateTransitRouterPeerAttachmentRequestTag extends TeaModel {
         /**
          * <p>The tag key of the resource.</p>
-         * <p>Once specified, the tag key cannot be an empty string. The tag key can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key cannot be an empty string. It can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * <p>You can specify up to 20 tag keys at a time.</p>
          * 
          * <strong>example:</strong>
@@ -353,8 +352,8 @@ public class CreateTransitRouterPeerAttachmentRequest extends TeaModel {
 
         /**
          * <p>The tag value of the resource.</p>
-         * <p>Once specified, the tag value cannot be empty. The tag value can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
-         * <p>Each tag key corresponds to one tag value. You can specify up to 20 tag values at a time.</p>
+         * <p>The tag value cannot be empty. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
+         * <p>Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>value_A1</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTransitRouterVbrAttachmentsRequest extends TeaModel {
     /**
-     * <p>The CEN instance ID.</p>
+     * <p>The Cloud Enterprise Network (CEN) instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cen-j3jzhw1zpau2km****</p>
@@ -23,10 +23,10 @@ public class ListTransitRouterVbrAttachmentsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that determines the start point of the query. Valid values:</p>
+     * <p>The token that is used to retrieve the next page of results. Valid values:</p>
      * <ul>
-     * <li>If this is the first query or no subsequent query is to be sent, you do not need to specify this parameter.</li>
-     * <li>If a subsequent query is to be sent, set the value to the NextToken value returned by the previous API call.</li>
+     * <li>If this is your first request or no subsequent request is required, you do not need to specify this parameter.</li>
+     * <li>If a subsequent request is required, set the value to the NextToken value returned from the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class ListTransitRouterVbrAttachmentsRequest extends TeaModel {
 
     /**
      * <p>The region ID of the Enterprise Edition transit router instance.</p>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> to query the region ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -74,7 +74,7 @@ public class ListTransitRouterVbrAttachmentsRequest extends TeaModel {
     public String transitRouterAttachmentId;
 
     /**
-     * <p>The Enterprise Edition forward routing instance ID.</p>
+     * <p>The Enterprise Edition transit router instance ID used for forward and routing.</p>
      * 
      * <strong>example:</strong>
      * <p>tr-bp1su1ytdxtataupl****</p>
@@ -178,7 +178,7 @@ public class ListTransitRouterVbrAttachmentsRequest extends TeaModel {
     public static class ListTransitRouterVbrAttachmentsRequestTag extends TeaModel {
         /**
          * <p>The tag key of the resource.</p>
-         * <p>The tag key cannot be an empty string. The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * <p>You can specify up to 20 tag keys at a time.</p>
          * 
          * <strong>example:</strong>
@@ -189,8 +189,8 @@ public class ListTransitRouterVbrAttachmentsRequest extends TeaModel {
 
         /**
          * <p>The tag value of the resource.</p>
-         * <p>The tag value can be an empty string or up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
-         * <p>Each tag key corresponds to one tag value. You can specify up to 20 tag values at a time.</p>
+         * <p>The tag value can be an empty string or a string of up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>tagtest</p>
