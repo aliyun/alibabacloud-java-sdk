@@ -5,16 +5,23 @@ import com.aliyun.tea.*;
 
 public class SendRcsMessageRequest extends TeaModel {
     /**
+     * <p>The RCS agent ID used to send the message. Specify the platform agent ID under the current account. The ID must be exactly 20 Unicode code points in length and cannot consist entirely of whitespace characters. Do not specify the ID assigned by the supplier.</p>
+     * 
      * <strong>example:</strong>
-     * <p>demo-agent</p>
+     * <p>RCSAGENT000000000001</p>
      */
     @NameInMap("AgentId")
     public String agentId;
 
+    /**
+     * <p>The message content. You must specify the Type parameter and the corresponding content. If you use an SDK, pass the content object. If you construct an RPC request, serialize the content into a UTF-8 JSON string and encode it once according to the signature rules. The maximum size of the content after platform conversion is 250,000 bytes, which includes buttons, links, and escape characters, but excludes the media files themselves and the Extra parameter.</p>
+     */
     @NameInMap("Content")
     public SendRcsMessageRequestContent content;
 
     /**
+     * <p>The custom business string, such as an order ID or transaction ID, up to 256 Unicode code points. The downstream status receipt returns this value as-is in the root-level extra field. Do not use it to deduplicate send requests.</p>
+     * 
      * <strong>example:</strong>
      * <p>APPT-001</p>
      */
@@ -22,6 +29,8 @@ public class SendRcsMessageRequest extends TeaModel {
     public String extra;
 
     /**
+     * <p>The international mobile phone number of the recipient. Specify the country or region code and the mobile phone number. The number must contain 2 to 15 digits, cannot start with 0, and can be prefixed with a plus sign (+). Do not include spaces, hyphens, parentheses, or the 00 prefix. Mobile phone numbers in the Chinese mainland (+86) are not supported.</p>
+     * 
      * <strong>example:</strong>
      * <p>+12025550123</p>
      */
@@ -67,6 +76,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentMediaContentInfo extends TeaModel {
         /**
+         * <p>The public HTTPS URL of the media file. This parameter is required. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/media/appointment.jpg">https://example.com/media/appointment.jpg</a></p>
          */
@@ -74,6 +85,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public String fileUrl;
 
         /**
+         * <p>The public HTTPS URL of the thumbnail. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/media/appointment-thumb.jpg">https://example.com/media/appointment-thumb.jpg</a></p>
          */
@@ -104,9 +117,18 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContentMedia extends TeaModel {
+        /**
+         * <p>The media file information. Provide the URL of the original file. You can also provide the URL of the thumbnail.</p>
+         */
         @NameInMap("ContentInfo")
         public SendRcsMessageRequestContentMediaContentInfo contentInfo;
 
+        /**
+         * <p>The media height applies only to media in cards. Omit this field when you send a standalone media message. Do not pass the card height example to this field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MEDIUM</p>
+         */
         @NameInMap("Height")
         public String height;
 
@@ -135,6 +157,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardCarouselCardCardContentsMediaContentInfo extends TeaModel {
         /**
+         * <p>The public HTTPS URL of the media file. This parameter is required. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/media/appointment.jpg">https://example.com/media/appointment.jpg</a></p>
          */
@@ -142,6 +166,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public String fileUrl;
 
         /**
+         * <p>The public HTTPS URL of the thumbnail. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/media/appointment-thumb.jpg">https://example.com/media/appointment-thumb.jpg</a></p>
          */
@@ -172,10 +198,15 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContentRichCardCarouselCardCardContentsMedia extends TeaModel {
+        /**
+         * <p>The media file information. Provide the URL of the original file. You can also provide the URL of the thumbnail.</p>
+         */
         @NameInMap("ContentInfo")
         public SendRcsMessageRequestContentRichCardCarouselCardCardContentsMediaContentInfo contentInfo;
 
         /**
+         * <p>The height of the media in the card. This parameter is required when media is used. Valid values: SHORT, MEDIUM, and TALL. If CardWidth is set to SMALL, only SHORT and MEDIUM are supported.</p>
+         * 
          * <strong>example:</strong>
          * <p>MEDIUM</p>
          */
@@ -207,13 +238,17 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionCreateCalendarEventAction extends TeaModel {
         /**
+         * <p>The supplementary description of the calendar event, such as notes for visiting the store. The description can contain up to 500 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>请提前十分钟到店。</p>
+         * <p>Please arrive at the store 10 minutes in advance</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The end time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. The end time must be later than the start time.</p>
+         * 
          * <strong>example:</strong>
          * <p>1796094000000</p>
          */
@@ -221,6 +256,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public Long endTime;
 
         /**
+         * <p>The start time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Convert the time to a timestamp based on the time zone of the appointment location.</p>
+         * 
          * <strong>example:</strong>
          * <p>1796090400000</p>
          */
@@ -228,8 +265,10 @@ public class SendRcsMessageRequest extends TeaModel {
         public Long startTime;
 
         /**
+         * <p>The title of the calendar event, such as store appointment. This parameter is required when you create a calendar event. The title can contain up to 100 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>到店预约</p>
+         * <p>Store appointment</p>
          */
         @NameInMap("Title")
         public String title;
@@ -275,6 +314,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionDialAction extends TeaModel {
         /**
+         * <p>The phone number used by the dial button. The number can contain only digits, plus signs (+), asterisks (*), and number signs (#). You can specify a short code supported by the service.</p>
+         * 
          * <strong>example:</strong>
          * <p>+12025550124</p>
          */
@@ -298,6 +339,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionOpenUrlAction extends TeaModel {
         /**
+         * <p>The method used to open the link. BROWSER indicates that a browser is used. WEBVIEW indicates that an in-app web page is used. If you select WEBVIEW, you must also specify WebviewViewMode.</p>
+         * 
          * <strong>example:</strong>
          * <p>WEBVIEW</p>
          */
@@ -305,13 +348,17 @@ public class SendRcsMessageRequest extends TeaModel {
         public String application;
 
         /**
+         * <p>The description of the in-app web page. You can specify this parameter only when Application is set to WEBVIEW. The description can contain up to 2,048 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>预约详情</p>
+         * <p>Appointment details</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The HTTP or HTTPS URL that is opened after the user clicks the button. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/appointments/APPT-001">https://example.com/appointments/APPT-001</a></p>
          */
@@ -319,6 +366,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public String url;
 
         /**
+         * <p>The display mode of the in-app web page. This parameter is required when Application is set to WEBVIEW. Valid values: FULL (full screen), HALF (half screen), and TALL (tall screen). Omit this parameter if a browser is used.</p>
+         * 
          * <strong>example:</strong>
          * <p>HALF</p>
          */
@@ -366,6 +415,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionViewLocationActionLatLong extends TeaModel {
         /**
+         * <p>The latitude of the destination, in degrees. Valid values: -90 to 90. A positive value indicates north latitude, and a negative value indicates south latitude.</p>
+         * 
          * <strong>example:</strong>
          * <p>1.2868</p>
          */
@@ -373,6 +424,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public Double latitude;
 
         /**
+         * <p>The longitude of the destination, in degrees. Valid values: -180 to 180. A positive value indicates east longitude, and a negative value indicates west longitude.</p>
+         * 
          * <strong>example:</strong>
          * <p>103.8545</p>
          */
@@ -404,16 +457,23 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionViewLocationAction extends TeaModel {
         /**
+         * <p>The name of the place displayed on the map marker, such as the store name. The label can contain up to 2,048 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例门店</p>
+         * <p>Sample store</p>
          */
         @NameInMap("Label")
         public String label;
 
+        /**
+         * <p>The latitude and longitude of the destination. Specify both Latitude and Longitude. If you use coordinates, omit the Query parameter.</p>
+         */
         @NameInMap("LatLong")
         public SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionViewLocationActionLatLong latLong;
 
         /**
+         * <p>The map search keyword, such as a place name or a detailed address. The keyword can contain up to 2,048 characters. This parameter and the LatLong parameter are mutually exclusive.</p>
+         * 
          * <strong>example:</strong>
          * <p>Marina Bay, Singapore</p>
          */
@@ -452,39 +512,63 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsAction extends TeaModel {
+        /**
+         * <p>Invites the user to create a calendar event. Specify the event title, start time, and end time. You can also add a description.</p>
+         */
         @NameInMap("CreateCalendarEventAction")
         public SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionCreateCalendarEventAction createCalendarEventAction;
 
+        /**
+         * <p>Opens the dialer interface. If you select this action, specify the target number in the PhoneNumber parameter.</p>
+         */
         @NameInMap("DialAction")
         public SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionDialAction dialAction;
 
         /**
+         * <p>The fallback HTTPS URL that is opened when the terminal cannot perform the specified action. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/appointments/APPT-001">https://example.com/appointments/APPT-001</a></p>
          */
         @NameInMap("FallbackUrl")
         public String fallbackUrl;
 
+        /**
+         * <p>Opens the specified web page. Specify the Url parameter. You can use the Application parameter to specify how the URL is opened.</p>
+         */
         @NameInMap("OpenUrlAction")
         public SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionOpenUrlAction openUrlAction;
 
         /**
+         * <p>The business data returned when the user clicks the action button. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.</p>
+         * 
          * <strong>example:</strong>
          * <p>dmlldw==</p>
          */
         @NameInMap("PostbackData")
         public String postbackData;
 
+        /**
+         * <p>Invites the user to share the current location. If you select this action, pass an empty object {}. The user decides whether to share the location.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
+         */
         @NameInMap("ShareLocationAction")
         public java.util.Map<String, ?> shareLocationAction;
 
         /**
+         * <p>The text displayed on the action button, such as view appointment. This parameter is required when you set an action. The text can contain up to 25 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>查看预约</p>
+         * <p>View appointment</p>
          */
         @NameInMap("Text")
         public String text;
 
+        /**
+         * <p>Opens a map to view the specified location. Specify the latitude and longitude by using LatLong, or search for a place by using Query. You can specify only one of them.</p>
+         */
         @NameInMap("ViewLocationAction")
         public SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionViewLocationAction viewLocationAction;
 
@@ -561,6 +645,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsReply extends TeaModel {
         /**
+         * <p>The business data returned when the user selects the suggested reply. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.</p>
+         * 
          * <strong>example:</strong>
          * <p>Y29uZmlybQ==</p>
          */
@@ -568,8 +654,10 @@ public class SendRcsMessageRequest extends TeaModel {
         public String postbackData;
 
         /**
+         * <p>The display text of the suggested reply, such as confirm store visit. This parameter is required when you set a suggested reply. The text can contain up to 25 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>确认到店</p>
+         * <p>Confirm store visit</p>
          */
         @NameInMap("Text")
         public String text;
@@ -598,12 +686,24 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions extends TeaModel {
+        /**
+         * <p>The action button. This parameter and the Reply parameter are mutually exclusive. Specify the Text and PostbackData parameters, and then select an action from opening a URL, dialing a number, viewing a location, sharing a location, or creating a calendar event.</p>
+         */
         @NameInMap("Action")
         public SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsAction action;
 
+        /**
+         * <p>The suggested reply. This parameter and the Action parameter are mutually exclusive. Specify the Text parameter for the reply text that the user can select, and the PostbackData parameter used to identify the option.</p>
+         */
         @NameInMap("Reply")
         public SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsReply reply;
 
+        /**
+         * <p>Persistent display applies only to message-level suggestions for text messages. For in-card suggestions, omit this field and do not pass PERSISTENT.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PERSISTENT</p>
+         */
         @NameInMap("SuggestionDisplay")
         public String suggestionDisplay;
 
@@ -640,21 +740,31 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardCarouselCardCardContents extends TeaModel {
         /**
+         * <p>The descriptive text of the card, such as appointment notes. Maximum of 2,000 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>请提前十分钟到店。</p>
+         * <p>Please arrive at the store 10 minutes in advance</p>
          */
         @NameInMap("Description")
         public String description;
 
+        /**
+         * <p>The image or video displayed in the card. When using media, specify both ContentInfo and Height.</p>
+         */
         @NameInMap("Media")
         public SendRcsMessageRequestContentRichCardCarouselCardCardContentsMedia media;
 
+        /**
+         * <p>The list of suggestions for the current card. Each card supports up to 4 suggestions, which are counted separately from message-level suggestions. For each item, select a suggested reply or an action button.</p>
+         */
         @NameInMap("Suggestions")
         public java.util.List<SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions> suggestions;
 
         /**
+         * <p>The title of the card. Maximum of 200 characters. You must specify at least the title or media.</p>
+         * 
          * <strong>example:</strong>
-         * <p>预约提醒</p>
+         * <p>Appointment reminder</p>
          */
         @NameInMap("Title")
         public String title;
@@ -699,10 +809,15 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContentRichCardCarouselCard extends TeaModel {
+        /**
+         * <p>The list of cards arranged in display order, containing 2 to 10 cards. Each card must include at least a title or media.</p>
+         */
         @NameInMap("CardContents")
         public java.util.List<SendRcsMessageRequestContentRichCardCarouselCardCardContents> cardContents;
 
         /**
+         * <p>The width of all cards in the carousel. A value of SMALL indicates narrow cards, and MEDIUM indicates medium-width cards. For narrow cards, the media height cannot be set to TALL.</p>
+         * 
          * <strong>example:</strong>
          * <p>MEDIUM</p>
          */
@@ -734,6 +849,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardStandaloneCardCardContentMediaContentInfo extends TeaModel {
         /**
+         * <p>The public HTTPS URL of the media file. This parameter is required. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/media/appointment.jpg">https://example.com/media/appointment.jpg</a></p>
          */
@@ -741,6 +858,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public String fileUrl;
 
         /**
+         * <p>The public HTTPS URL of the thumbnail. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/media/appointment-thumb.jpg">https://example.com/media/appointment-thumb.jpg</a></p>
          */
@@ -771,10 +890,15 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContentRichCardStandaloneCardCardContentMedia extends TeaModel {
+        /**
+         * <p>The media file information. Provide the URL of the original file. You can also provide the URL of the thumbnail.</p>
+         */
         @NameInMap("ContentInfo")
         public SendRcsMessageRequestContentRichCardStandaloneCardCardContentMediaContentInfo contentInfo;
 
         /**
+         * <p>The height of the media in the card. This parameter is required when media is used. Valid values: SHORT (short), MEDIUM (medium), and TALL (tall).</p>
+         * 
          * <strong>example:</strong>
          * <p>MEDIUM</p>
          */
@@ -806,13 +930,17 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionCreateCalendarEventAction extends TeaModel {
         /**
+         * <p>The supplementary description of the calendar event, such as notes for visiting the store. The description can contain up to 500 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>请提前十分钟到店。</p>
+         * <p>Please arrive at the store 10 minutes in advance</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The end time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. The end time must be later than the start time.</p>
+         * 
          * <strong>example:</strong>
          * <p>1796094000000</p>
          */
@@ -820,6 +948,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public Long endTime;
 
         /**
+         * <p>The start time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Convert the time to a timestamp based on the time zone of the appointment location.</p>
+         * 
          * <strong>example:</strong>
          * <p>1796090400000</p>
          */
@@ -827,8 +957,10 @@ public class SendRcsMessageRequest extends TeaModel {
         public Long startTime;
 
         /**
+         * <p>The title of the calendar event, such as store appointment. This parameter is required when you create a calendar event. The title can contain up to 100 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>到店预约</p>
+         * <p>Store appointment</p>
          */
         @NameInMap("Title")
         public String title;
@@ -874,6 +1006,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionDialAction extends TeaModel {
         /**
+         * <p>The phone number used by the dial button. The number can contain only digits, plus signs (+), asterisks (*), and number signs (#). You can specify a short code supported by the service.</p>
+         * 
          * <strong>example:</strong>
          * <p>+12025550124</p>
          */
@@ -897,6 +1031,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionOpenUrlAction extends TeaModel {
         /**
+         * <p>The method used to open the link. BROWSER indicates that a browser is used. WEBVIEW indicates that an in-app web page is used. If you select WEBVIEW, you must also specify WebviewViewMode.</p>
+         * 
          * <strong>example:</strong>
          * <p>WEBVIEW</p>
          */
@@ -904,13 +1040,17 @@ public class SendRcsMessageRequest extends TeaModel {
         public String application;
 
         /**
+         * <p>The description of the in-app web page. You can specify this parameter only when Application is set to WEBVIEW. The description can contain up to 2,048 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>预约详情</p>
+         * <p>Appointment details</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The HTTP or HTTPS URL that is opened after the user clicks the button. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/appointments/APPT-001">https://example.com/appointments/APPT-001</a></p>
          */
@@ -918,6 +1058,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public String url;
 
         /**
+         * <p>The display mode of the in-app web page. This parameter is required when Application is set to WEBVIEW. Valid values: FULL (full screen), HALF (half screen), and TALL (tall screen). Omit this parameter if a browser is used.</p>
+         * 
          * <strong>example:</strong>
          * <p>HALF</p>
          */
@@ -965,6 +1107,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionViewLocationActionLatLong extends TeaModel {
         /**
+         * <p>The latitude of the destination, in degrees. Valid values: -90 to 90. A positive value indicates north latitude, and a negative value indicates south latitude.</p>
+         * 
          * <strong>example:</strong>
          * <p>1.2868</p>
          */
@@ -972,6 +1116,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public Double latitude;
 
         /**
+         * <p>The longitude of the destination, in degrees. Valid values: -180 to 180. A positive value indicates east longitude, and a negative value indicates west longitude.</p>
+         * 
          * <strong>example:</strong>
          * <p>103.8545</p>
          */
@@ -1003,16 +1149,23 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionViewLocationAction extends TeaModel {
         /**
+         * <p>The name of the place displayed on the map marker, such as the store name. The label can contain up to 2,048 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例门店</p>
+         * <p>Sample store</p>
          */
         @NameInMap("Label")
         public String label;
 
+        /**
+         * <p>The latitude and longitude of the destination. Specify both Latitude and Longitude. If you use coordinates, omit the Query parameter.</p>
+         */
         @NameInMap("LatLong")
         public SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionViewLocationActionLatLong latLong;
 
         /**
+         * <p>The map search keyword, such as a place name or a detailed address. The keyword can contain up to 2,048 characters. This parameter and the LatLong parameter are mutually exclusive.</p>
+         * 
          * <strong>example:</strong>
          * <p>Marina Bay, Singapore</p>
          */
@@ -1051,39 +1204,63 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsAction extends TeaModel {
+        /**
+         * <p>Invites the user to create a calendar event. Specify the event title, start time, and end time. You can also add a description.</p>
+         */
         @NameInMap("CreateCalendarEventAction")
         public SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionCreateCalendarEventAction createCalendarEventAction;
 
+        /**
+         * <p>Opens the dialer interface. If you select this action, specify the target number in the PhoneNumber parameter.</p>
+         */
         @NameInMap("DialAction")
         public SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionDialAction dialAction;
 
         /**
+         * <p>The fallback HTTPS URL that is opened when the terminal cannot perform the specified action. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/appointments/APPT-001">https://example.com/appointments/APPT-001</a></p>
          */
         @NameInMap("FallbackUrl")
         public String fallbackUrl;
 
+        /**
+         * <p>Opens the specified web page. Specify the Url parameter. You can use the Application parameter to specify how the URL is opened.</p>
+         */
         @NameInMap("OpenUrlAction")
         public SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionOpenUrlAction openUrlAction;
 
         /**
+         * <p>The business data returned when the user clicks the action button. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.</p>
+         * 
          * <strong>example:</strong>
          * <p>dmlldw==</p>
          */
         @NameInMap("PostbackData")
         public String postbackData;
 
+        /**
+         * <p>Invites the user to share the current location. If you select this action, pass an empty object {}. The user decides whether to share the location.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
+         */
         @NameInMap("ShareLocationAction")
         public java.util.Map<String, ?> shareLocationAction;
 
         /**
+         * <p>The text displayed on the action button, such as view appointment. This parameter is required when you set an action. The text can contain up to 25 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>查看预约</p>
+         * <p>View appointment</p>
          */
         @NameInMap("Text")
         public String text;
 
+        /**
+         * <p>Opens a map to view the specified location. Specify the latitude and longitude by using LatLong, or search for a place by using Query. You can specify only one of them.</p>
+         */
         @NameInMap("ViewLocationAction")
         public SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionViewLocationAction viewLocationAction;
 
@@ -1160,6 +1337,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsReply extends TeaModel {
         /**
+         * <p>The business data returned when the user selects the suggested reply. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.</p>
+         * 
          * <strong>example:</strong>
          * <p>Y29uZmlybQ==</p>
          */
@@ -1167,8 +1346,10 @@ public class SendRcsMessageRequest extends TeaModel {
         public String postbackData;
 
         /**
+         * <p>The display text of the suggested reply, such as confirm store visit. This parameter is required when you set a suggested reply. The text can contain up to 25 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>确认到店</p>
+         * <p>Confirm store visit</p>
          */
         @NameInMap("Text")
         public String text;
@@ -1197,12 +1378,24 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestions extends TeaModel {
+        /**
+         * <p>The action button. This parameter and the Reply parameter are mutually exclusive. Specify the Text and PostbackData parameters, and then select an action from opening a URL, dialing a number, viewing a location, sharing a location, or creating a calendar event.</p>
+         */
         @NameInMap("Action")
         public SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsAction action;
 
+        /**
+         * <p>The suggested reply. This parameter and the Action parameter are mutually exclusive. Specify the Text parameter for the reply text that the user can select, and the PostbackData parameter used to identify the option.</p>
+         */
         @NameInMap("Reply")
         public SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsReply reply;
 
+        /**
+         * <p>Persistent display applies only to message-level suggestions for text messages. For in-card suggestions, omit this field and do not pass PERSISTENT.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PERSISTENT</p>
+         */
         @NameInMap("SuggestionDisplay")
         public String suggestionDisplay;
 
@@ -1239,21 +1432,31 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentRichCardStandaloneCardCardContent extends TeaModel {
         /**
+         * <p>The descriptive text of the card, such as appointment notes. Maximum of 2,000 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>请提前十分钟到店。</p>
+         * <p>Please arrive at the store 10 minutes in advance</p>
          */
         @NameInMap("Description")
         public String description;
 
+        /**
+         * <p>The image or video displayed in the card. When using media, specify both ContentInfo and Height.</p>
+         */
         @NameInMap("Media")
         public SendRcsMessageRequestContentRichCardStandaloneCardCardContentMedia media;
 
+        /**
+         * <p>The list of suggestions for the current card. Each card supports up to 4 suggestions, which are counted separately from message-level suggestions. For each item, select a suggested reply or an action button.</p>
+         */
         @NameInMap("Suggestions")
         public java.util.List<SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestions> suggestions;
 
         /**
+         * <p>The title of the card. Maximum of 200 characters. You must specify at least the title or media.</p>
+         * 
          * <strong>example:</strong>
-         * <p>预约提醒</p>
+         * <p>Appointment reminder</p>
          */
         @NameInMap("Title")
         public String title;
@@ -1298,10 +1501,15 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContentRichCardStandaloneCard extends TeaModel {
+        /**
+         * <p>The content of the standalone card. You must provide at least a title or media. You can also add a description and in-card suggestions.</p>
+         */
         @NameInMap("CardContent")
         public SendRcsMessageRequestContentRichCardStandaloneCardCardContent cardContent;
 
         /**
+         * <p>The layout of the standalone card. HORIZONTAL indicates a horizontal layout. You must specify ThumbnailImageAlignment, and the card cannot contain only media. VERTICAL indicates a vertical layout. Omit ThumbnailImageAlignment.</p>
+         * 
          * <strong>example:</strong>
          * <p>HORIZONTAL</p>
          */
@@ -1309,6 +1517,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public String cardOrientation;
 
         /**
+         * <p>The thumbnail alignment for horizontal cards. LEFT indicates left-aligned, and RIGHT indicates right-aligned. This parameter is required only when CardOrientation is set to HORIZONTAL. Omit this parameter for vertical layouts.</p>
+         * 
          * <strong>example:</strong>
          * <p>LEFT</p>
          */
@@ -1347,9 +1557,15 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContentRichCard extends TeaModel {
+        /**
+         * <p>The carousel card. When sending a carousel message, specify the card width in CardWidth and the list of cards in CardContents.</p>
+         */
         @NameInMap("CarouselCard")
         public SendRcsMessageRequestContentRichCardCarouselCard carouselCard;
 
+        /**
+         * <p>The standalone card. When sending a standalone card, specify the card orientation in CardOrientation and the card content in CardContent.</p>
+         */
         @NameInMap("StandaloneCard")
         public SendRcsMessageRequestContentRichCardStandaloneCard standaloneCard;
 
@@ -1378,13 +1594,17 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentSuggestionsActionCreateCalendarEventAction extends TeaModel {
         /**
+         * <p>The supplementary description of the calendar event, such as notes for visiting the store. The description can contain up to 500 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>请提前十分钟到店。</p>
+         * <p>Please arrive at the store 10 minutes in advance</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The end time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. The end time must be later than the start time.</p>
+         * 
          * <strong>example:</strong>
          * <p>1796094000000</p>
          */
@@ -1392,6 +1612,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public Long endTime;
 
         /**
+         * <p>The start time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Convert the time to a timestamp based on the time zone of the appointment location.</p>
+         * 
          * <strong>example:</strong>
          * <p>1796090400000</p>
          */
@@ -1399,8 +1621,10 @@ public class SendRcsMessageRequest extends TeaModel {
         public Long startTime;
 
         /**
+         * <p>The title of the calendar event, such as store appointment. This parameter is required when you create a calendar event. The title can contain up to 100 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>到店预约</p>
+         * <p>Store appointment</p>
          */
         @NameInMap("Title")
         public String title;
@@ -1446,6 +1670,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentSuggestionsActionDialAction extends TeaModel {
         /**
+         * <p>The phone number used by the dial button. The number can contain only digits, plus signs (+), asterisks (*), and number signs (#). You can specify a short code supported by the service.</p>
+         * 
          * <strong>example:</strong>
          * <p>+12025550124</p>
          */
@@ -1469,6 +1695,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentSuggestionsActionOpenUrlAction extends TeaModel {
         /**
+         * <p>The method used to open the link. BROWSER indicates that a browser is used. WEBVIEW indicates that an in-app web page is used. If you select WEBVIEW, you must also specify WebviewViewMode.</p>
+         * 
          * <strong>example:</strong>
          * <p>WEBVIEW</p>
          */
@@ -1476,13 +1704,17 @@ public class SendRcsMessageRequest extends TeaModel {
         public String application;
 
         /**
+         * <p>The description of the in-app web page. You can specify this parameter only when Application is set to WEBVIEW. The description can contain up to 2,048 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>预约详情</p>
+         * <p>Appointment details</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The HTTP or HTTPS URL that is opened after the user clicks the button. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/appointments/APPT-001">https://example.com/appointments/APPT-001</a></p>
          */
@@ -1490,6 +1722,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public String url;
 
         /**
+         * <p>The display mode of the in-app web page. This parameter is required when Application is set to WEBVIEW. Valid values: FULL (full screen), HALF (half screen), and TALL (tall screen). Omit this parameter if a browser is used.</p>
+         * 
          * <strong>example:</strong>
          * <p>HALF</p>
          */
@@ -1537,6 +1771,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentSuggestionsActionViewLocationActionLatLong extends TeaModel {
         /**
+         * <p>The latitude of the destination, in degrees. Valid values: -90 to 90. A positive value indicates north latitude, and a negative value indicates south latitude.</p>
+         * 
          * <strong>example:</strong>
          * <p>1.2868</p>
          */
@@ -1544,6 +1780,8 @@ public class SendRcsMessageRequest extends TeaModel {
         public Double latitude;
 
         /**
+         * <p>The longitude of the destination, in degrees. Valid values: -180 to 180. A positive value indicates east longitude, and a negative value indicates west longitude.</p>
+         * 
          * <strong>example:</strong>
          * <p>103.8545</p>
          */
@@ -1575,16 +1813,23 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentSuggestionsActionViewLocationAction extends TeaModel {
         /**
+         * <p>The name of the place displayed on the map marker, such as the store name. The label can contain up to 2,048 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例门店</p>
+         * <p>Sample store</p>
          */
         @NameInMap("Label")
         public String label;
 
+        /**
+         * <p>The latitude and longitude of the destination. Specify both Latitude and Longitude. If you use coordinates, omit the Query parameter.</p>
+         */
         @NameInMap("LatLong")
         public SendRcsMessageRequestContentSuggestionsActionViewLocationActionLatLong latLong;
 
         /**
+         * <p>The map search keyword, such as a place name or a detailed address. The keyword can contain up to 2,048 characters. This parameter and the LatLong parameter are mutually exclusive.</p>
+         * 
          * <strong>example:</strong>
          * <p>Marina Bay, Singapore</p>
          */
@@ -1623,39 +1868,63 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContentSuggestionsAction extends TeaModel {
+        /**
+         * <p>Invites the user to create a calendar event. Specify the event title, start time, and end time. You can also add a description.</p>
+         */
         @NameInMap("CreateCalendarEventAction")
         public SendRcsMessageRequestContentSuggestionsActionCreateCalendarEventAction createCalendarEventAction;
 
+        /**
+         * <p>Opens the dialer interface. If you select this action, specify the target number in the PhoneNumber parameter.</p>
+         */
         @NameInMap("DialAction")
         public SendRcsMessageRequestContentSuggestionsActionDialAction dialAction;
 
         /**
+         * <p>The fallback HTTPS URL that is opened when the terminal cannot perform the specified action. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/appointments/APPT-001">https://example.com/appointments/APPT-001</a></p>
          */
         @NameInMap("FallbackUrl")
         public String fallbackUrl;
 
+        /**
+         * <p>Opens the specified web page. Specify the Url parameter. You can use the Application parameter to specify how the URL is opened.</p>
+         */
         @NameInMap("OpenUrlAction")
         public SendRcsMessageRequestContentSuggestionsActionOpenUrlAction openUrlAction;
 
         /**
+         * <p>The business data returned when the user clicks the action button. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.</p>
+         * 
          * <strong>example:</strong>
          * <p>dmlldw==</p>
          */
         @NameInMap("PostbackData")
         public String postbackData;
 
+        /**
+         * <p>Invites the user to share the current location. If you select this action, pass an empty object {}. The user decides whether to share the location.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
+         */
         @NameInMap("ShareLocationAction")
         public java.util.Map<String, ?> shareLocationAction;
 
         /**
+         * <p>The text displayed on the action button, such as view appointment. This parameter is required when you set an action. The text can contain up to 25 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>查看预约</p>
+         * <p>View appointment</p>
          */
         @NameInMap("Text")
         public String text;
 
+        /**
+         * <p>Opens a map to view the specified location. Specify the latitude and longitude by using LatLong, or search for a place by using Query. You can specify only one of them.</p>
+         */
         @NameInMap("ViewLocationAction")
         public SendRcsMessageRequestContentSuggestionsActionViewLocationAction viewLocationAction;
 
@@ -1732,6 +2001,8 @@ public class SendRcsMessageRequest extends TeaModel {
 
     public static class SendRcsMessageRequestContentSuggestionsReply extends TeaModel {
         /**
+         * <p>The business data returned when the user selects the suggested reply. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.</p>
+         * 
          * <strong>example:</strong>
          * <p>Y29uZmlybQ==</p>
          */
@@ -1739,8 +2010,10 @@ public class SendRcsMessageRequest extends TeaModel {
         public String postbackData;
 
         /**
+         * <p>The display text of the suggested reply, such as confirm store visit. This parameter is required when you set a suggested reply. The text can contain up to 25 characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>确认到店</p>
+         * <p>Confirm store visit</p>
          */
         @NameInMap("Text")
         public String text;
@@ -1769,13 +2042,21 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContentSuggestions extends TeaModel {
+        /**
+         * <p>The action button. This parameter and the Reply parameter are mutually exclusive. Specify the Text and PostbackData parameters, and then select an action from opening a URL, dialing a number, viewing a location, sharing a location, or creating a calendar event.</p>
+         */
         @NameInMap("Action")
         public SendRcsMessageRequestContentSuggestionsAction action;
 
+        /**
+         * <p>The suggested reply. This parameter and the Action parameter are mutually exclusive. Specify the Text parameter for the reply text that the user can select, and the PostbackData parameter used to identify the option.</p>
+         */
         @NameInMap("Reply")
         public SendRcsMessageRequestContentSuggestionsReply reply;
 
         /**
+         * <p>The display mode of the suggestion. You can set this parameter to PERSISTENT only for message-level suggestions of TEXT messages, which indicates that the suggestions are persistently displayed. A maximum of four persistent suggestions can be set. Omit this parameter in other cases.</p>
+         * 
          * <strong>example:</strong>
          * <p>PERSISTENT</p>
          */
@@ -1814,23 +2095,36 @@ public class SendRcsMessageRequest extends TeaModel {
     }
 
     public static class SendRcsMessageRequestContent extends TeaModel {
+        /**
+         * <p>The image or video of the standalone media message. This parameter is required when Type is set to MEDIA. Specify the ContentInfo parameter and omit the Height parameter.</p>
+         */
         @NameInMap("Media")
         public SendRcsMessageRequestContentMedia media;
 
+        /**
+         * <p>The rich media card. If Type is CARD, specify only StandaloneCard. If Type is CAROUSEL, specify only CarouselCard.</p>
+         */
         @NameInMap("RichCard")
         public SendRcsMessageRequestContentRichCard richCard;
 
+        /**
+         * <p>The list of message-level suggestions. A maximum of 11 suggestions are supported and displayed in the array order. For each item, select either a suggested reply or an action button.</p>
+         */
         @NameInMap("Suggestions")
         public java.util.List<SendRcsMessageRequestContentSuggestions> suggestions;
 
         /**
+         * <p>The body of the text message. This parameter is required when Type is set to TEXT. The body can contain up to 3,072 characters and cannot consist entirely of whitespace characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>您的预约时间为明天上午10点，请确认是否到店。</p>
+         * <p>Your appointment is scheduled for 10:00 AM tomorrow. Please confirm whether you will visit the store</p>
          */
         @NameInMap("Text")
         public String text;
 
         /**
+         * <p>The message type. This parameter is required and case-sensitive. TEXT indicates a text message. Specify the Text parameter. MEDIA indicates a standalone media message. Specify the Media parameter. CARD indicates a standalone card. Specify the RichCard.StandaloneCard parameter. CAROUSEL indicates a carousel card. Specify the RichCard.CarouselCard parameter. Specify only the content that corresponds to the message type.</p>
+         * 
          * <strong>example:</strong>
          * <p>TEXT</p>
          */
