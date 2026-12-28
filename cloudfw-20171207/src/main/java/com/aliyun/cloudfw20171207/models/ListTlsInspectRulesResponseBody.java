@@ -137,7 +137,7 @@ public class ListTlsInspectRulesResponseBody extends TeaModel {
         public String certVerifyMode;
 
         /**
-         * <p>The matching mode for the custom domain name list. Valid values: exclusion (excludes the domain names in the list and performs TLS decryption only for the remaining domain names) and inclusion (performs TLS decryption only for the domain names in the list). An empty list does not exclude any custom domain names in exclusion mode, and does not decrypt any domain names in inclusion mode.</p>
+         * <p>The matching mode for the custom domain name list. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only for the remaining domain names) and inclusion (performs TLS offloading only for the domain names in the list). An empty list does not exclude any custom domain names in exclusion mode, and does not offload any domain names in inclusion mode.</p>
          * 
          * <strong>example:</strong>
          * <p>exclusion</p>
@@ -146,13 +146,32 @@ public class ListTlsInspectRulesResponseBody extends TeaModel {
         public String domainMatchMode;
 
         /**
-         * <p>The list of custom domain names configured for the policy, which are included or excluded based on DomainMatchMode. A maximum of 1,000 domain names can be configured. An empty list indicates that no custom domain names are configured.</p>
+         * <p>The list of custom domain names configured for the policy. The domain names are included or excluded based on DomainMatchMode. A maximum of 1,000 domain names can be configured. An empty list indicates that no custom domain names are configured.</p>
          */
         @NameInMap("Domains")
         public java.util.List<String> domains;
 
         /**
-         * <p>Specifies whether to add built-in domain names to the TLS decryption exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). This parameter takes effect only when DomainMatchMode is set to exclusion.</p>
+         * <p>The handling method of the policy for TLS connections that use Encrypted Client Hello (ECH). Valid values:</p>
+         * <ul>
+         * <li><strong>block</strong>: Blocks the connection.</li>
+         * <li><strong>bypass</strong>: Allows the connection and skips TLS inspection.
+         * When InspectMode is set to offload, only block is supported.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>block</p>
+         */
+        @NameInMap("EchAction")
+        public String echAction;
+
+        /**
+         * <p>Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Excludes built-in domain names.</li>
+         * <li><strong>false</strong>: Does not automatically exclude built-in domain names.
+         * This parameter takes effect only when DomainMatchMode is set to exclusion.</li>
+         * </ul>
          */
         @NameInMap("ExcludeBuiltInDomains")
         public Boolean excludeBuiltInDomains;
@@ -167,13 +186,26 @@ public class ListTlsInspectRulesResponseBody extends TeaModel {
         public Long handshakeFailBypassTtl;
 
         /**
-         * <p>The handling method for TLS handshake failures of the policy. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS decryption for subsequent requests within the bypass validity period).</p>
+         * <p>The handling method for TLS handshake failures of the policy. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and skips TLS offloading for subsequent requests within the bypass validity period).</p>
          * 
          * <strong>example:</strong>
          * <p>businessFirst</p>
          */
         @NameInMap("HandshakeFailPolicy")
         public String handshakeFailPolicy;
+
+        /**
+         * <p>The TLS inspection mode. Valid values:</p>
+         * <ul>
+         * <li><strong>offload</strong>: TLS offload decryption inspection.</li>
+         * <li><strong>certOnly</strong>: Certificate inspection only. Service traffic is not decrypted.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>offload</p>
+         */
+        @NameInMap("InspectMode")
+        public String inspectMode;
 
         /**
          * <p>The timestamp when the policy was modified.</p>
@@ -185,7 +217,7 @@ public class ListTlsInspectRulesResponseBody extends TeaModel {
         public Long modifyTime;
 
         /**
-         * <p>The firewall product to which the TLS inspection policy belongs. Valid values: cfw (Cloud Firewall) and afw (Agent firewall).</p>
+         * <p>The firewall product to which the TLS inspection policy belongs. Valid values: cfw (Cloud Firewall) and afw (Agent Firewall).</p>
          * 
          * <strong>example:</strong>
          * <p>cfw</p>
@@ -194,7 +226,7 @@ public class ListTlsInspectRulesResponseBody extends TeaModel {
         public String product;
 
         /**
-         * <p>The verification mode for the consistency between the SNI and the server certificate of the policy. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when they are inconsistent), and strict (disconnects the session when they are inconsistent). The strict mode requires CertVerifyMode to be set to enable.</p>
+         * <p>The verification mode for the consistency between the SNI and the server certificate of the policy. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when inconsistent), and strict (disconnects the session when inconsistent). The strict mode requires CertVerifyMode to be set to enable.</p>
          * 
          * <strong>example:</strong>
          * <p>strict</p>
@@ -209,7 +241,7 @@ public class ListTlsInspectRulesResponseBody extends TeaModel {
         public java.util.List<String> source;
 
         /**
-         * <p>The number of TLS inspection policy quotas consumed by the current policy, which is the sum of the quotas consumed by each scope in the policy. The number of quotas consumed by a single scope = Number of source addresses (IP addresses) × Number of destination addresses (CIDR blocks) × Number of source port ranges × Number of destination port ranges.</p>
+         * <p>The number of TLS inspection policy specifications consumed by the current policy. This value is the sum of the specifications consumed by each scope in the policy. The number of specifications consumed by a single scope = Number of source addresses (IP addresses) × Number of destination addresses (CIDR blocks) × Number of source port ranges × Number of destination port ranges.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -310,6 +342,14 @@ public class ListTlsInspectRulesResponseBody extends TeaModel {
             return this.domains;
         }
 
+        public ListTlsInspectRulesResponseBodyTlsInspectRules setEchAction(String echAction) {
+            this.echAction = echAction;
+            return this;
+        }
+        public String getEchAction() {
+            return this.echAction;
+        }
+
         public ListTlsInspectRulesResponseBodyTlsInspectRules setExcludeBuiltInDomains(Boolean excludeBuiltInDomains) {
             this.excludeBuiltInDomains = excludeBuiltInDomains;
             return this;
@@ -332,6 +372,14 @@ public class ListTlsInspectRulesResponseBody extends TeaModel {
         }
         public String getHandshakeFailPolicy() {
             return this.handshakeFailPolicy;
+        }
+
+        public ListTlsInspectRulesResponseBodyTlsInspectRules setInspectMode(String inspectMode) {
+            this.inspectMode = inspectMode;
+            return this;
+        }
+        public String getInspectMode() {
+            return this.inspectMode;
         }
 
         public ListTlsInspectRulesResponseBodyTlsInspectRules setModifyTime(Long modifyTime) {

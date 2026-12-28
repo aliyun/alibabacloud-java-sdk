@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AddAddressBookRequest extends TeaModel {
     /**
-     * <p>The ID of the ACK cluster connector. You can obtain the value from the following operation:</p>
+     * <p>The ID of the ACK cluster connector. You can obtain the value from the following API operation:</p>
      * <ul>
-     * <li><a href="~~DescribeAckClusterConnectors~~">DescribeAckClusterConnectors</a>: Queries the list of ACK cluster connectors.</li>
+     * <li><a href="~~DescribeAckClusterConnectors~~">DescribeAckClusterConnectors</a>: Lists ACK cluster connectors.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class AddAddressBookRequest extends TeaModel {
     /**
      * <p>The list of ACK cluster pod labels.</p>
      * <blockquote>
-     * <p>A maximum of 10 labels are supported.</p>
+     * <p>A maximum of 10 labels can be specified.</p>
      * </blockquote>
      */
     @NameInMap("AckLabels")
@@ -28,23 +28,24 @@ public class AddAddressBookRequest extends TeaModel {
     /**
      * <p>The list of ACK cluster pod namespaces.</p>
      * <blockquote>
-     * <p>A maximum of 10 namespaces are supported.</p>
+     * <p>A maximum of 10 namespaces can be specified.</p>
      * </blockquote>
      */
     @NameInMap("AckNamespaces")
     public java.util.List<String> ackNamespaces;
 
     /**
-     * <p>The list of addresses in the address book. Separate multiple addresses with commas (,). For each address element, separate the address and the description with a space.</p>
+     * <p>The list of addresses in the address book. Separate multiple addresses with commas (,). In each address element, separate the address and the description with a space.</p>
      * <blockquote>
      * <p>This parameter is required when GroupType is set to <code>ip</code>, <code>port</code>, or <code>domain</code>.</p>
      * </blockquote>
      * <ul>
-     * <li><p>When GroupType is set to <code>ip</code>, enter IP addresses in the address list. Example: 192.0.XX.XX/32 Development CIDR block,10.0.0.X/24,192.0.XX.XX/24 Test CIDR block.</p>
+     * <li><p>When GroupType is set to <code>ip</code>, enter IP addresses in the address list. Example: 192.0.XX.XX/32 Development CIDR block, 10.0.0.X/24, 192.0.XX.XX/24 Test CIDR block.</p>
      * </li>
-     * <li><p>When GroupType is set to <code>port</code>, enter ports or port ranges in the address list. Example: 80 HTTP port,100/200,3306 Database port.</p>
+     * <li><p>When GroupType is set to <code>port</code>, enter ports or port ranges in the address list. Example: 80 HTTP port, 100/200, 3306 Database port.</p>
+     * <p>A single port is equivalent to a port range with the same start and end ports. For example, <code>80</code> and <code>80/80</code> represent the same port. Duplicate or equivalent formats in the same request are deduplicated, and only one is retained. Ports are stored in the <code>Start port/End port</code> format. When you query a single port, a range with the same start and end ports is returned. For example, if you enter <code>80</code>, DescribeAddressBook returns <code>80/80</code>.</p>
      * </li>
-     * <li><p>When GroupType is set to <code>domain</code>, enter domain names in the address list. Example: example.com Test domain name,aliyundoc.com,<a href="http://www.aliyun.com">www.aliyun.com</a> Alibaba Cloud official website.</p>
+     * <li><p>When GroupType is set to <code>domain</code>, enter domain names in the address list. Example: example.com Test domain name, aliyundoc.com, <a href="http://www.aliyun.com">www.aliyun.com</a> Alibaba Cloud official website.</p>
      * </li>
      * </ul>
      * 
@@ -67,7 +68,7 @@ public class AddAddressBookRequest extends TeaModel {
     public java.util.List<AddAddressBookRequestAssetRegionResourceTypes> assetRegionResourceTypes;
 
     /**
-     * <p>Specifies whether the address book is automatically updated to include the public IP addresses of Elastic Compute Service (ECS) instances that match new labels.</p>
+     * <p>Specifies whether it is set to automatically add the public IP addresses of Elastic Compute Service (ECS) instances that match a new label to the address book.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -131,7 +132,7 @@ public class AddAddressBookRequest extends TeaModel {
     public java.util.List<AddAddressBookRequestTagList> tagList;
 
     /**
-     * <p>The relationship between multiple ECS tags to be matched.</p>
+     * <p>The relationship among multiple ECS tags to be matched.</p>
      * 
      * <strong>example:</strong>
      * <p>and</p>
@@ -598,7 +599,7 @@ public class AddAddressBookRequest extends TeaModel {
 
     public static class AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6 extends TeaModel {
         /**
-         * <p>The AIGatewayEIPv6 asset type.</p>
+         * <p>The asset type: AIGatewayEIPv6.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -607,7 +608,7 @@ public class AddAddressBookRequest extends TeaModel {
         public Boolean aiGatewayEIPv6;
 
         /**
-         * <p>The AlbIPv6 asset type.</p>
+         * <p>The asset type: AlbIPv6.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -616,7 +617,7 @@ public class AddAddressBookRequest extends TeaModel {
         public Boolean albIPv6;
 
         /**
-         * <p>The ApigEIPv6 asset type.</p>
+         * <p>The asset type: ApigEIPv6.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -625,7 +626,7 @@ public class AddAddressBookRequest extends TeaModel {
         public Boolean apiGatewayEIPv6;
 
         /**
-         * <p>The EcsIPv6 asset type.</p>
+         * <p>The asset type: EcsIPv6.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -634,7 +635,7 @@ public class AddAddressBookRequest extends TeaModel {
         public Boolean ecsIPv6;
 
         /**
-         * <p>The EniEIPv6 asset type.</p>
+         * <p>The asset type: EniEIPv6.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -643,7 +644,7 @@ public class AddAddressBookRequest extends TeaModel {
         public Boolean eniEIPv6;
 
         /**
-         * <p>The GaEIPv6 asset type.</p>
+         * <p>The asset type: GaEIPv6.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -652,7 +653,7 @@ public class AddAddressBookRequest extends TeaModel {
         public Boolean gaEIPv6;
 
         /**
-         * <p>The NlbIPv6 asset type.</p>
+         * <p>The asset type: NlbIPv6.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -661,7 +662,7 @@ public class AddAddressBookRequest extends TeaModel {
         public Boolean nlbIPv6;
 
         /**
-         * <p>The SlbIPv6 asset type.</p>
+         * <p>The asset type: SlbIPv6.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

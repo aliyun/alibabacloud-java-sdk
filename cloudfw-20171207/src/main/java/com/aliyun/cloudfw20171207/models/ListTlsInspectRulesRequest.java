@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTlsInspectRulesRequest extends TeaModel {
     /**
-     * <p>The firewall association status of the TLS inspection policy. Valid values:</p>
+     * <p>The association status of the firewall for the TLS inspection policy. Valid values:</p>
      * <ul>
      * <li><strong>associated</strong>: Associated.</li>
      * <li><strong>unassociated</strong>: Unassociated.</li>
@@ -18,7 +18,7 @@ public class ListTlsInspectRulesRequest extends TeaModel {
     public String associationStatus;
 
     /**
-     * <p>The page number for paging during a paged query. Default value: 1.</p>
+     * <p>The page number for the paging query. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -27,7 +27,21 @@ public class ListTlsInspectRulesRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The Settings for paging in a paged query, specifying the number of entries to return on each page. Default value: 20, which indicates 20 entries per page. Maximum value: 50.</p>
+     * <p>The TLS inspection mode. Valid values:</p>
+     * <ul>
+     * <li><strong>offload</strong>: TLS offload decryption inspection (default).</li>
+     * <li><strong>certOnly</strong>: Certificate inspection only. Service traffic is not decrypted.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>offload</p>
+     */
+    @NameInMap("InspectMode")
+    public String inspectMode;
+
+    /**
+     * <p>The settings for the number of entries to return per page in a paging query.</p>
+     * <p>Default value: 20, which indicates 20 entries per page. Maximum value: 50.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -112,6 +126,14 @@ public class ListTlsInspectRulesRequest extends TeaModel {
     }
     public Integer getCurrentPage() {
         return this.currentPage;
+    }
+
+    public ListTlsInspectRulesRequest setInspectMode(String inspectMode) {
+        this.inspectMode = inspectMode;
+        return this;
+    }
+    public String getInspectMode() {
+        return this.inspectMode;
     }
 
     public ListTlsInspectRulesRequest setPageSize(Integer pageSize) {

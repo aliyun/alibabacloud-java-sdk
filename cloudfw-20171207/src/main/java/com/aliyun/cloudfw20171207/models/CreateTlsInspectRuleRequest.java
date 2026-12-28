@@ -9,7 +9,6 @@ public class CreateTlsInspectRuleRequest extends TeaModel {
      * <blockquote>
      * <p>You can call the ListTlsInspectCACertificates operation to query existing PCA certificates. If you do not have a PCA certificate, you can purchase one from Certificate Management Service.</p>
      * </blockquote>
-     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>C3E91391-16CD-1BFC-A133-******D429</p>
@@ -27,7 +26,7 @@ public class CreateTlsInspectRuleRequest extends TeaModel {
     public String certVerifyMode;
 
     /**
-     * <p>The matching mode for Domains. Valid values: exclusion (excludes the domain names in the list and performs TLS decryption only for the remaining domain names) and inclusion (performs TLS decryption only for the domain names in the list). Default value: exclusion. An empty list does not exclude any custom domain names in exclusion mode and does not decrypt any domain names in inclusion mode. Built-in excluded domain names are controlled by ExcludeBuiltInDomains.</p>
+     * <p>The matching mode for Domains. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only for the remaining domain names) and inclusion (performs TLS offloading only for the domain names in the list). Default value: exclusion. An empty list does not exclude any custom domain names in exclusion mode and does not offload any domain names in inclusion mode. Built-in excluded domain names are controlled by ExcludeBuiltInDomains.</p>
      * 
      * <strong>example:</strong>
      * <p>exclusion</p>
@@ -42,7 +41,21 @@ public class CreateTlsInspectRuleRequest extends TeaModel {
     public java.util.List<String> domains;
 
     /**
-     * <p>Specifies whether to add built-in domain names to the TLS decryption exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). Default value: true. This parameter takes effect only when DomainMatchMode is set to exclusion.</p>
+     * <p>The action that the policy takes on TLS connections that use Encrypted Client Hello (ECH). Valid values:</p>
+     * <ul>
+     * <li><strong>block</strong>: Blocks the connection (default).</li>
+     * <li><strong>bypass</strong>: Allows the connection and skips TLS inspection.</li>
+     * </ul>
+     * <p>When InspectMode is set to offload, the only valid value is block.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>block</p>
+     */
+    @NameInMap("EchAction")
+    public String echAction;
+
+    /**
+     * <p>Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). Default value: true. This parameter takes effect only when DomainMatchMode is set to exclusion.</p>
      */
     @NameInMap("ExcludeBuiltInDomains")
     public Boolean excludeBuiltInDomains;
@@ -57,13 +70,26 @@ public class CreateTlsInspectRuleRequest extends TeaModel {
     public String handshakeFailBypassTtl;
 
     /**
-     * <p>The processing policy after a TLS handshake failure. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS decryption for subsequent requests within the bypass validity period). Default value: securityFirst. If this parameter is set to businessFirst, HandshakeFailBypassTtl must be greater than 0.</p>
+     * <p>The processing policy after a TLS handshake failure. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS offloading for subsequent requests within the bypass validity period). Default value: securityFirst. If this parameter is set to businessFirst, HandshakeFailBypassTtl must be greater than 0.</p>
      * 
      * <strong>example:</strong>
      * <p>businessFirst</p>
      */
     @NameInMap("HandshakeFailPolicy")
     public String handshakeFailPolicy;
+
+    /**
+     * <p>The TLS inspection pattern. Valid values: </p>
+     * <ul>
+     * <li><strong>offload</strong>: TLS uninstall and decryption inspection (default).</li>
+     * <li><strong>certOnly</strong>: Inspects only certificates without decrypting service traffic.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>offload</p>
+     */
+    @NameInMap("InspectMode")
+    public String inspectMode;
 
     /**
      * <p>The consistency verification mode between the SNI and the server certificate. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when they are inconsistent), and strict (disconnects the session when they are inconsistent). Default value: disable. If this parameter is set to strict, CertVerifyMode must be set to enable.</p>
@@ -75,20 +101,20 @@ public class CreateTlsInspectRuleRequest extends TeaModel {
     public String sniVerifyMode;
 
     /**
-     * <p>The description of the policy. The maximum length is 256 bytes.</p>
+     * <p>The description of the policy. The description can be up to 256 bytes in length.</p>
      * 
      * <strong>example:</strong>
-     * <p>Description 1</p>
+     * <p>Description1</p>
      */
     @NameInMap("TlsInspectRuleDescription")
     public String tlsInspectRuleDescription;
 
     /**
-     * <p>The policy name. The maximum length is 256 bytes.</p>
+     * <p>Policy Name of the policy. Policy Name can be up to 256 bytes in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Policy 1</p>
+     * <p>Policy1</p>
      */
     @NameInMap("TlsInspectRuleName")
     public String tlsInspectRuleName;
@@ -130,6 +156,14 @@ public class CreateTlsInspectRuleRequest extends TeaModel {
         return this.domains;
     }
 
+    public CreateTlsInspectRuleRequest setEchAction(String echAction) {
+        this.echAction = echAction;
+        return this;
+    }
+    public String getEchAction() {
+        return this.echAction;
+    }
+
     public CreateTlsInspectRuleRequest setExcludeBuiltInDomains(Boolean excludeBuiltInDomains) {
         this.excludeBuiltInDomains = excludeBuiltInDomains;
         return this;
@@ -152,6 +186,14 @@ public class CreateTlsInspectRuleRequest extends TeaModel {
     }
     public String getHandshakeFailPolicy() {
         return this.handshakeFailPolicy;
+    }
+
+    public CreateTlsInspectRuleRequest setInspectMode(String inspectMode) {
+        this.inspectMode = inspectMode;
+        return this;
+    }
+    public String getInspectMode() {
+        return this.inspectMode;
     }
 
     public CreateTlsInspectRuleRequest setSniVerifyMode(String sniVerifyMode) {

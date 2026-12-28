@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeAddressBookRequest extends TeaModel {
     /**
-     * <p>The list of member accounts for the asset address book.</p>
+     * <p>The list of member accounts in the asset address book.</p>
      */
     @NameInMap("AssetMemberUids")
     public java.util.List<Long> assetMemberUids;
 
     /**
-     * <p>Queries address books that contain the specified port. This parameter takes effect only when the <strong>GroupType</strong> parameter is set to <strong>port</strong>.</p>
+     * <p>The port contained in the address books to query. This parameter takes effect only when the <strong>GroupType</strong> parameter is set to <strong>port</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>80</p>
@@ -20,8 +20,8 @@ public class DescribeAddressBookRequest extends TeaModel {
     public String containPort;
 
     /**
-     * <p>The page number in a paged query.</p>
-     * <p>Default value: 1, which indicates that the first page of data is returned.</p>
+     * <p>The Settings for the page number of the current page during paging in a paged query.</p>
+     * <p>Default value: 1. This value indicates that data on the first page is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class DescribeAddressBookRequest extends TeaModel {
     /**
      * <p>The type of the address book.</p>
      * <blockquote>
-     * <p>If you do not set this parameter, IP address books and ECS tag-based address books are queried.</p>
+     * <p>If you do not specify this parameter, IP address books and ECS tag-based address books are queried.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -51,11 +51,7 @@ public class DescribeAddressBookRequest extends TeaModel {
     public String groupUuid;
 
     /**
-     * <p>The language type for the address book description. Valid values:</p>
-     * <ul>
-     * <li><strong>en</strong>: English.</li>
-     * <li><strong>zh</strong>: Chinese (default).</li>
-     * </ul>
+     * <p>The language of the address book description.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -64,8 +60,8 @@ public class DescribeAddressBookRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of address books on each page in a paged query.</p>
-     * <p>Default value: 10, which indicates that each page contains 10 results. Maximum value: 50.</p>
+     * <p>The Settings for the number of address books contained on each page during paging in a paged query.</p>
+     * <p>Default value: 10. This value indicates that 10 results are returned on each page. Maximum value: 50.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -74,7 +70,7 @@ public class DescribeAddressBookRequest extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>The search condition. Enter the address book information that you want to query.</p>
+     * <p>The search condition. Enter the information about the address book that you want to query.</p>
      * 
      * <strong>example:</strong>
      * <p>192.0.XX.XX</p>

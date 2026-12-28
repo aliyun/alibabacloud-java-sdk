@@ -94,7 +94,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>This operation is typically used to create an address book, including IPv4 address books, ECS tag-based address books, IPv6 address books, domain name address books, and ACK address books.</p>
      * <h2>QPS limit</h2>
-     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.</p>
+     * <p>The QPS limit per user for this API operation is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an address book, including IPv4 address books, ECS tag-based address books, IPv6 address books, domain name address books, and ACK address books.</p>
@@ -193,7 +193,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>This operation is typically used to create an address book, including IPv4 address books, ECS tag-based address books, IPv6 address books, domain name address books, and ACK address books.</p>
      * <h2>QPS limit</h2>
-     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.</p>
+     * <p>The QPS limit per user for this API operation is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an address book, including IPv4 address books, ECS tag-based address books, IPv6 address books, domain name address books, and ACK address books.</p>
@@ -1857,6 +1857,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Domains", request.domains);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.echAction)) {
+            query.put("EchAction", request.echAction);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.excludeBuiltInDomains)) {
             query.put("ExcludeBuiltInDomains", request.excludeBuiltInDomains);
         }
@@ -1867,6 +1871,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.handshakeFailPolicy)) {
             query.put("HandshakeFailPolicy", request.handshakeFailPolicy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.inspectMode)) {
+            query.put("InspectMode", request.inspectMode);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sniVerifyMode)) {
@@ -3829,8 +3837,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.</li>
-     * <li>Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.</li>
+     * <li>If this TLS inspection policy is associated with a firewall instance, you must dissociate it before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate it.</li>
+     * <li>Deleting a TLS inspection policy also deletes the TLS inspection scopes under this policy.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3867,8 +3875,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.</li>
-     * <li>Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.</li>
+     * <li>If this TLS inspection policy is associated with a firewall instance, you must dissociate it before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate it.</li>
+     * <li>Deleting a TLS inspection policy also deletes the TLS inspection scopes under this policy.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5193,9 +5201,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the details of access control policy address books.</p>
-     * <h2>QPS limit</h2>
-     * <p>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</p>
+     * <p>This operation is generally used to query the details of access control policy address books.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke APIs at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries address books in batches.</p>
@@ -5264,9 +5272,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the details of access control policy address books.</p>
-     * <h2>QPS limit</h2>
-     * <p>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</p>
+     * <p>This operation is generally used to query the details of access control policy address books.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke APIs at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries address books in batches.</p>
@@ -6457,9 +6465,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.</p>
-     * <h2>QPS limits</h2>
-     * <p>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.</p>
+     * <p>Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned through paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet firewall (InternetFirewall) is queried by default. To query VPC firewalls, set this parameter to VpcFirewall.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Invoke the API at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the event logs of Cloud Firewall.</p>
@@ -6489,6 +6497,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.firewallType)) {
             query.put("FirewallType", request.firewallType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.handleRes)) {
+            query.put("HandleRes", request.handleRes);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
@@ -6554,9 +6566,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.</p>
-     * <h2>QPS limits</h2>
-     * <p>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.</p>
+     * <p>Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned through paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet firewall (InternetFirewall) is queried by default. To query VPC firewalls, set this parameter to VpcFirewall.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Invoke the API at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the event logs of Cloud Firewall.</p>
@@ -16753,6 +16765,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("CurrentPage", request.currentPage);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.inspectMode)) {
+            query.put("InspectMode", request.inspectMode);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
             query.put("PageSize", request.pageSize);
         }
@@ -16937,8 +16953,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>This operation is typically used to modify an address book.</p>
-     * <h2>Rate limits</h2>
-     * <p>The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user calling this operation is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies an address book.</p>
@@ -17044,8 +17060,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>This operation is typically used to modify an address book.</p>
-     * <h2>Rate limits</h2>
-     * <p>The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user calling this operation is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies an address book.</p>
@@ -20851,6 +20867,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Domains", request.domains);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.echAction)) {
+            query.put("EchAction", request.echAction);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.excludeBuiltInDomains)) {
             query.put("ExcludeBuiltInDomains", request.excludeBuiltInDomains);
         }
@@ -20861,6 +20881,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.handshakeFailPolicy)) {
             query.put("HandshakeFailPolicy", request.handshakeFailPolicy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.inspectMode)) {
+            query.put("InspectMode", request.inspectMode);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sniVerifyMode)) {
