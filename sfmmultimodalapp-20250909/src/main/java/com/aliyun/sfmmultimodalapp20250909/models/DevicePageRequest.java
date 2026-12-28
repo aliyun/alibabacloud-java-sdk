@@ -16,6 +16,13 @@ public class DevicePageRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <strong>example:</strong>
+     * <p>llm-xxxx</p>
+     */
+    @NameInMap("WorkspaceId")
+    public String workspaceId;
+
     public static DevicePageRequest build(java.util.Map<String, ?> map) throws Exception {
         DevicePageRequest self = new DevicePageRequest();
         return TeaModel.build(map, self);
@@ -51,6 +58,14 @@ public class DevicePageRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DevicePageRequest setWorkspaceId(String workspaceId) {
+        this.workspaceId = workspaceId;
+        return this;
+    }
+    public String getWorkspaceId() {
+        return this.workspaceId;
     }
 
 }

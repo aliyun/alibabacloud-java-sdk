@@ -526,13 +526,313 @@ public class DescribeMmAppResponseBody extends TeaModel {
 
     }
 
+    public static class DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters extends TeaModel {
+        @NameInMap("Properties")
+        public java.util.Map<String, ModelConfigFunctionCallingFunctionParametersPropertiesValue> properties;
+
+        @NameInMap("Required")
+        public java.util.List<String> required;
+
+        @NameInMap("Type")
+        public String type;
+
+        public static DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters build(java.util.Map<String, ?> map) throws Exception {
+            DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters self = new DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters setProperties(java.util.Map<String, ModelConfigFunctionCallingFunctionParametersPropertiesValue> properties) {
+            this.properties = properties;
+            return this;
+        }
+        public java.util.Map<String, ModelConfigFunctionCallingFunctionParametersPropertiesValue> getProperties() {
+            return this.properties;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters setRequired(java.util.List<String> required) {
+            this.required = required;
+            return this;
+        }
+        public java.util.List<String> getRequired() {
+            return this.required;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
+    public static class DescribeMmAppResponseBodyModelConfigFunctionCallingFunction extends TeaModel {
+        @NameInMap("Description")
+        public String description;
+
+        @NameInMap("Name")
+        public String name;
+
+        @NameInMap("Parameters")
+        public DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters parameters;
+
+        public static DescribeMmAppResponseBodyModelConfigFunctionCallingFunction build(java.util.Map<String, ?> map) throws Exception {
+            DescribeMmAppResponseBodyModelConfigFunctionCallingFunction self = new DescribeMmAppResponseBodyModelConfigFunctionCallingFunction();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeMmAppResponseBodyModelConfigFunctionCallingFunction setDescription(String description) {
+            this.description = description;
+            return this;
+        }
+        public String getDescription() {
+            return this.description;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigFunctionCallingFunction setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigFunctionCallingFunction setParameters(DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters parameters) {
+            this.parameters = parameters;
+            return this;
+        }
+        public DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters getParameters() {
+            return this.parameters;
+        }
+
+    }
+
+    public static class DescribeMmAppResponseBodyModelConfigFunctionCalling extends TeaModel {
+        @NameInMap("Function")
+        public DescribeMmAppResponseBodyModelConfigFunctionCallingFunction function;
+
+        @NameInMap("Type")
+        public String type;
+
+        public static DescribeMmAppResponseBodyModelConfigFunctionCalling build(java.util.Map<String, ?> map) throws Exception {
+            DescribeMmAppResponseBodyModelConfigFunctionCalling self = new DescribeMmAppResponseBodyModelConfigFunctionCalling();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeMmAppResponseBodyModelConfigFunctionCalling setFunction(DescribeMmAppResponseBodyModelConfigFunctionCallingFunction function) {
+            this.function = function;
+            return this;
+        }
+        public DescribeMmAppResponseBodyModelConfigFunctionCallingFunction getFunction() {
+            return this.function;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigFunctionCalling setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
+    public static class DescribeMmAppResponseBodyModelConfigMcpServers extends TeaModel {
+        @NameInMap("AllowedTools")
+        public java.util.List<String> allowedTools;
+
+        @NameInMap("Authorization")
+        public String authorization;
+
+        @NameInMap("Headers")
+        public java.util.Map<String, String> headers;
+
+        @NameInMap("ServerLabel")
+        public String serverLabel;
+
+        @NameInMap("ServerUrl")
+        public String serverUrl;
+
+        public static DescribeMmAppResponseBodyModelConfigMcpServers build(java.util.Map<String, ?> map) throws Exception {
+            DescribeMmAppResponseBodyModelConfigMcpServers self = new DescribeMmAppResponseBodyModelConfigMcpServers();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeMmAppResponseBodyModelConfigMcpServers setAllowedTools(java.util.List<String> allowedTools) {
+            this.allowedTools = allowedTools;
+            return this;
+        }
+        public java.util.List<String> getAllowedTools() {
+            return this.allowedTools;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigMcpServers setAuthorization(String authorization) {
+            this.authorization = authorization;
+            return this;
+        }
+        public String getAuthorization() {
+            return this.authorization;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigMcpServers setHeaders(java.util.Map<String, String> headers) {
+            this.headers = headers;
+            return this;
+        }
+        public java.util.Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigMcpServers setServerLabel(String serverLabel) {
+            this.serverLabel = serverLabel;
+            return this;
+        }
+        public String getServerLabel() {
+            return this.serverLabel;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigMcpServers setServerUrl(String serverUrl) {
+            this.serverUrl = serverUrl;
+            return this;
+        }
+        public String getServerUrl() {
+            return this.serverUrl;
+        }
+
+    }
+
+    public static class DescribeMmAppResponseBodyModelConfigUserPromptParams extends TeaModel {
+        @NameInMap("DefaultValue")
+        public String defaultValue;
+
+        @NameInMap("Description")
+        public String description;
+
+        @NameInMap("Name")
+        public String name;
+
+        @NameInMap("Type")
+        public String type;
+
+        public static DescribeMmAppResponseBodyModelConfigUserPromptParams build(java.util.Map<String, ?> map) throws Exception {
+            DescribeMmAppResponseBodyModelConfigUserPromptParams self = new DescribeMmAppResponseBodyModelConfigUserPromptParams();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeMmAppResponseBodyModelConfigUserPromptParams setDefaultValue(String defaultValue) {
+            this.defaultValue = defaultValue;
+            return this;
+        }
+        public String getDefaultValue() {
+            return this.defaultValue;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigUserPromptParams setDescription(String description) {
+            this.description = description;
+            return this;
+        }
+        public String getDescription() {
+            return this.description;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigUserPromptParams setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigUserPromptParams setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
+    public static class DescribeMmAppResponseBodyModelConfigUserQueryParams extends TeaModel {
+        @NameInMap("DefaultValue")
+        public String defaultValue;
+
+        @NameInMap("Description")
+        public String description;
+
+        @NameInMap("Name")
+        public String name;
+
+        @NameInMap("Type")
+        public String type;
+
+        public static DescribeMmAppResponseBodyModelConfigUserQueryParams build(java.util.Map<String, ?> map) throws Exception {
+            DescribeMmAppResponseBodyModelConfigUserQueryParams self = new DescribeMmAppResponseBodyModelConfigUserQueryParams();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeMmAppResponseBodyModelConfigUserQueryParams setDefaultValue(String defaultValue) {
+            this.defaultValue = defaultValue;
+            return this;
+        }
+        public String getDefaultValue() {
+            return this.defaultValue;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigUserQueryParams setDescription(String description) {
+            this.description = description;
+            return this;
+        }
+        public String getDescription() {
+            return this.description;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigUserQueryParams setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public DescribeMmAppResponseBodyModelConfigUserQueryParams setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
     public static class DescribeMmAppResponseBodyModelConfig extends TeaModel {
+        @NameInMap("AudioModel")
+        public String audioModel;
+
+        @NameInMap("EnableIntentRecognize")
+        public Boolean enableIntentRecognize;
+
+        @NameInMap("EnableTransition")
+        public Boolean enableTransition;
+
+        @NameInMap("FunctionCalling")
+        public java.util.List<DescribeMmAppResponseBodyModelConfigFunctionCalling> functionCalling;
+
         /**
          * <strong>example:</strong>
          * <p>5</p>
          */
         @NameInMap("HistoryLimit")
         public Integer historyLimit;
+
+        @NameInMap("IntentOnlySwitch")
+        public Boolean intentOnlySwitch;
+
+        @NameInMap("Language")
+        public String language;
+
+        @NameInMap("McpServers")
+        public java.util.List<DescribeMmAppResponseBodyModelConfigMcpServers> mcpServers;
 
         /**
          * <strong>example:</strong>
@@ -541,11 +841,23 @@ public class DescribeMmAppResponseBody extends TeaModel {
         @NameInMap("ModelType")
         public String modelType;
 
+        @NameInMap("OpenFunctionCalling")
+        public Boolean openFunctionCalling;
+
+        @NameInMap("OpenMcp")
+        public Boolean openMcp;
+
         @NameInMap("OpenMemory")
         public Boolean openMemory;
 
         @NameInMap("OpenWebSearch")
         public Boolean openWebSearch;
+
+        @NameInMap("SearchModel")
+        public String searchModel;
+
+        @NameInMap("SearchStrategy")
+        public String searchStrategy;
 
         /**
          * <strong>example:</strong>
@@ -554,9 +866,47 @@ public class DescribeMmAppResponseBody extends TeaModel {
         @NameInMap("TextModal")
         public String textModal;
 
+        @NameInMap("UserPromptParams")
+        public java.util.List<DescribeMmAppResponseBodyModelConfigUserPromptParams> userPromptParams;
+
+        @NameInMap("UserQueryParams")
+        public java.util.List<DescribeMmAppResponseBodyModelConfigUserQueryParams> userQueryParams;
+
         public static DescribeMmAppResponseBodyModelConfig build(java.util.Map<String, ?> map) throws Exception {
             DescribeMmAppResponseBodyModelConfig self = new DescribeMmAppResponseBodyModelConfig();
             return TeaModel.build(map, self);
+        }
+
+        public DescribeMmAppResponseBodyModelConfig setAudioModel(String audioModel) {
+            this.audioModel = audioModel;
+            return this;
+        }
+        public String getAudioModel() {
+            return this.audioModel;
+        }
+
+        public DescribeMmAppResponseBodyModelConfig setEnableIntentRecognize(Boolean enableIntentRecognize) {
+            this.enableIntentRecognize = enableIntentRecognize;
+            return this;
+        }
+        public Boolean getEnableIntentRecognize() {
+            return this.enableIntentRecognize;
+        }
+
+        public DescribeMmAppResponseBodyModelConfig setEnableTransition(Boolean enableTransition) {
+            this.enableTransition = enableTransition;
+            return this;
+        }
+        public Boolean getEnableTransition() {
+            return this.enableTransition;
+        }
+
+        public DescribeMmAppResponseBodyModelConfig setFunctionCalling(java.util.List<DescribeMmAppResponseBodyModelConfigFunctionCalling> functionCalling) {
+            this.functionCalling = functionCalling;
+            return this;
+        }
+        public java.util.List<DescribeMmAppResponseBodyModelConfigFunctionCalling> getFunctionCalling() {
+            return this.functionCalling;
         }
 
         public DescribeMmAppResponseBodyModelConfig setHistoryLimit(Integer historyLimit) {
@@ -567,12 +917,52 @@ public class DescribeMmAppResponseBody extends TeaModel {
             return this.historyLimit;
         }
 
+        public DescribeMmAppResponseBodyModelConfig setIntentOnlySwitch(Boolean intentOnlySwitch) {
+            this.intentOnlySwitch = intentOnlySwitch;
+            return this;
+        }
+        public Boolean getIntentOnlySwitch() {
+            return this.intentOnlySwitch;
+        }
+
+        public DescribeMmAppResponseBodyModelConfig setLanguage(String language) {
+            this.language = language;
+            return this;
+        }
+        public String getLanguage() {
+            return this.language;
+        }
+
+        public DescribeMmAppResponseBodyModelConfig setMcpServers(java.util.List<DescribeMmAppResponseBodyModelConfigMcpServers> mcpServers) {
+            this.mcpServers = mcpServers;
+            return this;
+        }
+        public java.util.List<DescribeMmAppResponseBodyModelConfigMcpServers> getMcpServers() {
+            return this.mcpServers;
+        }
+
         public DescribeMmAppResponseBodyModelConfig setModelType(String modelType) {
             this.modelType = modelType;
             return this;
         }
         public String getModelType() {
             return this.modelType;
+        }
+
+        public DescribeMmAppResponseBodyModelConfig setOpenFunctionCalling(Boolean openFunctionCalling) {
+            this.openFunctionCalling = openFunctionCalling;
+            return this;
+        }
+        public Boolean getOpenFunctionCalling() {
+            return this.openFunctionCalling;
+        }
+
+        public DescribeMmAppResponseBodyModelConfig setOpenMcp(Boolean openMcp) {
+            this.openMcp = openMcp;
+            return this;
+        }
+        public Boolean getOpenMcp() {
+            return this.openMcp;
         }
 
         public DescribeMmAppResponseBodyModelConfig setOpenMemory(Boolean openMemory) {
@@ -591,12 +981,44 @@ public class DescribeMmAppResponseBody extends TeaModel {
             return this.openWebSearch;
         }
 
+        public DescribeMmAppResponseBodyModelConfig setSearchModel(String searchModel) {
+            this.searchModel = searchModel;
+            return this;
+        }
+        public String getSearchModel() {
+            return this.searchModel;
+        }
+
+        public DescribeMmAppResponseBodyModelConfig setSearchStrategy(String searchStrategy) {
+            this.searchStrategy = searchStrategy;
+            return this;
+        }
+        public String getSearchStrategy() {
+            return this.searchStrategy;
+        }
+
         public DescribeMmAppResponseBodyModelConfig setTextModal(String textModal) {
             this.textModal = textModal;
             return this;
         }
         public String getTextModal() {
             return this.textModal;
+        }
+
+        public DescribeMmAppResponseBodyModelConfig setUserPromptParams(java.util.List<DescribeMmAppResponseBodyModelConfigUserPromptParams> userPromptParams) {
+            this.userPromptParams = userPromptParams;
+            return this;
+        }
+        public java.util.List<DescribeMmAppResponseBodyModelConfigUserPromptParams> getUserPromptParams() {
+            return this.userPromptParams;
+        }
+
+        public DescribeMmAppResponseBodyModelConfig setUserQueryParams(java.util.List<DescribeMmAppResponseBodyModelConfigUserQueryParams> userQueryParams) {
+            this.userQueryParams = userQueryParams;
+            return this;
+        }
+        public java.util.List<DescribeMmAppResponseBodyModelConfigUserQueryParams> getUserQueryParams() {
+            return this.userQueryParams;
         }
 
     }
