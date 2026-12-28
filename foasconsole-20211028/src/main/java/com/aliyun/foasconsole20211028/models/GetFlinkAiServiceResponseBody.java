@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetFlinkAiServiceResponseBody extends TeaModel {
     /**
-     * <p>The data transfer object of the Flink AI service.</p>
+     * <p>The data transfer object for the Flink AI service.</p>
      */
     @NameInMap("FlinkAiServiceDTO")
     public GetFlinkAiServiceResponseBodyFlinkAiServiceDTO flinkAiServiceDTO;
@@ -59,7 +59,22 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
 
     public static class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO extends TeaModel {
         /**
-         * <p>Indicates whether deletion protection is enabled.</p>
+         * <p>The billing method. Valid values:</p>
+         * <ul>
+         * <li><p>POSTPAID: Pay-as-you-go by token.</p>
+         * </li>
+         * <li><p>POSTPAID_CREDIT: Pay-as-you-go by credit.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>POSTPAID_CREDIT</p>
+         */
+        @NameInMap("BillingMode")
+        public String billingMode;
+
+        /**
+         * <p>Indicates whether release protection is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -71,7 +86,7 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
          * <p>The status of the Flink AI instance. Valid values:</p>
          * <ul>
          * <li>CLOSED: Closed or not activated.</li>
-         * <li>WAITING: Waiting for activation after successful payment.</li>
+         * <li>WAITING: Waiting (waiting for activation after successful payment).</li>
          * <li>OPENING: Activating.</li>
          * <li>RUNNING: Activated.</li>
          * <li>CLOSING: Closing.</li>
@@ -103,7 +118,7 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The activation time of the AI service. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The activation time of the AI service, in timestamp format (milliseconds).</p>
          * 
          * <strong>example:</strong>
          * <p>1786934292</p>
@@ -114,6 +129,14 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
         public static GetFlinkAiServiceResponseBodyFlinkAiServiceDTO build(java.util.Map<String, ?> map) throws Exception {
             GetFlinkAiServiceResponseBodyFlinkAiServiceDTO self = new GetFlinkAiServiceResponseBodyFlinkAiServiceDTO();
             return TeaModel.build(map, self);
+        }
+
+        public GetFlinkAiServiceResponseBodyFlinkAiServiceDTO setBillingMode(String billingMode) {
+            this.billingMode = billingMode;
+            return this;
+        }
+        public String getBillingMode() {
+            return this.billingMode;
         }
 
         public GetFlinkAiServiceResponseBodyFlinkAiServiceDTO setDeletionProtection(Boolean deletionProtection) {

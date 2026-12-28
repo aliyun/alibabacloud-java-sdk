@@ -32,7 +32,7 @@ public class CancelCloneNamespaceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request to stop the cloning task was successfully submitted.</p>
+     * <p>Indicates whether the request to stop cloning was successfully submitted.</p>
      */
     @NameInMap("Result")
     public Boolean result;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BuyLxCommodityRequest extends TeaModel {
     /**
-     * <p>The parameters for ordering Lingxiao resources.</p>
+     * <p>The request parameters for purchasing Lingxiao resources.</p>
      */
     @NameInMap("BuyLxCommodityRequest")
     public BuyLxCommodityRequestBuyLxCommodityRequest buyLxCommodityRequest;
@@ -34,7 +34,7 @@ public class BuyLxCommodityRequest extends TeaModel {
         public String commodityName;
 
         /**
-         * <p>The order quantity.</p>
+         * <p>The purchase quantity.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -71,7 +71,7 @@ public class BuyLxCommodityRequest extends TeaModel {
         public Integer duration;
 
         /**
-         * <p>The subscription cycle.</p>
+         * <p>The billing cycle.</p>
          * 
          * <strong>example:</strong>
          * <p>Month</p>

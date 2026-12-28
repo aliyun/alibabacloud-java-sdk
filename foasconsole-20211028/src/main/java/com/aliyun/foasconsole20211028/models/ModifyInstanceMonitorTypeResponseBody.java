@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyInstanceMonitorTypeResponseBody extends TeaModel {
     /**
-     * <p>The request ID for updating the monitoring type.</p>
+     * <p>The request ID for the monitoring type update.</p>
      * 
      * <strong>example:</strong>
      * <p>A1B2C3D4-E5F6-4718-9012-1234567890AB</p>
@@ -23,7 +23,7 @@ public class ModifyInstanceMonitorTypeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

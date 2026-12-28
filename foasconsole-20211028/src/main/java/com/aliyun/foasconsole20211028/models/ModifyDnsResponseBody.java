@@ -14,7 +14,7 @@ public class ModifyDnsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The returned data for the domain name configuration modification.</p>
+     * <p>The returned data for the domain name configuration update.</p>
      * 
      * <strong>example:</strong>
      * <p>F2C5B6A8-DD04-51F5-AAD5-BA2FE6FD****</p>

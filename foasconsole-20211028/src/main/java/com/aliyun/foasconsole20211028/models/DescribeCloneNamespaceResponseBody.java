@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCloneNamespaceResponseBody extends TeaModel {
     /**
-     * <p>The list of namespace cloning records.</p>
+     * <p>The list of project namespace cloning records.</p>
      */
     @NameInMap("CloneNamespaces")
     public java.util.List<DescribeCloneNamespaceResponseBodyCloneNamespaces> cloneNamespaces;
@@ -231,7 +231,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
 
     public static class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContextDeploymentsWithState extends TeaModel {
         /**
-         * <p>The ID of the job in the target namespace.</p>
+         * <p>The ID of the job in the target project namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>58718c99-3b29-4c5e-93bb-c9fc4ec7****</p>
@@ -240,7 +240,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
         public String targetId;
 
         /**
-         * <p>The name of the job in the target namespace.</p>
+         * <p>The name of the job in the target project namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>flink-stateful-job</p>
@@ -273,7 +273,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
 
     public static class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContextDeploymentsWithoutState extends TeaModel {
         /**
-         * <p>The ID of the job in the target namespace.</p>
+         * <p>The ID of the job in the target project namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>58718c99-3b29-4c5e-93bb-c9fc4ec6****</p>
@@ -282,7 +282,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
         public String targetId;
 
         /**
-         * <p>The name of the job in the target namespace.</p>
+         * <p>The name of the job in the target project namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>flink-stateless-job</p>
@@ -354,7 +354,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
          * <p>The metadata renaming records.</p>
          * 
          * <strong>example:</strong>
-         * <p>CATALOG</p>
+         * <p>{&quot;CATALOG&quot;:[{&quot;OriginalName&quot;:&quot;example-catalog&quot;,&quot;NewName&quot;:&quot;example-catalog-copy&quot;}]}</p>
          */
         @NameInMap("RenamedMetaData")
         public java.util.Map<String, java.util.List<CloneNamespacesNamespaceCloneContextRenamedMetaDataValue>> renamedMetaData;
@@ -402,7 +402,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
          * <p>The details of cloning failures.</p>
          * 
          * <strong>example:</strong>
-         * <p>catalog-1</p>
+         * <p>{&quot;catalog-1&quot;:&quot;Unexpected error&quot;}</p>
          */
         @NameInMap("Failures")
         public java.util.Map<String, String> failures;
@@ -417,7 +417,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
         public Integer success;
 
         /**
-         * <p>The total number of cloned resources for the resource kind.</p>
+         * <p>The total number of resources for the resource kind.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -508,13 +508,13 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
          * <p>The reason for the cloning failure.</p>
          * 
          * <strong>example:</strong>
-         * <p>Failed to create a snapshot for the streaming job</p>
+         * <p>Unexpected error</p>
          */
         @NameInMap("Failure")
         public String failure;
 
         /**
-         * <p>The namespace cloning configuration.</p>
+         * <p>The project namespace cloning configuration.</p>
          */
         @NameInMap("NamespaceCloneConf")
         public DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneConf namespaceCloneConf;
@@ -526,7 +526,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
         public DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContext namespaceCloneContext;
 
         /**
-         * <p>The ID of the namespace cloning record.</p>
+         * <p>The ID of the project namespace cloning record.</p>
          * 
          * <strong>example:</strong>
          * <p>5b95dc6a-4090-40c2-924f-32528197ec8b</p>
@@ -541,7 +541,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
         public java.util.List<DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneProgress> namespaceCloneProgress;
 
         /**
-         * <p>The ID of the source workspace instance.</p>
+         * <p>The instance ID of the source workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>f-cn-wwo36qj****</p>
@@ -559,7 +559,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
         public String sourceInstanceName;
 
         /**
-         * <p>The name of the source namespace.</p>
+         * <p>The name of the source project namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>di-59084344584****</p>
@@ -595,7 +595,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the target workspace instance.</p>
+         * <p>The instance ID of the target workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>f-cn-wwo36qk****</p>
@@ -613,7 +613,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
         public String targetInstanceName;
 
         /**
-         * <p>The name of the target namespace.</p>
+         * <p>The name of the target project namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>di-59084344585****</p>

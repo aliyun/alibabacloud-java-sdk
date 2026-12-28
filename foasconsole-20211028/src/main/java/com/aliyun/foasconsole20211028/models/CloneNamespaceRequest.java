@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CloneNamespaceRequest extends TeaModel {
     /**
-     * <p>Specifies whether to clone stream jobs with their state.</p>
+     * <p>Specifies whether to clone stream jobs with state.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -75,7 +75,7 @@ public class CloneNamespaceRequest extends TeaModel {
     public String runningStreamDeploymentCloneMode;
 
     /**
-     * <p>The list of resource types to clone.</p>
+     * <p>The list of resource types selected for cloning.</p>
      */
     @NameInMap("SelectedCloneTypes")
     public java.util.List<String> selectedCloneTypes;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyInstanceSpecShrinkRequest extends TeaModel {
     /**
-     * <p>Specifies whether the workspace has cross-zone high-availability resources.</p>
+     * <p>Specifies whether the workspace has zone-disaster recovery resources.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,13 +14,13 @@ public class ModifyInstanceSpecShrinkRequest extends TeaModel {
     public Boolean ha;
 
     /**
-     * <p>The description of the cross-zone high-availability resources.</p>
+     * <p>The description of zone-disaster recovery resources.</p>
      */
     @NameInMap("HaResourceSpec")
     public String haResourceSpecShrink;
 
     /**
-     * <p>The vSwitch group in the secondary zone for cross-zone high availability.</p>
+     * <p>The vSwitch group in the secondary zone for zone-disaster recovery.</p>
      */
     @NameInMap("HaVSwitchIds")
     public String haVSwitchIdsShrink;
@@ -36,6 +36,8 @@ public class ModifyInstanceSpecShrinkRequest extends TeaModel {
     public String instanceId;
 
     /**
+     * <p>The coupon code used for this workspace specification change.</p>
+     * 
      * <strong>example:</strong>
      * <p>mock-promotion-code</p>
      */
@@ -60,6 +62,12 @@ public class ModifyInstanceSpecShrinkRequest extends TeaModel {
     public String resourceSpecShrink;
 
     /**
+     * <p>Specifies whether to use a coupon for this workspace specification change. Valid values:</p>
+     * <ul>
+     * <li>true: Uses a coupon.</li>
+     * <li>false: Does not use a coupon.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */

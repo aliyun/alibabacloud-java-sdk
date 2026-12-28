@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCloneNamespaceRequest extends TeaModel {
     /**
-     * <p>The ID of the target workspace.</p>
+     * <p>The ID of the target workspace for which to query the cloning history.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
