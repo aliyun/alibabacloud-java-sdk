@@ -15,7 +15,7 @@ public class SddpDetectOssObjectRequest extends TeaModel {
     public String bucketName;
 
     /**
-     * <p>The ID of the region where the OSS bucket resides. Specify this region when you call this operation.</p>
+     * <p>The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class SddpDetectOssObjectRequest extends TeaModel {
     public String objectKey;
 
     /**
-     * <p>Omit this parameter when you submit a task for the first time. Specify the ResultId returned by the submit operation when you query the results.</p>
+     * <p>Omit this parameter when you submit a task for the first time. When you query the results, specify the ResultId returned by the submit operation.</p>
      * 
      * <strong>example:</strong>
      * <p>6ba7b811-9dad-41d1-80b4-00c04fd430c8</p>

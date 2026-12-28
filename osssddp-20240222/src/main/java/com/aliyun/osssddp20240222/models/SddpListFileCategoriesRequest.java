@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class SddpListFileCategoriesRequest extends TeaModel {
     /**
+     * <p>A compatibility parameter. The file category list is universal within the specified region. Passing this value does not filter the list by bucket.</p>
+     * 
      * <strong>example:</strong>
      * <p>example-archive</p>
      */
@@ -12,6 +14,7 @@ public class SddpListFileCategoriesRequest extends TeaModel {
     public String bucketName;
 
     /**
+     * <p>The ID of the OSS region to which the bucket belongs. Specify this region when you call the operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,6 +24,8 @@ public class SddpListFileCategoriesRequest extends TeaModel {
     public String bucketRegionId;
 
     /**
+     * <p>The language for localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.</p>
+     * 
      * <strong>example:</strong>
      * <p>zh_cn</p>
      */

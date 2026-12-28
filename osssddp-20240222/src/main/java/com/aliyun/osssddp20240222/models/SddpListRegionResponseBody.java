@@ -11,7 +11,7 @@ public class SddpListRegionResponseBody extends TeaModel {
     public java.util.List<SddpListRegionResponseBodyRegionList> regionList;
 
     /**
-     * <p>The unique identifier of the request, which can be used to query call records.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>

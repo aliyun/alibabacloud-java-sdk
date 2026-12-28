@@ -15,7 +15,7 @@ public class SddpDeleteTaskRequest extends TeaModel {
     public String bucketName;
 
     /**
-     * <p>The ID of the region where the OSS bucket resides. Select this region when you call the operation.</p>
+     * <p>The ID of the region where the OSS bucket resides. Specify this region when you call the API operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class SddpDeleteTaskRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The language of the localized text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.</p>
+     * <p>The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</p>
      * 
      * <strong>example:</strong>
      * <p>zh_cn</p>

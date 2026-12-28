@@ -20,13 +20,22 @@ public class SddpGetBucketStatisticsResponseBody extends TeaModel {
     public java.util.List<SddpGetBucketStatisticsResponseBodyRuleList> ruleList;
 
     /**
-     * <p>The number of objects in the bucket counted by model tags and sensitive data recognition results.</p>
+     * <p>The number of objects in the bucket, counted by model tags and sensitive data recognition results.</p>
      */
     @NameInMap("Stat")
     public SddpGetBucketStatisticsResponseBodyStat stat;
 
     /**
-     * <p>The OSS recognition usage of the bucket, returned as a JSON object string. It can be used to compare the cumulative total of the current month with the previous full calendar month.</p>
+     * <p>The status of the asynchronous query. Processing indicates that the query is in progress, and Completed indicates that the results are ready.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Completed</p>
+     */
+    @NameInMap("SyncStatus")
+    public String syncStatus;
+
+    /**
+     * <p>The OSS recognition usage of the bucket, returned as a JSON object string. You can use it to compare the cumulative usage of the current month with that of the previous full calendar month.</p>
      * <table>
      * <thead>
      * <tr>
@@ -41,37 +50,37 @@ public class SddpGetBucketStatisticsResponseBody extends TeaModel {
      * <td>Specifies whether the usage data is obtained. If the value is false, only this flag is returned. You can query the data later.</td>
      * </tr>
      * <tr>
-     * <td><code>currentStartDate</code>, <code>currentEndDate</code></td>
+     * <td><code>currentStartDate</code> and <code>currentEndDate</code></td>
      * <td>string</td>
      * <td>The first day of the current month and the day of the query.</td>
      * </tr>
      * <tr>
-     * <td><code>previousStartDate</code>, <code>previousEndDate</code></td>
+     * <td><code>previousStartDate</code> and <code>previousEndDate</code></td>
      * <td>string</td>
      * <td>The first and last days of the previous full calendar month.</td>
      * </tr>
      * <tr>
-     * <td><code>current</code>, <code>previous</code></td>
+     * <td><code>current</code> and <code>previous</code></td>
      * <td>object</td>
-     * <td>The cumulative usage of the current month and the full usage of the previous month.</td>
+     * <td>The cumulative usage of the current month and the usage of the previous full month.</td>
      * </tr>
      * <tr>
-     * <td><code>current.textDetectSize</code>, <code>previous.textDetectSize</code></td>
+     * <td><code>current.textDetectSize</code> and <code>previous.textDetectSize</code></td>
      * <td>integer</td>
      * <td>The amount of data for text recognition, in bytes.</td>
      * </tr>
      * <tr>
-     * <td><code>current.aiTextUsed</code>, <code>previous.aiTextUsed</code></td>
+     * <td><code>current.aiTextUsed</code> and <code>previous.aiTextUsed</code></td>
      * <td>integer</td>
      * <td>The AI text recognition usage, in the number of calls.</td>
      * </tr>
      * <tr>
-     * <td><code>current.aiImageUsed</code>, <code>previous.aiImageUsed</code></td>
+     * <td><code>current.aiImageUsed</code> and <code>previous.aiImageUsed</code></td>
      * <td>integer</td>
      * <td>The AI image recognition usage, in the number of calls.</td>
      * </tr>
      * </tbody></table>
-     * <p>The four date fields use the <code>YYYY-MM-DD</code> format in UTC+8. The following is an example when available is true.</p>
+     * <p>The four date fields use the <code>YYYY-MM-DD</code> format in UTC+8. The following example shows the response when available is true.</p>
      * <pre><code class="language-json">{
      *   &quot;available&quot;: true,
      *   &quot;currentStartDate&quot;: &quot;2026-12-01&quot;,
@@ -124,6 +133,14 @@ public class SddpGetBucketStatisticsResponseBody extends TeaModel {
     }
     public SddpGetBucketStatisticsResponseBodyStat getStat() {
         return this.stat;
+    }
+
+    public SddpGetBucketStatisticsResponseBody setSyncStatus(String syncStatus) {
+        this.syncStatus = syncStatus;
+        return this;
+    }
+    public String getSyncStatus() {
+        return this.syncStatus;
     }
 
     public SddpGetBucketStatisticsResponseBody setUsageStatistics(String usageStatistics) {
@@ -313,7 +330,7 @@ public class SddpGetBucketStatisticsResponseBody extends TeaModel {
 
     public static class SddpGetBucketStatisticsResponseBodyStat extends TeaModel {
         /**
-         * <p>The number of objects based on the tag statistics for model labels. A single object can hit multiple labels.</p>
+         * <p>The tag statistics of objects by model label. A single object can hit multiple labels.</p>
          */
         @NameInMap("ModelTagStat")
         public java.util.List<SddpGetBucketStatisticsResponseBodyStatModelTagStat> modelTagStat;

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class SddpGetTemplateResponseBody extends TeaModel {
     /**
-     * <p>The list of categories and recognition models in the built-in template. Each record is identified by its CategoryType.</p>
+     * <p>The list of categories and recognition models of the built-in template. Each record is categorized by CategoryType.</p>
      */
     @NameInMap("CategoryList")
     public java.util.List<SddpGetTemplateResponseBodyCategoryList> categoryList;
 
     /**
-     * <p>The unique identifier of the request.</p>
+     * <p>The unique identifier of the request. You can use this ID to query call records.</p>
      * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
@@ -42,7 +42,7 @@ public class SddpGetTemplateResponseBody extends TeaModel {
 
     public static class SddpGetTemplateResponseBodyCategoryList extends TeaModel {
         /**
-         * <p>The record type in the template tree. 0 indicates a category node used to organize models. 1 indicates a model that performs recognition. Only model IDs can be passed to SddpUpdateTemplateRuleStatus.</p>
+         * <p>The record type in the template tree. <code>0</code> indicates a category node used to organize models. <code>1</code> indicates a model that performs recognition. Only model IDs can be passed to SddpUpdateTemplateRuleStatus.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -51,7 +51,7 @@ public class SddpGetTemplateResponseBody extends TeaModel {
         public Integer categoryType;
 
         /**
-         * <p>The hit threshold configuration of the model, returned as a JSON object string. OSS object recognition primarily reads unstructuredAsset.</p>
+         * <p>The hit threshold configuration of the model, returned as a JSON object string. OSS object recognition primarily reads the unstructuredAsset field.</p>
          * <table>
          * <thead>
          * <tr>
@@ -61,14 +61,14 @@ public class SddpGetTemplateResponseBody extends TeaModel {
          * </tr>
          * </thead>
          * <tbody><tr>
-         * <td>unstructuredAsset</td>
+         * <td><code>unstructuredAsset</code></td>
          * <td>integer</td>
          * <td>The minimum number of hits for unstructured assets. For example, if the value is 3, the threshold is 3 hits.</td>
          * </tr>
          * <tr>
-         * <td>structuredAsset</td>
+         * <td><code>structuredAsset</code></td>
          * <td>number</td>
-         * <td>The hit ratio for structured assets that may be provided in the shared model, ranging from 0 to 1. For example, 0.01 indicates 1%.</td>
+         * <td>The hit ratio for structured assets that may be provided in a shared model, ranging from 0 to 1. For example, 0.01 indicates 1%.</td>
          * </tr>
          * </tbody></table>
          * <pre><code class="language-json">{
@@ -93,7 +93,7 @@ public class SddpGetTemplateResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The time when the category or model record was last modified. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The last modification time of the category or model record, as a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1797552000000</p>
@@ -120,7 +120,7 @@ public class SddpGetTemplateResponseBody extends TeaModel {
         public String identificationRuleNames;
 
         /**
-         * <p>The AI recognition switch. 1 indicates that AI recognition is enabled for the model, and 0 indicates that it is disabled. The model switch is managed separately by Status.</p>
+         * <p>The AI recognition switch. A value of <code>1</code> indicates that AI recognition is enabled for the model. A value of <code>0</code> indicates that AI recognition is disabled. The model switch is managed separately by the Status parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -147,7 +147,7 @@ public class SddpGetTemplateResponseBody extends TeaModel {
         public Long parentCategoryId;
 
         /**
-         * <p>The risk level ID. ID 1 corresponds to S0, and IDs 2 to 11 correspond to S1 to S10 respectively. A larger number indicates a higher risk level. This level indicates the risk associated with a model hit.</p>
+         * <p>The risk level ID. ID <code>1</code> corresponds to <code>S0</code>, and IDs <code>2</code> to <code>11</code> correspond to <code>S1</code> through <code>S10</code> in sequence. A larger number indicates a higher risk level. This level represents the risk associated with a model hit.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -156,7 +156,7 @@ public class SddpGetTemplateResponseBody extends TeaModel {
         public Long riskLevelId;
 
         /**
-         * <p>The model switch. 1 indicates that the model is enabled for recognition, and 0 indicates that it is disabled. You can use this parameter to adjust the data categories covered by the built-in OSS recognition template.</p>
+         * <p>The model switch. A value of <code>1</code> indicates that the model is enabled for recognition. A value of <code>0</code> indicates that the model is disabled. You can use this parameter to adjust the data categories covered by the fixed OSS recognition template.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

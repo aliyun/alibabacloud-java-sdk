@@ -15,7 +15,7 @@ public class SddpGetTaskRequest extends TeaModel {
     public String bucketName;
 
     /**
-     * <p>The ID of the OSS region to which the bucket belongs. Specify this region when you call the operation.</p>
+     * <p>The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class SddpGetTaskRequest extends TeaModel {
     public String bucketRegionId;
 
     /**
-     * <p>The ID of the recognition task. If specified, it must match the task in the specified region and bucket.</p>
+     * <p>The ID of the recognition task. If specified, the ID must match the task in the specified region and bucket.</p>
      * 
      * <strong>example:</strong>
      * <p>452801</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradeSddpVersionRequest extends TeaModel {
     /**
-     * <p>The idempotency parameter. <strong>[Deprecated]</strong></p>
+     * <p>The idempotence parameter. <strong>[Deprecated]</strong></p>
      * 
      * <strong>example:</strong>
      * <ul>

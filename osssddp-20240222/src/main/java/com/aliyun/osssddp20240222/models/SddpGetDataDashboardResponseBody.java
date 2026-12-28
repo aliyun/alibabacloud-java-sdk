@@ -11,13 +11,22 @@ public class SddpGetDataDashboardResponseBody extends TeaModel {
     public java.util.List<SddpGetDataDashboardResponseBodyContent> content;
 
     /**
-     * <p>The unique identifier of the request. You can use it to query the call records.</p>
+     * <p>The unique identifier of the request, which can be used to query call records.</p>
      * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
      */
     @NameInMap("RequestId")
     public String requestId;
+
+    /**
+     * <p>The status of the asynchronous query. Processing indicates that the query is in progress. Completed indicates that the results are ready.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Completed</p>
+     */
+    @NameInMap("SyncStatus")
+    public String syncStatus;
 
     public static SddpGetDataDashboardResponseBody build(java.util.Map<String, ?> map) throws Exception {
         SddpGetDataDashboardResponseBody self = new SddpGetDataDashboardResponseBody();
@@ -40,9 +49,17 @@ public class SddpGetDataDashboardResponseBody extends TeaModel {
         return this.requestId;
     }
 
+    public SddpGetDataDashboardResponseBody setSyncStatus(String syncStatus) {
+        this.syncStatus = syncStatus;
+        return this;
+    }
+    public String getSyncStatus() {
+        return this.syncStatus;
+    }
+
     public static class SddpGetDataDashboardResponseBodyContent extends TeaModel {
         /**
-         * <p>The JSON string of the dashboard item. After parsing it once, use the ItemKey of the same record to select the following structures.</p>
+         * <p>The JSON string of the dashboard item. After parsing, use the ItemKey of the same record to select the following structures.</p>
          * <table>
          * <thead>
          * <tr>
@@ -52,27 +69,27 @@ public class SddpGetDataDashboardResponseBody extends TeaModel {
          * </thead>
          * <tbody><tr>
          * <td><code>assetCount</code></td>
-         * <td>Object. The root key is oss. oss.totalCount and oss.sensitiveCount represent the number of objects. oss.riskCountList is an array of risk levels containing id, name, and count. oss.tagCountList is an array of model tags containing id and count.</td>
+         * <td>object. The root key is oss. oss.totalCount and oss.sensitiveCount represent the number of objects. oss.riskCountList is an array of risk levels containing id, name, and count. oss.tagCountList is an array of model tags containing id and count.</td>
          * </tr>
          * <tr>
          * <td><code>assetTopRule</code></td>
-         * <td>Array. The id of each element is the rule ID, name is the rule name, and count is the number of hits.</td>
+         * <td>array. The id of each element is the rule ID, name is the rule name, and count is the number of hits.</td>
          * </tr>
          * <tr>
          * <td><code>assetTopSensitiveRule</code></td>
-         * <td>Array. The elements are the same as those in assetTopRule, but the scope is sensitive rules.</td>
+         * <td>array. The elements are the same as assetTopRule, but the scope is sensitive rules.</td>
          * </tr>
          * <tr>
          * <td><code>assetTopFileCategory</code></td>
-         * <td>Array. The id of each element is the file category code, name is the category name, and count is the number of objects in the category.</td>
+         * <td>array. The id of each element is the file category code, name is the category name, and count is the number of objects in the category.</td>
          * </tr>
          * <tr>
          * <td><code>assetCountTrend</code></td>
-         * <td>Array. The date of each element is the UNIX timestamp in milliseconds corresponding to 00:00:00 of the day in UTC+8. value.totalCount and value.sensitiveCount represent the number of objects and the number of sensitive objects, respectively.</td>
+         * <td>array. The date of each element is the UNIX timestamp in milliseconds corresponding to 00:00:00 UTC+8 on the current day. value.totalCount and value.sensitiveCount are the number of objects and the number of sensitive objects, respectively.</td>
          * </tr>
          * <tr>
          * <td><code>usageStatistics</code></td>
-         * <td>Object. The root key available is a Boolean value. If it is true, the dates and usage for the current month and the previous full month are also returned. <code>current</code> and <code>previous</code> contain textDetectSize (the number of bytes for text recognition), aiTextUsed (the number of AI text calls), and aiImageUsed (the number of AI image calls).</td>
+         * <td>object. The root key available is a boolean. If it is true, the dates and usage for the current month and the previous full month are also returned. <code>current</code> and <code>previous</code> contain the number of text recognition bytes textDetectSize, the number of AI text calls aiTextUsed, and the number of AI image calls aiImageUsed.</td>
          * </tr>
          * </tbody></table>
          * <p><strong>assetCount</strong></p>
@@ -137,7 +154,7 @@ public class SddpGetDataDashboardResponseBody extends TeaModel {
          * <tbody><tr>
          * <td><code>available</code></td>
          * <td>boolean</td>
-         * <td>Specifies whether the usage data is obtained. If the value is false, only this flag is returned. You can query it later.</td>
+         * <td>Specifies whether usage data is obtained. If the value is false, only this flag is returned. You can query again later.</td>
          * </tr>
          * <tr>
          * <td><code>currentStartDate</code> and <code>currentEndDate</code></td>
@@ -147,12 +164,12 @@ public class SddpGetDataDashboardResponseBody extends TeaModel {
          * <tr>
          * <td><code>previousStartDate</code> and <code>previousEndDate</code></td>
          * <td>string</td>
-         * <td>The first and last days of the previous full calendar month.</td>
+         * <td>The first and last dates of the previous full calendar month.</td>
          * </tr>
          * <tr>
          * <td><code>current</code> and <code>previous</code></td>
          * <td>object</td>
-         * <td>The cumulative usage of the current month and the full usage of the previous month.</td>
+         * <td>The cumulative usage of the current month and the usage of the previous full month.</td>
          * </tr>
          * <tr>
          * <td><code>current.textDetectSize</code> and <code>previous.textDetectSize</code></td>
@@ -162,12 +179,12 @@ public class SddpGetDataDashboardResponseBody extends TeaModel {
          * <tr>
          * <td><code>current.aiTextUsed</code> and <code>previous.aiTextUsed</code></td>
          * <td>integer</td>
-         * <td>The AI text recognition usage, in the number of calls.</td>
+         * <td>The AI text recognition usage, in API calls.</td>
          * </tr>
          * <tr>
          * <td><code>current.aiImageUsed</code> and <code>previous.aiImageUsed</code></td>
          * <td>integer</td>
-         * <td>The AI image recognition usage, in the number of calls.</td>
+         * <td>The AI image recognition usage, in API calls.</td>
          * </tr>
          * </tbody></table>
          * <p>The four date fields use the <code>YYYY-MM-DD</code> format in UTC+8. The following example shows the response when available is true.</p>
@@ -197,7 +214,7 @@ public class SddpGetDataDashboardResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>The identifier of the dashboard data item. Use this field to determine how to parse Content.</p>
+         * <p>The identifier of the dashboard data item. Select the parsing method for Content based on this field.</p>
          * <ul>
          * <li><code>assetCount</code>: Displays the total number of objects, the number of sensitive objects, risk distribution, and tag distribution.</li>
          * <li><code>assetTopRule</code>: Displays the most frequently matched recognition rules.</li>

@@ -4,10 +4,15 @@ package com.aliyun.osssddp20240222.models;
 import com.aliyun.tea.*;
 
 public class SddpListFileCategoriesResponseBody extends TeaModel {
+    /**
+     * <p>The list of file categories.</p>
+     */
     @NameInMap("FileCategoryList")
     public java.util.List<SddpListFileCategoriesResponseBodyFileCategoryList> fileCategoryList;
 
     /**
+     * <p>The unique identifier of the request. You can use it to query call records.</p>
+     * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
      */
@@ -37,6 +42,8 @@ public class SddpListFileCategoriesResponseBody extends TeaModel {
 
     public static class SddpListFileCategoriesResponseBodyFileCategoryList extends TeaModel {
         /**
+         * <p>The file category code. You can obtain it by calling SddpListFileCategories.</p>
+         * 
          * <strong>example:</strong>
          * <p>3</p>
          */
@@ -44,8 +51,10 @@ public class SddpListFileCategoriesResponseBody extends TeaModel {
         public Long code;
 
         /**
+         * <p>The name of the file category.</p>
+         * 
          * <strong>example:</strong>
-         * <p>文档</p>
+         * <p>Document</p>
          */
         @NameInMap("Name")
         public String name;

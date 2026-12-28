@@ -11,7 +11,7 @@ public class SddpGetObjectResponseBody extends TeaModel {
     public SddpGetObjectResponseBodyOssObjectDetail ossObjectDetail;
 
     /**
-     * <p>The unique ID of the request. You can use this ID to query call records.</p>
+     * <p>The unique identifier of the request. You can use this ID to query call records.</p>
      * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
@@ -108,7 +108,7 @@ public class SddpGetObjectResponseBody extends TeaModel {
         public java.util.List<SddpGetObjectResponseBodyOssObjectDetailRuleListModelTags> modelTags;
 
         /**
-         * <p>The risk level of the rule hits. The risk level ID. An ID of <code>1</code> corresponds to <code>S0</code>, and IDs <code>2</code> to <code>11</code> correspond to <code>S1</code> to <code>S10</code> respectively. A larger number indicates a higher risk level.</p>
+         * <p>The risk level of the rule hits. The risk level ID. An ID of <code>1</code> corresponds to <code>S0</code>, and IDs <code>2</code> to <code>11</code> correspond to <code>S1</code> to <code>S10</code> in sequence. A larger number indicates a higher risk level.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -132,7 +132,7 @@ public class SddpGetObjectResponseBody extends TeaModel {
         public java.util.List<String> sampleList;
 
         /**
-         * <p>The raw JSON array string of hit samples. When parsed, it becomes a string array where each string represents a sample. For example, the following array contains one email sample. You can directly use the parsed SampleList field.</p>
+         * <p>The original JSON array string of the hit samples. After parsing, it becomes a string array where each string represents a sample. For example, the following array contains one email sample. You can directly use the parsed SampleList field.</p>
          * <pre><code class="language-json">[
          *   &quot;name@example.com&quot;
          * ]

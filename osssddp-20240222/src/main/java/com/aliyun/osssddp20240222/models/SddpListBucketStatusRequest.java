@@ -5,7 +5,12 @@ import com.aliyun.tea.*;
 
 public class SddpListBucketStatusRequest extends TeaModel {
     /**
-     * <p>Filters buckets by the Data Security Center authorization status. A value of <code>1</code> queries buckets for which recognition tasks are created, which is suitable for verifying covered assets. A value of <code>0</code> queries buckets for which no recognition tasks are created, which is suitable for identifying coverage gaps. If omitted, all statuses are queried.</p>
+     * <p>Filters buckets by Data Security Center authorization status. Valid values:</p>
+     * <ul>
+     * <li>1: Queries buckets for which an identification task is created. This is suitable for verifying covered assets.</li>
+     * <li>0: Queries buckets for which no identification task is created. This is suitable for identifying coverage gaps.
+     * If this parameter is not specified, all statuses are queried.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +19,7 @@ public class SddpListBucketStatusRequest extends TeaModel {
     public Integer authStatus;
 
     /**
-     * <p>Filters buckets by inclusion matching on the bucket name. If left empty, all status records in the region are queried.</p>
+     * <p>Filters buckets by name using partial match. If this parameter is left empty, all status records in the region are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -23,7 +28,7 @@ public class SddpListBucketStatusRequest extends TeaModel {
     public String bucketName;
 
     /**
-     * <p>The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.</p>
+     * <p>The OSS region ID of the bucket. Select this region when you call the operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +47,7 @@ public class SddpListBucketStatusRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The language of the localized text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.</p>
+     * <p>The language of the localized text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</p>
      * 
      * <strong>example:</strong>
      * <p>zh_cn</p>
@@ -51,7 +56,7 @@ public class SddpListBucketStatusRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of records to return per page. Valid values: 1 to 100. Default value: 20.</p>
+     * <p>The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

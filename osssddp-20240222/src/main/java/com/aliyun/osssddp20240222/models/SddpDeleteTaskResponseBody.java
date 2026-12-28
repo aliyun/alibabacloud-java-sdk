@@ -11,7 +11,7 @@ public class SddpDeleteTaskResponseBody extends TeaModel {
     public Boolean deleted;
 
     /**
-     * <p>The ID of the request. You can use the ID to query call records.</p>
+     * <p>The unique ID of the request. You can use this ID to query call records.</p>
      * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>

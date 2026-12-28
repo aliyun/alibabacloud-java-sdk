@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SddpListObjectsResponseBody extends TeaModel {
     /**
-     * <p>The page number of the returned page.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -20,7 +20,7 @@ public class SddpListObjectsResponseBody extends TeaModel {
     public java.util.List<SddpListObjectsResponseBodyItems> items;
 
     /**
-     * <p>The number of records per page used for the current pagination.</p>
+     * <p>The number of entries returned per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -29,7 +29,7 @@ public class SddpListObjectsResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique identifier of the request, which can be used to query call records.</p>
+     * <p>The unique identifier of the request. You can use this ID to query call records.</p>
      * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
@@ -38,7 +38,7 @@ public class SddpListObjectsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether there is a next page under the current filter conditions. A value of true indicates that more data is available, and a value of false indicates that the last page is returned.</p>
+     * <p>Indicates whether more pages are available under the current filter conditions. A value of true indicates that more data is available. A value of false indicates that the last page is returned.</p>
      */
     @NameInMap("Truncated")
     public Boolean truncated;
@@ -99,7 +99,7 @@ public class SddpListObjectsResponseBody extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The file category code. You can call the SddpListFileCategories operation to obtain it.</p>
+         * <p>The file category code. You can call the SddpListFileCategories operation to obtain the code.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -117,7 +117,7 @@ public class SddpListObjectsResponseBody extends TeaModel {
         public String fileCategoryName;
 
         /**
-         * <p>The object identifier, which is the same as Name.</p>
+         * <p>The object identifier. The value is the same as the value of Name.</p>
          * 
          * <strong>example:</strong>
          * <p>reports/2026/summary.pdf</p>
@@ -126,7 +126,7 @@ public class SddpListObjectsResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The latest scan time of the object, which is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the object was last scanned. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1797552000000</p>
@@ -135,7 +135,7 @@ public class SddpListObjectsResponseBody extends TeaModel {
         public Long lastScanTime;
 
         /**
-         * <p>The full name of the object, which is the object key. It includes the directory prefix and is case-sensitive.</p>
+         * <p>The full name of the object, also known as the object key. The name includes the directory prefix and is case-sensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>reports/2026/summary.pdf</p>
@@ -153,7 +153,7 @@ public class SddpListObjectsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The risk level of the object recognition result. ID <code>1</code> corresponds to <code>S0</code>, and IDs <code>2</code> to <code>11</code> correspond to <code>S1</code> to <code>S10</code> in sequence. A larger number indicates a higher risk level.</p>
+         * <p>The risk level of the object recognition result. ID 1 corresponds to S0, and IDs 2 to 11 correspond to S1 to S10 in sequence. A larger number indicates a higher risk level.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -162,7 +162,7 @@ public class SddpListObjectsResponseBody extends TeaModel {
         public Long riskLevelId;
 
         /**
-         * <p>The number of recognition rules hit by the object.</p>
+         * <p>The number of recognition rules matched by the object.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -171,7 +171,7 @@ public class SddpListObjectsResponseBody extends TeaModel {
         public Long ruleCount;
 
         /**
-         * <p>The number of sensitive data entries hit in the object.</p>
+         * <p>The number of sensitive data entries matched in the object.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>

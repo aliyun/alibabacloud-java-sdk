@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class SddpSyncAssetsResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the asset synchronization request is accepted. A value of true indicates that the synchronization request has been sent and the assets will be updated subsequently.</p>
+     * <p>Indicates whether the asset synchronization request is accepted. A value of true indicates that the synchronization request is sent and the assets are subsequently updated.</p>
      */
     @NameInMap("Accepted")
     public Boolean accepted;
 
     /**
-     * <p>The unique identifier of the request, which can be used to query call records.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>

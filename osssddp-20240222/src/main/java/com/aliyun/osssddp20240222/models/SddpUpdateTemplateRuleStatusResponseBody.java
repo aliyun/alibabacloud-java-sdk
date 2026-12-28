@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SddpUpdateTemplateRuleStatusResponseBody extends TeaModel {
     /**
-     * <p>The unique identifier of the request, which can be used to query call records.</p>
+     * <p>The unique identifier of the request. You can use this ID to query call records.</p>
      * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
@@ -14,7 +14,7 @@ public class SddpUpdateTemplateRuleStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the switch update and rule publishing for the model were successful. A value of true indicates success.</p>
+     * <p>Indicates whether the switch update and rule publishing for the model are successful. A value of true indicates success.</p>
      */
     @NameInMap("Success")
     public Boolean success;

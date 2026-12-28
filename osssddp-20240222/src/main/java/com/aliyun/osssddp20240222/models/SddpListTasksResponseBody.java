@@ -14,7 +14,7 @@ public class SddpListTasksResponseBody extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The OSS identification tasks on the current page.</p>
+     * <p>The list of OSS identification tasks on the current page.</p>
      */
     @NameInMap("Items")
     public java.util.List<SddpListTasksResponseBodyItems> items;
@@ -29,7 +29,7 @@ public class SddpListTasksResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The unique identifier of the request. You can use this ID to query call records.</p>
      * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
@@ -111,13 +111,17 @@ public class SddpListTasksResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>Indicates whether incremental scan is enabled for the task. A value of true indicates that incremental scan is enabled, and a value of false indicates that it is disabled.</p>
+         * <p>Indicates whether incremental scan is enabled for the task. Valid values:</p>
+         * <ul>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.</li>
+         * </ul>
          */
         @NameInMap("IncrementScan")
         public Boolean incrementScan;
 
         /**
-         * <p>The ID of the data asset instance. This operation returns the name of the bucket associated with the task.</p>
+         * <p>The ID of the data asset instance. This operation returns the name of the bucket that corresponds to the task.</p>
          * 
          * <strong>example:</strong>
          * <p>example-archive</p>
@@ -141,7 +145,7 @@ public class SddpListTasksResponseBody extends TeaModel {
         public Long lastEndTime;
 
         /**
-         * <p>The end time of the last run, which corresponds to LastEndTime. The value is a UNIX timestamp in milliseconds. This parameter is empty if the end time is not recorded.</p>
+         * <p>The completion time of the last run, which corresponds to LastEndTime. The value is a UNIX timestamp in milliseconds. This parameter is empty if the end time is not recorded.</p>
          * 
          * <strong>example:</strong>
          * <p>1797555600000</p>
@@ -150,7 +154,7 @@ public class SddpListTasksResponseBody extends TeaModel {
         public Long lastFinishTime;
 
         /**
-         * <p>The start time of the last run. The value is a UNIX timestamp in milliseconds. This parameter is empty if no run records are available.</p>
+         * <p>The start time of the last run. The value is a UNIX timestamp in milliseconds. This parameter is empty if no run records exist.</p>
          * 
          * <strong>example:</strong>
          * <p>1797552000000</p>
@@ -159,7 +163,7 @@ public class SddpListTasksResponseBody extends TeaModel {
         public Long lastStartTime;
 
         /**
-         * <p>The name of the identification task. The task name is the bucket name.</p>
+         * <p>The name of the identification task, which is the bucket name.</p>
          * 
          * <strong>example:</strong>
          * <p>example-archive</p>
@@ -177,7 +181,7 @@ public class SddpListTasksResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The saved periodic scheduling configuration, returned as a JSON object string. After parsing, intervalType is a string and can be <code>EveryDay</code> (daily), <code>EveryWeek</code> (weekly), or <code>EveryMonth</code> (monthly). runHour and runMinute are integers. intervalDate is the day value within the period, ranging from 1 to 7 for weekly and 1 to 28 for monthly. For complete rules, see ScanPeriodConfig in SddpCreateTask.</p>
+         * <p>The saved periodic scheduling configuration, returned as a JSON string. After parsing, intervalType is a string and can be EveryDay (daily), EveryWeek (weekly), or EveryMonth (monthly). runHour and runMinute are integers. intervalDate is the day value within the period, ranging from 1 to 7 for weekly and 1 to 28 for monthly. For complete rules, see ScanPeriodConfig in SddpCreateTask.</p>
          * <pre><code class="language-json">{
          *   &quot;intervalType&quot;: &quot;EveryWeek&quot;,
          *   &quot;intervalDate&quot;: &quot;1&quot;,
@@ -193,7 +197,12 @@ public class SddpListTasksResponseBody extends TeaModel {
         public String scanPeriodConfig;
 
         /**
-         * <p>The scheduling status of the identification task. Valid values: <code>1</code> (Enabled, which allows periodic scheduling) and <code>2</code> (Paused, during which no subsequent periodic tasks are generated). You can call the SddpUpdateTaskStatus operation to modify the status.</p>
+         * <p>The scheduling status of the identification task. Valid values:</p>
+         * <ul>
+         * <li>1: Enabled. Periodic scheduling is allowed.</li>
+         * <li>2: Paused. Subsequent periodic tasks are not generated during the pause period.
+         * You can modify the status by calling SddpUpdateTaskStatus.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -202,7 +211,7 @@ public class SddpListTasksResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The saved scan scope, returned as a JSON object string. After parsing, type is an integer. A value of <code>0</code> indicates the entire bucket, and <code>1</code> indicates filtering by condition. bucketList is a string array. include and exclude are optional objects that contain the string keys path, prefix, and fileType. sampleRate and depth are optional integers. instantlyScan and incrementScan are booleans that record the immediate scan and incremental scan settings saved when the task is created or updated. For complete rules, see UnStructIdentifyRange in SddpCreateTask.</p>
+         * <p>The saved scan scope, returned as a JSON string. After parsing, type is an integer. 0 indicates the entire bucket, and 1 indicates filtering by condition. bucketList is a string array. include and exclude are optional objects that contain the string keys path, prefix, and fileType. sampleRate and depth are optional integers. instantlyScan and incrementScan are booleans that record the immediate scan and incremental scan settings saved when the task is created or updated. For complete rules, see UnStructIdentifyRange in SddpCreateTask.</p>
          * <pre><code class="language-json">{
          *   &quot;type&quot;: 1,
          *   &quot;bucketList&quot;: [

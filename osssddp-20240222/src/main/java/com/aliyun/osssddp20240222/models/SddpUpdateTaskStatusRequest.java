@@ -34,7 +34,7 @@ public class SddpUpdateTaskStatusRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</p>
+     * <p>The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.</p>
      * 
      * <strong>example:</strong>
      * <p>zh_cn</p>
@@ -43,7 +43,7 @@ public class SddpUpdateTaskStatusRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Sets the scheduling status of the periodic task. A value of <code>1</code> indicates enabling or resuming, and subsequent tasks are scheduled based on the original cycle. A value of <code>2</code> indicates pausing, which temporarily stops scanning. Pausing prevents subsequent periodic scheduling and stops subtasks that are still being created or running.</p>
+     * <p>Sets the scheduling status of the periodic task. A value of <code>1</code> indicates that the task is enabled or resumed, and subsequent tasks are scheduled based on the original cycle. A value of <code>2</code> indicates that the task is paused to temporarily stop scanning. Pausing prevents subsequent periodic runs and stops subtasks that are still being created or running.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

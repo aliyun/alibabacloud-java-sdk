@@ -23,7 +23,7 @@ public class SddpGetBucketInfoResponseBody extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The unique identifier of the request. You can use this ID to query call records.</p>
+     * <p>The unique identifier of the request, which can be used to query call records.</p>
      * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>

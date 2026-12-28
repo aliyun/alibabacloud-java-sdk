@@ -5,6 +5,12 @@ import com.aliyun.tea.*;
 
 public class SddpGetBucketStatisticsRequest extends TeaModel {
     /**
+     * <p>Specifies whether to query asynchronously. The default value is synchronous query. If you set this parameter to true and the SyncStatus is Processing, poll the operation with the same parameters.</p>
+     */
+    @NameInMap("AsyncQuery")
+    public Boolean asyncQuery;
+
+    /**
      * <p>The name of the OSS bucket.</p>
      * <p>This parameter is required.</p>
      * 
@@ -36,6 +42,14 @@ public class SddpGetBucketStatisticsRequest extends TeaModel {
     public static SddpGetBucketStatisticsRequest build(java.util.Map<String, ?> map) throws Exception {
         SddpGetBucketStatisticsRequest self = new SddpGetBucketStatisticsRequest();
         return TeaModel.build(map, self);
+    }
+
+    public SddpGetBucketStatisticsRequest setAsyncQuery(Boolean asyncQuery) {
+        this.asyncQuery = asyncQuery;
+        return this;
+    }
+    public Boolean getAsyncQuery() {
+        return this.asyncQuery;
     }
 
     public SddpGetBucketStatisticsRequest setBucketName(String bucketName) {

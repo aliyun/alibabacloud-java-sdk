@@ -15,7 +15,7 @@ public class SddpGetObjectRequest extends TeaModel {
     public String bucketName;
 
     /**
-     * <p>The ID of the region where the bucket resides. Specify this region when you call the operation.</p>
+     * <p>The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class SddpGetObjectRequest extends TeaModel {
     public String bucketRegionId;
 
     /**
-     * <p>The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.</p>
+     * <p>The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</p>
      * 
      * <strong>example:</strong>
      * <p>zh_cn</p>

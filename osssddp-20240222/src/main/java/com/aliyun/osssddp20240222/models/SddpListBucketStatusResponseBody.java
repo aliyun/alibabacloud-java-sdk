@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SddpListBucketStatusResponseBody extends TeaModel {
     /**
-     * <p>The current page number returned.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -20,7 +20,7 @@ public class SddpListBucketStatusResponseBody extends TeaModel {
     public java.util.List<SddpListBucketStatusResponseBodyItems> items;
 
     /**
-     * <p>The number of records per page used for the current pagination.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -29,7 +29,7 @@ public class SddpListBucketStatusResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique identifier of the request, which can be used to query call records.</p>
+     * <p>The unique ID of the request. You can use the ID to query call records.</p>
      * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
@@ -38,7 +38,7 @@ public class SddpListBucketStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records that meet the current query conditions.</p>
+     * <p>The total number of entries that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -93,7 +93,11 @@ public class SddpListBucketStatusResponseBody extends TeaModel {
 
     public static class SddpListBucketStatusResponseBodyItems extends TeaModel {
         /**
-         * <p>The Data Security Center authorization status of the bucket. A value of <code>1</code> indicates that a recognition task is created, and the authorization is retained even if the task is paused. A value of <code>0</code> indicates that no recognition task is created.</p>
+         * <p>The Data Security Center authorization status of the bucket. Valid values:</p>
+         * <ul>
+         * <li>1: An identification task is created. The authorization is retained even if the task is paused.</li>
+         * <li>0: No identification task is created.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -111,7 +115,7 @@ public class SddpListBucketStatusResponseBody extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The ID of the OSS region.</p>
+         * <p>The OSS region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -120,7 +124,7 @@ public class SddpListBucketStatusResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The capacity of the synchronized bucket, in bytes. This parameter is empty if the capacity has not been synchronized.</p>
+         * <p>The capacity of the synchronized bucket, in bytes. This parameter is empty if the capacity is not synchronized.</p>
          * 
          * <strong>example:</strong>
          * <p>1048576</p>

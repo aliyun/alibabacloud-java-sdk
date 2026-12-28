@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SddpCreateTaskResponseBody extends TeaModel {
     /**
-     * <p>The ID of the identification task returned after the task is created. If the task already exists, the existing task ID is returned.</p>
+     * <p>The ID of the detection task returned after the task is created. If the task already exists, the ID of the existing task is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>452801</p>
@@ -14,7 +14,7 @@ public class SddpCreateTaskResponseBody extends TeaModel {
     public Long content;
 
     /**
-     * <p>The unique identifier of the request. You can use the ID to query call records.</p>
+     * <p>The unique identifier of the request. You can use this ID to query the call history.</p>
      * 
      * <strong>example:</strong>
      * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
