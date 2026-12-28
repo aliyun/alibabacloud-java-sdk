@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class CountIntegrationEventRequest extends TeaModel {
     /**
+     * <p>The name of the workspace where the integration access policy resides.</p>
+     * 
      * <strong>example:</strong>
      * <p>default-cms-0000000000000000-cn-hangzhou</p>
      */

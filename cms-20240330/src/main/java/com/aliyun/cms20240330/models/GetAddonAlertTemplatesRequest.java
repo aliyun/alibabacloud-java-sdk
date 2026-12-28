@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAddonAlertTemplatesRequest extends TeaModel {
     /**
-     * <p>The add-on version.</p>
+     * <p>The version of the add-on.</p>
      * 
      * <strong>example:</strong>
      * <p>1.2.29</p>
@@ -14,7 +14,7 @@ public class GetAddonAlertTemplatesRequest extends TeaModel {
     public String addonVersion;
 
     /**
-     * <p>The language. Valid values: zh, en. Default value: zh.</p>
+     * <p>The language. Default value: zh. Valid values: zh, en.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>

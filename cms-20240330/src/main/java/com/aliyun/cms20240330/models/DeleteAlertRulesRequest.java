@@ -12,7 +12,7 @@ public class DeleteAlertRulesRequest extends TeaModel {
     public java.util.List<String> alertRuleIds;
 
     /**
-     * <p>The partition key of the alert rules to delete. If you specify a partition key, the operation searches for and deletes the rules within the partition based on the alertRuleIds parameter. If you omit this parameter, the operation searches for the rules to delete based on the alertRuleIds parameter.</p>
+     * <p>The partition key of the alert rules to be deleted. If a partition key is specified, the operation searches for and deletes the rules based on alertRuleIds within the partition. If this parameter is omitted, the operation searches for the rules to be deleted based on alertRuleIds.</p>
      * 
      * <strong>example:</strong>
      * <p>it-pk-20260115T093000</p>

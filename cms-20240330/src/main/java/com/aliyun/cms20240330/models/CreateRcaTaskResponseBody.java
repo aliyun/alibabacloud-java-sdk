@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateRcaTaskResponseBody extends TeaModel {
     /**
-     * <p>The information about the newly created root cause analysis node, including the node ID, node status, and associated digital employee session information.</p>
+     * <p>The information about the newly created root cause analysis task, including the task ID, task status, and associated digital employee session information.</p>
      */
     @NameInMap("data")
     public CreateRcaTaskResponseBodyData data;
@@ -42,7 +42,7 @@ public class CreateRcaTaskResponseBody extends TeaModel {
 
     public static class CreateRcaTaskResponseBodyData extends TeaModel {
         /**
-         * <p>The title of the digital employee conversation. This field is populated when the operation retrieves the title.</p>
+         * <p>The title of the digital employee session. This field is populated when the operation retrieves the title.</p>
          * 
          * <strong>example:</strong>
          * <p>Application alert root cause analysis</p>
@@ -60,7 +60,7 @@ public class CreateRcaTaskResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The name of the digital employee associated with the task, which is the same as <code>digitalEmployeeName</code> in the request.</p>
+         * <p>The name of the digital employee associated with the task, which is the same as digitalEmployeeName in the request.</p>
          * 
          * <strong>example:</strong>
          * <p>apsara-ops</p>
@@ -69,7 +69,7 @@ public class CreateRcaTaskResponseBody extends TeaModel {
         public String digitalEmployeeName;
 
         /**
-         * <p>The status of the root cause analysis task. For example, <code>analyzing</code> indicates that the analysis is in progress, and <code>failed</code> indicates that the analysis failed.</p>
+         * <p>The status of the root cause analysis task. For example, analyzing indicates that the analysis is in progress, and failed indicates that the analysis failed.</p>
          * 
          * <strong>example:</strong>
          * <p>analyzing</p>
@@ -87,7 +87,7 @@ public class CreateRcaTaskResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The ID of the digital employee conversation associated with the task, which is the same as <code>threadId</code> in the request.</p>
+         * <p>The ID of the digital employee session associated with the task, which is the same as threadId in the request.</p>
          * 
          * <strong>example:</strong>
          * <p>thread-k8m3p2-6r0sq4bv1dz9c</p>

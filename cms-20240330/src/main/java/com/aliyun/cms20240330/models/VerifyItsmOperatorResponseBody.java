@@ -4,10 +4,15 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class VerifyItsmOperatorResponseBody extends TeaModel {
+    /**
+     * <p>The operator information returned after the verification code is verified. The information includes the operator name and operation token.</p>
+     */
     @NameInMap("data")
     public VerifyItsmOperatorResponseBodyData data;
 
     /**
+     * <p>Id of the request</p>
+     * 
      * <strong>example:</strong>
      * <p>A1B2C3D4-E5F6-47A8-9B01-C2D3E4F56789</p>
      */
@@ -37,13 +42,17 @@ public class VerifyItsmOperatorResponseBody extends TeaModel {
 
     public static class VerifyItsmOperatorResponseBodyData extends TeaModel {
         /**
+         * <p>The name of the contact who passed the verification code check.</p>
+         * 
          * <strong>example:</strong>
-         * <p>李明</p>
+         * <p>Li Ming</p>
          */
         @NameInMap("operator")
         public String operator;
 
         /**
+         * <p>The operation token issued after the verification code is verified. This token is used to identify the operator in subsequent event operations.</p>
+         * 
          * <strong>example:</strong>
          * <p>[REDACTED JWT]</p>
          */

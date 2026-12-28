@@ -23,6 +23,15 @@ public class AlertRuleTemplateBody extends TeaModel {
     public String labels;
 
     /**
+     * <p>仅自定义 v2 模板支持。创建时可指定资源组，须通过前置鉴权确认；省略时由前置检查确定。更新已有模板时仅允许省略或传入原资源组，迁移资源组请使用 ChangeResourceGroup。不能通过 labels 设置或修改资源组。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-example</p>
+     */
+    @NameInMap("resourceGroupId")
+    public String resourceGroupId;
+
+    /**
      * <p>规则配置，v2 wire JSON 对象字符串，顶层必须包含 datasourceConfig</p>
      * 
      * <strong>example:</strong>
@@ -59,6 +68,15 @@ public class AlertRuleTemplateBody extends TeaModel {
     public Integer status;
 
     /**
+     * <p>仅自定义 v2 模板支持。省略时不额外替换用户标签；空数组清空用户标签；非空数组替换整个用户标签集合。与 labels 同键不同值时返回参数错误。最多 20 个标签，key/value 最长 64 个字符；key 不得为空、重复、以 _ 开头或为 acs:rm:rgId。内部标签与资源组字段不作为用户标签返回。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;key&quot;:&quot;env&quot;,&quot;value&quot;:&quot;prod&quot;}]</p>
+     */
+    @NameInMap("tags")
+    public java.util.List<Tag> tags;
+
+    /**
      * <p>模板名称</p>
      * 
      * <strong>example:</strong>
@@ -86,6 +104,14 @@ public class AlertRuleTemplateBody extends TeaModel {
     }
     public String getLabels() {
         return this.labels;
+    }
+
+    public AlertRuleTemplateBody setResourceGroupId(String resourceGroupId) {
+        this.resourceGroupId = resourceGroupId;
+        return this;
+    }
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
     }
 
     public AlertRuleTemplateBody setRuleConfigs(String ruleConfigs) {
@@ -118,6 +144,14 @@ public class AlertRuleTemplateBody extends TeaModel {
     }
     public Integer getStatus() {
         return this.status;
+    }
+
+    public AlertRuleTemplateBody setTags(java.util.List<Tag> tags) {
+        this.tags = tags;
+        return this;
+    }
+    public java.util.List<Tag> getTags() {
+        return this.tags;
     }
 
     public AlertRuleTemplateBody setTemplateName(String templateName) {

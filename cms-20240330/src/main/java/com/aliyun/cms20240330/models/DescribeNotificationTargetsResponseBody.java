@@ -5,16 +5,23 @@ import com.aliyun.tea.*;
 
 public class DescribeNotificationTargetsResponseBody extends TeaModel {
     /**
+     * <p>Id of the request</p>
+     * 
      * <strong>example:</strong>
      * <p>81A7C20D-CED4-2B35-A518-6D7E92407483</p>
      */
     @NameInMap("requestId")
     public String requestId;
 
+    /**
+     * <p>The list of notification targets returned in this query. Each target includes an identifier, a display name, and a list of channels.</p>
+     */
     @NameInMap("targets")
     public java.util.List<DescribeNotificationTargetsResponseBodyTargets> targets;
 
     /**
+     * <p>The number of notification targets returned in this request, which is equal to the number of elements in <code>targets</code>.</p>
+     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -52,6 +59,8 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
 
     public static class DescribeNotificationTargetsResponseBodyTargetsChannels extends TeaModel {
         /**
+         * <p>The notification address of the channel. Email channels return email addresses, SMS and call channels return phone numbers, and webhook channels return webhook URLs.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="mailto:ops@example.com">ops@example.com</a></p>
          */
@@ -59,12 +68,17 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
         public String address;
 
         /**
+         * <p>The type of the channel. The valid values are the same as the enum values of the <code>channelType</code> request parameter.</p>
+         * 
          * <strong>example:</strong>
          * <p>EMAIL</p>
          */
         @NameInMap("channelType")
         public String channelType;
 
+        /**
+         * <p>Indicates whether the channel address is verified. This field is returned only for email, SMS, and call channels. A value of <code>true</code> indicates that the address is verified. A value of <code>false</code> indicates that the address is not verified.</p>
+         */
         @NameInMap("verified")
         public Boolean verified;
 
@@ -100,10 +114,15 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
     }
 
     public static class DescribeNotificationTargetsResponseBodyTargets extends TeaModel {
+        /**
+         * <p>The list of notification channels returned in this query. If <code>channelType</code> is specified, only channels of that type are returned for each target.</p>
+         */
         @NameInMap("channels")
         public java.util.List<DescribeNotificationTargetsResponseBodyTargetsChannels> channels;
 
         /**
+         * <p>The identifier of the notification target. You can use this value to specify the receiving target when sending notifications.</p>
+         * 
          * <strong>example:</strong>
          * <p>opscontact</p>
          */
@@ -111,8 +130,10 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
         public String identifier;
 
         /**
+         * <p>The display name of the notification target.</p>
+         * 
          * <strong>example:</strong>
-         * <p>运维值班</p>
+         * <p>Operations Duty</p>
          */
         @NameInMap("name")
         public String name;

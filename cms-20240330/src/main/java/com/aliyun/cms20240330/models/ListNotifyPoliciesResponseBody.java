@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListNotifyPoliciesResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of entries returned for this request.</p>
+     * <p>The maximum number of entries returned for the request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

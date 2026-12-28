@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetArtifactRequest extends TeaModel {
     /**
-     * <p>The relative path of the artifact file to download from the root directory of the digital human files, including the file name. Use <code>/</code> to separate multiple directory levels. The path must not start with <code>/</code> or contain <code>..</code>.</p>
+     * <p>The path of the artifact file to download relative to the root directory of the digital worker files, including the file name. Use a forward slash (/) to separate multiple directory levels. The path cannot start with a forward slash (/) or contain two consecutive periods (..).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

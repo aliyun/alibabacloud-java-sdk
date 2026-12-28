@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteNotifyStrategyResponseBody extends TeaModel {
     /**
-     * <p>The ID of the notification policy returned upon successful deletion. The value is the same as the notifyStrategyId request parameter.</p>
+     * <p>The ID of the notification policy returned upon successful deletion, which is the same as the notifyStrategyId request parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>5c3a1e8078364b4f9d11c9a2e041b782</p>

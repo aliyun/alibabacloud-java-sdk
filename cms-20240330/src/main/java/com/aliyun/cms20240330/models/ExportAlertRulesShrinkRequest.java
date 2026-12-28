@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class ExportAlertRulesShrinkRequest extends TeaModel {
     /**
-     * <p>The list of alert rule IDs to export. This query parameter uses a JSON array, and each element is a string.</p>
+     * <p>The list of alert rule IDs to be exported. The query parameter uses a JSON array, and each element is a string.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("alertRuleIds")
     public String alertRuleIdsShrink;
 
     /**
-     * <p>The export format for alert rules. The value is case-insensitive. By default, <code>json</code> is used to export rules. If you specify <code>yaml</code>, an empty list is returned. Other values result in a parameter error.</p>
+     * <p>The export format of the alert rules. The value is case-insensitive. By default, <code>json</code> is used to export rules. If you set this parameter to <code>yaml</code>, an empty list is returned. Other values result in a parameter error.</p>
      * 
      * <strong>example:</strong>
      * <p>json</p>

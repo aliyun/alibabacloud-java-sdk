@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListTagKeysResponseBody extends TeaModel {
     /**
-     * <p>The list of tag keys.</p>
+     * <p>The list of tag key information.</p>
      */
     @NameInMap("keys")
     public java.util.List<ListTagKeysResponseBodyKeys> keys;
 
     /**
-     * <p>The maximum number of entries returned per page for this query.</p>
+     * <p>The maximum number of results returned per page for the current query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListTagKeysResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query. Use this value as the nextToken in subsequent requests. An empty string indicates that no more results are available.</p>
+     * <p>The pagination token for the next page. Use this value as the nextToken in subsequent requests. An empty string indicates that no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>EzhdgqfM8RY7YIWqz_QZPmOIrdL3HEFmi7DV-h9EaY6z2P0iR2yRttsAJUpvlLne</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateSiteMonitorRequest extends TeaModel {
     /**
-     * <p>The target address to probe. Specify a URL, domain name, or IP address based on the probe protocol of the task.</p>
+     * <p>The target address to monitor. Specify a URL, domain name, or IP address based on the probing protocol of the task.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -14,13 +14,13 @@ public class UpdateSiteMonitorRequest extends TeaModel {
     public String address;
 
     /**
-     * <p>The custom probe schedule, which specifies the probe days of the week, start and end hours, and time zone.</p>
+     * <p>The custom probing schedule, which specifies the probing days of the week, start and end hours, and time zone.</p>
      */
     @NameInMap("customSchedule")
     public UpdateSiteMonitorRequestCustomSchedule customSchedule;
 
     /**
-     * <p>The time interval between two consecutive probes. Values from 1 to 60 are interpreted in minutes, and values from 1000 to 60000 are interpreted in milliseconds. The available values in milliseconds are limited by account permissions and probe types.</p>
+     * <p>The time interval between two consecutive probes. Values from 1 to 60 are interpreted as minutes, and values from 1000 to 60000 are interpreted as milliseconds. Available values in milliseconds are subject to account permissions and probe types.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -29,7 +29,7 @@ public class UpdateSiteMonitorRequest extends TeaModel {
     public Integer interval;
 
     /**
-     * <p>The unit of the probe interval. min indicates minutes, and ms indicates milliseconds. When you update interval, the server determines the actual unit based on its value.</p>
+     * <p>The unit of the probing interval. min indicates minutes, and ms indicates milliseconds. When updating interval, the server determines the actual unit based on its value.</p>
      * 
      * <strong>example:</strong>
      * <p>min</p>
@@ -44,7 +44,7 @@ public class UpdateSiteMonitorRequest extends TeaModel {
     public java.util.List<UpdateSiteMonitorRequestIspCities> ispCities;
 
     /**
-     * <p>The extended configuration for the probe protocol, passed as a JSON string. The supported configuration items vary based on the probe protocol of the task.</p>
+     * <p>The extended configuration corresponding to the probing protocol, passed as a JSON string. The supported configuration items vary depending on the probing protocol of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;http_method&quot;:&quot;get&quot;}</p>
@@ -124,13 +124,13 @@ public class UpdateSiteMonitorRequest extends TeaModel {
 
     public static class UpdateSiteMonitorRequestCustomSchedule extends TeaModel {
         /**
-         * <p>The list of day numbers of the week on which probes are executed.</p>
+         * <p>The list of day numbers of the week when probes are executed.</p>
          */
         @NameInMap("days")
         public java.util.List<Integer> days;
 
         /**
-         * <p>The end hour of the probe period, using the time zone specified by timeZone.</p>
+         * <p>The end hour of the probing period, using the time zone specified by timeZone.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -139,7 +139,7 @@ public class UpdateSiteMonitorRequest extends TeaModel {
         public Integer endHour;
 
         /**
-         * <p>The start hour of the probe period, using the time zone specified by timeZone.</p>
+         * <p>The start hour of the probing period, using the time zone specified by timeZone.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -148,7 +148,7 @@ public class UpdateSiteMonitorRequest extends TeaModel {
         public Integer startHour;
 
         /**
-         * <p>The time zone of the probe schedule, used to interpret startHour and endHour.</p>
+         * <p>The time zone of the probing schedule, used to interpret startHour and endHour.</p>
          * 
          * <strong>example:</strong>
          * <p>Asia/Shanghai</p>
@@ -215,7 +215,7 @@ public class UpdateSiteMonitorRequest extends TeaModel {
         public String isp;
 
         /**
-         * <p>The network type of the detection point, such as IDC (data center), LASTMILE (home broadband), and MOBILE (mobile network). The available types depend on the detection point and task type.</p>
+         * <p>The network type of the detection point, such as IDC (data center), LASTMILE (last mile), and MOBILE (mobile network). Available types depend on the detection point and task type.</p>
          * 
          * <strong>example:</strong>
          * <p>IDC</p>

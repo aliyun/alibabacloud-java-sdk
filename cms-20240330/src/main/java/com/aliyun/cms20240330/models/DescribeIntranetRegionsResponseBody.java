@@ -29,7 +29,7 @@ public class DescribeIntranetRegionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the region query is successful. A value of <code>true</code> indicates success, and <code>false</code> indicates failure.</p>
+     * <p>Indicates whether the region query was successful. <code>true</code> indicates success, and <code>false</code> indicates failure.</p>
      */
     @NameInMap("success")
     public Boolean success;

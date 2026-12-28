@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAiAgentRegistrationsRequest extends TeaModel {
     /**
-     * <p>The maximum number of registration records to return per page. If you omit this parameter or specify a non-positive number, the default value 20 is used. If you specify a value greater than 100, the value 100 is used.</p>
+     * <p>The maximum number of registration records to return per page. If you omit this parameter or specify a non-positive number, the value defaults to 20. If the value exceeds 100, it is capped at 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,7 +14,7 @@ public class ListAiAgentRegistrationsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Omit this parameter for the first query. For subsequent queries, pass the non-empty nextToken value returned in the previous response.</p>
+     * <p>The pagination token. Omit this parameter for the first query. For subsequent queries, pass the non-empty <code>nextToken</code> value returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>c3lzOjIw</p>

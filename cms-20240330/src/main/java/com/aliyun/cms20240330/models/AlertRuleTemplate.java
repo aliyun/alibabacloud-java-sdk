@@ -14,7 +14,7 @@ public class AlertRuleTemplate extends TeaModel {
     public String alertType;
 
     /**
-     * <p>The number of rules that have been applied from this template.</p>
+     * <p>The number of applied rules.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -32,7 +32,7 @@ public class AlertRuleTemplate extends TeaModel {
     public String bizType;
 
     /**
-     * <p>The data source, in JSON string format.</p>
+     * <p>The data source (JSON string).</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;type&quot;:&quot;SLS&quot;,&quot;project&quot;:&quot;my-project&quot;}</p>
@@ -44,13 +44,13 @@ public class AlertRuleTemplate extends TeaModel {
      * <p>The template description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Triggers an alert when the CPU usage of an ECS instance exceeds the threshold</p>
+     * <p>Triggers an alert when the CPU utilization of an ECS instance exceeds the threshold</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The creation time, in UNIX millisecond timestamp format.</p>
+     * <p>The creation time (UNIX timestamp in milliseconds).</p>
      * 
      * <strong>example:</strong>
      * <p>1700000000000</p>
@@ -59,7 +59,7 @@ public class AlertRuleTemplate extends TeaModel {
     public Long gmtCreate;
 
     /**
-     * <p>The last modified time, in UNIX millisecond timestamp format.</p>
+     * <p>The last modification time (UNIX timestamp in milliseconds).</p>
      * 
      * <strong>example:</strong>
      * <p>1700000000000</p>
@@ -77,7 +77,7 @@ public class AlertRuleTemplate extends TeaModel {
     public Long id;
 
     /**
-     * <p>Indicates whether the template is a system template. Valid values: 1: yes. 0: no.</p>
+     * <p>Specifies whether the template is a system template. Valid values: 1: Yes. 0: No.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -86,7 +86,7 @@ public class AlertRuleTemplate extends TeaModel {
     public Integer isSystem;
 
     /**
-     * <p>The labels, in JSON string format.</p>
+     * <p>The labels (JSON string).</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;env&quot;:&quot;prod&quot;,&quot;team&quot;:&quot;ops&quot;}</p>
@@ -113,7 +113,16 @@ public class AlertRuleTemplate extends TeaModel {
     public String productCategory;
 
     /**
-     * <p>The rule configurations, in JSON string format.</p>
+     * <p>The resource group to which the custom v2 template belongs, projected from labels. This field is not returned for system or runbook templates.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-example</p>
+     */
+    @NameInMap("resourceGroupId")
+    public String resourceGroupId;
+
+    /**
+     * <p>The rule configurations (JSON string).</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;threshold&quot;:80,&quot;duration&quot;:60}</p>
@@ -149,7 +158,7 @@ public class AlertRuleTemplate extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The template status. Valid values: 1: enabled. 0: disabled.</p>
+     * <p>The template status. Valid values: 1: Enabled. 0: Disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -167,16 +176,22 @@ public class AlertRuleTemplate extends TeaModel {
     public String subType;
 
     /**
+     * <p>The user tags for custom v2 templates, projected from labels. This field does not include tags with the _ prefix or acs:rm:rgId. This field is not returned for system or runbook templates.</p>
+     */
+    @NameInMap("tags")
+    public java.util.List<Tag> tags;
+
+    /**
      * <p>The template name.</p>
      * 
      * <strong>example:</strong>
-     * <p>ECS CPU Usage Alert Template</p>
+     * <p>ECS CPU utilization alert template</p>
      */
     @NameInMap("templateName")
     public String templateName;
 
     /**
-     * <p>The ID of the user to whom the template belongs.</p>
+     * <p>The ID of the owner user.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890</p>
@@ -294,6 +309,14 @@ public class AlertRuleTemplate extends TeaModel {
         return this.productCategory;
     }
 
+    public AlertRuleTemplate setResourceGroupId(String resourceGroupId) {
+        this.resourceGroupId = resourceGroupId;
+        return this;
+    }
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
+    }
+
     public AlertRuleTemplate setRuleConfigs(String ruleConfigs) {
         this.ruleConfigs = ruleConfigs;
         return this;
@@ -340,6 +363,14 @@ public class AlertRuleTemplate extends TeaModel {
     }
     public String getSubType() {
         return this.subType;
+    }
+
+    public AlertRuleTemplate setTags(java.util.List<Tag> tags) {
+        this.tags = tags;
+        return this;
+    }
+    public java.util.List<Tag> getTags() {
+        return this.tags;
     }
 
     public AlertRuleTemplate setTemplateName(String templateName) {

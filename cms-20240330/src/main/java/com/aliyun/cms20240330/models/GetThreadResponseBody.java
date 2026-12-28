@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class GetThreadResponseBody extends TeaModel {
     /**
      * <p>The attributes.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;missionName&quot;:&quot;m-apm&quot;}</p>
      */
     @NameInMap("attributes")
     public java.util.Map<String, String> attributes;
@@ -74,7 +77,7 @@ public class GetThreadResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The session variables.</p>
+     * <p>The session properties.</p>
      */
     @NameInMap("variables")
     public GetThreadResponseBodyVariables variables;

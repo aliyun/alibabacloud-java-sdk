@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListIncidentTimelinesResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of records returned for the current request.</p>
+     * <p>The maximum number of records returned for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

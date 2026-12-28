@@ -29,7 +29,7 @@ public class ListPrometheusClustersShrinkRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The name of the instance. Partial matching is supported.</p>
+     * <p>The name of the instance. Partial match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>name1</p>

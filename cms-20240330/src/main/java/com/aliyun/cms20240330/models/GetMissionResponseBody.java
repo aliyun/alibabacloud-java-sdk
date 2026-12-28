@@ -17,7 +17,7 @@ public class GetMissionResponseBody extends TeaModel {
     public GetMissionResponseBodyConfiguration configuration;
 
     /**
-     * <p>The creation time of the long-term task, returned in the <code>YYYY-MM-DD HH:mm:ss</code> format.</p>
+     * <p>The creation time of the long-term task, returned in the YYYY-MM-DD HH:mm:ss format.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class GetMissionResponseBody extends TeaModel {
      * <p>The description of the long-term task, which describes the task objectives and execution content.</p>
      * 
      * <strong>example:</strong>
-     * <p>Periodically checks application error rates and response latencies, and summarizes anomalies</p>
+     * <p>Periodically check the application error rate and response latency, and summarize anomalies</p>
      */
     @NameInMap("description")
     public String description;
@@ -69,7 +69,7 @@ public class GetMissionResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The notification recipient configuration for the long-term task, including CloudMonitor notification recipient IDs and IM connector receiving targets.</p>
+     * <p>The notification receiving configuration of the long-term task, including the CloudMonitor notification recipient IDs and IM connector receiving targets.</p>
      */
     @NameInMap("notification")
     public GetMissionResponseBodyNotification notification;
@@ -81,7 +81,7 @@ public class GetMissionResponseBody extends TeaModel {
     public GetMissionResponseBodyNotificationPolicy notificationPolicy;
 
     /**
-     * <p>The request ID for the current query, used to trace call records.</p>
+     * <p>The request ID of the query, used to trace the call record.</p>
      * 
      * <strong>example:</strong>
      * <p>41A7F2BC-7C30-49A2-8E11-10AB32CD45EF</p>
@@ -90,7 +90,7 @@ public class GetMissionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The last update time of the long-term task, returned in the <code>YYYY-MM-DD HH:mm:ss</code> format.</p>
+     * <p>The last update time of the long-term task, returned in the YYYY-MM-DD HH:mm:ss format.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
      * 
      * <strong>example:</strong>
@@ -219,7 +219,7 @@ public class GetMissionResponseBody extends TeaModel {
 
     public static class GetMissionResponseBodyBlueprintCalendar extends TeaModel {
         /**
-         * <p>The concurrency policy configuration saved for the calendar blueprint. Valid values: <code>skip</code> and <code>queue</code>.</p>
+         * <p>The concurrent execution policy configuration saved for the calendar blueprint. Valid values: skip and queue.</p>
          * 
          * <strong>example:</strong>
          * <p>skip</p>
@@ -240,7 +240,7 @@ public class GetMissionResponseBody extends TeaModel {
          * <p>The description of the calendar blueprint, which describes the execution content of the blueprint.</p>
          * 
          * <strong>example:</strong>
-         * <p>Periodically checks the application health status based on calendar rules</p>
+         * <p>Periodically check the application health status according to calendar rules</p>
          */
         @NameInMap("description")
         public String description;
@@ -270,7 +270,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The scheduling priority configuration when the blueprint triggers a task.</p>
+         * <p>The scheduling priority configuration when the blueprint triggers an item.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -279,10 +279,10 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>The execution instruction passed to the digital employee when the blueprint triggers a task.</p>
+         * <p>The execution instructions provided to the digital employee when the blueprint triggers an item.</p>
          * 
          * <strong>example:</strong>
-         * <p>Checks the application health status and records anomalies</p>
+         * <p>Check the application health status and record anomalies</p>
          */
         @NameInMap("prompt")
         public String prompt;
@@ -297,13 +297,13 @@ public class GetMissionResponseBody extends TeaModel {
         public String rrule;
 
         /**
-         * <p>Indicates whether the task is configured to run immediately when the schedule is created or enabled.</p>
+         * <p>Indicates whether to execute the item immediately when the schedule is created or enabled.</p>
          */
         @NameInMap("runImmediately")
         public Boolean runImmediately;
 
         /**
-         * <p>The scheduling time zone of the blueprint, represented as a <code>±HHMM</code> offset from UTC.</p>
+         * <p>The scheduling time zone of the blueprint, represented as a ±HHMM offset from UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>+0800</p>
@@ -312,7 +312,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String timeZone;
 
         /**
-         * <p>The timeout configuration in seconds for a single task triggered by the blueprint.</p>
+         * <p>The timeout configuration in seconds for a single item triggered by the blueprint.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -321,7 +321,7 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer timeoutSeconds;
 
         /**
-         * <p>The variable object passed to the task triggered by the blueprint, where both keys and values are strings.</p>
+         * <p>The variable object passed to the item triggered by the blueprint, where both keys and values are strings.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -442,7 +442,11 @@ public class GetMissionResponseBody extends TeaModel {
 
     public static class GetMissionResponseBodyBlueprintCron extends TeaModel {
         /**
-         * <p>The concurrent execution policy of the blueprint. A value of <code>skip</code> indicates that the current trigger is skipped if a task is already running. A value of <code>queue</code> indicates that the task is queued.</p>
+         * <p>The concurrent execution policy of the blueprint. Valid values:</p>
+         * <ul>
+         * <li>skip: Skips the current trigger if an item is already running.</li>
+         * <li>queue: Queues the trigger for later execution.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>queue</p>
@@ -451,7 +455,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String concurrencyPolicy;
 
         /**
-         * <p>The Cron expression used to determine the trigger time of the scheduled task.</p>
+         * <p>The Cron expression used to determine the trigger time of the scheduled item.</p>
          * 
          * <strong>example:</strong>
          * <p>0 * * * *</p>
@@ -472,7 +476,7 @@ public class GetMissionResponseBody extends TeaModel {
          * <p>The description of the Cron blueprint, which describes the execution content of the blueprint.</p>
          * 
          * <strong>example:</strong>
-         * <p>Checks application error logs and response latencies every hour</p>
+         * <p>Check the application error logs and response latency every hour</p>
          */
         @NameInMap("description")
         public String description;
@@ -502,7 +506,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The scheduling priority configuration when the blueprint triggers a task.</p>
+         * <p>The scheduling priority configuration when the blueprint triggers an item.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -511,7 +515,7 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>The execution instruction passed to the digital employee when the blueprint triggers a task.</p>
+         * <p>The execution instructions provided to the digital employee when the blueprint triggers an item.</p>
          * 
          * <strong>example:</strong>
          * <p>Summarize application errors and slow requests from the past hour</p>
@@ -520,13 +524,13 @@ public class GetMissionResponseBody extends TeaModel {
         public String prompt;
 
         /**
-         * <p>Indicates whether the task is configured to run immediately when the schedule is created or enabled.</p>
+         * <p>Indicates whether to execute the item immediately when the schedule is created or enabled.</p>
          */
         @NameInMap("runImmediately")
         public Boolean runImmediately;
 
         /**
-         * <p>The scheduling time zone of the blueprint, represented as a <code>±HHMM</code> offset from UTC.</p>
+         * <p>The scheduling time zone of the blueprint, represented as a ±HHMM offset from UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>+0000</p>
@@ -535,7 +539,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String timeZone;
 
         /**
-         * <p>The timeout configuration in seconds for a single task triggered by the blueprint.</p>
+         * <p>The timeout configuration in seconds for a single item triggered by the blueprint.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -544,7 +548,7 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer timeoutSeconds;
 
         /**
-         * <p>The variable object passed to the task triggered by the blueprint, where both keys and values are strings.</p>
+         * <p>The variable object passed to the item triggered by the blueprint, where both keys and values are strings.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;k&quot;:&quot;v&quot;}</p>
@@ -665,7 +669,7 @@ public class GetMissionResponseBody extends TeaModel {
 
     public static class GetMissionResponseBodyBlueprintEvent extends TeaModel {
         /**
-         * <p>The concurrency control policy for event triggers. Valid values: <code>skip</code> and <code>queue</code>.</p>
+         * <p>The concurrency control policy for event triggers. Valid values: skip and queue.</p>
          * 
          * <strong>example:</strong>
          * <p>skip</p>
@@ -686,7 +690,7 @@ public class GetMissionResponseBody extends TeaModel {
          * <p>The description of the event blueprint, which describes the execution content of the blueprint.</p>
          * 
          * <strong>example:</strong>
-         * <p>Aggregates application error events and generates anomaly analysis</p>
+         * <p>Aggregate application error events and generate anomaly analysis</p>
          */
         @NameInMap("description")
         public String description;
@@ -716,7 +720,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the Simple Log Service Logstore where the custom event source is located, paired with <code>project</code>.</p>
+         * <p>The name of the Simple Log Service Logstore where the custom event source is located, paired with project.</p>
          * 
          * <strong>example:</strong>
          * <p>test-logstore</p>
@@ -725,7 +729,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String logstore;
 
         /**
-         * <p>The maximum number of event-triggered tasks allowed to run concurrently for the blueprint.</p>
+         * <p>The maximum number of event-triggered items allowed to run concurrently for the blueprint.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -734,7 +738,7 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer maxConcurrency;
 
         /**
-         * <p>The scheduling priority configuration when the blueprint triggers a task.</p>
+         * <p>The scheduling priority configuration when the blueprint triggers an item.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -743,7 +747,7 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>The name of the Simple Log Service project where the custom event source is located, paired with <code>logstore</code>.</p>
+         * <p>The name of the Simple Log Service project where the custom event source is located, paired with logstore.</p>
          * 
          * <strong>example:</strong>
          * <p>test-project</p>
@@ -752,16 +756,16 @@ public class GetMissionResponseBody extends TeaModel {
         public String project;
 
         /**
-         * <p>The execution instruction passed to the digital employee when the blueprint triggers a task.</p>
+         * <p>The execution instructions provided to the digital employee when the blueprint triggers an item.</p>
          * 
          * <strong>example:</strong>
-         * <p>Analyzes aggregated application error events and provides troubleshooting clues</p>
+         * <p>Analyze the aggregated application error events and provide troubleshooting clues</p>
          */
         @NameInMap("prompt")
         public String prompt;
 
         /**
-         * <p>The SPL filter statement executed before events enter the trigger log. It starts with <code>*</code> and can include filter conditions added through pipes.</p>
+         * <p>The SPL filtering statement executed before events enter the trigger log. It starts with * and can include filtering conditions added through pipes.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -772,7 +776,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String spl;
 
         /**
-         * <p>The timeout configuration in seconds for the event blueprint. When triggered manually, it is used to check whether unfinished tasks exist within the specified time.</p>
+         * <p>The timeout configuration in seconds for the event blueprint. When triggered manually, it is used to check whether there are unfinished items within the specified time.</p>
          * 
          * <strong>example:</strong>
          * <p>600</p>
@@ -781,7 +785,7 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer timeoutSeconds;
 
         /**
-         * <p>The variable object passed to the task triggered by the blueprint, where both keys and values are strings.</p>
+         * <p>The variable object passed to the item triggered by the blueprint, where both keys and values are strings.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -977,7 +981,7 @@ public class GetMissionResponseBody extends TeaModel {
 
     public static class GetMissionResponseBodyConfiguration extends TeaModel {
         /**
-         * <p>The reserved credit limit for the long-term task, echoed based on the saved configuration value.</p>
+         * <p>The reserved credit limit for the long-term task, echoed according to the saved configuration value.</p>
          * 
          * <strong>example:</strong>
          * <p>42</p>
@@ -995,13 +999,13 @@ public class GetMissionResponseBody extends TeaModel {
         public java.util.Map<String, ?> customConfig;
 
         /**
-         * <p>Specifies whether to enable a login-free sharing link for task report artifacts.</p>
+         * <p>Indicates whether to enable a login-free sharing link for task report artifacts.</p>
          */
         @NameInMap("enableShareToken")
         public Boolean enableShareToken;
 
         /**
-         * <p>The model configuration, returned as a JSON string. When a model is specified, <code>provider</code> and <code>modelId</code> appear in pairs.</p>
+         * <p>The model configuration, returned as a JSON string. When a model is specified, provider and modelId appear in pairs.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;temperature&quot;:0.3}</p>
@@ -1015,9 +1019,9 @@ public class GetMissionResponseBody extends TeaModel {
          * <strong>example:</strong>
          * <h1>Application health inspection plan</h1>
          * <ol>
-         * <li>Query application error logs, request volumes, and response latencies from the past hour in the task workspace, and record services with anomalies.</li>
-         * <li>Compare the anomalies with time series metrics from the same time period to organize the occurrence time, impact scope, and troubleshooting clues.</li>
-         * <li>Summarize the inspection results, generate an inspection report, and send it to the configured notification recipients for this task</li>
+         * <li>Query the application error logs, request volume, and response latency in the task workspace over the past hour, and record the services with anomalies.</li>
+         * <li>Compare the anomalies with the time series metrics in the same time period to organize the occurrence time, impact scope, and locating clues.</li>
+         * <li>Summarize the inspection results and generate an inspection report, and send it to the notification recipients configured for this task</li>
          * </ol>
          */
         @NameInMap("plan")
@@ -1072,7 +1076,7 @@ public class GetMissionResponseBody extends TeaModel {
 
     public static class GetMissionResponseBodyNotification extends TeaModel {
         /**
-         * <p>Reserved field. The IDs of voice notification recipients.</p>
+         * <p>Reserved field. The list of IDs of voice notification recipients.</p>
          */
         @NameInMap("call")
         public java.util.List<String> call;
@@ -1087,7 +1091,7 @@ public class GetMissionResponseBody extends TeaModel {
         public java.util.Map<String, java.util.List<MissionConnectorTarget>> connector;
 
         /**
-         * <p>Reserved field. The IDs of CloudMonitor contact groups.</p>
+         * <p>Reserved field. The list of IDs of CloudMonitor contact groups.</p>
          */
         @NameInMap("contactGroup")
         public java.util.List<String> contactGroup;
@@ -1099,13 +1103,13 @@ public class GetMissionResponseBody extends TeaModel {
         public java.util.List<String> dingtalk;
 
         /**
-         * <p>The IDs of CloudMonitor contacts configured with email addresses.</p>
+         * <p>The list of IDs of CloudMonitor contacts configured with email addresses.</p>
          */
         @NameInMap("email")
         public java.util.List<String> email;
 
         /**
-         * <p>The IDs of CloudMonitor Lark chatbots.</p>
+         * <p>The list of IDs of CloudMonitor Lark chatbots.</p>
          */
         @NameInMap("feishu")
         public java.util.List<String> feishu;
@@ -1117,13 +1121,13 @@ public class GetMissionResponseBody extends TeaModel {
         public java.util.List<String> slack;
 
         /**
-         * <p>The IDs of CloudMonitor contacts configured with phone numbers.</p>
+         * <p>The list of IDs of CloudMonitor contacts configured with phone numbers.</p>
          */
         @NameInMap("sms")
         public java.util.List<String> sms;
 
         /**
-         * <p>The IDs of CloudMonitor custom webhook objects.</p>
+         * <p>The list of IDs of CloudMonitor custom webhook objects.</p>
          */
         @NameInMap("webhook")
         public java.util.List<String> webhook;
@@ -1232,7 +1236,7 @@ public class GetMissionResponseBody extends TeaModel {
         public java.util.Map<String, java.util.List<MissionConnectorTarget>> hilChannels;
 
         /**
-         * <p>The ID of the region associated with the notification policy, paired with <code>workspace</code>.</p>
+         * <p>The ID of the region associated with the notification policy, paired with workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -1241,7 +1245,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The name of the observability workspace associated with the notification policy, paired with <code>region</code>.</p>
+         * <p>The name of the observability workspace associated with the notification policy, paired with region.</p>
          * 
          * <strong>example:</strong>
          * <p>default-workspace</p>

@@ -14,7 +14,7 @@ public class ListEventMetaCacheKeysRequest extends TeaModel {
     public String fieldType;
 
     /**
-     * <p>The keyword used for fuzzy matching of key names. If omitted, all key names that meet other filter conditions are returned.</p>
+     * <p>The keyword used for fuzzy matching of key names. If omitted, key names that meet other filter conditions are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>_cms_rule</p>
@@ -23,7 +23,7 @@ public class ListEventMetaCacheKeysRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The maximum number of key names to return per page. Valid values: 1 to 200. Default value: 100. If a value greater than 200 is specified, 200 is used.</p>
+     * <p>The maximum number of key names to return per page. Valid values: 1 to 200. Default value: 100. If a value greater than 200 is specified, it is treated as 200.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -32,7 +32,7 @@ public class ListEventMetaCacheKeysRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination cursor. Omit this parameter for the first query. To query the next page, keep the filter conditions consistent and pass the nextToken value returned in the previous response as is.</p>
+     * <p>The pagination cursor. Omit this parameter for the first query. To query the next page, keep the filter conditions consistent and pass the nextToken value from the previous response exactly as it was returned.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJ0eXBlIjoiZ3JvdXBieSIsImN1cnNvciI6Il9jbXNfcnVsZV9uYW1lIn0</p>

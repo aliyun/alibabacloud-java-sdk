@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListEventMetaCacheAllKeysResponseBody extends TeaModel {
     /**
-     * <p>The lists of keys grouped by field type.</p>
+     * <p>The keys grouped by field type.</p>
      */
     @NameInMap("data")
     public ListEventMetaCacheAllKeysDataResult data;

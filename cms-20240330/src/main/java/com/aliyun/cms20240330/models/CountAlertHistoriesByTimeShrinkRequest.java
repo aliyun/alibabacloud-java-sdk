@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CountAlertHistoriesByTimeShrinkRequest extends TeaModel {
     /**
-     * <p>The ID of the alert rule used to filter historical records.</p>
+     * <p>The ID of the alert rule used to filter the history of a specific rule.</p>
      * 
      * <strong>example:</strong>
      * <p>rule-abc123</p>
@@ -14,7 +14,7 @@ public class CountAlertHistoriesByTimeShrinkRequest extends TeaModel {
     public String alertRuleId;
 
     /**
-     * <p>The business source, such as CI--CloudInsight.</p>
+     * <p>The business source, such as CI for CloudInsight.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs</p>
@@ -23,7 +23,7 @@ public class CountAlertHistoriesByTimeShrinkRequest extends TeaModel {
     public String bizSource;
 
     /**
-     * <p>The keyword in the display name of the alert rule.</p>
+     * <p>The keyword used to filter the display name of the alert rule.</p>
      * 
      * <strong>example:</strong>
      * <p>Monitoring topic</p>
@@ -50,7 +50,7 @@ public class CountAlertHistoriesByTimeShrinkRequest extends TeaModel {
     public Integer interval;
 
     /**
-     * <p>The tag filter conditions.</p>
+     * <p>The label filter conditions.</p>
      */
     @NameInMap("labelFilter")
     public String labelFilterShrink;
@@ -74,19 +74,19 @@ public class CountAlertHistoriesByTimeShrinkRequest extends TeaModel {
     public String maxLevel;
 
     /**
-     * <p>Filters the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.</p>
+     * <p>The filter used for the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.</p>
      */
     @NameInMap("notificationFilter")
     public String notificationFilterShrink;
 
     /**
-     * <p>The filtering method for the monitored resource scope. If set to <code>true</code>, only alert records in the global monitoring scope are counted, and instance IDs are ignored. If set to <code>false</code>, the records are filtered by instance ID. In this case, you must also specify <code>observeResourceInstanceId</code>. Alerts triggered by global rules that match the instance conditions are also counted.</p>
+     * <p>The filtering method for the monitored resource scope. If you set this parameter to <code>true</code>, only alert records in the global monitoring scope are counted, and instance IDs are ignored. If you set this parameter to <code>false</code>, alert records are filtered by instance ID. In this case, you must also specify <code>observeResourceInstanceId</code>. Alert records triggered by global rules that meet the instance conditions are also counted.</p>
      */
     @NameInMap("observeResourceGlobalScope")
     public Boolean observeResourceGlobalScope;
 
     /**
-     * <p>The IDs of the monitored resource instances used to filter alert history. Separate multiple IDs with commas (,). The system matches any of the specified instances. When you specify instance IDs, you must explicitly specify <code>observeResourceGlobalScope</code>. If <code>observeResourceGlobalScope</code> is set to <code>false</code>, the records are filtered by instance. If it is set to <code>true</code>, the instance IDs are ignored.</p>
+     * <p>The ID of the monitored resource instance used to filter the alert history. Separate multiple IDs with commas (,). The system matches any of the specified instances. When you specify instance IDs, you must explicitly specify <code>observeResourceGlobalScope</code>. If <code>observeResourceGlobalScope</code> is set to <code>false</code>, the system filters by instance. If it is set to <code>true</code>, the system ignores the instance IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>demoapp001@demo</p>
@@ -95,7 +95,7 @@ public class CountAlertHistoriesByTimeShrinkRequest extends TeaModel {
     public String observeResourceInstanceId;
 
     /**
-     * <p>The identifier of the monitored resource type used to filter alert history. For example, <code>apm.service</code> indicates the application monitoring service.</p>
+     * <p>The identifier of the monitored resource type used to filter the alert history. For example, <code>apm.service</code> indicates the application monitoring service.</p>
      * 
      * <strong>example:</strong>
      * <p>apm.service</p>
@@ -104,7 +104,7 @@ public class CountAlertHistoriesByTimeShrinkRequest extends TeaModel {
     public String observeResourceType;
 
     /**
-     * <p>The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is 1 hour ago.</p>
+     * <p>The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the time one hour ago.</p>
      * 
      * <strong>example:</strong>
      * <p>1739866071668</p>
@@ -113,7 +113,7 @@ public class CountAlertHistoriesByTimeShrinkRequest extends TeaModel {
     public Long startTimeFrom;
 
     /**
-     * <p>The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is the current time.</p>
+     * <p>The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the current time.</p>
      * 
      * <strong>example:</strong>
      * <p>1739866071668</p>
@@ -122,7 +122,7 @@ public class CountAlertHistoriesByTimeShrinkRequest extends TeaModel {
     public Long startTimeTo;
 
     /**
-     * <p>The status used to filter alert history.</p>
+     * <p>The status used to filter the alert history.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -131,7 +131,7 @@ public class CountAlertHistoriesByTimeShrinkRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The name of the sub-grouping query field. If specified, the system groups and counts the data by this field.</p>
+     * <p>The name of the sub-grouping query field. If you specify this parameter, you can group and count the results by this field.</p>
      * 
      * <strong>example:</strong>
      * <p>level</p>

@@ -14,7 +14,7 @@ public class ListTagValuesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next page. To query the next page, pass this value as is to the nextToken parameter in the request. If no next page exists, the value is an empty string.</p>
+     * <p>The pagination token for the next page. To query the next page, pass this value as the nextToken parameter in the request. If no next page exists, the value is an empty string.</p>
      * 
      * <strong>example:</strong>
      * <p>cGFnaW5hdGlvbi10b2tlbi1mb3JtYXQtZXhhbXBsZS1vbmx5</p>

@@ -24,13 +24,13 @@ public class UpdateAlertRuleRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>CrashLooping exception in cluster pod</p>
+     * <p>CrashLooping exception in cluster pods</p>
      */
     @NameInMap("displayName")
     public String displayName;
 
     /**
-     * <p>The alert check interval, in seconds.</p>
+     * <p>The alert check interval. Unit: seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -60,7 +60,7 @@ public class UpdateAlertRuleRequest extends TeaModel {
      * <p>The notification message content of the alert rule.</p>
      * 
      * <strong>example:</strong>
-     * <p>The number of zombie child processes for the process {{$tags.comm}} [Username: {{$tags.user}}, PID: {{$tags.pid}}] running on instance {{$tags.instanceId}} is greater than 128. Current value: {{ printf &quot;%.0f&quot; $value }}</p>
+     * <p>The number of zombie child processes for process {{$tags.comm}} [Username: {{$tags.user}}, PID: {{$tags.pid}}] running on instance {{$tags.instanceId}} is greater than 128. Current value: {{ printf &quot;%.0f&quot; $value }}</p>
      */
     @NameInMap("message")
     public String message;
@@ -73,13 +73,13 @@ public class UpdateAlertRuleRequest extends TeaModel {
     public AlertRuleQuery query;
 
     /**
-     * <p>The alert sending configuration. If you do not specify this parameter, only alert events are generated.</p>
+     * <p>The alert sending configuration. If not specified, only alert events are generated.</p>
      */
     @NameInMap("send")
     public AlertRuleSend send;
 
     /**
-     * <p>The partition key of the alert rule. When specified, it is used together with <code>alertRuleId</code> to locate the rule to be updated. Use the existing partition key of the rule.</p>
+     * <p>The partition key to which the alert rule belongs. When specified, it is used together with <code>alertRuleId</code> to locate the rule to be updated. Use the existing partition key of the rule.</p>
      * 
      * <strong>example:</strong>
      * <p>it-pk-20260101T093000</p>

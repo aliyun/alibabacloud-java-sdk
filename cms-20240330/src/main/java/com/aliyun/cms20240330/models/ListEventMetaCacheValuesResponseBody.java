@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListEventMetaCacheValuesResponseBody extends TeaModel {
     /**
-     * <p>The value list.</p>
+     * <p>The list of values.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;rule-abc-123&quot;,&quot;rule-xyz-456&quot;]</p>
@@ -23,7 +23,7 @@ public class ListEventMetaCacheValuesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination cursor used to query the next page. If this parameter is empty, the query is complete.</p>
+     * <p>The pagination token used to query the next page. An empty value indicates that the query is complete.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJ0eXBlIjoiZ3JvdXBieSIsImN1cnNvciI6InJ1bGUteHl6LTQ1NiJ9</p>

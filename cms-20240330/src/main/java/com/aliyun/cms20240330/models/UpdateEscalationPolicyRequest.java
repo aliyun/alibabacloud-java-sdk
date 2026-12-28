@@ -4,10 +4,14 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class UpdateEscalationPolicyRequest extends TeaModel {
+    /**
+     * <p>The update configuration for the incident escalation policy. For field definitions, see <code>IncidentEscalationPolicyForModify</code>.</p>
+     */
     @NameInMap("body")
     public IncidentEscalationPolicyForModify body;
 
     /**
+     * <p>The name of the workspace to which the incident escalation policy to be updated belongs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class ListIncidentTimelinesRequest extends TeaModel {
     /**
-     * <p>Filters the timeline by the change type. Valid values:</p>
+     * <p>Filters the incident timeline records by change type. Valid values:</p>
      * <ul>
-     * <li>IncidentCreation: Creates an incident.</li>
-     * <li>EventAssociation: Associates an event.</li>
-     * <li>IncidentAcknowledgement: Acknowledges an incident.</li>
-     * <li>IncidentResolution: Resolves an incident.</li>
-     * <li>IncidentEscalation: Escalates an incident.</li>
-     * <li>NotificationSuppression: Suppresses notifications.</li>
-     * <li>IncidentReassignment: Reassigns the handler of an incident.</li>
-     * <li>NoteCreation: Adds a note.</li>
-     * <li>SeverityChange: Changes the severity level.</li>
-     * <li>IncidentReopen: Reopens an incident.</li>
-     * <li>IncidentClosure: Closes an incident.</li>
+     * <li>IncidentCreation: incident creation</li>
+     * <li>EventAssociation: event association</li>
+     * <li>IncidentAcknowledgement: incident acknowledgement</li>
+     * <li>IncidentResolution: incident resolution</li>
+     * <li>IncidentEscalation: incident escalation</li>
+     * <li>NotificationSuppression: notification suppression</li>
+     * <li>IncidentReassignment: incident reassignment</li>
+     * <li>NoteCreation: note creation</li>
+     * <li>SeverityChange: severity change</li>
+     * <li>IncidentReopen: incident reopening</li>
+     * <li>IncidentClosure: incident closure</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class ListIncidentTimelinesRequest extends TeaModel {
     public String changeType;
 
     /**
-     * <p>The end time of the query time range. The time is a UNIX timestamp in milliseconds and is inclusive. If you omit this parameter, the current server time is used. The maximum query time span is 30 days.</p>
+     * <p>The end time of the query time range. Use a millisecond-level UNIX timestamp. The end time is inclusive. If this parameter is omitted, the current server time is used. The maximum query time span is 30 days.</p>
      * 
      * <strong>example:</strong>
      * <p>1784628693000</p>
@@ -54,7 +54,7 @@ public class ListIncidentTimelinesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. You can omit this parameter when you query the first page. To query the next page, pass the nextToken value from the previous response.</p>
+     * <p>The pagination token. This parameter is optional when you query the first page. To query the next page, pass the nextToken value from the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>dGltZWxpbmUtcGFnZS1leGFtcGxl</p>
@@ -72,7 +72,7 @@ public class ListIncidentTimelinesRequest extends TeaModel {
     public String operator;
 
     /**
-     * <p>The start time of the query time range. The time is a UNIX timestamp in milliseconds and is inclusive. If you omit this parameter, the start time is 30 days before the end time.</p>
+     * <p>The start time of the query time range. Use a millisecond-level UNIX timestamp. The start time is inclusive. If this parameter is omitted, the time 30 days before the end time is used.</p>
      * 
      * <strong>example:</strong>
      * <p>1784625093000</p>
@@ -81,7 +81,7 @@ public class ListIncidentTimelinesRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>Filters the timeline by the title of the record. Specify the text included in the title.</p>
+     * <p>Filters the timeline records by title. Specify the text contained in the title.</p>
      * 
      * <strong>example:</strong>
      * <p>testLive</p>
@@ -90,7 +90,7 @@ public class ListIncidentTimelinesRequest extends TeaModel {
     public String title;
 
     /**
-     * <p>Filters the timeline by the operation source. A value of sys indicates a system operation, and a value of user indicates a user operation.</p>
+     * <p>Filters the incident timeline by operation source. sys indicates system operations, and user indicates user operations.</p>
      * 
      * <strong>example:</strong>
      * <p>sys</p>

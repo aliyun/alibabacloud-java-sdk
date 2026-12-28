@@ -14,7 +14,7 @@ public class EnableEscalationPolicyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the enabled upgrade policy, which is the same as the <code>uuid</code> in the request path.</p>
+     * <p>The ID of the enabled upgrade policy, which is the same as the uuid in the request path.</p>
      * 
      * <strong>example:</strong>
      * <p>3f0a78b27c2d4e93a6f1d0c5b8e24719</p>

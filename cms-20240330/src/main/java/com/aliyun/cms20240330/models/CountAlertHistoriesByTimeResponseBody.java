@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CountAlertHistoriesByTimeResponseBody extends TeaModel {
     /**
-     * <p>The list of time series statistical data. Each element represents the data at a specific time point.</p>
+     * <p>The list of time series statistical data. Each element represents the data at a specific point in time.</p>
      */
     @NameInMap("data")
     public java.util.List<CountAlertHistoriesByTimeResponseBodyData> data;
@@ -42,7 +42,7 @@ public class CountAlertHistoriesByTimeResponseBody extends TeaModel {
 
     public static class CountAlertHistoriesByTimeResponseBodyData extends TeaModel {
         /**
-         * <p>The value of the sub-grouping query field. If the value is null, it represents the total count at the time point.</p>
+         * <p>The value of the sub-grouping query field. If the value is null, it represents the total count at this point in time.</p>
          * 
          * <strong>example:</strong>
          * <p>CRITICAL</p>

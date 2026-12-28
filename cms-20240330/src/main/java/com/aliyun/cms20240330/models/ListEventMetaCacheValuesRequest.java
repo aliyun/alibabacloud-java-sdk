@@ -14,7 +14,7 @@ public class ListEventMetaCacheValuesRequest extends TeaModel {
     public String fieldType;
 
     /**
-     * <p>The metadata key name for which to query the value list.</p>
+     * <p>The metadata key for which to query the list of values.</p>
      * 
      * <strong>example:</strong>
      * <p>_cms_rule_id</p>
@@ -23,7 +23,7 @@ public class ListEventMetaCacheValuesRequest extends TeaModel {
     public String key;
 
     /**
-     * <p>The keyword used for fuzzy matching of metadata values.</p>
+     * <p>The keyword used to fuzzy match metadata values.</p>
      * 
      * <strong>example:</strong>
      * <p>rule-abc</p>
@@ -41,7 +41,7 @@ public class ListEventMetaCacheValuesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination cursor. Do not specify this parameter for the first request. To query subsequent pages, specify the nextToken value returned in the previous response.</p>
+     * <p>The pagination token. Do not specify this parameter for the first request. To query the next page, specify the <code>nextToken</code> value returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJ0eXBlIjoiZ3JvdXBieSIsImN1cnNvciI6InJ1bGUteHl6LTQ1NiJ9</p>
@@ -50,7 +50,7 @@ public class ListEventMetaCacheValuesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The workspace ID. If this parameter is not specified, the query is performed across workspaces.</p>
+     * <p>The workspace ID. If not specified, the query is performed across workspaces.</p>
      * 
      * <strong>example:</strong>
      * <p>default-cms-cn-hangzhou-278432</p>

@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreateEscalationPolicyResponseBody extends TeaModel {
     /**
+     * <p>Id of the request</p>
+     * 
      * <strong>example:</strong>
      * <p>65bc0aeb-26e8-41c0-aaa2-a29ed69eb445</p>
      */
@@ -12,6 +14,8 @@ public class CreateEscalationPolicyResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The unique identifier of the newly created event escalation policy.</p>
+     * 
      * <strong>example:</strong>
      * <p>a3726fb9a9a84c7ebf09c5a034d12e86</p>
      */

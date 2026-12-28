@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListEventMetaCacheAllKeysRequest extends TeaModel {
     /**
-     * <p>The keyword used to filter cache keys by name. You can enter a partial key name.</p>
+     * <p>The keyword used to filter cache keys by name. You can specify a partial key name.</p>
      * 
      * <strong>example:</strong>
      * <p>_cms_rule</p>
@@ -14,7 +14,7 @@ public class ListEventMetaCacheAllKeysRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The maximum number of cache keys to return for each type. Default value: 100. If you specify a value greater than 200, the value is processed as 200.</p>
+     * <p>The maximum number of cache keys to return for each type. Default value: 100. If you specify a value greater than 200, the value is treated as 200.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -23,7 +23,7 @@ public class ListEventMetaCacheAllKeysRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. This operation ignores the provided token. You can omit this parameter when you call the operation.</p>
+     * <p>The pagination token. This operation ignores the specified token. You can omit this parameter when you call the operation.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

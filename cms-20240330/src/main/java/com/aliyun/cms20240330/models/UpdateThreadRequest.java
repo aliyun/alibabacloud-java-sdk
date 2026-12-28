@@ -4,11 +4,17 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class UpdateThreadRequest extends TeaModel {
+    /**
+     * <p>The properties.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;scenario&quot;:&quot;incident-review&quot;}</p>
+     */
     @NameInMap("attributes")
     public java.util.Map<String, String> attributes;
 
     /**
-     * <p>The status of the session.</p>
+     * <p>The session status.</p>
      * 
      * <strong>example:</strong>
      * <p>active</p>
@@ -17,7 +23,7 @@ public class UpdateThreadRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The title of the session.</p>
+     * <p>The session title.</p>
      * 
      * <strong>example:</strong>
      * <p>title</p>

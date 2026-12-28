@@ -4,10 +4,15 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class DisableSiteMonitorResponseBody extends TeaModel {
+    /**
+     * <p>The result of disabling the site monitoring task, including the number of task records updated by this operation.</p>
+     */
     @NameInMap("data")
     public DisableSiteMonitorResponseBodyData data;
 
     /**
+     * <p>Id of the request</p>
+     * 
      * <strong>example:</strong>
      * <p>3B817A2E-6D54-4AC8-9D7B-2ACF5E71480C</p>
      */
@@ -37,6 +42,8 @@ public class DisableSiteMonitorResponseBody extends TeaModel {
 
     public static class DisableSiteMonitorResponseBodyData extends TeaModel {
         /**
+         * <p>The number of site monitoring task records updated by this disable operation.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */

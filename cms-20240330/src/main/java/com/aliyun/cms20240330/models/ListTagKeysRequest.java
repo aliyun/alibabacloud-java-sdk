@@ -23,7 +23,7 @@ public class ListTagKeysRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The paging token for the paged query. Leave this parameter empty for the first query. To query the next page, use the nextToken returned in the previous response and keep resourceType and category unchanged.</p>
+     * <p>The paging token for the paged query. Leave this parameter empty for the first request. To retrieve the next page, use the nextToken value returned in the previous response and keep the resourceType and category parameters unchanged.</p>
      * 
      * <strong>example:</strong>
      * <p>EzhdgqfM8RY7YIWqz_QZPmOIrdL3HEFmi7DV-h9EaY6z2P0iR2yRttsAJUpvlLne</p>

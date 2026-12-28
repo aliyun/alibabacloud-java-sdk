@@ -4,20 +4,29 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class UpdateMissionRequest extends TeaModel {
+    /**
+     * <p>The execution blueprints of the long-term mission. You can configure cron-based scheduled triggers and event-based triggers. When passed, the blueprint list is updated based on the submitted list, and existing blueprints retain their original trigger types.</p>
+     */
     @NameInMap("blueprint")
     public UpdateMissionRequestBlueprint blueprint;
 
+    /**
+     * <p>The runtime configuration of the long-term mission, including the execution plan, model configuration, and custom configuration. Omitted configuration sub-fields retain their original values.</p>
+     */
     @NameInMap("configuration")
     public UpdateMissionRequestConfiguration configuration;
 
     /**
+     * <p>The description of the long-term mission, which can summarize the mission objectives and inspection content.</p>
+     * 
      * <strong>example:</strong>
-     * <p>每小时检查核心服务的错误率和响应延迟，并汇总异常。</p>
+     * <p>Check the error rate and response latency of core services every hour, and summarize exceptions</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
+     * <p>The name of the digital employee currently bound to the long-term mission. Specify the original bound name to retain the binding during the update.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,22 +36,35 @@ public class UpdateMissionRequest extends TeaModel {
     public String digitalEmployeeName;
 
     /**
+     * <p>The display name of the long-term mission.</p>
+     * 
      * <strong>example:</strong>
-     * <p>每小时服务巡检</p>
+     * <p>Hourly service inspection</p>
      */
     @NameInMap("displayName")
     public String displayName;
 
+    /**
+     * <p>The enablement status of the long-term task. Set to <code>true</code> to enable or <code>false</code> to disable. The setting is synchronized to subordinate blueprints. If omitted, the existing status is retained.</p>
+     */
     @NameInMap("enabled")
     public Boolean enabled;
 
+    /**
+     * <p>The notification settings for long-term tasks. You can specify CloudMonitor notification recipient IDs and the receiving targets for instant messaging connectors.</p>
+     */
     @NameInMap("notification")
     public UpdateMissionRequestNotification notification;
 
+    /**
+     * <p>The notification policy for the long-term task, including the routing region, workspace, and instant messaging notification channels for human intervention.</p>
+     */
     @NameInMap("notificationPolicy")
     public UpdateMissionRequestNotificationPolicy notificationPolicy;
 
     /**
+     * <p>The custom variables at the long-term task level. The variables are represented as a JSON object with string values. The original variables of the task are retained during updates.</p>
+     * 
      * <strong>example:</strong>
      * <p>{&quot;workspace&quot;:&quot;ws&quot;}</p>
      */
@@ -127,39 +149,75 @@ public class UpdateMissionRequest extends TeaModel {
     }
 
     public static class UpdateMissionRequestBlueprintCalendar extends TeaModel {
+        /**
+         * <p>Reserved. The concurrent execution policy of the calendar-based blueprint.</p>
+         */
         @NameInMap("concurrencyPolicy")
         public String concurrencyPolicy;
 
+        /**
+         * <p>Reserved. The trigger delay for the calendar schedule, in seconds.</p>
+         */
         @NameInMap("delay")
         public Integer delay;
 
+        /**
+         * <p>Reserved. The description of the calendar-based blueprint.</p>
+         */
         @NameInMap("description")
         public String description;
 
+        /**
+         * <p>Reserved. The display name of the calendar-based blueprint.</p>
+         */
         @NameInMap("displayName")
         public String displayName;
 
+        /**
+         * <p>Reserved. The unique identifier of the calendar-based blueprint in the long-term mission.</p>
+         */
         @NameInMap("id")
         public String id;
 
+        /**
+         * <p>Reserved. The scheduling priority of the calendar-based blueprint.</p>
+         */
         @NameInMap("priority")
         public Integer priority;
 
+        /**
+         * <p>Reserved. The execution instruction passed to the digital employee when the calendar trigger is fired.</p>
+         */
         @NameInMap("prompt")
         public String prompt;
 
+        /**
+         * <p>Reserved. The iCalendar recurrence rule expression for the calendar trigger.</p>
+         */
         @NameInMap("rrule")
         public String rrule;
 
+        /**
+         * <p>Reserved. The switch for immediate triggering of the calendar schedule.</p>
+         */
         @NameInMap("runImmediately")
         public Boolean runImmediately;
 
+        /**
+         * <p>Reserved. The time zone offset for the calendar schedule, in the <code>±HHMM</code> format.</p>
+         */
         @NameInMap("timeZone")
         public String timeZone;
 
+        /**
+         * <p>Reserved. The execution timeout setting for a single calendar schedule, in seconds.</p>
+         */
         @NameInMap("timeoutSeconds")
         public Integer timeoutSeconds;
 
+        /**
+         * <p>Reserved. The custom variables passed to the calendar-based blueprint. The variables are represented as a JSON object, and the variable values are strings.</p>
+         */
         @NameInMap("variables")
         public java.util.Map<String, ?> variables;
 
@@ -268,6 +326,8 @@ public class UpdateMissionRequest extends TeaModel {
 
     public static class UpdateMissionRequestBlueprintCron extends TeaModel {
         /**
+         * <p>The concurrent execution policy when cron triggers overlap. <code>skip</code> indicates that the current trigger is skipped, and <code>queue</code> indicates that the trigger is queued.</p>
+         * 
          * <strong>example:</strong>
          * <p>queue</p>
          */
@@ -275,6 +335,8 @@ public class UpdateMissionRequest extends TeaModel {
         public String concurrencyPolicy;
 
         /**
+         * <p>The cron expression used to specify the trigger time of the blueprint.</p>
+         * 
          * <strong>example:</strong>
          * <p>0 * * * *</p>
          */
@@ -282,6 +344,8 @@ public class UpdateMissionRequest extends TeaModel {
         public String cronExpression;
 
         /**
+         * <p>The trigger delay for the cron schedule, in seconds.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -289,20 +353,26 @@ public class UpdateMissionRequest extends TeaModel {
         public Integer delay;
 
         /**
+         * <p>The description of the cron-based blueprint.</p>
+         * 
          * <strong>example:</strong>
-         * <p>每小时汇总核心服务的错误日志。</p>
+         * <p>Summarize the error logs of core services every hour</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
+         * <p>The display name of the cron-based blueprint.</p>
+         * 
          * <strong>example:</strong>
-         * <p>每小时服务巡检</p>
+         * <p>Hourly service inspection</p>
          */
         @NameInMap("displayName")
         public String displayName;
 
         /**
+         * <p>The identifier of the cron-based blueprint. The blueprint identifier must be unique within the same long-term mission.</p>
+         * 
          * <strong>example:</strong>
          * <p>cron-hourly-check</p>
          */
@@ -310,6 +380,8 @@ public class UpdateMissionRequest extends TeaModel {
         public String id;
 
         /**
+         * <p>The scheduling priority of the cron task.</p>
+         * 
          * <strong>example:</strong>
          * <p>2</p>
          */
@@ -317,16 +389,23 @@ public class UpdateMissionRequest extends TeaModel {
         public Integer priority;
 
         /**
+         * <p>The execution instruction passed to the digital employee when the cron trigger is fired.</p>
+         * 
          * <strong>example:</strong>
-         * <p>汇总最近一小时的服务错误日志，输出异常摘要。</p>
+         * <p>Summarize the service error logs from the last hour and output an exception summary</p>
          */
         @NameInMap("prompt")
         public String prompt;
 
+        /**
+         * <p>The reserved switch for immediate triggering. Omit this field in the current call.</p>
+         */
         @NameInMap("runImmediately")
         public Boolean runImmediately;
 
         /**
+         * <p>The time zone offset used for the cron expression, in the <code>±HHMM</code> format.</p>
+         * 
          * <strong>example:</strong>
          * <p>+0800</p>
          */
@@ -334,6 +413,8 @@ public class UpdateMissionRequest extends TeaModel {
         public String timeZone;
 
         /**
+         * <p>The execution timeout duration for a single cron task, in seconds. Valid values: 60 to 7200.</p>
+         * 
          * <strong>example:</strong>
          * <p>60</p>
          */
@@ -341,6 +422,8 @@ public class UpdateMissionRequest extends TeaModel {
         public Integer timeoutSeconds;
 
         /**
+         * <p>The custom variables passed to the cron task. The variables are represented as a JSON object, and the variable values are strings.</p>
+         * 
          * <strong>example:</strong>
          * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
          */
@@ -452,6 +535,8 @@ public class UpdateMissionRequest extends TeaModel {
 
     public static class UpdateMissionRequestBlueprintEvent extends TeaModel {
         /**
+         * <p>The concurrency policy for event triggers. <code>skip</code> skips the current trigger when the concurrency limit is reached. <code>queue</code> directly attempts to trigger in the current implementation.</p>
+         * 
          * <strong>example:</strong>
          * <p>skip</p>
          */
@@ -459,6 +544,8 @@ public class UpdateMissionRequest extends TeaModel {
         public String concurrencyPolicy;
 
         /**
+         * <p>The debounce window for event aggregation, in seconds. Events within the window are aggregated before triggering a task.</p>
+         * 
          * <strong>example:</strong>
          * <p>60</p>
          */
@@ -466,20 +553,26 @@ public class UpdateMissionRequest extends TeaModel {
         public Integer debounceSeconds;
 
         /**
+         * <p>The description of the event-based blueprint.</p>
+         * 
          * <strong>example:</strong>
-         * <p>核心服务出现错误事件时生成分析摘要。</p>
+         * <p>Generate an analysis summary when an error event occurs in core services</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
+         * <p>The display name of the event-based blueprint.</p>
+         * 
          * <strong>example:</strong>
-         * <p>服务错误事件分析</p>
+         * <p>Service error event analysis</p>
          */
         @NameInMap("displayName")
         public String displayName;
 
         /**
+         * <p>The identifier of the event-based blueprint. The blueprint identifier must be unique within the same long-term mission.</p>
+         * 
          * <strong>example:</strong>
          * <p>event-error-check</p>
          */
@@ -487,6 +580,8 @@ public class UpdateMissionRequest extends TeaModel {
         public String id;
 
         /**
+         * <p>The name of the SLS Logstore for the custom event source, provided in pairs with <code>project</code>. When updating an existing event-based blueprint, the original Logstore is retained.</p>
+         * 
          * <strong>example:</strong>
          * <p>test-logstore</p>
          */
@@ -494,6 +589,8 @@ public class UpdateMissionRequest extends TeaModel {
         public String logstore;
 
         /**
+         * <p>The maximum number of concurrent tasks allowed for the event-based blueprint under the <code>skip</code> policy. When this concurrency limit is reached, new triggers are skipped.</p>
+         * 
          * <strong>example:</strong>
          * <p>10</p>
          */
@@ -501,6 +598,8 @@ public class UpdateMissionRequest extends TeaModel {
         public Integer maxConcurrency;
 
         /**
+         * <p>The scheduling priority of the event task.</p>
+         * 
          * <strong>example:</strong>
          * <p>3</p>
          */
@@ -508,6 +607,8 @@ public class UpdateMissionRequest extends TeaModel {
         public Integer priority;
 
         /**
+         * <p>The name of the Simple Log Service (SLS) project for the custom event source, provided in pairs with <code>logstore</code>. When updating an existing event-based blueprint, the original project is retained.</p>
+         * 
          * <strong>example:</strong>
          * <p>test-project</p>
          */
@@ -515,13 +616,17 @@ public class UpdateMissionRequest extends TeaModel {
         public String project;
 
         /**
+         * <p>The execution instruction passed to the digital employee when the event trigger is fired.</p>
+         * 
          * <strong>example:</strong>
-         * <p>分析匹配到的错误事件，汇总影响范围和建议处理步骤。</p>
+         * <p>Analyze the matched error events, and summarize the impact scope and recommended handling steps</p>
          */
         @NameInMap("prompt")
         public String prompt;
 
         /**
+         * <p>The Search Processing Language (SPL) filter statement for the event source, executed before triggering the digital employee. Use <code>*</code> as the input, followed by pipeline filter conditions. If left empty, all events are forwarded.</p>
+         * 
          * <strong>example:</strong>
          * <ul>
          * <li>| where stage = &quot;ResponseStarted&quot;</li>
@@ -531,6 +636,8 @@ public class UpdateMissionRequest extends TeaModel {
         public String spl;
 
         /**
+         * <p>The timeout setting for the event-based blueprint, in seconds. Valid values: 60 to 7200. It is used to check unfinished tasks during manual triggering.</p>
+         * 
          * <strong>example:</strong>
          * <p>600</p>
          */
@@ -538,6 +645,8 @@ public class UpdateMissionRequest extends TeaModel {
         public Integer timeoutSeconds;
 
         /**
+         * <p>The custom variables passed to the event task. The variables are represented as a JSON object, and the variable values are strings.</p>
+         * 
          * <strong>example:</strong>
          * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
          */
@@ -545,6 +654,8 @@ public class UpdateMissionRequest extends TeaModel {
         public java.util.Map<String, ?> variables;
 
         /**
+         * <p>The name of the CloudMonitor workspace where the default event source is located. This can be omitted when using a custom <code>project</code> and <code>logstore</code>. When updating an existing default event source, the original workspace is retained.</p>
+         * 
          * <strong>example:</strong>
          * <p>test-workspace</p>
          */
@@ -671,12 +782,21 @@ public class UpdateMissionRequest extends TeaModel {
     }
 
     public static class UpdateMissionRequestBlueprint extends TeaModel {
+        /**
+         * <p>The reserved list of calendar-based scheduling blueprints. Passing a non-empty list returns <code>400 NotSupported</code>. Omit this field when updating by using this operation.</p>
+         */
         @NameInMap("calendar")
         public java.util.List<UpdateMissionRequestBlueprintCalendar> calendar;
 
+        /**
+         * <p>The list of blueprints executed on a schedule based on cron expressions. Each blueprint configures the execution content and scheduling parameters for the scheduled trigger.</p>
+         */
         @NameInMap("cron")
         public java.util.List<UpdateMissionRequestBlueprintCron> cron;
 
+        /**
+         * <p>The list of blueprints triggered by log or workspace events. Each blueprint can specify the event source, filter conditions, and execution content.</p>
+         */
         @NameInMap("event")
         public java.util.List<UpdateMissionRequestBlueprintEvent> event;
 
@@ -713,6 +833,8 @@ public class UpdateMissionRequest extends TeaModel {
 
     public static class UpdateMissionRequestConfiguration extends TeaModel {
         /**
+         * <p>The reserved credit limit for the long-term mission. Currently, this configuration is only saved and echoed back.</p>
+         * 
          * <strong>example:</strong>
          * <p>99</p>
          */
@@ -720,16 +842,23 @@ public class UpdateMissionRequest extends TeaModel {
         public Integer credits;
 
         /**
+         * <p>The custom configuration of the long-term mission. It is represented as a JSON object, and the values are strings. The service saves and returns the submitted configuration content.</p>
+         * 
          * <strong>example:</strong>
          * <p>{&quot;reportLanguage&quot;:&quot;zh-CN&quot;}</p>
          */
         @NameInMap("customConfig")
         public java.util.Map<String, ?> customConfig;
 
+        /**
+         * <p>Specifies whether to enable the logon-free sharing link for task report artifacts. Set to <code>true</code> to enable, and <code>false</code> to disable.</p>
+         */
         @NameInMap("enableShareToken")
         public Boolean enableShareToken;
 
         /**
+         * <p>The model configuration, passed as a serialized JSON object string. When setting the model, both <code>provider</code> and <code>modelId</code> must be provided. You can also set only supported inference parameters such as <code>temperature</code>.</p>
+         * 
          * <strong>example:</strong>
          * <p>{&quot;temperature&quot;:0.3}</p>
          */
@@ -737,13 +866,15 @@ public class UpdateMissionRequest extends TeaModel {
         public String modelConfig;
 
         /**
+         * <p>The Markdown plan that guides the execution of the long-term mission. If not empty, the length must be 256 to 40,960 bytes.</p>
+         * 
          * <strong>example:</strong>
-         * <h1>每小时服务巡检</h1>
+         * <h1>Hourly service inspection</h1>
          * <ol>
-         * <li>每小时检查当前工作空间内核心服务的错误率、请求量和响应耗时。将结果与上一小时对比，并记录明显变化的服务名称和发生时间。</li>
-         * <li>查看异常时段的错误日志，按服务汇总错误类型和数量。对照同一时段的告警，说明哪些告警与日志中的异常对应，并标出需要进一步核对的现象。</li>
-         * <li>输出本次巡检报告，写明观测时间范围、主要发现和待跟进事项。将报告发送给任务绑定的通知对象。若核心指标保持稳定，报告中记录巡检范围和检查时间。</li>
-         * <li>在报告中注明数据来源和观测时间窗口，附上便于复查的日志检索条件。按影响范围排序，优先列出需要当班人员确认的异常。</li>
+         * <li>Check the error rate, request volume, and response time of core services in the current workspace every hour. Compare the results with the previous hour, and record the service names and the time of occurrence for those with significant changes.</li>
+         * <li>View the error logs during the abnormal period, and summarize the error types and quantities by service. Compare with the alerts during the same period, explain which alerts correspond to the exceptions in the logs, and highlight the phenomena that require further verification.</li>
+         * <li>Output the inspection report for this session, specifying the observation time range, main findings, and follow-up items. Send the report to the notification recipients bound to the node. If the core metrics remain stable, record the inspection scope and check time in the report.</li>
+         * <li>Note the data source and observation time window in the report, and attach log search conditions for easy review. Sort by impact scope, prioritizing the exceptions that require confirmation by the on-duty personnel</li>
          * </ol>
          */
         @NameInMap("plan")
@@ -797,36 +928,66 @@ public class UpdateMissionRequest extends TeaModel {
     }
 
     public static class UpdateMissionRequestNotification extends TeaModel {
+        /**
+         * <p>The list of reserved notification recipient IDs for voice call notifications. Omit this channel in the current call.</p>
+         */
         @NameInMap("call")
         public java.util.List<String> call;
 
         /**
-         * <p>按小写 provider 分组的 IM 接收目标；键为 provider（如 dingtalk、slack、wecom、msteams），不是 Connector 名称。配置目标本身不触发任务结束自动群发。</p>
+         * <p>The IM connector notification targets.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;slack&quot;:[{&quot;id&quot;:&quot;C0DEMO12345&quot;,&quot;targetType&quot;:&quot;group&quot;,&quot;displayName&quot;:&quot;Inspection notification group&quot;}]}</p>
          */
         @NameInMap("connector")
         public java.util.Map<String, java.util.List<MissionConnectorTarget>> connector;
 
+        /**
+         * <p>The list of reserved notification recipient IDs for alert contact group notifications. Omit this channel in the current call.</p>
+         */
         @NameInMap("contactGroup")
         public java.util.List<String> contactGroup;
 
+        /**
+         * <p>The list of object IDs for CloudMonitor DingTalk chatbots.</p>
+         */
         @NameInMap("dingtalk")
         public java.util.List<String> dingtalk;
 
+        /**
+         * <p>The list of CloudMonitor contact IDs for email notifications. You must configure a valid email address for each contact.</p>
+         */
         @NameInMap("email")
         public java.util.List<String> email;
 
+        /**
+         * <p>The list of object IDs for CloudMonitor Lark chatbots.</p>
+         */
         @NameInMap("feishu")
         public java.util.List<String> feishu;
 
+        /**
+         * <p>The list of object IDs for CloudMonitor Slack chatbots.</p>
+         */
         @NameInMap("slack")
         public java.util.List<String> slack;
 
+        /**
+         * <p>The list of CloudMonitor contact IDs for text message notifications. You must configure a valid mobile phone number for each contact.</p>
+         */
         @NameInMap("sms")
         public java.util.List<String> sms;
 
+        /**
+         * <p>The list of object IDs for CloudMonitor custom alert webhooks.</p>
+         */
         @NameInMap("webhook")
         public java.util.List<String> webhook;
 
+        /**
+         * <p>The list of object IDs for CloudMonitor WeCom chatbots.</p>
+         */
         @NameInMap("wechat")
         public java.util.List<String> wechat;
 
@@ -919,12 +1080,17 @@ public class UpdateMissionRequest extends TeaModel {
 
     public static class UpdateMissionRequestNotificationPolicy extends TeaModel {
         /**
-         * <p>按小写 provider 分组的 HIL 卡片接收目标；键为 provider（如 dingtalk、slack、wecom、msteams），不是 Connector 名称。未配置时不转发 HIL 卡片。</p>
+         * <p>The HIL IM notification channels.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;slack&quot;:[{&quot;id&quot;:&quot;C0DEMO12345&quot;,&quot;targetType&quot;:&quot;group&quot;,&quot;displayName&quot;:&quot;Inspection notification group&quot;}]}</p>
          */
         @NameInMap("hilChannels")
         public java.util.Map<String, java.util.List<MissionConnectorTarget>> hilChannels;
 
         /**
+         * <p>The region ID associated with the notification policy. This parameter must be provided together with <code>workspace</code>.</p>
+         * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
          */
@@ -932,6 +1098,8 @@ public class UpdateMissionRequest extends TeaModel {
         public String region;
 
         /**
+         * <p>The name of the CloudMonitor workspace associated with the notification policy. This parameter must be provided together with <code>region</code>.</p>
+         * 
          * <strong>example:</strong>
          * <p>test_workspace</p>
          */

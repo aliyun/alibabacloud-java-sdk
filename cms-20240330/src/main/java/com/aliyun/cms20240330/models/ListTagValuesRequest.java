@@ -5,7 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListTagValuesRequest extends TeaModel {
     /**
-     * <p>The tag category used for filtering. Valid values: all for all tags, custom for custom tags, and system for system tags. Default value: all.</p>
+     * <p>The tag category used for filtering. Valid values:</p>
+     * <ul>
+     * <li>all: All tags.</li>
+     * <li>custom: Custom tags.</li>
+     * <li>system: System tags.
+     * Default value: all.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>custom</p>
@@ -33,7 +39,7 @@ public class ListTagValuesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. This parameter is optional for the first query. To query the next page, pass the nextToken value returned in the previous response as is, and keep the resourceType, key, and category parameters unchanged.</p>
+     * <p>The pagination token. This parameter is optional for the first query. To query the next page, pass the nextToken value from the previous response as is, and keep the resourceType, key, and category parameters unchanged.</p>
      * 
      * <strong>example:</strong>
      * <p>cGFnaW5hdGlvbi10b2tlbi1mb3JtYXQtZXhhbXBsZS1vbmx5</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PutIncidentCommandResponseBody extends TeaModel {
     /**
-     * <p>The business return value of the command. The specific content varies depending on the command. When the <code>CLAIM</code> command is executed successfully, the value is a JSON string that contains the updated event information.</p>
+     * <p>The business return value of the command. The specific content varies depending on the command. When the CLAIM command is executed successfully, the value is a JSON string containing the updated event information.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;{&quot;incidentUuid&quot;:&quot;incident-0123456789abcdefghijklmno3-1j8abcde0&quot;,&quot;state&quot;:&quot;acknowledged&quot;}&quot;</p>
@@ -14,13 +14,13 @@ public class PutIncidentCommandResponseBody extends TeaModel {
     public Object data;
 
     /**
-     * <p>The results returned on the current page for a list query command. When the <code>LIST_INCIDENTS</code> command is executed, this field contains the event records on the current page that match the query conditions.</p>
+     * <p>The results on the current page returned by a list query command. When the LIST_INCIDENTS command is executed, this field contains the event records on the current page that match the query conditions.</p>
      */
     @NameInMap("dataList")
     public java.util.List<?> dataList;
 
     /**
-     * <p>The maximum number of entries to return per page during paging in the current paged query. When the <code>LIST_INCIDENTS</code> command is executed, the default value is 20 if no positive integer is specified, and the maximum value is 100.</p>
+     * <p>The maximum number of entries to return per page in the current paging query. When the LIST_INCIDENTS command is executed, the default value is 20 if no positive integer is specified. The maximum value is 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -29,7 +29,7 @@ public class PutIncidentCommandResponseBody extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The cursor used to continue paging in a paged query. For example, when the <code>LIST_INCIDENTS</code> command is executed, you can pass the cursor returned in the response to the <code>commandContent.nextToken</code> field of the same query to request subsequent results.</p>
+     * <p>The cursor used to continue a paging query. For example, when the LIST_INCIDENTS command is executed, you can pass the cursor returned in the response to the commandContent.nextToken field of the same query to request subsequent results.</p>
      * 
      * <strong>example:</strong>
      * <p>ZXhhbXBsZS1wYWdlLWN1cnNvcg==</p>
@@ -47,7 +47,7 @@ public class PutIncidentCommandResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records that match the conditional criteria during paging in a paged query.</p>
+     * <p>The total number of records that match the query conditions in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>42</p>

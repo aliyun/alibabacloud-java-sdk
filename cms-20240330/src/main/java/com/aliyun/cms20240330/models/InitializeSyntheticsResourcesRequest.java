@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class InitializeSyntheticsResourcesRequest extends TeaModel {
     /**
-     * <p>The name of the CloudMonitor 2.0 workspace for which to initialize synthetic monitoring resources.</p>
+     * <p>The name of the CloudMonitor 2.0 workspace where you want to initialize the synthetic monitoring resources.</p>
      * 
      * <strong>example:</strong>
      * <p>synthetics-demo-workspace</p>

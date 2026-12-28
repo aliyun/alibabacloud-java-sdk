@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class DisableEscalationPolicyRequest extends TeaModel {
     /**
+     * <p>The name of the workspace where the upgrade policy is located.</p>
+     * 
      * <strong>example:</strong>
      * <p>default-cms-1234567890123456-cn-hangzhou</p>
      */

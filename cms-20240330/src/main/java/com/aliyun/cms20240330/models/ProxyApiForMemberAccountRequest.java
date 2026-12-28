@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ProxyApiForMemberAccountRequest extends TeaModel {
     /**
-     * <p>The request parameters passed to the proxied API. The request body uses a JSON object. The fields depend on the API specified by proxyApi.</p>
+     * <p>The request parameters passed to the proxied API. The request body is a JSON object, and its fields depend on the API specified by proxyApi.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;MaxResults&quot;:10}</p>

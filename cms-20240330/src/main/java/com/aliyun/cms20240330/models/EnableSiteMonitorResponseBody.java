@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EnableSiteMonitorResponseBody extends TeaModel {
     /**
-     * <p>The result of the start operation, including the number of site monitoring tasks updated in this operation.</p>
+     * <p>The result of the start operation, including the number of site monitoring tasks updated.</p>
      */
     @NameInMap("data")
     public EnableSiteMonitorResponseBodyData data;

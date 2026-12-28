@@ -96,7 +96,7 @@ public class ListPrometheusClustersResponseBody extends TeaModel {
 
     public static class ListPrometheusClustersResponseBodyPrometheusClusters extends TeaModel {
         /**
-         * <p>The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.</p>
+         * <p>The time when the instance was created. The time is in UTC+0 and formatted as yyyy-MM-ddTHH:mmZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-07-22T02:16:38Z</p>
@@ -116,8 +116,8 @@ public class ListPrometheusClustersResponseBody extends TeaModel {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li>POSTPAY: pay-as-you-go based on metric volume.</li>
-         * <li>POSTPAY_GB: pay-as-you-go based on write volume.</li>
+         * <li>POSTPAY: Pay-as-you-go based on the number of metrics.</li>
+         * <li>POSTPAY_GB: Pay-as-you-go based on the amount of written data.</li>
          * </ul>
          * 
          * <strong>example:</strong>

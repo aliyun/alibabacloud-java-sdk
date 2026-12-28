@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DeleteSiteMonitorResponseBody extends TeaModel {
     /**
-     * <p>The deletion result, including the number of site monitoring task records affected by the deletion operation.</p>
+     * <p>The deletion result, which includes the number of site monitoring task records affected by the deletion operation.</p>
      */
     @NameInMap("data")
     public DeleteSiteMonitorResponseBodyData data;
 
     /**
-     * <p>The ID of the request, used to locate call logs and troubleshoot issues.</p>
+     * <p>The ID of the request. You can use this ID to locate call logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>6C4E7D2F-B1A3-4D0B-8F52-94E7A10C6B3D</p>

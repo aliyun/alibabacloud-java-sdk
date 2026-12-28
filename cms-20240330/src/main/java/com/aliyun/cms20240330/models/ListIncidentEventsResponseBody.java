@@ -11,7 +11,7 @@ public class ListIncidentEventsResponseBody extends TeaModel {
     public java.util.List<IncidentEventForView> eventList;
 
     /**
-     * <p>The maximum number of records returned for the current request.</p>
+     * <p>The maximum number of records returned for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

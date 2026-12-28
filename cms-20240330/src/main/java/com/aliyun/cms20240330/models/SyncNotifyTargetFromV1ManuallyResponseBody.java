@@ -42,16 +42,16 @@ public class SyncNotifyTargetFromV1ManuallyResponseBody extends TeaModel {
 
     public static class SyncNotifyTargetFromV1ManuallyResponseBodyData extends TeaModel {
         /**
-         * <p>The contact group conflicts detected during this synchronization. The key is the contact group identifier <code>identifier</code>, and the value is the list of conflict records for the identifier.</p>
+         * <p>The contact group conflicts detected during this synchronization. The key is the contact group identifier, and the value is the list of conflict records for that identifier.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;group1&quot;:[{&quot;identifier&quot;:&quot;group1&quot;,&quot;name&quot;:&quot;O&amp;M contact group&quot;,&quot;source&quot;:&quot;OBS&quot;},{&quot;identifier&quot;:&quot;group1&quot;,&quot;name&quot;:&quot;group1&quot;,&quot;source&quot;:&quot;CMS&quot;}]}</p>
+         * <p>{&quot;group1&quot;:[{&quot;identifier&quot;:&quot;group1&quot;,&quot;name&quot;:&quot;Operations Contact Group&quot;,&quot;source&quot;:&quot;OBS&quot;},{&quot;identifier&quot;:&quot;group1&quot;,&quot;name&quot;:&quot;group1&quot;,&quot;source&quot;:&quot;CMS&quot;}]}</p>
          */
         @NameInMap("conflictContactGroups")
         public java.util.Map<String, java.util.List<MergeContactGroup>> conflictContactGroups;
 
         /**
-         * <p>The contact conflicts detected during this synchronization. The key is the contact identifier <code>identifier</code>, and the value is the list of conflict records for the identifier.</p>
+         * <p>The contact conflicts detected during this synchronization. The key is the contact identifier, and the value is the list of conflict records for that identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;contact1&quot;:[{&quot;identifier&quot;:&quot;contact1&quot;,&quot;name&quot;:&quot;John ARMS&quot;,&quot;source&quot;:&quot;ARMS&quot;},{&quot;identifier&quot;:&quot;contact1&quot;,&quot;name&quot;:&quot;John SLS&quot;,&quot;source&quot;:&quot;SLS&quot;}]}</p>
@@ -60,7 +60,7 @@ public class SyncNotifyTargetFromV1ManuallyResponseBody extends TeaModel {
         public java.util.Map<String, java.util.List<MergeContact>> conflictContacts;
 
         /**
-         * <p>The identifier conflicts of duty schedules. The key is the duty schedule identifier <code>identifier</code>, and the value is the list of source schedules that share the same identifier with existing schedules in CloudMonitor 2.0.</p>
+         * <p>The identifier conflicts of duty schedules. The key is the duty schedule identifier, and the value is the list of source schedules that share the same identifier with existing schedules in CloudMonitor 2.0.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ops-oncall&quot;:[{&quot;identifier&quot;:&quot;ops-oncall&quot;,&quot;name&quot;:&quot;ops-oncall&quot;,&quot;source&quot;:&quot;CMS&quot;}]}</p>
@@ -69,7 +69,7 @@ public class SyncNotifyTargetFromV1ManuallyResponseBody extends TeaModel {
         public java.util.Map<String, java.util.List<MergeOncallSchedule>> conflictDuties;
 
         /**
-         * <p>The notification robot conflicts detected during this synchronization. The key is the configuration identifier <code>identifier</code>, and the value is the list of conflict-related records for the identifier.</p>
+         * <p>The notification robot conflicts detected during this synchronization. The key is the configuration identifier, and the value is the list of conflict-related records for that identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;robot-demo-1&quot;:[{&quot;identifier&quot;:&quot;robot-demo-1&quot;,&quot;name&quot;:&quot;Cloud monitoring alert robot&quot;,&quot;source&quot;:&quot;OBS&quot;},{&quot;identifier&quot;:&quot;robot-demo-1&quot;,&quot;name&quot;:&quot;ARMS alert robot&quot;,&quot;source&quot;:&quot;ARMS&quot;}]}</p>
@@ -78,7 +78,7 @@ public class SyncNotifyTargetFromV1ManuallyResponseBody extends TeaModel {
         public java.util.Map<String, java.util.List<MergeRobot>> conflictRobots;
 
         /**
-         * <p>The custom webhook conflicts detected during this synchronization. The key is the configuration identifier <code>identifier</code>, and the value is the list of conflict-related records for the identifier.</p>
+         * <p>The custom webhook conflicts detected during this synchronization. The key is the configuration identifier, and the value is the list of conflict-related records for that identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;webhook1&quot;:[{&quot;identifier&quot;:&quot;webhook1&quot;,&quot;name&quot;:&quot;Cloud monitoring alert callback&quot;,&quot;source&quot;:&quot;OBS&quot;},{&quot;identifier&quot;:&quot;webhook1&quot;,&quot;name&quot;:&quot;ARMS alert callback&quot;,&quot;source&quot;:&quot;ARMS&quot;}]}</p>

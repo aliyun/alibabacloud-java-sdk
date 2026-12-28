@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CountAlertRulesByFieldsShrinkRequest extends TeaModel {
     /**
-     * <p>The business source, which is the monitoring type. The valid values are the same as the app codes in CloudMonitor 2.0.</p>
+     * <p>The business source (monitoring type). The valid values are the same as the app codes of CloudMonitor 2.0.</p>
      * 
      * <strong>example:</strong>
      * <p>CMS_ENT</p>
@@ -32,7 +32,7 @@ public class CountAlertRulesByFieldsShrinkRequest extends TeaModel {
     public String displayNameKeyWord;
 
     /**
-     * <p>Specifies whether the rule is enabled.</p>
+     * <p>The enabled status of the rule.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -47,7 +47,7 @@ public class CountAlertRulesByFieldsShrinkRequest extends TeaModel {
     public String fieldListShrink;
 
     /**
-     * <p>The filter condition for rule tags.</p>
+     * <p>The tag filter conditions for rules.</p>
      */
     @NameInMap("labelFilter")
     public String labelFilterShrink;
@@ -59,7 +59,7 @@ public class CountAlertRulesByFieldsShrinkRequest extends TeaModel {
     public String notificationFilterShrink;
 
     /**
-     * <p>Filters alert rules by the scope of monitored resources. A value of <code>true</code> includes only rules that monitor all resources. A value of <code>false</code> includes only rules that monitor specific resources, and you must also specify observeResourceInstanceId. If observeResourceInstanceId is specified, this parameter is processed as <code>false</code>.</p>
+     * <p>Filters alert rules by the scope of monitored resources. A value of <code>true</code> includes only rules that monitor all resources. A value of <code>false</code> includes only rules that monitor specified resources, and you must also specify <code>observeResourceInstanceId</code>. If <code>observeResourceInstanceId</code> is specified, this parameter is processed as <code>false</code>.</p>
      */
     @NameInMap("observeResourceGlobalScope")
     public Boolean observeResourceGlobalScope;

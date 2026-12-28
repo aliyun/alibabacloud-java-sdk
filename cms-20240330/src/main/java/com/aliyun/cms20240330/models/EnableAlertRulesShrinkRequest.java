@@ -12,7 +12,7 @@ public class EnableAlertRulesShrinkRequest extends TeaModel {
     public String alertRuleIdsShrink;
 
     /**
-     * <p>The partition key to which the alert rules belong. If you specify a non-blank value, the system searches for each rule ID in alertRuleIds and matches the partition key in the rule record. If you omit this parameter or specify a blank value, the system searches only by rule ID.</p>
+     * <p>The partition key of the alert rules. If you specify a non-blank value, the system searches for each rule ID in alertRuleIds and matches the partition key in the rule record. If you omit this parameter or specify a blank value, the system searches only by rule ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890123456</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPrometheusMetricsRequest extends TeaModel {
     /**
-     * <p>The language. Default value: zh. Valid values: zh, en.</p>
+     * <p>The locale. Default value: zh. Valid values: zh, en.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -14,7 +14,7 @@ public class ListPrometheusMetricsRequest extends TeaModel {
     public String aliyunLang;
 
     /**
-     * <p>The end time, in seconds. Default value: the current time. Limit: endTime - startTime &lt;= 10 minutes.</p>
+     * <p>The end time in seconds. Default value: the current time. Limit: endTime - startTime &lt;= 10 minutes.</p>
      * 
      * <strong>example:</strong>
      * <p>1737685396</p>
@@ -44,7 +44,7 @@ public class ListPrometheusMetricsRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The start time, in seconds. Default value: 10 minutes before the end time.</p>
+     * <p>The start time in seconds. Default value: 10 minutes before the end time.</p>
      * 
      * <strong>example:</strong>
      * <p>1737685096</p>

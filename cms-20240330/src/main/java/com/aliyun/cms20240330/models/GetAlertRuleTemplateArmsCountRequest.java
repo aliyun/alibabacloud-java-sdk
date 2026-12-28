@@ -14,7 +14,7 @@ public class GetAlertRuleTemplateArmsCountRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the source region where the ARMS alert rule templates to be queried are located. If this parameter is not specified, <code>cn-hangzhou</code> is used.</p>
+     * <p>The ID of the source region where the ARMS alert rule templates to be queried reside. If this parameter is omitted, <code>cn-hangzhou</code> is queried.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

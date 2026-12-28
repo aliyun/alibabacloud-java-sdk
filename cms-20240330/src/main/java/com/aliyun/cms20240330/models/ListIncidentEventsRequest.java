@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListIncidentEventsRequest extends TeaModel {
     /**
-     * <p>The array index used for filtering.</p>
+     * <p>Filters by array index.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -14,7 +14,7 @@ public class ListIncidentEventsRequest extends TeaModel {
     public String arrayIndex;
 
     /**
-     * <p>The dimension. Valid values: 1 (bill ID), 2 (order number), 3 (approval ticket), and 4 (invoice title).</p>
+     * <p>The dimension. Valid values: <code>1</code> (bill ID), <code>2</code> (order number), <code>3</code> (approval ticket), or <code>4</code> (invoice title).</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;API&quot;,&quot;ParentUid&quot;]</p>
@@ -23,7 +23,7 @@ public class ListIncidentEventsRequest extends TeaModel {
     public String dimension;
 
     /**
-     * <p>The end time of the query time range, inclusive. Use a UNIX timestamp in milliseconds. The maximum time span between the start time and end time is 30 days.</p>
+     * <p>The end time of the query time range, inclusive. Use a UNIX timestamp in milliseconds. The maximum time range is 30 days.</p>
      * 
      * <strong>example:</strong>
      * <p>1782950400000</p>
@@ -41,7 +41,7 @@ public class ListIncidentEventsRequest extends TeaModel {
     public String groupBy;
 
     /**
-     * <p>The UUID of the associated incident used for filtering.</p>
+     * <p>Filters by the UUID of the associated incident.</p>
      * 
      * <strong>example:</strong>
      * <p>a1b2c3d4-e5f6-7890-abcd-ef1234567890</p>
@@ -50,10 +50,10 @@ public class ListIncidentEventsRequest extends TeaModel {
     public String incidentUuid;
 
     /**
-     * <p>Filters resources by labels. The available labels are described as follows:</p>
+     * <p>Filters resources by label. Existing labels are described as follows:</p>
      * <ul>
      * <li>metricCategory: the description of the metric category.</li>
-     * <li>alertEnable: specifies whether to enable alerting.</li>
+     * <li>alertEnable: specifies whether alerting is required.</li>
      * <li>alertUnit: the recommended alert unit.</li>
      * <li>unitFactor: the unit conversion factor.</li>
      * <li>minAlertPeriod: the minimum alert period.</li>
@@ -148,7 +148,7 @@ public class ListIncidentEventsRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>Filters events by status. Valid values: <code>1</code> (alert event), <code>2</code> (one-time event), and <code>100</code> (alert recovery event).</p>
+     * <p>Filters by event status. Valid values: <code>1</code> (alert event), <code>2</code> (one-time event), or <code>100</code> (alert recovery event).</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -157,7 +157,7 @@ public class ListIncidentEventsRequest extends TeaModel {
     public Integer status;
 
     /**
-     * <p>The text index used for filtering.</p>
+     * <p>Filters by text index.</p>
      * 
      * <strong>example:</strong>
      * <p>keyword</p>

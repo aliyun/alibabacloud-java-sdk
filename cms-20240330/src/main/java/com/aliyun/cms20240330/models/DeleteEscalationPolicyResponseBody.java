@@ -14,7 +14,7 @@ public class DeleteEscalationPolicyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the deleted escalation policy, which is the same as the <code>uuid</code> in the request.</p>
+     * <p>The ID of the deleted escalation policy, which is the same as the uuid in the request.</p>
      * 
      * <strong>example:</strong>
      * <p>e317cd2170444fb187523ae50a9a690c</p>

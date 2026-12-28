@@ -7,7 +7,7 @@ public class SyncNotifyTargetFromV1Request extends TeaModel {
     /**
      * <p>The merge strategy used when synchronizing notification recipients. Valid values:</p>
      * <ul>
-     * <li><code>MERGE_BY_ID</code>: Merges by identifier. Webhooks are merged by a combination of identifier and type.</li>
+     * <li><code>MERGE_BY_ID</code>: Merges by ID. Webhooks are merged by a combination of ID and type.</li>
      * <li><code>MERGE_BY_NAME</code>: Merges by the preceding rules first, and then by name.</li>
      * </ul>
      * <p>Default value: <code>MERGE_BY_ID</code>.</p>

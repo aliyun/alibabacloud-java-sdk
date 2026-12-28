@@ -14,7 +14,7 @@ public class CreateThreadRequest extends TeaModel {
     public java.util.Map<String, String> attributes;
 
     /**
-     * <p>The session title.</p>
+     * <p>The title of the session.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -23,7 +23,7 @@ public class CreateThreadRequest extends TeaModel {
     public String title;
 
     /**
-     * <p>The session properties.</p>
+     * <p>The session attributes.</p>
      */
     @NameInMap("variables")
     public CreateThreadRequestVariables variables;
@@ -59,7 +59,7 @@ public class CreateThreadRequest extends TeaModel {
 
     public static class CreateThreadRequestVariables extends TeaModel {
         /**
-         * <p>The Simple Log Service project name.</p>
+         * <p>The name of the Simple Log Service project.</p>
          * 
          * <strong>example:</strong>
          * <p>project</p>
@@ -68,7 +68,7 @@ public class CreateThreadRequest extends TeaModel {
         public String project;
 
         /**
-         * <p>The workspace name.</p>
+         * <p>The name of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>workspace</p>

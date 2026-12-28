@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMissionsResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of results returned per page in this query.</p>
+     * <p>The maximum number of items returned per page in this query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -20,7 +20,7 @@ public class ListMissionsResponseBody extends TeaModel {
     public java.util.List<ListMissionsResponseBodyMissions> missions;
 
     /**
-     * <p>The pagination cursor for the next page. If more results are available, pass this value as is to the nextToken parameter in the next request. If no more results are available, an empty string is returned.</p>
+     * <p>The pagination cursor for the next page. If more results are available, pass this value as the nextToken parameter in the next request. If no more results are available, an empty string is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>pY4F9_xA2-Vw1Q6R3s0nBA</p>
@@ -29,7 +29,7 @@ public class ListMissionsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID. You can use this ID to locate and troubleshoot issues.</p>
+     * <p>The ID of the request. You can use the ID to locate and troubleshoot call issues.</p>
      * 
      * <strong>example:</strong>
      * <p>7C3E1A5B-68E0-4D6C-92BB-8C7D6A1E5D20</p>
@@ -38,7 +38,7 @@ public class ListMissionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of missions that meet the filter conditions and are visible to the caller across all pages.</p>
+     * <p>The total number of missions that meet the filter conditions and are visible to the caller, including all pages.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -96,13 +96,13 @@ public class ListMissionsResponseBody extends TeaModel {
          * <p>The HIL IM notification channels.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;slack&quot;:[{&quot;id&quot;:&quot;C0123456789&quot;,&quot;displayName&quot;:&quot;Routine inspection notification group&quot;,&quot;targetType&quot;:&quot;group&quot;}]}</p>
+         * <p>{&quot;slack&quot;:[{&quot;id&quot;:&quot;C0123456789&quot;,&quot;displayName&quot;:&quot;Inspection notification group&quot;,&quot;targetType&quot;:&quot;group&quot;}]}</p>
          */
         @NameInMap("hilChannels")
         public java.util.Map<String, java.util.List<MissionConnectorTarget>> hilChannels;
 
         /**
-         * <p>The ID of the region used for the notification policy. An empty string is returned if no region is configured.</p>
+         * <p>The ID of the region used by the notification policy. An empty string is returned if it is not configured.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -111,7 +111,7 @@ public class ListMissionsResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The name of the workspace used for the notification policy. An empty string is returned if no workspace is configured.</p>
+         * <p>The name of the workspace used by the notification policy. An empty string is returned if it is not configured.</p>
          * 
          * <strong>example:</strong>
          * <p>ops-demo</p>
@@ -152,7 +152,7 @@ public class ListMissionsResponseBody extends TeaModel {
 
     public static class ListMissionsResponseBodyMissions extends TeaModel {
         /**
-         * <p>The creation time of the mission in ISO 8601 format.</p>
+         * <p>The time when the mission was created. The time is in the ISO 8601 format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -180,7 +180,7 @@ public class ListMissionsResponseBody extends TeaModel {
         public String displayName;
 
         /**
-         * <p>The enabled status of the mission. A value of true indicates that the mission is enabled, and a value of false indicates that the mission is disabled.</p>
+         * <p>Indicates whether the mission is enabled. A value of true indicates that the mission is enabled. A value of false indicates that the mission is disabled.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -195,13 +195,13 @@ public class ListMissionsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The notification policy of the mission, including the region, workspace, and human-in-the-loop (HIL) instant messaging notification channels.</p>
+         * <p>The notification policy of the mission, which includes the region, workspace, and human-in-the-loop (HIL) instant messaging notification channels.</p>
          */
         @NameInMap("notificationPolicy")
         public ListMissionsResponseBodyMissionsNotificationPolicy notificationPolicy;
 
         /**
-         * <p>The last updated time of the mission in ISO 8601 format.</p>
+         * <p>The time when the mission was last updated. The time is in the ISO 8601 format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -211,7 +211,7 @@ public class ListMissionsResponseBody extends TeaModel {
         public String updateTime;
 
         /**
-         * <p>The runtime variables of the mission. The variables are returned as an object consisting of variable names and string values.</p>
+         * <p>The runtime variables of the mission, returned as an object consisting of variable names and string values.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;workspace&quot;:&quot;ops-demo&quot;}</p>

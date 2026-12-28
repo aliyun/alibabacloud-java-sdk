@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class DisableEscalationPolicyResponseBody extends TeaModel {
     /**
+     * <p>Id of the request</p>
+     * 
      * <strong>example:</strong>
      * <p>01A2BC34-56DE-4789-ABCD-EF0123456789</p>
      */
@@ -12,6 +14,8 @@ public class DisableEscalationPolicyResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The ID of the successfully disabled upgrade policy, which is the same as the <code>uuid</code> in the request path.</p>
+     * 
      * <strong>example:</strong>
      * <p>7c4f2a19b6e84d50a3f18c2790d5e6ba</p>
      */

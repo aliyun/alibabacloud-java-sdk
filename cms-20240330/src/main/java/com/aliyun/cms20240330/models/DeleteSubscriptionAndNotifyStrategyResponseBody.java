@@ -20,7 +20,7 @@ public class DeleteSubscriptionAndNotifyStrategyResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The UUID of the deleted subscription and notification policy. If the deletion is successful, the value is the same as the uuid request parameter.</p>
+     * <p>The UUID of the deleted subscription and notification policy. If the deletion is successful, the value is the same as the <code>uuid</code> request parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>e7a1c9b26d3f4e859ab137cdf60e4d22</p>

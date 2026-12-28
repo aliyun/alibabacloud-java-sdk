@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSubscriptionAndNotifyStrategyRequest extends TeaModel {
     /**
-     * <p>The JSON configuration for creating the subscription and notification policy. <code>notifyStrategy</code> is used to configure the notification policy, and <code>subscription</code> is used to configure the associated primary subscription.</p>
+     * <p>The JSON configuration for creating a subscription and notification policy. <code>notifyStrategy</code> is used to configure the notification policy, and <code>subscription</code> is used to configure the associated primary subscription.</p>
      */
     @NameInMap("body")
     public SubscriptionAndNotifyStrategyForModify body;

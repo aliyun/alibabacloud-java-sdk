@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class DescribeNotificationTargetsRequest extends TeaModel {
     /**
+     * <p>The channel address used to filter notification targets. When an address is provided, <code>channelType</code> must also be specified. Email channels use email addresses, SMS and call channels use phone numbers, and webhook channels use webhook URLs.</p>
+     * 
      * <strong>example:</strong>
      * <p><a href="mailto:ops@example.com">ops@example.com</a></p>
      */
@@ -12,6 +14,8 @@ public class DescribeNotificationTargetsRequest extends TeaModel {
     public String address;
 
     /**
+     * <p>The channel type used to filter notification targets. If not specified, both contacts and webhooks are queried. Valid values: <code>EMAIL</code> (email), <code>SMS</code> (text message), <code>CALL</code> (phone call), <code>WEBHOOK</code> (custom webhook), <code>DINGTALK</code> (DingTalk chatbot), <code>FEISHU</code> (Lark chatbot), <code>WECHAT</code> (WeCom chatbot), and <code>SLACK</code> (Slack).</p>
+     * 
      * <strong>example:</strong>
      * <p>EMAIL</p>
      */
@@ -19,6 +23,8 @@ public class DescribeNotificationTargetsRequest extends TeaModel {
     public String channelType;
 
     /**
+     * <p>The maximum number of notification targets to return. Valid values: 1 to 100. Default value: 20.</p>
+     * 
      * <strong>example:</strong>
      * <p>20</p>
      */
@@ -26,8 +32,10 @@ public class DescribeNotificationTargetsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
+     * <p>The name used for fuzzy matching of notification targets. If both <code>name</code> and <code>address</code> are specified, the results must meet both filter conditions.</p>
+     * 
      * <strong>example:</strong>
-     * <p>运维</p>
+     * <p>Operations</p>
      */
     @NameInMap("name")
     public String name;

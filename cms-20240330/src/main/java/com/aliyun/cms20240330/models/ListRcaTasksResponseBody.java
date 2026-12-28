@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListRcaTasksResponseBody extends TeaModel {
     /**
-     * <p>The maxResults setting returned for the current paged query. If a single task is queried by taskId, 1 is returned.</p>
+     * <p>The maxResults Settings value returned for the current paged query when paging is used. If you query a single node by taskId, 1 is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -14,7 +14,7 @@ public class ListRcaTasksResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination cursor for the next page. If a value is returned, pass it as is to the nextToken parameter in the next request.</p>
+     * <p>The pagination cursor for the next page. If a value is returned, pass it as the nextToken parameter in the next request.</p>
      * 
      * <strong>example:</strong>
      * <p>cmNhLXBhZ2UtMi1zYW1wbGU=</p>
@@ -32,13 +32,13 @@ public class ListRcaTasksResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of root cause analysis tasks returned by this query. Each element corresponds to a task.</p>
+     * <p>The list of root cause analysis tasks returned in the current query. Each element represents a task.</p>
      */
     @NameInMap("taskList")
     public java.util.List<ListRcaTasksResponseBodyTaskList> taskList;
 
     /**
-     * <p>The total number of tasks that meet the query conditions. If a single task is queried by taskId and found, 1 is returned.</p>
+     * <p>The total number of tasks that meet the query conditions. If you query a task by taskId and the task is found, the value 1 is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -93,7 +93,7 @@ public class ListRcaTasksResponseBody extends TeaModel {
 
     public static class ListRcaTasksResponseBodyTaskList extends TeaModel {
         /**
-         * <p>The alert identifier associated with a task that is directly triggered by an alert. The format is <code>alert rule ID:alert flow ID</code>. This field is empty in incident scenarios.</p>
+         * <p>The alert identifier associated with the task that is directly triggered by an alert. The format is alert rule ID:alert flow ID. This field is empty in incident scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>71f046c8-5e2b-4d93-8a1c-c457957a8f0c:6a9c1ce2d8f54a83b073e9d44f</p>
@@ -102,7 +102,7 @@ public class ListRcaTasksResponseBody extends TeaModel {
         public String alertId;
 
         /**
-         * <p>The summary of the root cause analysis results, returned as a JSON string. hasDiagnosisReport indicates whether a diagnostic report is included. notificationContent is returned when text is available, and the content is the diagnostic report or analysis text.</p>
+         * <p>The summary of the root cause analysis results, returned as a JSON string. The hasDiagnosisReport field indicates whether a diagnostic report is included. The notificationContent field is returned when text is available, and the content is the diagnostic report or analysis text.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;version&quot;:1,&quot;hasDiagnosisReport&quot;:false,&quot;notificationContent&quot;:&quot;Alert context check completed.&quot;}</p>
@@ -123,13 +123,13 @@ public class ListRcaTasksResponseBody extends TeaModel {
          * <p>The error message recorded when the root cause analysis task fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>RCA analysis timed out: The task has been running for 21 minutes, exceeding the maximum duration of 20 minutes. Try analyzing again</p>
+         * <p>RCA analysis timed out: The task ran for 21 minutes, exceeding the maximum duration of 20 minutes. Try analyzing again</p>
          */
         @NameInMap("errorMessage")
         public String errorMessage;
 
         /**
-         * <p>The incident identifier associated with the task. For tasks directly triggered by an alert, the associated identifier is in the format of <code>alert-&lt;alert rule ID&gt;:&lt;alert flow ID&gt;</code>.</p>
+         * <p>The incident identifier associated with the task. For tasks directly triggered by alerts, the associated identifier is in the format of alert-<alert rule ID>:<alert flow ID>.</p>
          * 
          * <strong>example:</strong>
          * <p>alert-71f046c8-5e2b-4d93-8a1c-c457957a8f0c:6a9c1ce2d8f54a83b073e9d44f</p>
@@ -149,10 +149,10 @@ public class ListRcaTasksResponseBody extends TeaModel {
         /**
          * <p>The status of the root cause analysis task. Valid values:</p>
          * <ul>
-         * <li>pending: Pending.</li>
-         * <li>analyzing: Analyzing.</li>
-         * <li>completed: Completed.</li>
-         * <li>failed: Failed.</li>
+         * <li>pending: The task is pending.</li>
+         * <li>analyzing: The task is being analyzed.</li>
+         * <li>completed: The task is completed.</li>
+         * <li>failed: The task failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -162,7 +162,7 @@ public class ListRcaTasksResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the root cause analysis task. You can use this value as the taskId request parameter to query the corresponding task.</p>
+         * <p>The ID of the root cause analysis task. You can use this value as the taskId request parameter to query the task.</p>
          * 
          * <strong>example:</strong>
          * <p>8c61dd4f-3a27-4d54-b2a7-329b33d2617c</p>
@@ -180,7 +180,7 @@ public class ListRcaTasksResponseBody extends TeaModel {
         public String threadId;
 
         /**
-         * <p>The creation time of the task. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the task was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1797559200000</p>
@@ -191,8 +191,8 @@ public class ListRcaTasksResponseBody extends TeaModel {
         /**
          * <p>The trigger method of the task. Valid values:</p>
          * <ul>
-         * <li>manual: Manually triggered.</li>
-         * <li>auto: Automatically triggered.</li>
+         * <li>manual: The task is manually triggered.</li>
+         * <li>auto: The task is automatically triggered.</li>
          * </ul>
          * 
          * <strong>example:</strong>

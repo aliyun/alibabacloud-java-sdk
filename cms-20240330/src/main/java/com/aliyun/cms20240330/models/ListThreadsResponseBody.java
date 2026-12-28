@@ -47,7 +47,7 @@ public class ListThreadsResponseBody extends TeaModel {
     public java.util.List<ListThreadsResponseBodyThreads> threads;
 
     /**
-     * <p>The total number of entries.</p>
+     * <p>The total count.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
