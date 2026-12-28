@@ -5,13 +5,12 @@ import com.aliyun.tea.*;
 
 public class ModifyAutoDelConfigRequest extends TeaModel {
     /**
-     * <p>The automatic deletion time for expired vulnerabilities. Valid values:</p>
+     * <p>Sets the automatic deletion time for invalid vulnerabilities. Valid values:</p>
      * <ul>
-     * <li>7</li>
-     * <li>30</li>
-     * <li>90</li>
+     * <li>7 days</li>
+     * <li>30 days</li>
+     * <li>90 days</li>
      * </ul>
-     * <p>Unit: days.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>

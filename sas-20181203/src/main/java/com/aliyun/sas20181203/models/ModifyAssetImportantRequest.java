@@ -7,9 +7,9 @@ public class ModifyAssetImportantRequest extends TeaModel {
     /**
      * <p>The importance level. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: test</li>
-     * <li><strong>1</strong>: normal</li>
-     * <li><strong>2</strong>: important.</li>
+     * <li><strong>0</strong>: Test.</li>
+     * <li><strong>1</strong>: Normal.</li>
+     * <li><strong>2</strong>: Important.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class ModifyAssetImportantRequest extends TeaModel {
     public Integer importantCode;
 
     /**
-     * <p>The UUIDs of the servers. Separate multiple UUIDs with commas (,).</p>
+     * <p>The list of server UUIDs. Separate multiple UUIDs with commas (,).</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
      * </blockquote>

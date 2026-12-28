@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentlessRiskUuidRequest extends TeaModel {
     /**
-     * <p>The page number of the current page for paging.</p>
+     * <p>The page number of the current page for the paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -52,10 +52,10 @@ public class ListAgentlessRiskUuidRequest extends TeaModel {
     /**
      * <p>The language of the report. Valid values:</p>
      * <ul>
-     * <li><code>zh</code>: Chinese</li>
-     * <li><code>en</code>: English</li>
+     * <li><code>zh</code>: Chinese.</li>
+     * <li><code>en</code>: English.</li>
      * </ul>
-     * <p>If this parameter is not specified or is left empty, a Chinese report is returned by default.</p>
+     * <p>If this parameter is not specified or is left empty, the report is returned in Chinese by default.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -73,7 +73,7 @@ public class ListAgentlessRiskUuidRequest extends TeaModel {
     public String machineName;
 
     /**
-     * <p>The maximum number of entries to return on each page for paging.</p>
+     * <p>The maximum number of entries to return on each page for the paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -82,6 +82,11 @@ public class ListAgentlessRiskUuidRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member account in the Resource Directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -89,10 +94,10 @@ public class ListAgentlessRiskUuidRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>Specifies whether a risk exists. Valid values:</p>
+     * <p>Specifies whether risks exist. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: A risk exists.</li>
-     * <li><strong>false</strong>: No risk exists.</li>
+     * <li><strong>true</strong>: Risks exist.</li>
+     * <li><strong>false</strong>: No risks exist.</li>
      * </ul>
      * 
      * <strong>example:</strong>

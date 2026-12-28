@@ -5,13 +5,15 @@ import com.aliyun.tea.*;
 
 public class GetOpaPluginStatusRequest extends TeaModel {
     /**
-     * <p>The list of cluster IDs. You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query this value.</p>
+     * <p>The list of cluster IDs. You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the value.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ClusterIds")
     public java.util.List<String> clusterIds;
 
     /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the parameter.</p>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

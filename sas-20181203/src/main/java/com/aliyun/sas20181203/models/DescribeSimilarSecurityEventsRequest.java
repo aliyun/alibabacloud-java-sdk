@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSimilarSecurityEventsRequest extends TeaModel {
     /**
-     * <p>Specifies the page number of the returned page to query. Default value: <strong>1</strong>.</p>
+     * <p>Specifies the page number of the returned results. Default value: <strong>1</strong>, which indicates that the first page is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -27,7 +27,7 @@ public class DescribeSimilarSecurityEventsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of alert events to return on each page during a paged query. Default value: <strong>20</strong>.</p>
+     * <p>The number of alert events to return on each page. Default value: <strong>20</strong>, which indicates that 20 alert events are returned on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -35,6 +35,15 @@ public class DescribeSimilarSecurityEventsRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -42,7 +51,7 @@ public class DescribeSimilarSecurityEventsRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The source IP address.</p>
+     * <p>The IP address of the access source.</p>
      * 
      * <strong>example:</strong>
      * <p>1.2.XX.XX</p>
@@ -51,7 +60,7 @@ public class DescribeSimilarSecurityEventsRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The ID of the query task. You can call the <a href="~~CreateSimilarSecurityEventsQueryTask~~">CreateSimilarSecurityEventsQueryTask</a> operation to obtain the task ID.</p>
+     * <p>The ID of the query task. You can call the <a href="~~CreateSimilarSecurityEventsQueryTask~~">CreateSimilarSecurityEventsQueryTask</a> operation to obtain this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -27,7 +27,7 @@ public class UpdateHoneypotPresetRequest extends TeaModel {
     public String honeypotPresetId;
 
     /**
-     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -40,11 +40,11 @@ public class UpdateHoneypotPresetRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The custom parameters of the honeypot template. The value is a JSON string. It includes the following fields:</p>
+     * <p>The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:</p>
      * <ul>
-     * <li><strong>portrait_option</strong>: social tracing</li>
-     * <li><strong>burp</strong>: Burp countermeasure</li>
-     * <li><strong>trojan_git</strong>: Git countermeasure</li>
+     * <li><strong>portrait_option</strong>: Social tracing</li>
+     * <li><strong>burp</strong>: Burp countermeasures</li>
+     * <li><strong>trojan_git</strong>: Git countermeasures</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -61,6 +61,18 @@ public class UpdateHoneypotPresetRequest extends TeaModel {
      */
     @NameInMap("PresetName")
     public String presetName;
+
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static UpdateHoneypotPresetRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateHoneypotPresetRequest self = new UpdateHoneypotPresetRequest();
@@ -105,6 +117,14 @@ public class UpdateHoneypotPresetRequest extends TeaModel {
     }
     public String getPresetName() {
         return this.presetName;
+    }
+
+    public UpdateHoneypotPresetRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

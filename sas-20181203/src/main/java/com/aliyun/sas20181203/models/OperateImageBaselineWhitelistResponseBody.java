@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OperateImageBaselineWhitelistResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>75AD186B-B46A-56CC-BE35-987ADDF6****</p>

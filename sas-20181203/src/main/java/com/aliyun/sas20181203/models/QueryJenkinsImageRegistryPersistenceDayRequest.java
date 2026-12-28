@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class QueryJenkinsImageRegistryPersistenceDayRequest extends TeaModel {
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>113.83.XXX.XXX</p>
@@ -16,6 +25,14 @@ public class QueryJenkinsImageRegistryPersistenceDayRequest extends TeaModel {
     public static QueryJenkinsImageRegistryPersistenceDayRequest build(java.util.Map<String, ?> map) throws Exception {
         QueryJenkinsImageRegistryPersistenceDayRequest self = new QueryJenkinsImageRegistryPersistenceDayRequest();
         return TeaModel.build(map, self);
+    }
+
+    public QueryJenkinsImageRegistryPersistenceDayRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public QueryJenkinsImageRegistryPersistenceDayRequest setSourceIp(String sourceIp) {

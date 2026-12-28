@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWhiteListEffectiveAssetsRequest extends TeaModel {
     /**
-     * <p>The page number. Default value: <strong>1</strong>. Pages start from page 1.</p>
+     * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeWhiteListEffectiveAssetsRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -27,10 +27,10 @@ public class DescribeWhiteListEffectiveAssetsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Specifies whether to return the number of <strong>untrusted programs</strong>. Valid values:</p>
+     * <p>Specifies whether to return the number of unusual behaviors related to <strong>abnormal startup of untrusted programs</strong> on the assets. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: no</li>
-     * <li><strong>1</strong>: yes</li>
+     * <li><strong>0</strong>: No</li>
+     * <li><strong>1</strong>: Yes</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -40,9 +40,9 @@ public class DescribeWhiteListEffectiveAssetsRequest extends TeaModel {
     public Integer needStatistics;
 
     /**
-     * <p>The number of entries per page. Maximum value: <strong>1000</strong>. Default value: 20. If you leave this parameter empty, 20 data entries are returned per page.</p>
+     * <p>The maximum number of entries to return on each page in a paging query. Maximum value: <strong>1000</strong>. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.</p>
      * <blockquote>
-     * <p> We recommend that you do not leave this parameter empty.</p>
+     * <p>Specify a value for this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class DescribeWhiteListEffectiveAssetsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The condition that is used to query assets. You can enter an IP address, a public IP address, an private IP address, or an asset name for fuzzy match.</p>
+     * <p>The search condition for assets. You can enter an IP address, public IP address, private IP address, or asset name for fuzzy match.</p>
      * 
      * <strong>example:</strong>
      * <p>222.185.XX.XX</p>
@@ -60,11 +60,20 @@ public class DescribeWhiteListEffectiveAssetsRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.</p>
+     * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.</p>
      * 
      * <strong>example:</strong>
      * <p>27.212.XX.XX</p>
@@ -75,7 +84,7 @@ public class DescribeWhiteListEffectiveAssetsRequest extends TeaModel {
     /**
      * <p>The ID of the policy.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to obtain the ID.</p>
+     * <p>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

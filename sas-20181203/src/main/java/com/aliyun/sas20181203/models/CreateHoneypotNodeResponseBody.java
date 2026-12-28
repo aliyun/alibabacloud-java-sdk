@@ -14,7 +14,7 @@ public class CreateHoneypotNodeResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The information about the created honeypot management node.</p>
+     * <p>The honeypot management node information.</p>
      */
     @NameInMap("HoneypotNode")
     public CreateHoneypotNodeResponseBodyHoneypotNode honeypotNode;

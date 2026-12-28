@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class InstallCloudMonitorResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the API call fails.</p>
+     * <p>The error code returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>IllegalParam</p>
@@ -41,10 +41,10 @@ public class InstallCloudMonitorResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call was successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The API call was successful.</li>
-     * <li><strong>false</strong>: The API call failed.</li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

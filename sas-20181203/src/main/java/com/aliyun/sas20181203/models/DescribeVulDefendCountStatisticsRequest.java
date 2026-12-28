@@ -5,6 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeVulDefendCountStatisticsRequest extends TeaModel {
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -12,10 +17,10 @@ public class DescribeVulDefendCountStatisticsRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The type of vulnerability to query. Valid values:</p>
+     * <p>The type of the vulnerability to query. Valid values:</p>
      * <ul>
      * <li>app: application vulnerability</li>
-     * <li>emg: emergency vulnerability.</li>
+     * <li>emg: emergency vulnerability</li>
      * </ul>
      * 
      * <strong>example:</strong>

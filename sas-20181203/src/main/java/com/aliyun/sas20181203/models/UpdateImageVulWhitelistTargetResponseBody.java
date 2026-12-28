@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateImageVulWhitelistTargetResponseBody extends TeaModel {
     /**
-     * <p>The result code. A value of <strong>200</strong> indicates success. Any other value indicates failure. You can use this field to determine the cause of a failure.</p>
+     * <p>The result code. A value of <strong>200</strong> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,10 +14,10 @@ public class UpdateImageVulWhitelistTargetResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The processing result. Valid values:</p>
+     * <p>The processing result.</p>
      * <ul>
-     * <li><strong>true</strong>: Succeeded.</li>
-     * <li><strong>false</strong>: Failed.</li>
+     * <li><strong>true</strong>: The operation succeeded.</li>
+     * <li><strong>false</strong>: The operation failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class UpdateImageVulWhitelistTargetResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The returned message of the request result.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -45,7 +45,7 @@ public class UpdateImageVulWhitelistTargetResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9F4E6157-9600-5588-86B9-38F09067****</p>
@@ -54,10 +54,10 @@ public class UpdateImageVulWhitelistTargetResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call was successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The API call was successful.</li>
-     * <li><strong>false</strong>: The API call failed.</li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -48,10 +48,22 @@ public class UpdateBaselineCheckWhiteRecordRequest extends TeaModel {
     public Long recordId;
 
     /**
-     * <p>The list of UUIDs of the assets whose container names need to be removed from the whitelist.</p>
+     * <p>The UUIDs of the assets whose container names need to be removed from the whitelist.</p>
      */
     @NameInMap("RemoveContainerUuids")
     public java.util.List<String> removeContainerUuids;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The data source. Valid values:</p>
@@ -122,6 +134,14 @@ public class UpdateBaselineCheckWhiteRecordRequest extends TeaModel {
     }
     public java.util.List<String> getRemoveContainerUuids() {
         return this.removeContainerUuids;
+    }
+
+    public UpdateBaselineCheckWhiteRecordRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateBaselineCheckWhiteRecordRequest setSource(String source) {

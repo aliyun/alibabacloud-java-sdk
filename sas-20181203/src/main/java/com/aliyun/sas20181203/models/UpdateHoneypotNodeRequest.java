@@ -15,7 +15,10 @@ public class UpdateHoneypotNodeRequest extends TeaModel {
     public Integer availableProbeNum;
 
     /**
-     * <p>The ID of the management node. You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.</p>
+     * <p>The ID of the management node.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,6 +36,18 @@ public class UpdateHoneypotNodeRequest extends TeaModel {
      */
     @NameInMap("NodeName")
     public String nodeName;
+
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The list of allowed CIDR blocks.</p>
@@ -67,6 +82,14 @@ public class UpdateHoneypotNodeRequest extends TeaModel {
     }
     public String getNodeName() {
         return this.nodeName;
+    }
+
+    public UpdateHoneypotNodeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateHoneypotNodeRequest setSecurityGroupProbeIpList(java.util.List<String> securityGroupProbeIpList) {

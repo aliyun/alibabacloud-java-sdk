@@ -45,17 +45,17 @@ public class OperateAgentClientInstallRequest extends TeaModel {
     public String os;
 
     /**
-     * <p>The region where the server resides. This includes but is not limited to the following regions:</p>
+     * <p>The region where the server resides. Valid values include but are not limited to:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Hangzhou</p>
+     * <li><p>cn-hangzhou: China (Hangzhou)</p>
      * </li>
-     * <li><p>cn-beijing: Beijing</p>
+     * <li><p>cn-beijing: China (Beijing)</p>
      * </li>
-     * <li><p>cn-shanghai: Shanghai</p>
+     * <li><p>cn-shanghai: China (Shanghai)</p>
      * </li>
-     * <li><p>cn-zhangjiakou: Zhangjiakou</p>
+     * <li><p>cn-zhangjiakou: China (Zhangjiakou)</p>
      * </li>
-     * <li><p>cn-shenzhen: Shenzhen</p>
+     * <li><p>cn-shenzhen: China (Shenzhen)</p>
      * </li>
      * </ul>
      * 

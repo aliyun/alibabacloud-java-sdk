@@ -5,6 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribePropertyUsageTopRequest extends TeaModel {
     /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -12,7 +17,7 @@ public class DescribePropertyUsageTopRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The Asset Fingerprints type. Valid values:</p>
+     * <p>The type of Asset Fingerprints. Valid values:</p>
      * <ul>
      * <li><strong>port</strong>: port</li>
      * <li><strong>process</strong>: process</li>

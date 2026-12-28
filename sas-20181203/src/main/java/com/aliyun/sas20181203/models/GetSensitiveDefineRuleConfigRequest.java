@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSensitiveDefineRuleConfigRequest extends TeaModel {
     /**
-     * <p>Specifies the language for the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -17,6 +17,15 @@ public class GetSensitiveDefineRuleConfigRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -26,7 +35,7 @@ public class GetSensitiveDefineRuleConfigRequest extends TeaModel {
      * <li><strong>image</strong>: Image.</li>
      * <li><strong>agentless</strong>: Agentless.</li>
      * </ul>
-     * <p>This parameter is optional. If this parameter is omitted or set to a value other than <strong>agentless</strong>, the system processes the request based on the image source (default) and returns only the check item configurations for the image source, not all sources.</p>
+     * <p>This parameter is optional. If you do not specify this parameter or set it to a value other than <strong>agentless</strong>, the source defaults to <strong>image</strong>. In this case, only the check item configurations from the image source are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>image</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyContainerPluginRuleResponseBody extends TeaModel {
     /**
-     * <p>The list of escape prevention rules.</p>
+     * <p>The list of container escape prevention rules.</p>
      */
     @NameInMap("Data")
     public ModifyContainerPluginRuleResponseBodyData data;

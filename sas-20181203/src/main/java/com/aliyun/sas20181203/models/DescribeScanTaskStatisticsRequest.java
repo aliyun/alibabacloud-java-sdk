@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeScanTaskStatisticsRequest extends TeaModel {
     /**
-     * <p>The severities of the alert events handled by the virus detection task. Separate multiple severities with commas (,). The severities decrease in descending order. Valid values:</p>
+     * <p>The urgency levels of the virus detection alert events to query. Separate multiple urgency levels with commas (,). The urgency levels are listed in descending order. Valid values:</p>
      * <ul>
-     * <li><strong>serious</strong></li>
-     * <li><strong>suspicious</strong></li>
-     * <li><strong>remind</strong></li>
+     * <li><strong>serious</strong>: urgent</li>
+     * <li><strong>suspicious</strong>: suspicious</li>
+     * <li><strong>remind</strong>: reminder</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,6 +18,15 @@ public class DescribeScanTaskStatisticsRequest extends TeaModel {
     @NameInMap("Levels")
     public String levels;
 
+    /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

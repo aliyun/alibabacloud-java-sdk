@@ -11,7 +11,7 @@ public class ListKspmInstancesResponseBody extends TeaModel {
     public java.util.List<ListKspmInstancesResponseBodyInstances> instances;
 
     /**
-     * <p>The page information for a paged query.</p>
+     * <p>The page information for paging in a paged query.</p>
      */
     @NameInMap("PageInfo")
     public ListKspmInstancesResponseBodyPageInfo pageInfo;
@@ -26,10 +26,10 @@ public class ListKspmInstancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call is successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Successful.</li>
-     * <li><strong>false</strong>: Failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -184,7 +184,7 @@ public class ListKspmInstancesResponseBody extends TeaModel {
         public String riskStatus;
 
         /**
-         * <p>The security information of the asset.</p>
+         * <p>The security information about the asset.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;seriousNum&quot;:0,&quot;appNum&quot;:0,&quot;baselineMedium&quot;:0,&quot;remindNum&quot;:0,&quot;imageVulNntf&quot;:0,&quot;cveNum&quot;:0,&quot;vul&quot;:0,&quot;uuid&quot;:&quot;rm-uf6t6u05n6g485o70&quot;,&quot;emgNum&quot;:0,&quot;weakPWNum&quot;:0,&quot;imageMaliciousFileRemind&quot;:0,&quot;imageBaselineMedium&quot;:0,&quot;laterVulCount&quot;:0,&quot;cmsNum&quot;:0,&quot;imageMaliciousFileSerious&quot;:0,&quot;agentlessMalicious&quot;:0,&quot;suspNum&quot;:0,&quot;imageBaselineHigh&quot;:0,&quot;asapVulCount&quot;:0,&quot;imageVulLater&quot;:0,&quot;agentlessAll&quot;:0,&quot;sysNum&quot;:0,&quot;containerLater&quot;:0,&quot;containerSuspicious&quot;:0,&quot;imageBaselineNum&quot;:0,&quot;newSuspicious&quot;:0,&quot;nntfVulCount&quot;:0,&quot;scaNum&quot;:0,&quot;containerNntf&quot;:0,&quot;health&quot;:0,&quot;trojan&quot;:0,&quot;suspicious&quot;:0,&quot;imageMaliciousFileSuspicious&quot;:0,&quot;containerRemind&quot;:0,&quot;baselineLow&quot;:0,&quot;imageVulAsap&quot;:0,&quot;imageBaselineLow&quot;:0,&quot;containerAsap&quot;:0,&quot;agentlessBaseline&quot;:0,&quot;agentlessVulSca&quot;:0,&quot;agentlessVulCve&quot;:0,&quot;containerSerious&quot;:0,&quot;baselineHigh&quot;:0,&quot;account&quot;:0,&quot;baselineNum&quot;:6}</p>
@@ -337,7 +337,7 @@ public class ListKspmInstancesResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The current page number in a paged query.</p>
+         * <p>The current page number for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -346,7 +346,7 @@ public class ListKspmInstancesResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries to return on each page in a paged query.</p>
+         * <p>The maximum number of entries returned per page for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdateTargetListByBatchRequest extends TeaModel {
     /**
-     * <p>The ID of the release batch.</p>
+     * <p>The ID of the publish batch.</p>
+     * <blockquote>
+     * <p>You must first call <a href="~~AddPublishBatch~~">AddPublishBatch</a> to create a publish batch and obtain the returned BatchId. The account must also have the BigCustomer qualification, which can be verified by checking the Data.BigCustomer field returned by <a href="~~GetCurrentVersionPublish~~">GetCurrentVersionPublish</a>.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -20,6 +23,18 @@ public class UpdateTargetListByBatchRequest extends TeaModel {
      */
     @NameInMap("OperationList")
     public java.util.List<UpdateTargetListByBatchRequestOperationList> operationList;
+
+    /**
+     * <p>The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static UpdateTargetListByBatchRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateTargetListByBatchRequest self = new UpdateTargetListByBatchRequest();
@@ -40,6 +55,14 @@ public class UpdateTargetListByBatchRequest extends TeaModel {
     }
     public java.util.List<UpdateTargetListByBatchRequestOperationList> getOperationList() {
         return this.operationList;
+    }
+
+    public UpdateTargetListByBatchRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public static class UpdateTargetListByBatchRequestOperationList extends TeaModel {
@@ -81,7 +104,7 @@ public class UpdateTargetListByBatchRequest extends TeaModel {
         public String uuid;
 
         /**
-         * <p>The VPC-connected instance ID.</p>
+         * <p>The ID of the VPC-connected instance.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1ow0rm9t92iza******</p>

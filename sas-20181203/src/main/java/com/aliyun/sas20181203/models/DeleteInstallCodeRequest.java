@@ -17,6 +17,15 @@ public class DeleteInstallCodeRequest extends TeaModel {
     @NameInMap("CaptchaCode")
     public String captchaCode;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder. The member account is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

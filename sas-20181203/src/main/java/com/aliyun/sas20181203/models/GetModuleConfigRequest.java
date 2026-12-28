@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetModuleConfigRequest extends TeaModel {
     /**
-     * <p>The number of the page to return.</p>
+     * <p>The page number of the current page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class GetModuleConfigRequest extends TeaModel {
     public String currentPage;
 
     /**
-     * <p>The number of entries to return on each page. Default value: <strong>10</strong>.</p>
+     * <p>The number of asset fingerprint entries for account assets to return on each page in a paging query. Default value: <strong>10</strong>, which indicates that 10 entries are returned on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

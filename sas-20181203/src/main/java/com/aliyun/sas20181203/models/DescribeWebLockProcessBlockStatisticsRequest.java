@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWebLockProcessBlockStatisticsRequest extends TeaModel {
     /**
-     * <p>The number of the page to return. Default value: 1.</p>
+     * <p>Specifies the page number of the returned results. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,10 +14,7 @@ public class DescribeWebLockProcessBlockStatisticsRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 20 entries are returned on each page.</p>
-     * <blockquote>
-     * <p> We recommend that you do not leave this parameter empty.</p>
-     * </blockquote>
+     * <p>Specifies the maximum number of entries to return on each page for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -25,6 +22,12 @@ public class DescribeWebLockProcessBlockStatisticsRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account). You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

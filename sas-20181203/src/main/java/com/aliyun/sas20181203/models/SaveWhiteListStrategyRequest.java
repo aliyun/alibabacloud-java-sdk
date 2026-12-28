@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveWhiteListStrategyRequest extends TeaModel {
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -18,7 +18,19 @@ public class SaveWhiteListStrategyRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.</p>
      * 
      * <strong>example:</strong>
      * <p>124.89.XX.XX</p>
@@ -27,9 +39,9 @@ public class SaveWhiteListStrategyRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The ID of the application whitelist policy.</p>
+     * <p>The policy ID.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to query the ID.</p>
+     * <p>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to query this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -39,7 +51,7 @@ public class SaveWhiteListStrategyRequest extends TeaModel {
     public Long strategyId;
 
     /**
-     * <p>The name of the application whitelist policy.</p>
+     * <p>The policy name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -69,6 +81,14 @@ public class SaveWhiteListStrategyRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public SaveWhiteListStrategyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public SaveWhiteListStrategyRequest setSourceIp(String sourceIp) {

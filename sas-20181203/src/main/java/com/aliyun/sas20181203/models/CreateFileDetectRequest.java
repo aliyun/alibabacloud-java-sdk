@@ -7,8 +7,8 @@ public class CreateFileDetectRequest extends TeaModel {
     /**
      * <p>Specifies whether to identify and decompress compressed packages. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Yes.</li>
-     * <li><strong>false</strong>: No.</li>
+     * <li><strong>true</strong>: yes</li>
+     * <li><strong>false</strong>: no</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class CreateFileDetectRequest extends TeaModel {
     public Boolean decompress;
 
     /**
-     * <p>The maximum number of files to decompress. The maximum value is 1000.</p>
+     * <p>The maximum number of files to decompress. Maximum value: 1000.</p>
      * <p>This parameter is required when Decompress is set to true.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class CreateFileDetectRequest extends TeaModel {
     public Integer decompressMaxFileCount;
 
     /**
-     * <p>The maximum number of decompression layers when nested compressed packages exist at multiple levels within a compressed package. The maximum value is 5.</p>
+     * <p>The maximum number of decompression layers when a compressed package contains nested compressed packages at multiple levels. Maximum value: 5.</p>
      * <p>This parameter is required when Decompress is set to true.</p>
      * 
      * <strong>example:</strong>
@@ -38,7 +38,7 @@ public class CreateFileDetectRequest extends TeaModel {
     public Integer decompressMaxLayer;
 
     /**
-     * <p>The download URL of the file. You can specify a file download URL (a public URL) to directly trigger file detection without uploading the file in advance.</p>
+     * <p>The download URL of the file. You can specify a publicly accessible download URL to directly trigger file detection without uploading the file in advance.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://xxxxxxxx.oss-cn-hangzhou-1.aliyuncs.com/xxxxx/xxxxxxxxxxxxxx?Expires=1671448125&OSSAccessKeyId=xxx">https://xxxxxxxx.oss-cn-hangzhou-1.aliyuncs.com/xxxxx/xxxxxxxxxxxxxx?Expires=1671448125&amp;OSSAccessKeyId=xxx</a></p>
@@ -47,7 +47,7 @@ public class CreateFileDetectRequest extends TeaModel {
     public String downloadUrl;
 
     /**
-     * <p>The unique identifier of the file. This parameter is required and must be the MD5 or SHA-256 hash of the file.</p>
+     * <p>The unique identifier of the file. This parameter is required and must be set to the MD5 or SHA-256 hash value of the file.</p>
      * 
      * <strong>example:</strong>
      * <p>0a212417e65c26ff133cfff28f6c****</p>
@@ -57,8 +57,8 @@ public class CreateFileDetectRequest extends TeaModel {
 
     /**
      * <p>The storage key of the file in the OSS bucket.</p>
-     * <p>If you push the file for detection by using DownloadUrl, you do not need to specify this parameter. You can obtain this parameter by calling the <a href="~~CreateFileDetectUploadUrl~~">CreateFileDetectUploadUrl</a> operation.</p>
-     * <p>Note: When Type is set to 0 and DownloadUrl is not provided, this parameter is required and must be obtained by calling CreateFileDetectUploadUrl.</p>
+     * <p>If you submit a file for detection by using a download URL, you do not need to specify this parameter. You can obtain this parameter by calling the <a href="~~CreateFileDetectUploadUrl~~">CreateFileDetectUploadUrl</a> operation.</p>
+     * <p>Note: If Type is set to 0 and DownloadUrl is not specified, this parameter is required and must be obtained by calling the CreateFileDetectUploadUrl operation.</p>
      * 
      * <strong>example:</strong>
      * <p>1/2022/06/23/15/41/16559701077444693a0c6-33b2-4cc2-a99f-9f38b8b8****</p>
@@ -67,6 +67,11 @@ public class CreateFileDetectRequest extends TeaModel {
     public String ossKey;
 
     /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -74,7 +79,7 @@ public class CreateFileDetectRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The IP address of the request source.</p>
      * 
      * <strong>example:</strong>
      * <p>115.213.XX.XX</p>
@@ -85,7 +90,7 @@ public class CreateFileDetectRequest extends TeaModel {
     /**
      * <p>The type of the file to be detected. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: malicious file detection.</li>
+     * <li><strong>0</strong>: malicious file detection</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResetHoneypotRequest extends TeaModel {
     /**
-     * <p>The ID of the honeypot.</p>
-     * <blockquote>
-     * <p>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to retrieve this value.</p>
-     * </blockquote>
+     * <p>The honeypot ID. You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain the value.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -20,8 +17,8 @@ public class ResetHoneypotRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,6 +26,15 @@ public class ResetHoneypotRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ResetHoneypotRequest build(java.util.Map<String, ?> map) throws Exception {
         ResetHoneypotRequest self = new ResetHoneypotRequest();
@@ -49,6 +55,14 @@ public class ResetHoneypotRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public ResetHoneypotRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

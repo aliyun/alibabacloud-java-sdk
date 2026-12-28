@@ -5,6 +5,11 @@ import com.aliyun.tea.*;
 
 public class GetPropertyScheduleConfigRequest extends TeaModel {
     /**
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -12,7 +17,7 @@ public class GetPropertyScheduleConfigRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The type of Asset Fingerprints for which the automatic collection frequency is configured. Valid values:</p>
+     * <p>The type of the Asset Fingerprints for which the automatic collection frequency is configured. Valid values:</p>
      * <ul>
      * <li><strong>scheduler_port_period</strong>: listening ports</li>
      * <li><strong>scheduler_process_period</strong>: running processes</li>

@@ -5,28 +5,28 @@ import com.aliyun.tea.*;
 
 public class ModifySearchConditionRequest extends TeaModel {
     /**
-     * <p>The filter conditions. This parameter is in JSON format. Pay attention to the letter case when you specify this parameter. The following fields are included:</p>
+     * <p>The filter conditions. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter. This parameter contains the following fields:</p>
      * <ul>
-     * <li><p><strong>filterParams</strong>: The filter parameters. This parameter is in JSON format. The following fields are included:</p>
+     * <li><p><strong>filterParams</strong>: the filter parameters. This parameter is in JSON format and contains the following fields:</p>
      * <ul>
-     * <li><p><strong>label</strong>: The display name for the search in the console.</p>
+     * <li><p><strong>label</strong>: the display name for search in the console.</p>
      * </li>
-     * <li><p><strong>value</strong>: The filter parameter condition. This parameter is in JSON format. The following fields are included:</p>
+     * <li><p><strong>value</strong>: the filter parameter conditions. This parameter is in JSON format and contains the following fields:</p>
      * <ul>
-     * <li><strong>name</strong>: The filter condition field. For more information about the valid values of this field, see the description below.</li>
-     * <li><strong>value</strong>: The value that corresponds to the filter condition field.</li>
+     * <li><strong>name</strong>: the field of the filter condition. For more information about the valid values of this field, see the description.</li>
+     * <li><strong>value</strong>: the value of the filter condition field.</li>
      * </ul>
      * </li>
      * </ul>
      * </li>
-     * <li><p><strong>LogicalExp</strong>: The logical relationship between multiple filter conditions. Valid values:</p>
+     * <li><p><strong>LogicalExp</strong>: the logical relationship between multiple filter conditions. Valid values:</p>
      * <ul>
-     * <li><strong>OR</strong>: or</li>
-     * <li><strong>AND</strong>: and<blockquote>
+     * <li><strong>OR</strong>: OR</li>
+     * <li><strong>AND</strong>: AND<blockquote>
      * <p>Valid values of <strong>name</strong>:</p>
      * <ul>
-     * <li>If <strong>Type</strong> is set to <strong>ecs</strong>, call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query the supported search conditions.</li>
-     * <li>If <strong>Type</strong> is set to <strong>cloud_product</strong>, call the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation to query the supported search conditions.</li>
+     * <li>If <strong>Type</strong> is set to <strong>ecs</strong>, you can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query the supported search conditions.</li>
+     * <li>If <strong>Type</strong> is set to <strong>cloud_product</strong>, you can call the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation to query the supported search conditions.</li>
      * </ul>
      * </blockquote>
      * </li>
@@ -59,7 +59,19 @@ public class ModifySearchConditionRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.</p>
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source IP address of the request. You do not need to specify this parameter because the system automatically obtains it.</p>
      * 
      * <strong>example:</strong>
      * <p>27.223.XX.XX</p>
@@ -70,8 +82,8 @@ public class ModifySearchConditionRequest extends TeaModel {
     /**
      * <p>The asset type. Default value: <strong>ecs</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>ecs</strong>: host asset</li>
-     * <li><strong>cloud_product</strong>: cloud service.</li>
+     * <li><strong>ecs</strong>: server assets</li>
+     * <li><strong>cloud_product</strong>: cloud services</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -99,6 +111,14 @@ public class ModifySearchConditionRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public ModifySearchConditionRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifySearchConditionRequest setSourceIp(String sourceIp) {

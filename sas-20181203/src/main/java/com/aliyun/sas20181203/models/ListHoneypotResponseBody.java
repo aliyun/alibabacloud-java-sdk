@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListHoneypotResponseBody extends TeaModel {
     /**
-     * <p>The result code. A value of <strong>200</strong> indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.</p>
+     * <p>The status code. A value of <strong>200</strong> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -29,7 +29,7 @@ public class ListHoneypotResponseBody extends TeaModel {
     public java.util.List<ListHoneypotResponseBodyList> list;
 
     /**
-     * <p>The error message.</p>
+     * <p>The detailed information about the error code.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -53,10 +53,10 @@ public class ListHoneypotResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call is successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The API call is successful.</li>
-     * <li><strong>false</strong>: The API call failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -191,7 +191,7 @@ public class ListHoneypotResponseBody extends TeaModel {
         public String nodeId;
 
         /**
-         * <p>The ID of the custom honeypot parameter.</p>
+         * <p>The ID of the custom parameter for the honeypot.</p>
          * 
          * <strong>example:</strong>
          * <p>a882e590-b87b-45a6-87b9-d0a3e5a0****</p>
@@ -286,7 +286,7 @@ public class ListHoneypotResponseBody extends TeaModel {
 
     public static class ListHoneypotResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries on the current page.</p>
+         * <p>The number of entries returned on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -295,7 +295,7 @@ public class ListHoneypotResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page when paging is used.</p>
+         * <p>The page number of the current page in paging queries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -304,7 +304,7 @@ public class ListHoneypotResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries to return on each page when paging is used.</p>
+         * <p>The maximum number of entries to return on each page in paging queries.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

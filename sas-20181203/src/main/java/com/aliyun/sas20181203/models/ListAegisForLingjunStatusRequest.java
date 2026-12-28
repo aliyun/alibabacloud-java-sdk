@@ -4,12 +4,17 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class ListAegisForLingjunStatusRequest extends TeaModel {
+    /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The list of UUIDs that uniquely identify Lingjun bare metal instances.</p>
-     * <p>This parameter is required. If this parameter is not provided, the service returns an HTTP 400 fault with the error message &quot;illegal parameter, param is uuids&quot;.</p>
+     * <p>The list of universally unique identifiers (UUIDs) of Lingjun bare metal instances. This parameter is required. If this parameter is not specified, the service returns HTTP 400 with the error message: illegal parameter, param is uuids.</p>
      */
     @NameInMap("Uuids")
     public java.util.List<String> uuids;

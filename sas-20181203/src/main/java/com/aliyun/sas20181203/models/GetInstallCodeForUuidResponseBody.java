@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetInstallCodeForUuidResponseBody extends TeaModel {
     /**
-     * <p>The status code of the operation.</p>
+     * <p>The status code returned by the API.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,10 +47,10 @@ public class GetInstallCodeForUuidResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status of the returned query result. Valid values:</p>
+     * <p>The status of the query result. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The query was successful.</li>
-     * <li><strong>false</strong>: The query failed.</li>
+     * <li><strong>true</strong>: The query is successful.</li>
+     * <li><strong>false</strong>: The query fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -114,7 +114,7 @@ public class GetInstallCodeForUuidResponseBody extends TeaModel {
 
     public static class GetInstallCodeForUuidResponseBodyInstallCode extends TeaModel {
         /**
-         * <p>The verification code for manually installing the Security Center client.</p>
+         * <p>The verification code used to manually install the Security Center client.</p>
          * 
          * <strong>example:</strong>
          * <p>AK1W**</p>
@@ -125,7 +125,7 @@ public class GetInstallCodeForUuidResponseBody extends TeaModel {
         /**
          * <p>The expiration date of the installation verification code. The value is a 13-digit timestamp.</p>
          * <blockquote>
-         * <p>The installation verification code can only be used within its validity period. Expired verification codes cannot be used.</p>
+         * <p>The installation verification code can be used only within its validity period. An expired installation verification code cannot be used.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifyImageFixCycleConfigResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the configurations of the scheduled image fix are modified.</p>
+     * <p>The processing result.</p>
      * <ul>
-     * <li><p><strong>true</strong></p>
-     * </li>
-     * <li><p><strong>false</strong></p>
-     * </li>
+     * <li><strong>true</strong>: The processing succeeded.</li>
+     * <li><strong>false</strong>: The processing failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

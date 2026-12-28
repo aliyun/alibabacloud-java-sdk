@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWarningMachinesResponseBody extends TeaModel {
     /**
-     * <p>The number of entries returned on the current page.</p>
+     * <p>The number of server entries returned on the current page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,7 +14,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The page number of the returned page.</p>
+     * <p>The page number of the current page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The number of entries returned per page. Default value: <strong>10</strong>.</p>
+     * <p>The number of server entries returned per page in a paging query. Default value: <strong>10</strong>, which indicates that 10 server entries are returned per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -32,7 +32,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the request, which is used to locate and troubleshoot issues.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6E4CBE87-E887-5AF1-86D2-78EB4AA3E771</p>
@@ -41,7 +41,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of returned server entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
     public Integer totalCount;
 
     /**
-     * <p>The information about the servers.</p>
+     * <p>The details of the servers.</p>
      */
     @NameInMap("WarningMachines")
     public java.util.List<DescribeWarningMachinesResponseBodyWarningMachines> warningMachines;
@@ -110,9 +110,9 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
 
     public static class DescribeWarningMachinesResponseBodyWarningMachines extends TeaModel {
         /**
-         * <p>The type of cloud product assets.</p>
+         * <p>The type of the cloud service asset.</p>
          * <blockquote>
-         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the types of cloud product assets.</p>
+         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the type of the cloud service asset.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -122,14 +122,14 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public String assetType;
 
         /**
-         * <p>The edition of Security Center that is authorized to protect the asset. Valid values:</p>
+         * <p>The authorization version of the asset. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Basic edition</li>
-         * <li><strong>6</strong>: Anti-virus edition</li>
-         * <li><strong>5</strong>: Advanced edition</li>
-         * <li><strong>3</strong>: Enterprise edition</li>
-         * <li><strong>7</strong>: Ultimate edition</li>
-         * <li><strong>10</strong>: Value-added Plan edition</li>
+         * <li><strong>1</strong>: Free Edition</li>
+         * <li><strong>6</strong>: Anti-virus Edition</li>
+         * <li><strong>5</strong>: Advanced Edition</li>
+         * <li><strong>3</strong>: Enterprise Edition</li>
+         * <li><strong>7</strong>: Ultimate Edition</li>
+         * <li><strong>10</strong>: Value-added Service Edition</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -139,10 +139,10 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public Integer authVersion;
 
         /**
-         * <p>Indicates whether Security Center is authorized to protect the asset. Valid values:</p>
+         * <p>Specifies whether the asset is bound to an authorization. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: The asset is bound to an authorization.</li>
+         * <li><strong>false</strong>: The asset is not bound to an authorization.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -161,7 +161,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public String containerId;
 
         /**
-         * <p>The name of the container.</p>
+         * <p>The container name.</p>
          * 
          * <strong>example:</strong>
          * <p>redis</p>
@@ -170,7 +170,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public String containerName;
 
         /**
-         * <p>The number of <strong>high-risk</strong> items on the server.</p>
+         * <p>The number of <strong>high-risk</strong> check items on the server.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -179,7 +179,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public Integer highWarningCount;
 
         /**
-         * <p>The server ID.</p>
+         * <p>The instance ID of the server.</p>
          * 
          * <strong>example:</strong>
          * <p>i-m5ee8b9nr3h30mhb****</p>
@@ -188,7 +188,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The name of the server.</p>
+         * <p>The name of the server instance.</p>
          * 
          * <strong>example:</strong>
          * <p>oracle-win-00****</p>
@@ -215,7 +215,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public String intranetIp;
 
         /**
-         * <p>The number of <strong>low-risk</strong> items on the server.</p>
+         * <p>The number of <strong>low-risk</strong> check items on the server.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -224,7 +224,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public Integer lowWarningCount;
 
         /**
-         * <p>The number of <strong>medium-risk</strong> items on the server.</p>
+         * <p>The number of <strong>medium-risk</strong> check items on the server.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -233,10 +233,10 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public Integer mediumWarningCount;
 
         /**
-         * <p>Indicates whether the agent is online. Valid values:</p>
+         * <p>Specifies whether the client is online. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: Online.</li>
+         * <li><strong>false</strong>: Offline.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -246,7 +246,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public Boolean online;
 
         /**
-         * <p>The number of the check items that passed the baseline check on the server.</p>
+         * <p>The number of check items that the server passed.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -255,10 +255,12 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public Integer passCount;
 
         /**
-         * <p>Indicates whether a port on the server is accessible over the Internet. Valid values:</p>
+         * <p>Specifies whether the server has ports exposed to the Internet. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><p><strong>true</strong>: The server has ports exposed to the Internet.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The server does not have ports exposed to the Internet.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -268,7 +270,7 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public Boolean portOpen;
 
         /**
-         * <p>The ID of the region in which the server is deployed.</p>
+         * <p>The region ID of the server.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-qingdao</p>
@@ -277,10 +279,12 @@ public class DescribeWarningMachinesResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The verification status of the risk item after the risk item is fixed. Valid values:</p>
+         * <p>The verification status of the risk item after the baseline check risk item is fixed. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: complete</li>
-         * <li><strong>2</strong>: verifying</li>
+         * <li><p><strong>1</strong>: Completed </p>
+         * </li>
+         * <li><p><strong>2</strong>: Verifying</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

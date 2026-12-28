@@ -5,14 +5,26 @@ import com.aliyun.tea.*;
 
 public class OperateApplicationRequest extends TeaModel {
     /**
-     * <p>The container application that is protected from being tampered with.</p>
+     * <p>The list of applications for container tamper-proofing.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ContainerWebDefenseApplicationDTOS")
     public java.util.List<OperateApplicationRequestContainerWebDefenseApplicationDTOS> containerWebDefenseApplicationDTOS;
 
     /**
-     * <p>The ID of the rule.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The rule ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,6 +46,14 @@ public class OperateApplicationRequest extends TeaModel {
         return this.containerWebDefenseApplicationDTOS;
     }
 
+    public OperateApplicationRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public OperateApplicationRequest setRuleId(Long ruleId) {
         this.ruleId = ruleId;
         return this;
@@ -44,9 +64,9 @@ public class OperateApplicationRequest extends TeaModel {
 
     public static class OperateApplicationRequestContainerWebDefenseApplicationDTOS extends TeaModel {
         /**
-         * <p>The ID of the cluster to which the container belongs.</p>
+         * <p>The ID of the container cluster to query.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the cluster ID.</p>
+         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -57,10 +77,10 @@ public class OperateApplicationRequest extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>Specifies whether to apply the configuration to the asset. Valid values:</p>
+         * <p>The configuration identifier of the application. Valid values:</p>
          * <ul>
-         * <li><strong>add</strong>: applied</li>
-         * <li><strong>del</strong>: not applied</li>
+         * <li><strong>add</strong>: Applies to the asset.</li>
+         * <li><strong>del</strong>: Does not apply to the asset.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -71,7 +91,7 @@ public class OperateApplicationRequest extends TeaModel {
         public String flag;
 
         /**
-         * <p>The application ID. If the application is newly added, you do not need to specify this parameter.</p>
+         * <p>The unique identifier of the application. This parameter is not required when you add an application.</p>
          * 
          * <strong>example:</strong>
          * <p>196</p>
@@ -80,7 +100,7 @@ public class OperateApplicationRequest extends TeaModel {
         public Long id;
 
         /**
-         * <p>The value of the application tag.</p>
+         * <p>The tag value of the application.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

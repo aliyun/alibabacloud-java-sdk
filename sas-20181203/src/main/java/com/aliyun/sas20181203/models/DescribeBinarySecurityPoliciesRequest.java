@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBinarySecurityPoliciesRequest extends TeaModel {
     /**
-     * <p>The page number.</p>
+     * <p>The page number of the current page returned in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeBinarySecurityPoliciesRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The name of the policy.</p>
+     * <p>The policy name.</p>
      * 
      * <strong>example:</strong>
      * <p>policy-auto-5patxz</p>
@@ -23,7 +23,7 @@ public class DescribeBinarySecurityPoliciesRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The maximum number of entries per page returned in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -31,6 +31,15 @@ public class DescribeBinarySecurityPoliciesRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member account in the resource folder, which is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -47,10 +56,10 @@ public class DescribeBinarySecurityPoliciesRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The status of the policy. Valid values:</p>
+     * <p>The policy status. Valid values:</p>
      * <ul>
-     * <li><strong>enabled</strong></li>
-     * <li><strong>disabled</strong></li>
+     * <li><strong>enabled</strong>: Enabled.</li>
+     * <li><strong>disabled</strong>: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>

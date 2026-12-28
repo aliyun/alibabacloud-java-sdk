@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ModifyStrategyTargetRequest extends TeaModel {
     /**
-     * <p>The ID of the baseline check policy. The ID is returned after the policy is created. The value of this parameter is in the JSON format and contains the following field:</p>
+     * <p>The ID of the policy returned after you save the policy. This parameter is in JSON format and must contain the following field:</p>
      * <ul>
-     * <li><strong>strategyId</strong>: the ID of the policy</li>
+     * <li><strong>strategyId</strong>: the policy ID.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -18,7 +18,7 @@ public class ModifyStrategyTargetRequest extends TeaModel {
     public String config;
 
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.XX.XX</p>
@@ -27,11 +27,16 @@ public class ModifyStrategyTargetRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The information about the asset group to which the policy is applied. The value of this parameter is in the JSON format and contains the following fields:</p>
+     * <p>The asset group to which the policy applies. This parameter is in JSON format and contains the following fields:</p>
      * <ul>
-     * <li><strong>TargetType</strong>: the type of the asset to which the policy is applied. Set the value to <strong>groupId</strong>, which indicates that the policy is applied to an asset group.</li>
-     * <li><strong>BindUuidCount</strong>: the number of servers to which the policy is applied.</li>
+     * <li><strong>TargetType</strong>: the type of the target to which the policy applies. Set the value to <strong>groupId</strong>, which indicates that the policy applies to assets based on their groups.</li>
+     * <li><strong>BindUuidCount</strong>: the number of bound servers.</li>
      * <li><strong>Target</strong>: the ID of the asset group.</li>
+     * <li><strong>Flag</strong>: the operation. Valid values:<ul>
+     * <li><strong>del</strong>: delete.</li>
+     * <li><strong>add</strong>: add.</li>
+     * </ul>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -42,7 +47,7 @@ public class ModifyStrategyTargetRequest extends TeaModel {
     public String target;
 
     /**
-     * <p>The type of the configuration. Set the value to <strong>hc_strategy</strong>.</p>
+     * <p>The configuration type. Set the value to <strong>hc_strategy</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

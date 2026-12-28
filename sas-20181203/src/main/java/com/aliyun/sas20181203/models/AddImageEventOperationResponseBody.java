@@ -38,7 +38,7 @@ public class AddImageEventOperationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call was successful. Valid values:</p>
+     * <p>Specifies whether the API call was successful. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: The API call was successful.</li>
      * <li><strong>false</strong>: The API call failed.</li>
@@ -97,7 +97,7 @@ public class AddImageEventOperationResponseBody extends TeaModel {
 
     public static class AddImageEventOperationResponseBodyData extends TeaModel {
         /**
-         * <p>The rule conditions in JSON format. Valid keys:</p>
+         * <p>The rule conditions. The value is in JSON format. Valid keys:</p>
          * <ul>
          * <li><strong>condition</strong>: The matching condition.</li>
          * <li><strong>type</strong>: The matching type.</li>
@@ -111,7 +111,7 @@ public class AddImageEventOperationResponseBody extends TeaModel {
         public String conditions;
 
         /**
-         * <p>The alert item keyword.</p>
+         * <p>The keyword of the alert item.</p>
          * 
          * <strong>example:</strong>
          * <p>PEM</p>
@@ -120,7 +120,7 @@ public class AddImageEventOperationResponseBody extends TeaModel {
         public String eventKey;
 
         /**
-         * <p>The alert item name.</p>
+         * <p>The name of the alert item.</p>
          * 
          * <strong>example:</strong>
          * <p>PEM</p>
@@ -129,9 +129,9 @@ public class AddImageEventOperationResponseBody extends TeaModel {
         public String eventName;
 
         /**
-         * <p>The alerting type. Valid values:</p>
+         * <p>The Alarm Metric for alerting. Valid values:</p>
          * <ul>
-         * <li><strong>sensitiveFile</strong>: Sensitive files.</li>
+         * <li><strong>sensitiveFile</strong>: Sensitive file.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -162,7 +162,7 @@ public class AddImageEventOperationResponseBody extends TeaModel {
         public String operationCode;
 
         /**
-         * <p>The rule scope in JSON format. Valid keys:</p>
+         * <p>The rule scope. The value is in JSON format. Valid keys:</p>
          * <ul>
          * <li><strong>type</strong>: The scope type.</li>
          * <li><strong>value</strong>: The scope value.</li>

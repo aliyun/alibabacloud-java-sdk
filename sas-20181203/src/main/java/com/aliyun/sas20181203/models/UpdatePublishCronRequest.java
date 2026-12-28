@@ -64,6 +64,18 @@ public class UpdatePublishCronRequest extends TeaModel {
     @NameInMap("Duration")
     public Integer duration;
 
+    /**
+     * <p>The ID of the member account in the resource folder. This is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static UpdatePublishCronRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdatePublishCronRequest self = new UpdatePublishCronRequest();
         return TeaModel.build(map, self);
@@ -107,6 +119,14 @@ public class UpdatePublishCronRequest extends TeaModel {
     }
     public Integer getDuration() {
         return this.duration;
+    }
+
+    public UpdatePublishCronRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

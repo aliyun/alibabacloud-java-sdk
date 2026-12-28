@@ -7,7 +7,7 @@ public class StopHoneypotRequest extends TeaModel {
     /**
      * <p>The ID of the honeypot.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain the value.</p>
+     * <p>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain this value.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -30,6 +30,18 @@ public class StopHoneypotRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static StopHoneypotRequest build(java.util.Map<String, ?> map) throws Exception {
         StopHoneypotRequest self = new StopHoneypotRequest();
         return TeaModel.build(map, self);
@@ -49,6 +61,14 @@ public class StopHoneypotRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public StopHoneypotRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

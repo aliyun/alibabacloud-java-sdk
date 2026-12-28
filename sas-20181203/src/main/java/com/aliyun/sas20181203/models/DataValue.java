@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DataValue extends TeaModel {
     /**
-     * <p>The number of at-risk servers.</p>
+     * <p>The number of vulnerable servers.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,7 +41,7 @@ public class DataValue extends TeaModel {
     public Integer vulnerability;
 
     /**
-     * <p>The timestamp of the last scan, in milliseconds.</p>
+     * <p>The timestamp of the last scan time, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1682577532318</p>
@@ -68,7 +68,7 @@ public class DataValue extends TeaModel {
     public Integer scaVulCount;
 
     /**
-     * <p>The total number of system vulnerability records.</p>
+     * <p>The total number of system vulnerability.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -77,7 +77,7 @@ public class DataValue extends TeaModel {
     public Integer cveVulCount;
 
     /**
-     * <p>The total number of Windows system vulnerability records.</p>
+     * <p>The total number of Windows system vulnerability.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -95,7 +95,7 @@ public class DataValue extends TeaModel {
     public Integer sensitiveFileCount;
 
     /**
-     * <p>The estimated detection size, in GB. This field is not returned by the batch statistics operation.</p>
+     * <p>The estimated detection volume, in GB. This field is not returned by the batch statistics operation.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -113,7 +113,7 @@ public class DataValue extends TeaModel {
     public Integer cveNum;
 
     /**
-     * <p>The number of urgent vulnerabilities. This field is 0 when ImageVul is true.</p>
+     * <p>The number of emergency vulnerabilities. If ImageVul is set to true, the value of this field is 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -122,7 +122,7 @@ public class DataValue extends TeaModel {
     public Integer emgNum;
 
     /**
-     * <p>The number of Windows system vulnerability items. This field is 0 when ImageVul is true.</p>
+     * <p>The number of Windows system vulnerability. If ImageVul is set to true, the value of this field is 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -131,7 +131,7 @@ public class DataValue extends TeaModel {
     public Integer sysNum;
 
     /**
-     * <p>The number of Web-CMS vulnerabilities. This field is 0 when ImageVul is true.</p>
+     * <p>The number of Web-CMS vulnerabilities. If ImageVul is set to true, the value of this field is 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -140,7 +140,7 @@ public class DataValue extends TeaModel {
     public Integer cmsNum;
 
     /**
-     * <p>The number of application vulnerabilities. This field is 0 when ImageVul is true.</p>
+     * <p>The number of application vulnerabilities. If ImageVul is set to true, the value of this field is 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -185,7 +185,7 @@ public class DataValue extends TeaModel {
     public Integer vulNntfSum;
 
     /**
-     * <p>The number of high-priority vulnerabilities in the system vulnerability category (Linux software vulnerabilities and Windows system vulnerability items).</p>
+     * <p>The number of high-priority system vulnerability, including Linux software vulnerabilities and Windows system vulnerability.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

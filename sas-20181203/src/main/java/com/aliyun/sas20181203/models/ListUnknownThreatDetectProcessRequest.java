@@ -27,7 +27,7 @@ public class ListUnknownThreatDetectProcessRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The end time of the time range when the process was first detected. The value is a timestamp in milliseconds.</p>
+     * <p>The end time of the time range for the first detection. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1768891966345</p>
@@ -36,7 +36,7 @@ public class ListUnknownThreatDetectProcessRequest extends TeaModel {
     public Long firstTimeEnd;
 
     /**
-     * <p>The start time of the time range when the process was first detected. The value is a timestamp in milliseconds.</p>
+     * <p>The start time of the time range for the first detection. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1768891966344</p>
@@ -54,7 +54,7 @@ public class ListUnknownThreatDetectProcessRequest extends TeaModel {
     public String md5;
 
     /**
-     * <p>The maximum number of entries per page in a paging query.</p>
+     * <p>The maximum number of entries to return on each page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -89,6 +89,15 @@ public class ListUnknownThreatDetectProcessRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    /**
+     * <p>The ID of the member account (Alibaba Cloud account) in the resource directory.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -111,7 +120,8 @@ public class ListUnknownThreatDetectProcessRequest extends TeaModel {
     public String tag;
 
     /**
-     * <p>The UUID of the server to query.</p>
+     * <p>The UUID of the server to be queried.</p>
+     * <p>This parameter is required. If you do not specify this parameter, the service returns an InvalidUuid error (HTTP 400) with the error message &quot;Invalid Uuid! uuid must not be null!&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>50d213b4-3a35-427a-b8a5-04b0c7e1****</p>

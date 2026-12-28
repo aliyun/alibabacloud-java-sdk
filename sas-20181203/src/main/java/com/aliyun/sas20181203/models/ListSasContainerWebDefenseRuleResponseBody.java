@@ -239,7 +239,7 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
 
     public static class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleList extends TeaModel {
         /**
-         * <p>The user ID.</p>
+         * <p>The ID of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>1766185894104675</p>

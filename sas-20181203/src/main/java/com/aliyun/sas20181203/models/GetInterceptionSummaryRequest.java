@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetInterceptionSummaryRequest extends TeaModel {
     /**
-     * <p>Specifies the ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.</p>
-     * <blockquote>
-     * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The ID of the cluster to query. This parameter applies only to the InterceptionCountInDays response parameter. You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain the cluster ID.</p>
      * 
      * <strong>example:</strong>
      * <p>c2999***bb61b</p>
@@ -23,6 +20,8 @@ public class GetInterceptionSummaryRequest extends TeaModel {
     public java.util.List<String> excludeClusterTypes;
 
     /**
+     * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

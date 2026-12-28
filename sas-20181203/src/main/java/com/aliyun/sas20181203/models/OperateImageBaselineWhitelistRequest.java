@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OperateImageBaselineWhitelistRequest extends TeaModel {
     /**
-     * <p>The list of baseline sub-item keys.</p>
+     * <p>The list of keys for baseline sub-items.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class OperateImageBaselineWhitelistRequest extends TeaModel {
     public String baselineItemKeyList;
 
     /**
-     * <p>The image UUID.</p>
+     * <p>The UUID of the image.</p>
      * 
      * <strong>example:</strong>
      * <p>a5250ebca765dc9eb1a84b790b0e****</p>
@@ -24,7 +24,7 @@ public class OperateImageBaselineWhitelistRequest extends TeaModel {
     public String imageUuid;
 
     /**
-     * <p>The language type for the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -37,10 +37,10 @@ public class OperateImageBaselineWhitelistRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The operation type. Valid values:</p>
+     * <p>The type of operation. Valid values:</p>
      * <ul>
-     * <li><strong>add</strong>: increase.</li>
-     * <li><strong>del</strong>: delete.</li>
+     * <li><strong>add</strong>: Add.</li>
+     * <li><strong>del</strong>: Delete.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -49,6 +49,18 @@ public class OperateImageBaselineWhitelistRequest extends TeaModel {
      */
     @NameInMap("Operation")
     public String operation;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The collection of scan ranges.</p>
@@ -91,6 +103,14 @@ public class OperateImageBaselineWhitelistRequest extends TeaModel {
     }
     public String getOperation() {
         return this.operation;
+    }
+
+    public OperateImageBaselineWhitelistRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public OperateImageBaselineWhitelistRequest setScanRange(java.util.List<String> scanRange) {

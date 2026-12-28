@@ -8,20 +8,29 @@ public class ModifyContainerDefenseRuleRequest extends TeaModel {
      * <p>The description of the rule.</p>
      * 
      * <strong>example:</strong>
-     * <p>防御规则。</p>
+     * <p>Defense rule</p>
      */
     @NameInMap("Description")
     public String description;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The action specified in the rule. Valid values:</p>
+     * <p>The action of the rule. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: alert</p>
+     * <li><p><strong>1</strong>: Alert.</p>
      * </li>
-     * <li><p><strong>2</strong>: block</p>
+     * <li><p><strong>2</strong>: Block.</p>
      * </li>
      * </ul>
      * 
@@ -34,7 +43,8 @@ public class ModifyContainerDefenseRuleRequest extends TeaModel {
     /**
      * <p>The ID of the rule.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListContainerDefenseRule</a> operation to query the IDs of rules.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListContainerDefenseRule</a> operation to obtain this parameter.
+     * Note: This parameter is actually required. If it is not provided, the API returns a 400 error.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -53,12 +63,10 @@ public class ModifyContainerDefenseRuleRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>The status of the rule. Valid values:</p>
+     * <p>The status of the rule switch. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: enabled</p>
-     * </li>
-     * <li><p><strong>0</strong>: disabled</p>
-     * </li>
+     * <li><strong>1</strong>: Enabled.</li>
+     * <li><strong>0</strong>: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -70,10 +78,8 @@ public class ModifyContainerDefenseRuleRequest extends TeaModel {
     /**
      * <p>The type of the rule. Valid values:</p>
      * <ul>
-     * <li><p>1: system rule</p>
-     * </li>
-     * <li><p>2: custom rule</p>
-     * </li>
+     * <li>1: System rule</li>
+     * <li>2: User rule</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,7 +89,10 @@ public class ModifyContainerDefenseRuleRequest extends TeaModel {
     public Integer ruleType;
 
     /**
-     * <p>The effective scope of the rule.</p>
+     * <p>The list of effective scopes for the rule.</p>
+     * <blockquote>
+     * <p>Note: This parameter is actually required. If it is not provided, the API returns a 400 error.</p>
+     * </blockquote>
      */
     @NameInMap("Scope")
     public java.util.List<ModifyContainerDefenseRuleRequestScope> scope;
@@ -175,10 +184,8 @@ public class ModifyContainerDefenseRuleRequest extends TeaModel {
         /**
          * <p>Specifies whether to include all namespaces. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: no</p>
-         * </li>
-         * <li><p><strong>1</strong>: yes</p>
-         * </li>
+         * <li><strong>0</strong>: No.</li>
+         * <li><strong>1</strong>: Yes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -188,9 +195,9 @@ public class ModifyContainerDefenseRuleRequest extends TeaModel {
         public Integer allNamespace;
 
         /**
-         * <p>The ID of the cluster on which the rule takes effect.</p>
+         * <p>The ID of the cluster where the rule takes effect.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</p>
+         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -200,7 +207,7 @@ public class ModifyContainerDefenseRuleRequest extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The namespaces.</p>
+         * <p>The list of namespaces.</p>
          */
         @NameInMap("Namespaces")
         public java.util.List<String> namespaces;
@@ -238,23 +245,20 @@ public class ModifyContainerDefenseRuleRequest extends TeaModel {
 
     public static class ModifyContainerDefenseRuleRequestWhitelist extends TeaModel {
         /**
-         * <p>The hash values of the files that need to be added to the whitelist.</p>
-         * <blockquote>
-         * <p>This parameter is not supported.</p>
-         * </blockquote>
+         * <p>The file hash.&gt;Notice: This parameter is not supported.</p>
          */
         @NameInMap("Hash")
         @Deprecated
         public java.util.List<String> hash;
 
         /**
-         * <p>The images that need to be added to the whitelist.</p>
+         * <p>The image to be added to the whitelist.</p>
          */
         @NameInMap("Image")
         public java.util.List<String> image;
 
         /**
-         * <p>The paths to the files that need to be added to the whitelist.</p>
+         * <p>The list of file paths added to the whitelist.</p>
          */
         @NameInMap("Path")
         public java.util.List<String> path;

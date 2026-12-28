@@ -17,7 +17,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
     public DescribeAffectedMaliciousFileImagesResponseBodyPageInfo pageInfo;
 
     /**
-     * <p>The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>ACF97412-FD09-4D1F-994F-34DF12BREF20</p>
@@ -56,7 +56,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
 
     public static class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImagesResponse extends TeaModel {
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c08d5fc1a329a4b88950a253d082f1****</p>
@@ -65,7 +65,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The name of the cluster.</p>
+         * <p>The cluster name.</p>
          * 
          * <strong>example:</strong>
          * <p>docker-law</p>
@@ -74,7 +74,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public String clusterName;
 
         /**
-         * <p>The ID of the container.</p>
+         * <p>The container ID.</p>
          * 
          * <strong>example:</strong>
          * <p>04d20e98c8e2c93b7b864372084320a15a58c8671e53c972ce3a71d9c163****</p>
@@ -83,7 +83,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public String containerId;
 
         /**
-         * <p>The digest of the image.</p>
+         * <p>The image digest.</p>
          * 
          * <strong>example:</strong>
          * <p>6a5e1031a5858617f7d8a179ead6****</p>
@@ -101,7 +101,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public String downloadUrl;
 
         /**
-         * <p>The file path of the image.</p>
+         * <p>The path of the image file.</p>
          * 
          * <strong>example:</strong>
          * <p>/d836968041f7683b5605a****</p>
@@ -128,7 +128,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public String highLight;
 
         /**
-         * <p>The ID of the alert event.</p>
+         * <p>The alert event ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1000040</p>
@@ -137,7 +137,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The name of the image.</p>
+         * <p>The image name.</p>
          * 
          * <strong>example:</strong>
          * <p>registry.cn-wulanchabu.aliyuncs.com/sas_test/huxin-test-001:nuxeo6-conta****</p>
@@ -200,7 +200,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public Long latestVerifyTimestamp;
 
         /**
-         * <p>The layer of the image.</p>
+         * <p>The image layer.</p>
          * 
          * <strong>example:</strong>
          * <p>27213ad3447f0209dd152a5cadea****</p>
@@ -209,11 +209,11 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public String layer;
 
         /**
-         * <p>The severity level of the malicious image sample. Valid values:</p>
+         * <p>The priority level of the malicious image sample. Valid values:</p>
          * <ul>
-         * <li><strong>serious</strong>: urgent</li>
-         * <li><strong>suspicious</strong>: suspicious</li>
-         * <li><strong>remind</strong>: reminder.</li>
+         * <li><strong>serious</strong>: Urgent</li>
+         * <li><strong>suspicious</strong>: Suspicious</li>
+         * <li><strong>remind</strong>: Reminder</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -288,10 +288,10 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         /**
          * <p>The processing status of the malicious image sample. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: unhandled</li>
-         * <li><strong>1</strong>: handled</li>
-         * <li><strong>2</strong>: verifying</li>
-         * <li><strong>3</strong>: added to whitelist.</li>
+         * <li><strong>0</strong>: Unhandled</li>
+         * <li><strong>1</strong>: Handled</li>
+         * <li><strong>2</strong>: Verifying</li>
+         * <li><strong>3</strong>: Whitelisted</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -301,7 +301,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The tag of the image.</p>
+         * <p>The image tag.</p>
          * 
          * <strong>example:</strong>
          * <p>0.2</p>
@@ -310,7 +310,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public String tag;
 
         /**
-         * <p>The ID of the scan target.</p>
+         * <p>The ID of the scanned object.</p>
          * 
          * <strong>example:</strong>
          * <p>m-bp17m0pc0xprzbwo****</p>
@@ -319,7 +319,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public String targetId;
 
         /**
-         * <p>The name of the scan target.</p>
+         * <p>The name of the scanned object.</p>
          * 
          * <strong>example:</strong>
          * <p>source-test-obj-9LaLJ</p>
@@ -330,8 +330,8 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         /**
          * <p>The object type of the scan target. Valid values:</p>
          * <ul>
-         * <li><strong>ECS_IMAGE</strong>: image.</li>
-         * <li><strong>ECS_SNAPSHOT</strong>: snapshot.</li>
+         * <li><strong>ECS_IMAGE</strong>: Image</li>
+         * <li><strong>ECS_SNAPSHOT</strong>: Snapshot</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -615,7 +615,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page when using paging. Minimum value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>Specifies the page number of the current page returned for a paging query. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -624,7 +624,7 @@ public class DescribeAffectedMaliciousFileImagesResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries per page when using paging. Default value: <strong>20</strong>.</p>
+         * <p>Specifies the maximum number of entries to return on each page in a paging query. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

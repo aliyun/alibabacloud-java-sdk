@@ -5,11 +5,17 @@ import com.aliyun.tea.*;
 
 public class DeleteUnknownThreatDetectProcessRequest extends TeaModel {
     /**
-     * <p>The list of process IDs. This parameter is required. If it is not provided, the service returns InvalidId (HTTP 400) with the error message: Id must not be null idList must not be null!</p>
+     * <p>The list of process IDs. This parameter is required. If it is not provided, the service returns an InvalidId fault (HTTP 400), and the error message is Id must not be null idList must not be null!</p>
      */
     @NameInMap("ProcessIdList")
     public java.util.List<String> processIdList;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

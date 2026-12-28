@@ -7,7 +7,7 @@ public class DescribeAssetsSecurityEventSummaryRequest extends TeaModel {
     /**
      * <p>The ID of the container cluster to query.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to retrieve this parameter.</p>
+     * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -19,25 +19,25 @@ public class DescribeAssetsSecurityEventSummaryRequest extends TeaModel {
     /**
      * <p>The container search field. Valid values:</p>
      * <ul>
-     * <li><strong>instanceId</strong>: instance ID of the container instance</li>
-     * <li><strong>clusterId</strong>: instance ID of the cluster</li>
-     * <li><strong>regionId</strong>: the region of the container</li>
-     * <li><strong>clusterName</strong>: the name of the cluster</li>
-     * <li><strong>image</strong>: the name of the image</li>
-     * <li><strong>imageRepoName</strong>: the name of the image repository</li>
-     * <li><strong>imageRepoNamespace</strong>: the namespace of the image repository</li>
-     * <li><strong>imageRepoTag</strong>: the tag of the image repository</li>
-     * <li><strong>imageDigest</strong>: the digest of the image</li>
-     * <li><strong>clusterType</strong>: the type of the cluster</li>
+     * <li><strong>instanceId</strong>: the container instance ID</li>
+     * <li><strong>clusterId</strong>: the cluster ID</li>
+     * <li><strong>regionId</strong>: the container region</li>
+     * <li><strong>clusterName</strong>: the cluster name</li>
+     * <li><strong>image</strong>: the image name</li>
+     * <li><strong>imageRepoName</strong>: the image repository name</li>
+     * <li><strong>imageRepoNamespace</strong>: the image repository namespace</li>
+     * <li><strong>imageRepoTag</strong>: the image repository tag</li>
+     * <li><strong>imageDigest</strong>: the image digest</li>
+     * <li><strong>clusterType</strong>: the cluster type</li>
      * <li><strong>hostIp</strong>: the public IP address</li>
      * <li><strong>pod</strong>: the pod</li>
-     * <li><strong>podIp</strong>: the IP address of the pod</li>
-     * <li><strong>containerId</strong>: instance ID of the container</li>
+     * <li><strong>podIp</strong>: the pod IP address</li>
+     * <li><strong>containerId</strong>: the container ID</li>
      * <li><strong>vulStatus</strong>: whether the container has vulnerabilities</li>
      * <li><strong>alarmStatus</strong>: whether the container has security alerts</li>
      * <li><strong>riskStatus</strong>: whether the container has risks</li>
      * <li><strong>riskLevel</strong>: the risk level of the container</li>
-     * <li><strong>containerScope</strong>: the type of the container</li>
+     * <li><strong>containerScope</strong>: the container type</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,6 +55,15 @@ public class DescribeAssetsSecurityEventSummaryRequest extends TeaModel {
     @NameInMap("ContainerFieldValue")
     public String containerFieldValue;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

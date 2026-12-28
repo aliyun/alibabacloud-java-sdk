@@ -11,9 +11,9 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
     public UpdateOpaStrategyNewRequestAlarmDetail alarmDetail;
 
     /**
-     * <p>The ID of the cluster.</p>
+     * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>Notice: This parameter is deprecated. Use the Scopes parameter to specify the effective cluster scope.</notice></p>
+     * <p>Notice: <strong>[Deprecated]</strong> Use the Scopes parameter to specify the effective cluster scope.</notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -24,9 +24,9 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The name of the cluster.</p>
+     * <p>The cluster name.</p>
      * <blockquote>
-     * <p>Notice: This parameter is deprecated.</notice></p>
+     * <p>Notice: <strong>[Deprecated]</strong></notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The description of the policy.</p>
+     * <p>The policy description.</p>
      * 
      * <strong>example:</strong>
      * <p>4566</p>
@@ -58,7 +58,7 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
     public java.util.List<String> label;
 
     /**
-     * <p>Specifies whether the policy applies to malicious images from the Internet. Valid values:</p>
+     * <p>Specifies whether the policy supports malicious images from the Internet. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Supported.</li>
      * <li><strong>false</strong>: Not supported.</li>
@@ -77,7 +77,19 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
     public UpdateOpaStrategyNewRequestRegistryScope registryScope;
 
     /**
-     * <p>The action to perform when the policy is matched. Valid values:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The action to perform when the policy is triggered. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: Alert.</li>
      * <li><strong>2</strong>: Block.</li>
@@ -97,9 +109,9 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
     public java.util.List<UpdateOpaStrategyNewRequestScopes> scopes;
 
     /**
-     * <p>The ID of the policy.</p>
+     * <p>The policy ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -118,9 +130,9 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
     public String strategyName;
 
     /**
-     * <p>The ID of the policy template.</p>
+     * <p>The policy template ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -130,7 +142,7 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
     public Long strategyTemplateId;
 
     /**
-     * <p>Specifies whether the policy applies to unscanned images. Valid values:</p>
+     * <p>Specifies whether the policy supports unscanned images. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Supported.</li>
      * <li><strong>false</strong>: Not supported.</li>
@@ -217,6 +229,14 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
     }
     public UpdateOpaStrategyNewRequestRegistryScope getRegistryScope() {
         return this.registryScope;
+    }
+
+    public UpdateOpaStrategyNewRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateOpaStrategyNewRequest setRuleAction(Integer ruleAction) {
@@ -613,7 +633,7 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
 
     public static class UpdateOpaStrategyNewRequestAlarmDetailVulItem extends TeaModel {
         /**
-         * <p>The ID of the vulnerability.</p>
+         * <p>The vulnerability ID.</p>
          * <blockquote>
          * <p>You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
          * </blockquote>
@@ -625,7 +645,7 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the vulnerability.</p>
+         * <p>The vulnerability name.</p>
          * <blockquote>
          * <p>You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
          * </blockquote>
@@ -663,8 +683,8 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
         /**
          * <p>The ID of the vulnerability type. Valid values:</p>
          * <ul>
-         * <li><strong>cve</strong>: System vulnerability.</li>
-         * <li><strong>app</strong>: Application vulnerability.</li>
+         * <li><strong>cve</strong>: System vulnerability</li>
+         * <li><strong>app</strong>: Application vulnerability</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -839,7 +859,7 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
 
     public static class UpdateOpaStrategyNewRequestRegistryScopeExclude extends TeaModel {
         /**
-         * <p>The name of the ACR namespace. If only the namespace is specified, the scope covers both existing and future repositories within it.</p>
+         * <p>The ACR namespace name. If only the namespace is specified, the scope covers both existing and future repositories within it.</p>
          * 
          * <strong>example:</strong>
          * <p>example-team</p>
@@ -857,7 +877,7 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
         public String registry;
 
         /**
-         * <p>The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.</p>
+         * <p>The ACR repository name. If specified, only this repository is matched. If omitted, the entire namespace is matched.</p>
          * 
          * <strong>example:</strong>
          * <p>order-api</p>
@@ -898,7 +918,7 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
 
     public static class UpdateOpaStrategyNewRequestRegistryScopeInclude extends TeaModel {
         /**
-         * <p>The name of the ACR namespace. If only the namespace is specified, the scope covers both existing and future repositories within it.</p>
+         * <p>The ACR namespace name. If only the namespace is specified, the scope covers both existing and future repositories within it.</p>
          * 
          * <strong>example:</strong>
          * <p>example-team</p>
@@ -916,7 +936,7 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
         public String registry;
 
         /**
-         * <p>The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.</p>
+         * <p>The ACR repository name. If specified, only this repository is matched. If omitted, the entire namespace is matched.</p>
          * 
          * <strong>example:</strong>
          * <p>order-api</p>
@@ -957,7 +977,7 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
 
     public static class UpdateOpaStrategyNewRequestRegistryScope extends TeaModel {
         /**
-         * <p>Specifies whether to clear the configured sources. Set to true to clear the include and exclude lists.</p>
+         * <p>Specifies whether to clear the configured sources. Set to true to clear both the include and exclude lists.</p>
          */
         @NameInMap("Clear")
         public Boolean clear;
@@ -1007,9 +1027,9 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
 
     public static class UpdateOpaStrategyNewRequestScopes extends TeaModel {
         /**
-         * <p>The policy instance ID in the cluster.</p>
+         * <p>The instance ID of the policy in the cluster.</p>
          * <blockquote>
-         * <p>You can invoke the <a href="~~GetOpaStrategyDetailNew~~">GetOpaStrategyDetailNew</a> operation to obtain this parameter.</p>
+         * <p>You can invoke the <a href="~~GetOpaStrategyDetailNew~~">GetOpaStrategyDetailNew</a> operation to obtain the value of this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1034,7 +1054,7 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
         /**
          * <p>The ID of the container cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain the value of this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1046,7 +1066,7 @@ public class UpdateOpaStrategyNewRequest extends TeaModel {
         /**
          * <p>The list of namespaces.</p>
          * <blockquote>
-         * <p>Notice: This parameter is valid only when AllNamespace is set to 0.</notice></p>
+         * <p>Notice: This parameter takes effect only when AllNamespace is set to 0.</notice></p>
          * </blockquote>
          */
         @NameInMap("NamespaceList")

@@ -44,10 +44,14 @@ public class GetFileProtectClientRuleResponseBody extends TeaModel {
         /**
          * <p>The alert notification level. Valid values:</p>
          * <ul>
-         * <li>0: no alert</li>
-         * <li>1: reminder</li>
-         * <li>2: suspicious</li>
-         * <li>3: high-risk</li>
+         * <li><p>0: No alert.</p>
+         * </li>
+         * <li><p>1: Notice.</p>
+         * </li>
+         * <li><p>2: Suspicious.</p>
+         * </li>
+         * <li><p>3: High risk.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -63,7 +67,7 @@ public class GetFileProtectClientRuleResponseBody extends TeaModel {
         public java.util.List<String> excludeUsers;
 
         /**
-         * <p>The operations performed on files.</p>
+         * <p>The operations performed on the file.</p>
          */
         @NameInMap("FileOps")
         public java.util.List<String> fileOps;
@@ -75,7 +79,7 @@ public class GetFileProtectClientRuleResponseBody extends TeaModel {
         public java.util.List<String> filePaths;
 
         /**
-         * <p>The protected file types.</p>
+         * <p>The types of protected files.</p>
          */
         @NameInMap("FileTypes")
         public java.util.List<String> fileTypes;
@@ -92,8 +96,8 @@ public class GetFileProtectClientRuleResponseBody extends TeaModel {
         /**
          * <p>The operating system type. Valid values:</p>
          * <ul>
-         * <li><strong>windows</strong>: Windows</li>
-         * <li><strong>linux</strong>: Linux</li>
+         * <li><strong>windows</strong>: Windows.</li>
+         * <li><strong>linux</strong>: Linux.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -109,11 +113,14 @@ public class GetFileProtectClientRuleResponseBody extends TeaModel {
         public java.util.List<String> procPaths;
 
         /**
-         * <p>The behavior of the rule on the client. Valid values:</p>
+         * <p>The action of the rule on the client. Valid values:</p>
          * <ul>
-         * <li>monitor: alert</li>
-         * <li>block: block</li>
-         * <li>pass: allow</li>
+         * <li><p>monitor: Alert.</p>
+         * </li>
+         * <li><p>block: Block.</p>
+         * </li>
+         * <li><p>pass: Allow.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -134,8 +141,8 @@ public class GetFileProtectClientRuleResponseBody extends TeaModel {
         /**
          * <p>The rule status. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: disabled</li>
-         * <li><strong>1</strong>: enabled</li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -5,7 +5,19 @@ import com.aliyun.tea.*;
 
 public class SasInstallCodeRequest extends TeaModel {
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>120.41.XX.XX</p>
@@ -16,6 +28,14 @@ public class SasInstallCodeRequest extends TeaModel {
     public static SasInstallCodeRequest build(java.util.Map<String, ?> map) throws Exception {
         SasInstallCodeRequest self = new SasInstallCodeRequest();
         return TeaModel.build(map, self);
+    }
+
+    public SasInstallCodeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public SasInstallCodeRequest setSourceIp(String sourceIp) {

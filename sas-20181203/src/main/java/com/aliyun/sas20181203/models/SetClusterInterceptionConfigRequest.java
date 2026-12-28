@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class SetClusterInterceptionConfigRequest extends TeaModel {
     /**
-     * <p>The ID of the cluster. Separate multiple cluster IDs with commas (,).</p>
+     * <p>The cluster IDs. Separate multiple cluster IDs with commas (,).</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListClusterInterceptionConfig~~">ListClusterInterceptionConfig</a> operation to query the IDs of clusters.</p>
+     * <p>You can call the <a href="~~ListClusterInterceptionConfig~~">ListClusterInterceptionConfig</a> operation to retrieve this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,10 +18,22 @@ public class SetClusterInterceptionConfigRequest extends TeaModel {
     public String clusterIds;
 
     /**
-     * <p>Specifies whether to turn on the switch. Valid values:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The operation to perform on the switch. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: yes</li>
-     * <li><strong>0</strong>: no</li>
+     * <li><strong>1</strong>: Enable.</li>
+     * <li><strong>0</strong>: Disable.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -32,11 +44,11 @@ public class SetClusterInterceptionConfigRequest extends TeaModel {
     public Integer switchOn;
 
     /**
-     * <p>The type of the switch that you want to configure. Valid values:</p>
+     * <p>The type of the switch to configure. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: the interception switch</li>
-     * <li><strong>1</strong>: the interception type switch</li>
-     * <li><strong>2</strong>: the interception history switch</li>
+     * <li><strong>0</strong>: Interception feature switch.</li>
+     * <li><strong>1</strong>: Interception type switch.</li>
+     * <li><strong>2</strong>: Interception history switch.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -57,6 +69,14 @@ public class SetClusterInterceptionConfigRequest extends TeaModel {
     }
     public String getClusterIds() {
         return this.clusterIds;
+    }
+
+    public SetClusterInterceptionConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public SetClusterInterceptionConfigRequest setSwitchOn(Integer switchOn) {

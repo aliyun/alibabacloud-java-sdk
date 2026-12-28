@@ -17,6 +17,15 @@ public class DescribeWhiteListStrategyUuidCountRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -30,9 +39,9 @@ public class DescribeWhiteListStrategyUuidCountRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The ID of the policy.</p>
+     * <p>The policy ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeWhiteListStrategyStatistics~~">DescribeWhiteListStrategyStatistics</a> operation to query the value of this parameter.</p>
+     * <p>You can call the <a href="~~DescribeWhiteListStrategyStatistics~~">DescribeWhiteListStrategyStatistics</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -43,7 +52,7 @@ public class DescribeWhiteListStrategyUuidCountRequest extends TeaModel {
     public Long strategyId;
 
     /**
-     * <p>The type of the policy. Valid values:</p>
+     * <p>The policy type. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: learning policy</li>
      * <li><strong>2</strong>: application policy</li>

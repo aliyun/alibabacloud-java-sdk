@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainSecureVulListRequest extends TeaModel {
     /**
-     * <p>The identifier of the request source. Set the value to sas.</p>
+     * <p>The identifier of the request source. The value is fixed to sas.</p>
      * 
      * <strong>example:</strong>
      * <p>sas</p>
@@ -14,7 +14,7 @@ public class DescribeDomainSecureVulListRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -26,6 +26,15 @@ public class DescribeDomainSecureVulListRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

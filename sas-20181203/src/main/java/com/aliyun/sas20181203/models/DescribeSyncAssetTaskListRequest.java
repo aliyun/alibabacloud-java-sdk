@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSyncAssetTaskListRequest extends TeaModel {
     /**
-     * <p>Specifies the page number of the page to return. Default value: 1.</p>
+     * <p>Specifies the page number of the returned page. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeSyncAssetTaskListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The end timestamp of the IDC scan task to query, in milliseconds.</p>
+     * <p>The end timestamp of the IDC scan task to query. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1662430077000</p>
@@ -23,7 +23,10 @@ public class DescribeSyncAssetTaskListRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>Specifies the maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.</p>
+     * <p>Specifies the maximum number of entries to return on each page during paging for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
+     * <blockquote>
+     * <p>Specify a value for PageSize.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,6 +35,11 @@ public class DescribeSyncAssetTaskListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -39,7 +47,7 @@ public class DescribeSyncAssetTaskListRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The start timestamp of the IDC scan task to query, in milliseconds.</p>
+     * <p>The start timestamp of the IDC scan task to query. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1652063828796</p>
@@ -48,7 +56,7 @@ public class DescribeSyncAssetTaskListRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The name of the task.</p>
+     * <p>The task name.</p>
      * 
      * <strong>example:</strong>
      * <p>IDC_PROBE_SCAN***</p>

@@ -14,7 +14,7 @@ public class UpdateHoneypotProbeRequest extends TeaModel {
     public Boolean arp;
 
     /**
-     * <p>The probe name.</p>
+     * <p>The name of the probe.</p>
      * 
      * <strong>example:</strong>
      * <p>svwsx-vpc-4430</p>
@@ -45,9 +45,9 @@ public class UpdateHoneypotProbeRequest extends TeaModel {
     public Boolean ping;
 
     /**
-     * <p>The probe ID.</p>
+     * <p>The ID of the probe.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.</p>
+     * <p>Call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -56,6 +56,18 @@ public class UpdateHoneypotProbeRequest extends TeaModel {
      */
     @NameInMap("ProbeId")
     public String probeId;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The list of listening IP addresses.</p>
@@ -106,6 +118,14 @@ public class UpdateHoneypotProbeRequest extends TeaModel {
     }
     public String getProbeId() {
         return this.probeId;
+    }
+
+    public UpdateHoneypotProbeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateHoneypotProbeRequest setServiceIpList(java.util.List<String> serviceIpList) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     /**
-     * <p>The image summary.</p>
+     * <p>The digest of the image.</p>
      * 
      * <strong>example:</strong>
      * <p>a8c9f3765684cd8d9053db9523eab58878e99a199217500efd9ae2a860a7****</p>
@@ -14,7 +14,7 @@ public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     public String digest;
 
     /**
-     * <p>The image creation time.</p>
+     * <p>The time when the image was created.</p>
      * 
      * <strong>example:</strong>
      * <p>1717430400000</p>
@@ -23,7 +23,7 @@ public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     public Long imageCreate;
 
     /**
-     * <p>The image ID.</p>
+     * <p>The ID of the image.</p>
      * 
      * <strong>example:</strong>
      * <p>b10ef7b245c34a0822055c74fc4a0e8b5baf0279306316b2c517a501ed25****</p>
@@ -32,7 +32,7 @@ public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The image size. Unit: bytes.</p>
+     * <p>The size of the image. Unit: bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>6120340</p>
@@ -41,7 +41,7 @@ public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     public Long imageSize;
 
     /**
-     * <p>The image update time. The value is a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The time when the image was updated. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1717430498600</p>
@@ -50,7 +50,7 @@ public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     public Long imageUpdate;
 
     /**
-     * <p>The Jenkins environment context. Leave this parameter empty or set it to the fixed value: <strong>release</strong>.</p>
+     * <p>The Jenkins environment context. You can leave this parameter empty or set it to the fixed value <strong>release</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>release</p>
@@ -68,7 +68,7 @@ public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The repository name.</p>
+     * <p>The name of the repository.</p>
      * 
      * <strong>example:</strong>
      * <p>sdk</p>
@@ -77,6 +77,11 @@ public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     public String repoName;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -84,7 +89,7 @@ public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The access source IP address.</p>
+     * <p>The source IP address of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>119.136.XX.XX</p>
@@ -93,7 +98,7 @@ public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The image label.</p>
+     * <p>The tag of the image.</p>
      * 
      * <strong>example:</strong>
      * <p>00f597223f-20210831-1</p>
@@ -102,7 +107,7 @@ public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     public String tag;
 
     /**
-     * <p>The access token for the Jenkins image repository. Obtain the token from the homepage of the Chinese documentation center &gt; Security Center &gt; User Guide &gt; Container Protection &gt; CI/CD Access Settings. You can also invoke CreateJenkinsImageRegistry to create a CI/CD image repository and obtain the token from the response parameter Data.Token. For an existing repository, invoke PageImageRegistry to query the token.</p>
+     * <p>The access token for the Jenkins image registry. You can obtain the token from the documentation center by navigating to Home &gt; Security Center &gt; User Guide &gt; Container Protection &gt; CI/CD Integration Settings. Alternatively, call the CreateJenkinsImageRegistry operation to create a CI/CD image registry and obtain the token from the Data.Token response parameter. For an existing registry, call the PageImageRegistry operation to query the token.</p>
      * 
      * <strong>example:</strong>
      * <p>c3de8326-273e-11fc-a0e3-d012435c****</p>

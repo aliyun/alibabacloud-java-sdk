@@ -18,7 +18,7 @@ public class PublicSyncAndCreateImageScanTaskRequest extends TeaModel {
      * </ul>
      * </li>
      * <li><strong>RepoId</strong>: The ID of the image repository.</li>
-     * <li><strong>InstanceId</strong>: The ID of the ACR image repository instance, which is the ID of the ACR Enterprise instance (in the cri-xxx format). The server uses this ID to invoke the ACR Enterprise Edition GetRepository operation to verify the image repository. A failed verification returns IllegalParameter (HTTP 400, error code -101). Numeric IDs of other image repository types cannot pass this verification.</li>
+     * <li><strong>InstanceId</strong>: The ID of the ACR image repository instance, which is the ID of the ACR Enterprise instance (in the cri-xxx format). The server uses this ID to invoke the ACR Enterprise Edition GetRepository operation to verify the image repository. If the verification failed, IllegalParameter (HTTP 400, error code -101) is returned. Numeric IDs of other image repository types cannot pass this verification.</li>
      * <li><strong>RepoNamespace</strong>: The namespace of the image repository.</li>
      * <li><strong>RegionId</strong>: The region ID of the image.</li>
      * <li><strong>RepoName</strong>: The name of the image repository.</li>
@@ -34,6 +34,18 @@ public class PublicSyncAndCreateImageScanTaskRequest extends TeaModel {
      */
     @NameInMap("Images")
     public String images;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The IP address of the access source.</p>
@@ -55,6 +67,14 @@ public class PublicSyncAndCreateImageScanTaskRequest extends TeaModel {
     }
     public String getImages() {
         return this.images;
+    }
+
+    public PublicSyncAndCreateImageScanTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public PublicSyncAndCreateImageScanTaskRequest setSourceIp(String sourceIp) {

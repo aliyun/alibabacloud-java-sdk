@@ -73,11 +73,11 @@ public class UpdateFileProtectRemarkRequest extends TeaModel {
     /**
      * <p>The type of operation performed on the file. Valid values:</p>
      * <ul>
-     * <li><strong>DELETE</strong>: Delete the file.</li>
-     * <li><strong>WRITE</strong>: Write to the file.</li>
-     * <li><strong>READ</strong>: Read the file.</li>
-     * <li><strong>RENAME</strong>: Rename the file.</li>
-     * <li><strong>CHOWN</strong>: Change the file owner and file group.</li>
+     * <li><strong>DELETE</strong>: File deletion.</li>
+     * <li><strong>WRITE</strong>: File write.</li>
+     * <li><strong>READ</strong>: File read.</li>
+     * <li><strong>RENAME</strong>: File rename.</li>
+     * <li><strong>CHOWN</strong>: File owner and group change.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -93,7 +93,19 @@ public class UpdateFileProtectRemarkRequest extends TeaModel {
     public java.util.List<String> remark;
 
     /**
-     * <p>The rule name.</p>
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The name of the rule.</p>
      * 
      * <strong>example:</strong>
      * <p>test-rule-1</p>
@@ -215,6 +227,14 @@ public class UpdateFileProtectRemarkRequest extends TeaModel {
     }
     public java.util.List<String> getRemark() {
         return this.remark;
+    }
+
+    public UpdateFileProtectRemarkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateFileProtectRemarkRequest setRuleName(String ruleName) {

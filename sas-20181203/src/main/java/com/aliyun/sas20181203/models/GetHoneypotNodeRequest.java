@@ -18,7 +18,10 @@ public class GetHoneypotNodeRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the management node. &gt; You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to query this parameter.</p>
+     * <p>The ID of the management node.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,6 +30,15 @@ public class GetHoneypotNodeRequest extends TeaModel {
     @NameInMap("NodeId")
     public String nodeId;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

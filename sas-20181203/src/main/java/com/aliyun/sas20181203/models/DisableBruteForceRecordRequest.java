@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DisableBruteForceRecordRequest extends TeaModel {
     /**
-     * <p>The IP address blocked against brute-force attacks.</p>
+     * <p>The IP address blocked for brute-force attacks.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DisableBruteForceRecordRequest extends TeaModel {
     public String blockIp;
 
     /**
-     * <p>The direction of the IP address blocked by the brute-force attacks blocking policy of the server. Valid values:</p>
+     * <p>The direction of the IP address blocked by the blocking policy against brute-force attacks for the server. Valid values:</p>
      * <ul>
      * <li><strong>in</strong>: inbound</li>
      * <li><strong>out</strong>: outbound</li>
@@ -28,9 +28,9 @@ public class DisableBruteForceRecordRequest extends TeaModel {
     public String bound;
 
     /**
-     * <p>The ID of the IP blocking record against brute-force attacks.</p>
+     * <p>The ID of the IP blocking record for brute-force attacks.</p>
      * <blockquote>
-     * <p>You can invoke the <a href="~~DescribeBruteForceRecords~~">DescribeBruteForceRecords</a> operation to obtain this parameter.</p>
+     * <p>Call the <a href="~~DescribeBruteForceRecords~~">DescribeBruteForceRecords</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -45,6 +45,15 @@ public class DisableBruteForceRecordRequest extends TeaModel {
     @NameInMap("Port")
     public String port;
 
+    /**
+     * <p>The ID of the member account in the Resource Directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

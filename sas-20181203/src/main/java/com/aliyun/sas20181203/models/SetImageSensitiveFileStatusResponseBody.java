@@ -14,13 +14,13 @@ public class SetImageSensitiveFileStatusResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public SetImageSensitiveFileStatusResponseBodyData data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The message returned for the request.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -29,7 +29,7 @@ public class SetImageSensitiveFileStatusResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>20456DD5-5CBF-5015-9173-12CA4246****</p>
@@ -38,10 +38,10 @@ public class SetImageSensitiveFileStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Specifies whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class SetImageSensitiveFileStatusResponseBody extends TeaModel {
 
     public static class SetImageSensitiveFileStatusResponseBodyData extends TeaModel {
         /**
-         * <p>The primary key ID of the database.</p>
+         * <p>The database primary key ID.</p>
          * 
          * <strong>example:</strong>
          * <p>18551</p>

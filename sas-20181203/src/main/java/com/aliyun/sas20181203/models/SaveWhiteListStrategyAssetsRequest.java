@@ -53,6 +53,13 @@ public class SaveWhiteListStrategyAssetsRequest extends TeaModel {
     public Integer relationType;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.</p>
      * 
      * <strong>example:</strong>
@@ -101,6 +108,14 @@ public class SaveWhiteListStrategyAssetsRequest extends TeaModel {
     }
     public Integer getRelationType() {
         return this.relationType;
+    }
+
+    public SaveWhiteListStrategyAssetsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public SaveWhiteListStrategyAssetsRequest setSourceIp(String sourceIp) {

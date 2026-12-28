@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeWarningMachinesRequest extends TeaModel {
     /**
-     * <p>The ID of the container cluster.</p>
+     * <p>The ID of the container cluster to query.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of container clusters.</p>
+     * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,15 +17,15 @@ public class DescribeWarningMachinesRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The name of the field that is used to search for the container. Valid values:</p>
+     * <p>The container search field. Valid values:</p>
      * <ul>
-     * <li><strong>CONTAINER_ID</strong>: the ID of the container</li>
-     * <li><strong>IMAGE</strong>: the name of the image</li>
-     * <li><strong>NAMESPACE</strong>: the namespace</li>
-     * <li><strong>NODE_NAME</strong>: the name of the node</li>
-     * <li><strong>POD_IP</strong>: the IP address of the pod</li>
-     * <li><strong>HOST_IP</strong>: the IP address of the host</li>
-     * <li><strong>INSTANCE_ID</strong>: the ID of the instance</li>
+     * <li><strong>CONTAINER_ID</strong>: the container ID.</li>
+     * <li><strong>IMAGE</strong>: the image name.</li>
+     * <li><strong>NAMESPACE</strong>: the namespace.</li>
+     * <li><strong>NODE_NAME</strong>: the node name.</li>
+     * <li><strong>POD_IP</strong>: the pod IP address.</li>
+     * <li><strong>HOST_IP</strong>: the host IP address.</li>
+     * <li><strong>INSTANCE_ID</strong>: the instance ID.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class DescribeWarningMachinesRequest extends TeaModel {
     public String containerFieldName;
 
     /**
-     * <p>The value of the field that is used to search for the container.</p>
+     * <p>The value of the container search field.</p>
      * 
      * <strong>example:</strong>
      * <p>c8bb3ef0f5ccf45508f0fd1ffc200****</p>
@@ -44,7 +44,7 @@ public class DescribeWarningMachinesRequest extends TeaModel {
     public String containerFieldValue;
 
     /**
-     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -53,9 +53,9 @@ public class DescribeWarningMachinesRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The ID of the asset group.</p>
+     * <p>The ID of the asset group to query.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/130972.html">DescribeAllGroups</a> operation to query the IDs of asset groups.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/130972.html">DescribeAllGroups</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -65,10 +65,10 @@ public class DescribeWarningMachinesRequest extends TeaModel {
     public Long groupId;
 
     /**
-     * <p>Specifies whether risks were detected. Valid values:</p>
+     * <p>Specifies whether risks exist. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: yes</li>
-     * <li><strong>0</strong>: no</li>
+     * <li><strong>1</strong>: Risks exist.</li>
+     * <li><strong>0</strong>: No risks exist.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,7 +78,7 @@ public class DescribeWarningMachinesRequest extends TeaModel {
     public Integer haveRisk;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -100,7 +100,7 @@ public class DescribeWarningMachinesRequest extends TeaModel {
     public String machineName;
 
     /**
-     * <p>The number of entries per page. Default value: <strong>10</strong>, which indicates that 10 entries of server information are displayed on each page. A maximum of 100 entries can be returned per page.</p>
+     * <p>The number of server entries to return per page in a paging query. Default value: <strong>10</strong>, which indicates that 10 server entries are returned per page. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -108,13 +108,22 @@ public class DescribeWarningMachinesRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
      * <p>The ID of the risk item.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeCheckWarningSummary~~">DescribeCheckWarningSummary</a> operation to query the IDs of risk items.</p>
+     * <p>You can call the <a href="~~DescribeCheckWarningSummary~~">DescribeCheckWarningSummary</a> operation to obtain the risk item ID.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -125,7 +134,7 @@ public class DescribeWarningMachinesRequest extends TeaModel {
     public Long riskId;
 
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The IP address of the access source.</p>
      * 
      * <strong>example:</strong>
      * <p>1.2.XX.XX</p>
@@ -143,10 +152,10 @@ public class DescribeWarningMachinesRequest extends TeaModel {
     public Long strategyId;
 
     /**
-     * <p>The type of the query condition. Valid values:</p>
+     * <p>The query type. Valid values:</p>
      * <ul>
-     * <li><strong>containerId</strong>: the ID of the container</li>
-     * <li><strong>uuid</strong>: the UUID of the asset</li>
+     * <li><strong>containerId</strong>: the container ID</li>
+     * <li><strong>uuid</strong>: the asset ID</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -156,7 +165,7 @@ public class DescribeWarningMachinesRequest extends TeaModel {
     public String targetType;
 
     /**
-     * <p>The UUID of the server on which the baseline check is performed. Separate multiple UUIDs with commas (,).</p>
+     * <p>The IDs of the servers on which baseline checks are performed. Separate multiple IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>9888955c-0076-49da-bd9c-34f5492b****</p>

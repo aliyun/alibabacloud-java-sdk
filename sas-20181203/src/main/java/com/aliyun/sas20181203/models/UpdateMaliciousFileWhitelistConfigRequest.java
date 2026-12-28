@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
     /**
-     * <p>The rule ID. This parameter is optional. If you do not specify this parameter, a whitelist rule is created.</p>
+     * <p>The rule ID. This parameter is optional. If you do not specify this parameter, a new whitelist rule is created.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -16,7 +16,7 @@ public class UpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
     /**
      * <p>The alerting name. Valid values:</p>
      * <ul>
-     * <li>ALL: all Alarm Metric.</li>
+     * <li>ALL: all Alarm Metric</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,9 +44,9 @@ public class UpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
     public String fieldValue;
 
     /**
-     * <p>The operator used for rule matching. Valid values:</p>
+     * <p>The operator used for rule evaluation. Valid values:</p>
      * <ul>
-     * <li>strEqual: string equals.</li>
+     * <li>strEqual: string equality</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -56,7 +56,7 @@ public class UpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
     public String operator;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -65,9 +65,21 @@ public class UpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
     public String remark;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The business source. Valid values:</p>
      * <ul>
-     * <li>agentless: agentless detection.</li>
+     * <li>agentless: agentless detection</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -77,10 +89,10 @@ public class UpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The type of the target scope. Valid values:</p>
+     * <p>The type of the target to which the rule applies. Valid values:</p>
      * <ul>
      * <li>ALL: all assets</li>
-     * <li>SELECTION_KEY: assets selected by using the asset selection component.</li>
+     * <li>SELECTION_KEY: assets selected by using the asset selection component</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -90,10 +102,10 @@ public class UpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
     public String targetType;
 
     /**
-     * <p>The target scope. Valid values:</p>
+     * <p>The scope of the target to which the rule applies. Valid values:</p>
      * <ul>
      * <li>ALL: all assets</li>
-     * <li>Other values: the key of the asset scope selected by using the asset selection component.</li>
+     * <li>Other values: the key of the asset scope selected by using the asset selection component</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -153,6 +165,14 @@ public class UpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public UpdateMaliciousFileWhitelistConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateMaliciousFileWhitelistConfigRequest setSource(String source) {

@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateJenkinsImageRegistryNameRequest extends TeaModel {
     /**
-     * <p>The image repository ID.</p>
-     * <blockquote>
-     * <p>You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The ID of the image repository. You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>25090</p>
@@ -17,7 +14,7 @@ public class UpdateJenkinsImageRegistryNameRequest extends TeaModel {
     public Long registryId;
 
     /**
-     * <p>The image repository name.</p>
+     * <p>The name of the image repository.</p>
      * 
      * <strong>example:</strong>
      * <p>a0603tk1</p>
@@ -26,7 +23,16 @@ public class UpdateJenkinsImageRegistryNameRequest extends TeaModel {
     public String registryName;
 
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>121.33.XXX.XXX</p>
@@ -53,6 +59,14 @@ public class UpdateJenkinsImageRegistryNameRequest extends TeaModel {
     }
     public String getRegistryName() {
         return this.registryName;
+    }
+
+    public UpdateJenkinsImageRegistryNameRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateJenkinsImageRegistryNameRequest setSourceIp(String sourceIp) {

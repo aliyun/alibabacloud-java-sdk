@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class SetSensitiveDefineRuleConfigRequest extends TeaModel {
     /**
-     * <p>The configurations of the custom check rule. The value is in the JSON format. Valid values of keys:</p>
+     * <p>The custom rule configuration. The key can be set to the following values:</p>
      * <ul>
-     * <li><strong>classKey</strong>: the category keyword of the check rule.</li>
-     * <li><strong>ruleList</strong>: the keyword of the check rule.</li>
+     * <li><strong>classKey</strong>: the keyword of the check item category.</li>
+     * <li><strong>ruleList</strong>: the keyword of the rule.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,10 +18,12 @@ public class SetSensitiveDefineRuleConfigRequest extends TeaModel {
     public String config;
 
     /**
-     * <p>Specifies whether to enable the new ruled for automatic check only on agentless detection. Valid values:</p>
+     * <p>Specifies whether to enable automatic checks for new rules. This parameter takes effect only for agentless checks. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: no.</li>
-     * <li><strong>1</strong>: yes.</li>
+     * <li><p><strong>0</strong>: disabled.</p>
+     * </li>
+     * <li><p><strong>1</strong>: enabled.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,10 +33,22 @@ public class SetSensitiveDefineRuleConfigRequest extends TeaModel {
     public Integer enableNewRule;
 
     /**
-     * <p>The source of the check rules. Valid values:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source of the sensitive file check item. Valid values:</p>
      * <ul>
      * <li><strong>image</strong>: image.</li>
-     * <li><strong>agentless</strong>: agentless detection.</li>
+     * <li><strong>agentless</strong>: agentless.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -62,6 +76,14 @@ public class SetSensitiveDefineRuleConfigRequest extends TeaModel {
     }
     public Integer getEnableNewRule() {
         return this.enableNewRule;
+    }
+
+    public SetSensitiveDefineRuleConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public SetSensitiveDefineRuleConfigRequest setSource(String source) {

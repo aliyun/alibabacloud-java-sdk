@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMaliciousFileWhitelistConfigResponseBody extends TeaModel {
     /**
-     * <p>The result code. A value of <strong>200</strong> indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.</p>
+     * <p>The result code. A value of <strong>200</strong> indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -20,7 +20,7 @@ public class GetMaliciousFileWhitelistConfigResponseBody extends TeaModel {
     public GetMaliciousFileWhitelistConfigResponseBodyData data;
 
     /**
-     * <p>The HTTP status code returned for the request. A status code of 200 indicates that the request was sent successfully.</p>
+     * <p>The HTTP status code returned for the request. A status code of 200 indicates that the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -49,8 +49,8 @@ public class GetMaliciousFileWhitelistConfigResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the API call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
-     * <li><strong>false</strong>: The call failed.</li>
+     * <li><strong>true</strong>: success</li>
+     * <li><strong>false</strong>: failure</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class GetMaliciousFileWhitelistConfigResponseBody extends TeaModel {
         /**
          * <p>The number of effective assets.</p>
          * <blockquote>
-         * <p>Note: This field has a value only when TargetType is SELECTION_KEY.</p>
+         * <p>Note: This field has a value only when the targetType is SELECTION_KEY.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -128,7 +128,7 @@ public class GetMaliciousFileWhitelistConfigResponseBody extends TeaModel {
         /**
          * <p>The alerting name. Valid values:</p>
          * <ul>
-         * <li>ALL: all Alarm Metrics.</li>
+         * <li>ALL: all Alarm Metrics</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -183,9 +183,9 @@ public class GetMaliciousFileWhitelistConfigResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The evaluation operator of the rule. Valid values:</p>
+         * <p>The rule evaluation operator. Valid values:</p>
          * <ul>
-         * <li>strEqual: string equality.</li>
+         * <li>strEqual: string equality</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -197,7 +197,7 @@ public class GetMaliciousFileWhitelistConfigResponseBody extends TeaModel {
         /**
          * <p>The business source. Valid values:</p>
          * <ul>
-         * <li>agentless: agentless detection.</li>
+         * <li>agentless: agentless detection</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -209,8 +209,8 @@ public class GetMaliciousFileWhitelistConfigResponseBody extends TeaModel {
         /**
          * <p>The effective target type. Valid values:</p>
          * <ul>
-         * <li>ALL: all assets.</li>
-         * <li>SELECTION_KEY: assets selected by the asset selection component.</li>
+         * <li>ALL: all assets</li>
+         * <li>SELECTION_KEY: assets selected by using the asset selection component</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -220,10 +220,10 @@ public class GetMaliciousFileWhitelistConfigResponseBody extends TeaModel {
         public String targetType;
 
         /**
-         * <p>The effective target scope. Valid values:</p>
+         * <p>The target effective scope. Valid values:</p>
          * <ul>
-         * <li>ALL: all assets.</li>
-         * <li>Other values: the key of the asset scope selected by the asset selection component.</li>
+         * <li>ALL: all assets</li>
+         * <li>Other: the key of the asset scope selected by the asset selection component</li>
          * </ul>
          * 
          * <strong>example:</strong>

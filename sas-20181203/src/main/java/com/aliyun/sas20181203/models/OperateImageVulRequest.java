@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class OperateImageVulRequest extends TeaModel {
     /**
-     * <p>The information about the vulnerability to be processed. This parameter is in JSON format and contains the following fields:</p>
+     * <p>The information about the vulnerabilities to be processed. This parameter is in JSON format and contains the following fields:</p>
      * <ul>
      * <li>namespace: the image namespace.</li>
      * <li>repoName: the name of the ACR image repository.</li>
-     * <li>regionId: the region.</li>
+     * <li>regionId: the region ID.</li>
      * <li>instanceId: the ID of the ACR instance.</li>
      * <li>repoId: the ID of the repository.</li>
      * <li>tag: the original tag of the image.</li>
      * <li>digest: the digest of the image.</li>
-     * <li>newTag: the tag of the image after the fix.</li>
+     * <li>newTag: the tag of the image after it is fixed.</li>
      * <li>uuid: the UUID of the image.</li>
      * <li>ids: the list of primary key IDs of the vulnerabilities.</li>
      * </ul>
@@ -26,7 +26,7 @@ public class OperateImageVulRequest extends TeaModel {
     public String info;
 
     /**
-     * <p>The operation type for image vulnerability fix. Set this parameter to vul_fix.</p>
+     * <p>The operation type. Set the value to vul_fix.</p>
      * 
      * <strong>example:</strong>
      * <p>vul_fix</p>
@@ -35,7 +35,19 @@ public class OperateImageVulRequest extends TeaModel {
     public String operateType;
 
     /**
-     * <p>The vulnerability type. Set this parameter to cve.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The vulnerability type. Set the value to cve.</p>
      * 
      * <strong>example:</strong>
      * <p>cve</p>
@@ -62,6 +74,14 @@ public class OperateImageVulRequest extends TeaModel {
     }
     public String getOperateType() {
         return this.operateType;
+    }
+
+    public OperateImageVulRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public OperateImageVulRequest setType(String type) {

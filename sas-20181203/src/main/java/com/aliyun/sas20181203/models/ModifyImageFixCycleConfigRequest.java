@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyImageFixCycleConfigRequest extends TeaModel {
     /**
-     * <p>The cycle of the scheduled fix. Unit: day.</p>
+     * <p>The scheduled fix cycle. Unit: days.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>
@@ -14,12 +14,10 @@ public class ModifyImageFixCycleConfigRequest extends TeaModel {
     public Integer imageFixCycle;
 
     /**
-     * <p>Specifies whether to enable the schedule image fix.</p>
+     * <p>The scheduled image fix switch.</p>
      * <ul>
-     * <li><p><strong>on</strong>: enable</p>
-     * </li>
-     * <li><p><strong>off</strong>: disable</p>
-     * </li>
+     * <li><strong>on</strong>: Enabled.</li>
+     * <li><strong>off</strong>: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,13 +27,12 @@ public class ModifyImageFixCycleConfigRequest extends TeaModel {
     public String imageFixSwitch;
 
     /**
-     * <p>The range of the scheduled fix. The value of this parameter is in the JSON format and contains the following fields:</p>
+     * <p>The scope of scheduled image fixes. This parameter is in JSON format and includes the following fields:</p>
      * <ul>
-     * <li><p><strong>type</strong>: The type of the image. The value is fixed to repo.</p>
-     * </li>
-     * <li><p><strong>target</strong>: The content of the image. The value is in the format of Namespace/Image repository.</p>
-     * </li>
+     * <li><strong>type</strong>: The target type. Fixed value: repo.</li>
+     * <li><strong>target</strong>: The target content. Format: namespace/image repository.</li>
      * </ul>
+     * <p>This parameter is required when ImageFixSwitch is set to on. If this parameter is not provided, the service returns HTTP 400, error code -101, and the error message &quot;illegal parameter, param is fixTarget&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;type&quot;:&quot;repo&quot;,&quot;target&quot;:[&quot;cdp-uat/zentao&quot;,&quot;qa-dac/yyuan9&quot;,&quot;cafdms-qa/xxl-job-admin&quot;]}</p>
@@ -44,13 +41,25 @@ public class ModifyImageFixCycleConfigRequest extends TeaModel {
     public String imageFixTarget;
 
     /**
-     * <p>The time range during which the image was modified. Unit: day.</p>
+     * <p>The time range during which the image was modified. Unit: days.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
      */
     @NameInMap("ImageTimeRange")
     public Integer imageTimeRange;
+
+    /**
+     * <p>The ID of the resource folder member account (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ModifyImageFixCycleConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyImageFixCycleConfigRequest self = new ModifyImageFixCycleConfigRequest();
@@ -87,6 +96,14 @@ public class ModifyImageFixCycleConfigRequest extends TeaModel {
     }
     public Integer getImageTimeRange() {
         return this.imageTimeRange;
+    }
+
+    public ModifyImageFixCycleConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

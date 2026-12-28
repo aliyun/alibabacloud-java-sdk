@@ -14,10 +14,10 @@ public class DeleteHoneypotProbeBindRequest extends TeaModel {
     public String bindId;
 
     /**
-     * <p>Specifies the language of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,9 @@ public class DeleteHoneypotProbeBindRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The probe ID. &gt;You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.</p>
+     * <p>The probe ID.
+     * You can invoke the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.
+     * Note: This parameter is required. If you do not specify this parameter, the API returns an InvalidParam fault (HTTP 400) with the error message &quot;The parameter probeId should not be null&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>aa234650-cfcf-4e25-b61f-c58f603f****</p>
@@ -36,6 +38,9 @@ public class DeleteHoneypotProbeBindRequest extends TeaModel {
     public String probeId;
 
     /**
+     * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).
+     * You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

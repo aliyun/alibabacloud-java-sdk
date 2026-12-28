@@ -20,8 +20,8 @@ public class ModifyContainerPluginRuleRequest extends TeaModel {
     /**
      * <p>The action mode of the rule. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: alert</li>
-     * <li><strong>2</strong>: block</li>
+     * <li><strong>1</strong>: Alert</li>
+     * <li><strong>2</strong>: Block</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,6 +30,15 @@ public class ModifyContainerPluginRuleRequest extends TeaModel {
     @NameInMap("Mode")
     public Integer mode;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -58,8 +67,8 @@ public class ModifyContainerPluginRuleRequest extends TeaModel {
     /**
      * <p>The rule type. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: custom</li>
-     * <li><strong>1</strong>: built-in</li>
+     * <li><strong>0</strong>: Custom</li>
+     * <li><strong>1</strong>: Built-in</li>
      * </ul>
      * 
      * <strong>example:</strong>

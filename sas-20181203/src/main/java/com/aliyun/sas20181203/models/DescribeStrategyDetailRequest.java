@@ -28,7 +28,7 @@ public class DescribeStrategyDetailRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The source IP address.</p>
+     * <p>The IP address of the access source.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.XX.XX</p>

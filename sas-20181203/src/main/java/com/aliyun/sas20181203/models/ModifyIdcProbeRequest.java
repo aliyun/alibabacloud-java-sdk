@@ -52,8 +52,8 @@ public class ModifyIdcProbeRequest extends TeaModel {
     /**
      * <p>The unit of the scan interval. Valid values:</p>
      * <ul>
-     * <li><strong>day</strong>: days.</li>
-     * <li><strong>hour</strong>: hours.</li>
+     * <li><strong>day</strong>: Day.</li>
+     * <li><strong>hour</strong>: Hour.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,6 +63,11 @@ public class ModifyIdcProbeRequest extends TeaModel {
     public String periodUnit;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -72,8 +77,8 @@ public class ModifyIdcProbeRequest extends TeaModel {
     /**
      * <p>The usage status. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: enabled.</li>
-     * <li><strong>1</strong>: disabled.</li>
+     * <li><strong>0</strong>: Enabled.</li>
+     * <li><strong>1</strong>: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,7 +88,7 @@ public class ModifyIdcProbeRequest extends TeaModel {
     public Integer status;
 
     /**
-     * <p>The UUIDs of the servers. Separate multiple UUIDs with commas.</p>
+     * <p>The UUIDs of the servers. Separate multiple UUIDs with commas (,).</p>
      * <blockquote>
      * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
      * </blockquote>

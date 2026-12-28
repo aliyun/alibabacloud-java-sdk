@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyUniBackupPolicyRequest extends TeaModel {
     /**
-     * <p>The username of the database account.</p>
+     * <p>The name of the database account.</p>
      * 
      * <strong>example:</strong>
      * <p>sa</p>
@@ -28,7 +28,7 @@ public class ModifyUniBackupPolicyRequest extends TeaModel {
      * <li><strong>start</strong>: the backup start time.</li>
      * <li><strong>interval</strong>: the interval.</li>
      * <li><strong>type</strong>: the unit of the interval.</li>
-     * <li><strong>days</strong>: the days of the week on which the backup is performed.</li>
+     * <li><strong>days</strong>: the days of the week when the backup is performed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class ModifyUniBackupPolicyRequest extends TeaModel {
      * <li><strong>start</strong>: the backup start time.</li>
      * <li><strong>interval</strong>: the interval.</li>
      * <li><strong>type</strong>: the unit of the interval.</li>
-     * <li><strong>days</strong>: the days of the week on which the backup is performed.</li>
+     * <li><strong>days</strong>: the days of the week when the backup is performed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class ModifyUniBackupPolicyRequest extends TeaModel {
     public java.util.Map<String, ?> incPlan;
 
     /**
-     * <p>The ID of the anti-ransomware backup policy for databases.</p>
+     * <p>The ID of the database anti-ransomware backup policy.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -66,7 +66,7 @@ public class ModifyUniBackupPolicyRequest extends TeaModel {
     public Long policyId;
 
     /**
-     * <p>The name of the anti-ransomware backup policy for databases.</p>
+     * <p>The name of the database anti-ransomware backup policy.</p>
      * 
      * <strong>example:</strong>
      * <p>databak</p>
@@ -88,7 +88,19 @@ public class ModifyUniBackupPolicyRequest extends TeaModel {
     public String policyStatus;
 
     /**
-     * <p>The number of days for which backup snapshots are retained.</p>
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The retention period of backup snapshots, in days.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>
@@ -97,7 +109,7 @@ public class ModifyUniBackupPolicyRequest extends TeaModel {
     public Integer retention;
 
     /**
-     * <p>The network bandwidth throttling for backup network bandwidth. Unit: bytes.</p>
+     * <p>The network bandwidth throttling for backups. Unit: bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>1048576</p>
@@ -164,6 +176,14 @@ public class ModifyUniBackupPolicyRequest extends TeaModel {
     }
     public String getPolicyStatus() {
         return this.policyStatus;
+    }
+
+    public ModifyUniBackupPolicyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyUniBackupPolicyRequest setRetention(Integer retention) {

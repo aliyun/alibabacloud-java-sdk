@@ -14,10 +14,10 @@ public class UpdateImageVulWhitelistTargetRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,10 +36,22 @@ public class UpdateImageVulWhitelistTargetRequest extends TeaModel {
     public String reason;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The source of the whitelist. Valid values:</p>
      * <ul>
      * <li><strong>image</strong>: image</li>
-     * <li><strong>agentless</strong>: agentless.</li>
+     * <li><strong>agentless</strong>: agentless</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -51,8 +63,8 @@ public class UpdateImageVulWhitelistTargetRequest extends TeaModel {
     /**
      * <p>The operation target. This parameter is in JSON format and contains the following fields:</p>
      * <ul>
-     * <li><strong>type</strong>: The target type. Set to repo.</li>
-     * <li><strong>target</strong>: The target content. Format: namespace/image repository.</li>
+     * <li><strong>type</strong>: the target type. Set the value to repo.</li>
+     * <li><strong>target</strong>: the target content. Format: namespace/image repository.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -88,6 +100,14 @@ public class UpdateImageVulWhitelistTargetRequest extends TeaModel {
     }
     public String getReason() {
         return this.reason;
+    }
+
+    public UpdateImageVulWhitelistTargetRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateImageVulWhitelistTargetRequest setSource(String source) {

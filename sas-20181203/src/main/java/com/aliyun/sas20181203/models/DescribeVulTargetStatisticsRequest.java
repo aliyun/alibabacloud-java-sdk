@@ -5,12 +5,12 @@ import com.aliyun.tea.*;
 
 public class DescribeVulTargetStatisticsRequest extends TeaModel {
     /**
-     * <p>The type of vulnerability to query. Valid values:</p>
+     * <p>The type of the vulnerability to query. Valid values:</p>
      * <ul>
-     * <li><strong>cve</strong>: Linux software vulnerability</li>
-     * <li><strong>sys</strong>: Windows system vulnerability</li>
+     * <li><strong>cve</strong>: Linux vulnerability</li>
+     * <li><strong>sys</strong>: Windows vulnerability</li>
      * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-     * <li><strong>emg</strong>: emergency vulnerability.</li>
+     * <li><strong>emg</strong>: Emergency vulnerability</li>
      * </ul>
      * 
      * <strong>example:</strong>

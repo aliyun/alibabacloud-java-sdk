@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGroupedMaliciousFilesRequest extends TeaModel {
     /**
-     * <p>The ID of the cluster to which the server whose abnormal events you want to query belongs.</p>
+     * <p>The cluster ID of the server for which you want to query exception events.</p>
      * 
      * <strong>example:</strong>
      * <p>c556c8133b5ad4378b7fc533ddbda****</p>
@@ -14,7 +14,7 @@ public class DescribeGroupedMaliciousFilesRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The page number of the page to return. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The page number of the returned page. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,10 +24,7 @@ public class DescribeGroupedMaliciousFilesRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The name of the malicious file to query.</p>
-     * <blockquote>
-     * <p>Fuzzy search is supported.</p>
-     * </blockquote>
+     * <p>The name of the malicious file to query. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>Mining</p>
@@ -76,7 +73,7 @@ public class DescribeGroupedMaliciousFilesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The severity levels of the malicious samples in images to query. You can specify multiple values separated by commas (,). Valid values:</p>
+     * <p>The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:</p>
      * <ul>
      * <li><strong>serious</strong>: Urgent</li>
      * <li><strong>suspicious</strong>: Suspicious</li>
@@ -90,7 +87,7 @@ public class DescribeGroupedMaliciousFilesRequest extends TeaModel {
     public String levels;
 
     /**
-     * <p>The MD5 hash of the malicious file.</p>
+     * <p>The MD5 hash value of the malicious file.</p>
      * 
      * <strong>example:</strong>
      * <p>d836968041f7683b5459****</p>
@@ -99,7 +96,7 @@ public class DescribeGroupedMaliciousFilesRequest extends TeaModel {
     public String maliciousMd5;
 
     /**
-     * <p>The maximum number of entries to return on each page during paging in a paged query. Default value: <strong>20</strong>.</p>
+     * <p>The maximum number of entries to return on each page. Default value: <strong>20</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -109,10 +106,7 @@ public class DescribeGroupedMaliciousFilesRequest extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>The ID of the image repository.</p>
-     * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry to obtain the repository ID from the <strong>RepoId</strong> response parameter.</p>
-     * </blockquote>
+     * <p>The ID of the image repository. You can obtain the repository ID by calling the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry and using the value of the <strong>RepoId</strong> response parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>crr-vridcl4****</p>
@@ -121,10 +115,7 @@ public class DescribeGroupedMaliciousFilesRequest extends TeaModel {
     public String repoId;
 
     /**
-     * <p>The ID of the Container Registry instance.</p>
-     * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry to obtain the instance ID from the <strong>InstanceId</strong> response parameter.</p>
-     * </blockquote>
+     * <p>The ID of the Container Registry instance. You can obtain the instance ID by calling the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry and using the value of the <strong>InstanceId</strong> response parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>cri-datvailb****</p>
@@ -133,10 +124,7 @@ public class DescribeGroupedMaliciousFilesRequest extends TeaModel {
     public String repoInstanceId;
 
     /**
-     * <p>The name of the image repository.</p>
-     * <blockquote>
-     * <p>Fuzzy search is supported.</p>
-     * </blockquote>
+     * <p>The name of the image repository. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>centos</p>
@@ -145,10 +133,7 @@ public class DescribeGroupedMaliciousFilesRequest extends TeaModel {
     public String repoName;
 
     /**
-     * <p>The name of the namespace to which the image repository belongs.</p>
-     * <blockquote>
-     * <p>Fuzzy search is supported.</p>
-     * </blockquote>
+     * <p>The name of the namespace for the image repository. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>hanghai-namespace</p>
@@ -179,11 +164,17 @@ public class DescribeGroupedMaliciousFilesRequest extends TeaModel {
     @NameInMap("RepoRegionId")
     public String repoRegionId;
 
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The scan scopes.</p>
+     * <p>The scan ranges.</p>
      */
     @NameInMap("ScanRange")
     public java.util.List<String> scanRange;

@@ -11,7 +11,7 @@ public class ListSystemClientRulesRequest extends TeaModel {
     public java.util.List<Integer> aggregationIds;
 
     /**
-     * <p>The page number of the current page in a paging query.</p>
+     * <p>The page number of the current page for paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,8 +23,8 @@ public class ListSystemClientRulesRequest extends TeaModel {
     /**
      * <p>Specifies whether to query only container images. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: No.</li>
-     * <li><strong>1</strong>: Yes.</li>
+     * <li><strong>0</strong>: No</li>
+     * <li><strong>1</strong>: Yes</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -34,10 +34,10 @@ public class ListSystemClientRulesRequest extends TeaModel {
     public Integer isContainer;
 
     /**
-     * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class ListSystemClientRulesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries per page in a paging query.</p>
+     * <p>The maximum number of entries to return on each page for paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -56,6 +56,15 @@ public class ListSystemClientRulesRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -77,9 +86,9 @@ public class ListSystemClientRulesRequest extends TeaModel {
     /**
      * <p>The type of the operating system. Valid values:</p>
      * <ul>
-     * <li><strong>2</strong>: Windows.</li>
-     * <li><strong>1</strong>: Linux.</li>
-     * <li><strong>0</strong>: All.</li>
+     * <li><strong>2</strong>: Windows</li>
+     * <li><strong>1</strong>: Linux</li>
+     * <li><strong>0</strong>: All</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -7,8 +7,8 @@ public class DescribePropertyScaProcessDetailRequest extends TeaModel {
     /**
      * <p>The type of the application process. Default value: <strong>java</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>java</strong>: Java process</li>
-     * <li><strong>php</strong>: PHP process</li>
+     * <li><strong>java</strong>: java process</li>
+     * <li><strong>php</strong>: php process</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,7 +39,7 @@ public class DescribePropertyScaProcessDetailRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 10. If this parameter is left empty, 10 entries are returned by default.</p>
+     * <p>The maximum number of entries to return on each page during paging in a paged query. Default value: 10. If the PageSize parameter is left empty, 10 entries are returned by default.</p>
      * <blockquote>
      * <p>Specify a value for this parameter.</p>
      * </blockquote>
@@ -71,6 +71,15 @@ public class DescribePropertyScaProcessDetailRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

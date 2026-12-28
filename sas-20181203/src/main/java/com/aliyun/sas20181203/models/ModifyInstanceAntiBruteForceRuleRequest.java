@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyInstanceAntiBruteForceRuleRequest extends TeaModel {
     /**
-     * <p>The ID of the anti-brute-force attacks rule.</p>
+     * <p>The ID of the rule against brute-force attacks.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,11 +14,20 @@ public class ModifyInstanceAntiBruteForceRuleRequest extends TeaModel {
     @NameInMap("NewRuleId")
     public Long newRuleId;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>1.2.XX.XX</p>
@@ -27,8 +36,7 @@ public class ModifyInstanceAntiBruteForceRuleRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The UUID of the server for which you want to modify the anti-brute-force attacks rule.
-     * You can invoke the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</p>
+     * <p>The UUID of the server for which you want to modify the rule against brute-force attacks. You can invoke the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,6 +56,14 @@ public class ModifyInstanceAntiBruteForceRuleRequest extends TeaModel {
     }
     public Long getNewRuleId() {
         return this.newRuleId;
+    }
+
+    public ModifyInstanceAntiBruteForceRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyInstanceAntiBruteForceRuleRequest setResourceOwnerId(Long resourceOwnerId) {

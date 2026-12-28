@@ -7,10 +7,10 @@ public class ListClusterInterceptionConfigRequest extends TeaModel {
     /**
      * <p>The status of the container firewall for the cluster. Valid values:</p>
      * <ul>
-     * <li><strong>-1</strong>: unknown</li>
-     * <li><strong>0</strong>: abnormal</li>
-     * <li><strong>1</strong>: normal</li>
-     * <li><strong>2</strong>: normal and pending confirmation</li>
+     * <li><strong>-1</strong>: Unknown.</li>
+     * <li><strong>0</strong>: Abnormal.</li>
+     * <li><strong>1</strong>: Normal.</li>
+     * <li><strong>2</strong>: Normal and pending confirmation.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,10 +20,7 @@ public class ListClusterInterceptionConfigRequest extends TeaModel {
     public Integer clusterCNNFStatus;
 
     /**
-     * <p>The ID of the container cluster.</p>
-     * <blockquote>
-     * <p>You can call the <a href="~~DescribeContainerInstances~~">DescribeContainerInstances</a> operation to query the value of this parameter.</p>
-     * </blockquote>
+     * <p>The ID of the container cluster. You can call the <a href="~~DescribeContainerInstances~~">DescribeContainerInstances</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>c22143730ab6e40b09ec7c1c51d4d****</p>
@@ -41,7 +38,7 @@ public class ListClusterInterceptionConfigRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The number of the page to return. Default value: 1.</p>
+     * <p>The page number of the page to return. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,13 +47,13 @@ public class ListClusterInterceptionConfigRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The cluster types to exclude.</p>
+     * <p>The list of excluded cluster types.</p>
      */
     @NameInMap("ExcludeClusterTypes")
     public java.util.List<String> excludeClusterTypes;
 
     /**
-     * <p>The maximum number of entries to return per page during paging in a paged query. Default value: 20.</p>
+     * <p>The maximum number of entries to return on each page during paging for a paged query. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -64,6 +61,12 @@ public class ListClusterInterceptionConfigRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

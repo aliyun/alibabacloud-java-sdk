@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetHoneypotNodeResponseBody extends TeaModel {
     /**
-     * <p>The result code. A value of <strong>200</strong> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</p>
+     * <p>The result code. A value of <strong>200</strong> indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -29,7 +29,7 @@ public class GetHoneypotNodeResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The message returned by the request.</p>
+     * <p>The message returned by the API request.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -47,10 +47,10 @@ public class GetHoneypotNodeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <p>Indicates whether the API call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request is successful.</li>
-     * <li><strong>false</strong>: The request fails.</li>
+     * <li><strong>true</strong>: successful</li>
+     * <li><strong>false</strong>: failed</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -116,8 +116,8 @@ public class GetHoneypotNodeResponseBody extends TeaModel {
         /**
          * <p>Specifies whether the honeypot is allowed to access the Internet. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Allowed.</li>
-         * <li><strong>false</strong>: Not allowed.</li>
+         * <li><strong>true</strong>: allowed</li>
+         * <li><strong>false</strong>: not allowed</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,7 +208,7 @@ public class GetHoneypotNodeResponseBody extends TeaModel {
         public Integer probeUsedCount;
 
         /**
-         * <p>The allowed CIDR blocks.</p>
+         * <p>The collection of allowed CIDR blocks.</p>
          */
         @NameInMap("SecurityGroupProbeIpList")
         public java.util.List<String> securityGroupProbeIpList;
@@ -216,11 +216,11 @@ public class GetHoneypotNodeResponseBody extends TeaModel {
         /**
          * <p>The status of the management node. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Preparing</li>
-         * <li><strong>1</strong>: Running normally</li>
-         * <li><strong>2</strong>: Abnormal</li>
-         * <li><strong>4</strong>: Starting</li>
-         * <li><strong>5</strong>: Upgrading</li>
+         * <li><strong>0</strong>: preparing</li>
+         * <li><strong>1</strong>: running normally</li>
+         * <li><strong>2</strong>: abnormal</li>
+         * <li><strong>4</strong>: starting</li>
+         * <li><strong>5</strong>: upgrading</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -230,10 +230,10 @@ public class GetHoneypotNodeResponseBody extends TeaModel {
         public Integer totalStatus;
 
         /**
-         * <p>Specifies whether the node can be upgraded to a major version. Valid values:</p>
+         * <p>Indicates whether the node can be upgraded to a major version. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The node can be upgraded.</li>
-         * <li><strong>false</strong>: The node cannot be upgraded.</li>
+         * <li><strong>true</strong>: upgradable</li>
+         * <li><strong>false</strong>: not upgradable</li>
          * </ul>
          * 
          * <strong>example:</strong>

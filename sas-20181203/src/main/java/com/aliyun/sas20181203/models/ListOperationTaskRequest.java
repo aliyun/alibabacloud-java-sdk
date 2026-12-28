@@ -17,7 +17,7 @@ public class ListOperationTaskRequest extends TeaModel {
     public Long checkId;
 
     /**
-     * <p>The page number of the current page in a paging query.</p>
+     * <p>The page number of the current page returned in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -28,8 +28,8 @@ public class ListOperationTaskRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,7 +39,7 @@ public class ListOperationTaskRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The instance information of the operation tasks to query.</p>
+     * <p>The instance information of the operation task to query.</p>
      */
     @NameInMap("OperationTaskInstances")
     public java.util.List<ListOperationTaskRequestOperationTaskInstances> operationTaskInstances;
@@ -54,6 +54,11 @@ public class ListOperationTaskRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -63,26 +68,26 @@ public class ListOperationTaskRequest extends TeaModel {
     /**
      * <p>The list of task statuses. Separate multiple statuses with commas (,). Valid values:</p>
      * <ul>
-     * <li><strong>INIT</strong>: Initialized.</li>
-     * <li><strong>FAIL</strong>: Processing failed.</li>
-     * <li><strong>THROTTLING</strong>: Repairing concurrently.</li>
-     * <li><strong>IN_BACKUP</strong>: Backing up.</li>
-     * <li><strong>BACKED_UP</strong>: Backed up.</li>
-     * <li><strong>BACKUP_FAIL</strong>: Backup failed.</li>
-     * <li><strong>REPAIRING</strong>: Repairing.</li>
-     * <li><strong>REPAIR_SUCCESS</strong>: Repair succeeded.</li>
-     * <li><strong>REPAIR_FAIL</strong>: Repair failed.</li>
-     * <li><strong>REPAIR_SUCCESS_VERIFYING</strong>: Verifying repair success.</li>
-     * <li><strong>REPAIR_SUCCESS_UNVERIFIED</strong>: Verification of repair success failed.</li>
-     * <li><strong>REPAIR_SUCCESS_VERIFIED</strong>: Verification of repair success succeeded.</li>
-     * <li><strong>REPAIR_RE_EXECUTE</strong>: Re-executing repair.</li>
-     * <li><strong>ROLL_BACKING</strong>: Rolling back.</li>
-     * <li><strong>ROLL_BACKED</strong>: Rolled back.</li>
-     * <li><strong>ROLL_BACK_FAIL</strong>: Rollback failed.</li>
-     * <li><strong>ROLL_BACK_INIT</strong>: Rollback initiated.</li>
-     * <li><strong>ROLL_BACK_VERIFYING</strong>: Verifying rollback success.</li>
-     * <li><strong>ROLL_BACK_UNVERIFIED</strong>: Verification of rollback success failed.</li>
-     * <li><strong>ROLL_BACK_VERIFIED</strong>: Rollback success verified.</li>
+     * <li><strong>INIT</strong>: initialized</li>
+     * <li><strong>FAIL</strong>: failed</li>
+     * <li><strong>THROTTLING</strong>: throttled</li>
+     * <li><strong>IN_BACKUP</strong>: backing up</li>
+     * <li><strong>BACKED_UP</strong>: backed up</li>
+     * <li><strong>BACKUP_FAIL</strong>: backup failed</li>
+     * <li><strong>REPAIRING</strong>: repairing</li>
+     * <li><strong>REPAIR_SUCCESS</strong>: repair succeeded</li>
+     * <li><strong>REPAIR_FAIL</strong>: repair failed</li>
+     * <li><strong>REPAIR_SUCCESS_VERIFYING</strong>: verifying repair success</li>
+     * <li><strong>REPAIR_SUCCESS_UNVERIFIED</strong>: repair success verification failed</li>
+     * <li><strong>REPAIR_SUCCESS_VERIFIED</strong>: repair success verified</li>
+     * <li><strong>REPAIR_RE_EXECUTE</strong>: re-executing repair</li>
+     * <li><strong>ROLL_BACKING</strong>: rolling back</li>
+     * <li><strong>ROLL_BACKED</strong>: rolled back</li>
+     * <li><strong>ROLL_BACK_FAIL</strong>: rollback failed</li>
+     * <li><strong>ROLL_BACK_INIT</strong>: rollback initiated</li>
+     * <li><strong>ROLL_BACK_VERIFYING</strong>: verifying rollback success</li>
+     * <li><strong>ROLL_BACK_UNVERIFIED</strong>: rollback success verification failed</li>
+     * <li><strong>ROLL_BACK_VERIFIED</strong>: rollback success verified</li>
      * </ul>
      */
     @NameInMap("Statuses")
@@ -100,8 +105,8 @@ public class ListOperationTaskRequest extends TeaModel {
     /**
      * <p>The type of the operation task to query. Valid values:</p>
      * <ul>
-     * <li>REPAIR: Repair.</li>
-     * <li>ROLLBACK: Rollback.</li>
+     * <li>REPAIR: repair</li>
+     * <li>ROLLBACK: rollback</li>
      * </ul>
      * 
      * <strong>example:</strong>

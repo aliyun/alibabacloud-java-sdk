@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetHoneyPotUploadPolicyInfoRequest extends TeaModel {
     /**
-     * <p>The language of the request and response. Valid values:</p>
+     * <p>The language of the request and response messages. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -18,6 +18,11 @@ public class GetHoneyPotUploadPolicyInfoRequest extends TeaModel {
     public String lang;
 
     /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

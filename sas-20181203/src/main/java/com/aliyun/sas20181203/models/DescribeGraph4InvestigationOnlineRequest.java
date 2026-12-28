@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGraph4InvestigationOnlineRequest extends TeaModel {
     /**
-     * <p>The ID of the alert event. You can call <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> to obtain the alert event ID. The value is in the data.SuspEvents[index].UniqueInfo path.</p>
+     * <p>The ID of the alert event. You can call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to obtain the alert event ID. The value path is data.SuspEvents[index].UniqueInfo.</p>
      * <p>This parameter is required. If this parameter is not specified, the API returns error code -101.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DescribeGraph4InvestigationOnlineRequest extends TeaModel {
     public String anomalyId;
 
     /**
-     * <p>The UUID of the asset associated with the alert event. You can call <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> to obtain the asset UUID. The value is in the data.SuspEvents[index].Uuid path.</p>
+     * <p>The UUID of the asset associated with the alert event. You can call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to obtain the asset UUID. The value path is data.SuspEvents[index].Uuid.</p>
      * <p>This parameter is required. If this parameter is not specified, the API returns error code -101.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class DescribeGraph4InvestigationOnlineRequest extends TeaModel {
     public String anomalyUuid;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -38,7 +38,7 @@ public class DescribeGraph4InvestigationOnlineRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The namespace of the graph. Set this parameter to hundun_dc_online.</p>
+     * <p>The namespace of the graph. Set the value to hundun_dc_online.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,11 +47,20 @@ public class DescribeGraph4InvestigationOnlineRequest extends TeaModel {
     @NameInMap("Namespace")
     public String namespace;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The vertex ID. You do not need to specify this parameter.</p>
+     * <p>The ID of the vertex. You do not need to specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>29872354f741b1b044b8a9b4e2ab****</p>

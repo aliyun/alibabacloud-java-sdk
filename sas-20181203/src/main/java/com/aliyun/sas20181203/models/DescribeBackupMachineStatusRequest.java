@@ -7,7 +7,7 @@ public class DescribeBackupMachineStatusRequest extends TeaModel {
     /**
      * <p>The ID of the anti-ransomware backup policy.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,10 +18,10 @@ public class DescribeBackupMachineStatusRequest extends TeaModel {
     public Long policyId;
 
     /**
-     * <p>The version of the mitigation policies. Valid values:</p>
+     * <p>The version of the policy. Valid values:</p>
      * <ul>
-     * <li><strong>1.0.0</strong>: The version of the mitigation policies is 1.0.0.</li>
-     * <li><strong>2.0.0</strong>: The version of the mitigation policies is 2.0.0.</li>
+     * <li><strong>1.0.0</strong>: The version of the policy is 1.0.0.</li>
+     * <li><strong>2.0.0</strong>: The version of the policy is 2.0.0.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,13 +30,22 @@ public class DescribeBackupMachineStatusRequest extends TeaModel {
     @NameInMap("PolicyVersion")
     public String policyVersion;
 
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
      * <p>The UUID of the server to query.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeBackupPolicy~~">DescribeBackupPolicy</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeBackupPolicy~~">DescribeBackupPolicy</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeReportRecipientStatusRequest extends TeaModel {
     /**
-     * <p>The language type of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class DescribeReportRecipientStatusRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The email addresses of the contacts. Separate multiple email addresses with commas (,).</p>
+     * <p>The email addresses of the contacts. Separate multiple email addresses with commas.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,6 +28,11 @@ public class DescribeReportRecipientStatusRequest extends TeaModel {
     public String recipients;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

@@ -5,10 +5,16 @@ import com.aliyun.tea.*;
 
 public class RebootMachineRequest extends TeaModel {
     /**
-     * <p>The UUID of the server to restart.</p>
-     * <blockquote>
-     * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The UUID of the server to be restarted. You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -20,6 +26,14 @@ public class RebootMachineRequest extends TeaModel {
     public static RebootMachineRequest build(java.util.Map<String, ?> map) throws Exception {
         RebootMachineRequest self = new RebootMachineRequest();
         return TeaModel.build(map, self);
+    }
+
+    public RebootMachineRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public RebootMachineRequest setUuid(String uuid) {

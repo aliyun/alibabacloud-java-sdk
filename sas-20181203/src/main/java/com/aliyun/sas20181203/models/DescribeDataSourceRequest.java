@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDataSourceRequest extends TeaModel {
     /**
-     * <p>The type of the data source. Set the value to DingTalk.</p>
+     * <p>The type of the data source to retrieve. Set the value to DingTalk.</p>
      * 
      * <strong>example:</strong>
      * <p>DingTalk</p>
@@ -14,7 +14,7 @@ public class DescribeDataSourceRequest extends TeaModel {
     public String configType;
 
     /**
-     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -26,11 +26,20 @@ public class DescribeDataSourceRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The source IP address.</p>
+     * <p>The IP address of the access source.</p>
      * 
      * <strong>example:</strong>
      * <p>39.155.<em>.</em></p>

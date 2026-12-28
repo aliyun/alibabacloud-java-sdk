@@ -15,7 +15,7 @@ public class DescribeRestoreJobsRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The identifier of the server on which the anti-ransomware restoration task is executed, such as the IP address or name of the server.</p>
+     * <p>The identifier of the server on which the anti-ransomware restoration task is executed, such as the server IP address or server name.</p>
      * 
      * <strong>example:</strong>
      * <p>1.1.XX.XX</p>
@@ -24,7 +24,7 @@ public class DescribeRestoreJobsRequest extends TeaModel {
     public String machineRemark;
 
     /**
-     * <p>The number of restoration tasks displayed on each page. Default value: <strong>10</strong>, which indicates that 10 restoration tasks are displayed per page.</p>
+     * <p>The number of restoration tasks to return per page in a paging query. Default value: <strong>10</strong>, which indicates that 10 restoration tasks are displayed on each page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,6 +33,15 @@ public class DescribeRestoreJobsRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -45,9 +54,9 @@ public class DescribeRestoreJobsRequest extends TeaModel {
      * <li><strong>CANCELING</strong>: The restoration task is being canceled.</li>
      * <li><strong>CANCELED</strong>: The restoration task is canceled.</li>
      * <li><strong>PARTIAL_COMPLETE</strong>: The restoration task is partially completed.</li>
-     * <li><strong>CREATED</strong>: The restoration task is created but has not started.</li>
+     * <li><strong>CREATED</strong>: The restoration task is created but not started.</li>
      * <li><strong>EXPIRED</strong>: The restoration task is not updated.</li>
-     * <li><strong>QUEUED</strong>: The restoration task is queued.</li>
+     * <li><strong>QUEUED</strong>: The restoration task is queued for startup.</li>
      * <li><strong>CLIENT_DELETED</strong>: The anti-ransomware client is deleted, and the task failed.</li>
      * </ul>
      * 

@@ -7,7 +7,7 @@ public class GetAttackPathEventDetailRequest extends TeaModel {
     /**
      * <p>The event ID.</p>
      * <blockquote>
-     * <p>You can call <a href="~~ListAttackPathEvent~~">ListAttackPathEvent</a> to query the event ID.
+     * <p>You can call the <a href="~~ListAttackPathEvent~~">ListAttackPathEvent</a> operation to query the event ID.
      * Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message &quot;The parameter EventId should not be null&quot;.</p>
      * </blockquote>
      * 
@@ -31,7 +31,7 @@ public class GetAttackPathEventDetailRequest extends TeaModel {
     public String eventSource;
 
     /**
-     * <p>The language of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -43,6 +43,15 @@ public class GetAttackPathEventDetailRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

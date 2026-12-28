@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class StartPreCheckDatabaseRequest extends TeaModel {
     /**
-     * <p>The type of the database. Valid values:</p>
+     * <p>The database type. Valid values:</p>
      * <ul>
      * <li><strong>MYSQL</strong></li>
      * <li><strong>MSSQL</strong></li>
@@ -20,9 +20,9 @@ public class StartPreCheckDatabaseRequest extends TeaModel {
     public String databaseType;
 
     /**
-     * <p>The UUID of the agent that is used to back up the data of the database.</p>
+     * <p>The unique identifier of the database backup client on the server.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to query the UUID.</p>
+     * <p>You can call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to retrieve this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -33,7 +33,19 @@ public class StartPreCheckDatabaseRequest extends TeaModel {
     public String instanceUuid;
 
     /**
-     * <p>The region ID of the server that hosts the database.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The region ID of the database server.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -61,6 +73,14 @@ public class StartPreCheckDatabaseRequest extends TeaModel {
     }
     public String getInstanceUuid() {
         return this.instanceUuid;
+    }
+
+    public StartPreCheckDatabaseRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public StartPreCheckDatabaseRequest setUniRegionId(String uniRegionId) {

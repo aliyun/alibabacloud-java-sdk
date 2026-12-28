@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdatePublishBatchRequest extends TeaModel {
     /**
-     * <p>The ID of the release batch.</p>
+     * <p>The release batch ID.</p>
      * 
      * <strong>example:</strong>
      * <p>52370</p>
@@ -14,7 +14,7 @@ public class UpdatePublishBatchRequest extends TeaModel {
     public Long batchId;
 
     /**
-     * <p>The name of the release batch.</p>
+     * <p>The release batch name.</p>
      * 
      * <strong>example:</strong>
      * <p>Batch 1</p>
@@ -23,7 +23,7 @@ public class UpdatePublishBatchRequest extends TeaModel {
     public String batchName;
 
     /**
-     * <p>The interval between release batches.</p>
+     * <p>The release batch interval.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -44,6 +44,18 @@ public class UpdatePublishBatchRequest extends TeaModel {
      */
     @NameInMap("OperationBase")
     public Integer operationBase;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static UpdatePublishBatchRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdatePublishBatchRequest self = new UpdatePublishBatchRequest();
@@ -80,6 +92,14 @@ public class UpdatePublishBatchRequest extends TeaModel {
     }
     public Integer getOperationBase() {
         return this.operationBase;
+    }
+
+    public UpdatePublishBatchRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

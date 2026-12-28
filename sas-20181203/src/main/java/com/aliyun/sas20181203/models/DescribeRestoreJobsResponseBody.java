@@ -65,7 +65,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The current page number.</p>
+         * <p>The current page number in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -74,7 +74,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The number of restoration tasks displayed on each page. Default value: <strong>10</strong>, which indicates that 10 restoration tasks are displayed per page.</p>
+         * <p>The number of restoration tasks to return per page in a paging query. Default value: <strong>10</strong>, which indicates that 10 restoration tasks are displayed on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -240,7 +240,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Long eta;
 
         /**
-         * <p>The directories excluded from the files to be restored. These directories are specified when the anti-ransomware protection policy is created, which are the directories that do not need to be protected.</p>
+         * <p>The directories excluded from the restored files. These directories are specified when the anti-ransomware protection policy is created and represent the directories that do not need to be protected.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;/home/user&quot;]</p>
@@ -276,7 +276,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The original directory of the files to be restored. This directory is specified when the anti-ransomware protection policy is created, which is the directory to be protected.</p>
+         * <p>The original directory of the restored files. This directory is specified when the anti-ransomware protection policy is created and represents the directory to be protected.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;/root/disk-uuid-test&quot;,&quot;/root/install.sh&quot;]</p>
@@ -384,11 +384,11 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String restoreName;
 
         /**
-         * <p>The type of the files to be restored. Valid values:</p>
+         * <p>The type of the restored file. Valid values:</p>
          * <ul>
-         * <li><p><strong>ECS_FILE</strong>: files from Elastic Compute Service (ECS) servers.</p>
+         * <li><p><strong>ECS_FILE</strong>: Files from Elastic Compute Service (ECS) servers.</p>
          * </li>
-         * <li><p><strong>FILE</strong>: files from on-premises servers.</p>
+         * <li><p><strong>FILE</strong>: Files from local servers.</p>
          * </li>
          * </ul>
          * 
@@ -408,7 +408,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String snapshotHash;
 
         /**
-         * <p>The ID of the snapshot hash value that stores the backup data when the server data is backed up.</p>
+         * <p>The ID of the snapshot that stores the backup data when the server data is backed up.</p>
          * 
          * <strong>example:</strong>
          * <p>s-000gmcypy5dy54e39yny</p>
@@ -435,7 +435,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The ID of the anti-ransomware client that generates the backup data.</p>
+         * <p>The ID of the anti-ransomware client that generated the backup data.</p>
          * 
          * <strong>example:</strong>
          * <p>c-000gmcypy5dyf9ey3uv7</p>
@@ -467,11 +467,11 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
          * </li>
          * <li><p><strong>PARTIAL_COMPLETE</strong>: The restoration task is partially completed.</p>
          * </li>
-         * <li><p><strong>CREATED</strong>: The restoration task is created but has not started.</p>
+         * <li><p><strong>CREATED</strong>: The restoration task is created but not started.</p>
          * </li>
          * <li><p><strong>EXPIRED</strong>: The restoration task is not updated.</p>
          * </li>
-         * <li><p><strong>QUEUED</strong>: The restoration task is queued.</p>
+         * <li><p><strong>QUEUED</strong>: The restoration task is queued for startup.</p>
          * </li>
          * <li><p><strong>CLIENT_DELETED</strong>: The anti-ransomware client is deleted, and the task failed.</p>
          * </li>

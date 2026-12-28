@@ -7,8 +7,8 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
     /**
      * <p>The defense mode. Valid values:</p>
      * <ul>
-     * <li><strong>block</strong>: Block.</li>
-     * <li><strong>audit</strong>: Alert.</li>
+     * <li><strong>block</strong>: block</li>
+     * <li><strong>audit</strong>: alert</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -19,7 +19,7 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
     public String defenceMode;
 
     /**
-     * <p>The full path of the directory that you want to protect.</p>
+     * <p>The protected directory, which is the full path of the directory that you want to protect.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -29,9 +29,9 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
     public String dir;
 
     /**
-     * <p>The directory that does not require web tamper-proofing protection (excluded directory).</p>
+     * <p>The directory that does not require web tamper-proofing (namely, the excluded directory).</p>
      * <blockquote>
-     * <p>This parameter is required when the protection pattern <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
+     * <p>If you set the defense pattern <strong>Mode</strong> to <strong>blacklist</strong>, you must configure this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -41,9 +41,9 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
     public String exclusiveDir;
 
     /**
-     * <p>The file that does not require web tamper-proofing protection (excluded file).</p>
+     * <p>The files that do not require web tamper-proofing (namely, the excluded files).</p>
      * <blockquote>
-     * <p>This parameter is required when the protection pattern <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
+     * <p>If you set the defense pattern <strong>Mode</strong> to <strong>blacklist</strong>, you must configure this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
     public String exclusiveFile;
 
     /**
-     * <p>The file types that do not require web tamper-proofing protection (excluded file types). Separate multiple file types with semicolons (;). Valid values:</p>
+     * <p>The file types that do not require web tamper-proofing (namely, the excluded file types). Separate multiple file types with semicolons. Valid values:</p>
      * <ul>
      * <li>php</li>
      * <li>jsp</li>
@@ -71,7 +71,7 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
      * <li>png</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required when the protection pattern <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
+     * <p>If you set the defense pattern <strong>Mode</strong> to <strong>blacklist</strong>, you must configure this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -94,9 +94,9 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
     public Integer id;
 
     /**
-     * <p>The file that requires protection.</p>
+     * <p>The files that require protection.</p>
      * <blockquote>
-     * <p>This parameter is required when the protection pattern <strong>Mode</strong> is set to <strong>whitelist</strong>.</p>
+     * <p>If you set the defense pattern <strong>Mode</strong> to <strong>whitelist</strong>, you must configure this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -106,7 +106,7 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
     public String inclusiveFile;
 
     /**
-     * <p>The file types that require web tamper-proofing protection. Separate multiple file types with semicolons (;). Valid values:</p>
+     * <p>The file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:</p>
      * <ul>
      * <li>php</li>
      * <li>jsp</li>
@@ -124,7 +124,7 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
      * <li>png</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required when the protection pattern <strong>Mode</strong> is set to <strong>whitelist</strong>.</p>
+     * <p>If you set the defense pattern <strong>Mode</strong> to <strong>whitelist</strong>, you must configure this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
      * <p>The language of the request and response. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -147,10 +147,10 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The local backup path for securely backing up the protected directory.<br>The format of the directory path may differ between Linux servers and Windows servers. Make sure that you enter the correct format. Refer to the following directory formats:</p>
+     * <p>The local backup path used to securely back up the protected directory.<br>The format of the protected directory path may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:</p>
      * <ul>
      * <li>Linux server: /usr/local/aegis/bak</li>
-     * <li>Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak.</li>
+     * <li>Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -161,10 +161,10 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
     public String localBackupDir;
 
     /**
-     * <p>The protection pattern. Valid values:</p>
+     * <p>The defense pattern. Valid values:</p>
      * <ul>
-     * <li><strong>whitelist</strong>: whitelist mode. Protects only the specified directories and file types.</li>
-     * <li><strong>blacklist</strong>: blacklist mode. Protects all subdirectories, file types, and files under the specified directory except those that are excluded.</li>
+     * <li><strong>whitelist</strong>: whitelist mode, which protects the added protected directories and file types.</li>
+     * <li><strong>blacklist</strong>: blacklist mode, which protects every non-excluded subdirectory, file type, and specified file under the added protected directory.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -174,7 +174,19 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
     public String mode;
 
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>36.112.XX.XX</p>
@@ -183,7 +195,7 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The UUID of the server whose protected directory you want to modify.</p>
+     * <p>The UUID of the server for which you want to modify the protected directory.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</p>
      * </blockquote>
@@ -286,6 +298,14 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
     }
     public String getMode() {
         return this.mode;
+    }
+
+    public ModifyWebLockUpdateConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyWebLockUpdateConfigRequest setSourceIp(String sourceIp) {

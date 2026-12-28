@@ -14,7 +14,7 @@ public class UpdateJenkinsImageRegistryPersistenceDayRequest extends TeaModel {
     public Integer persistenceDay;
 
     /**
-     * <p>The image repository ID.</p>
+     * <p>The ID of the image repository.</p>
      * <blockquote>
      * <p>You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -26,7 +26,19 @@ public class UpdateJenkinsImageRegistryPersistenceDayRequest extends TeaModel {
     public Long registryId;
 
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>106.11.XXX.XXX</p>
@@ -53,6 +65,14 @@ public class UpdateJenkinsImageRegistryPersistenceDayRequest extends TeaModel {
     }
     public Long getRegistryId() {
         return this.registryId;
+    }
+
+    public UpdateJenkinsImageRegistryPersistenceDayRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateJenkinsImageRegistryPersistenceDayRequest setSourceIp(String sourceIp) {

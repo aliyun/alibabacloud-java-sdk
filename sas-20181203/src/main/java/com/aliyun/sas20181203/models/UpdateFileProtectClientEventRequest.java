@@ -11,7 +11,7 @@ public class UpdateFileProtectClientEventRequest extends TeaModel {
     public java.util.List<Integer> alertLevels;
 
     /**
-     * <p>The end time. The value is a UNIX timestamp.</p>
+     * <p>The end time.</p>
      * 
      * <strong>example:</strong>
      * <p>1650470399999</p>
@@ -111,10 +111,22 @@ public class UpdateFileProtectClientEventRequest extends TeaModel {
 
     /**
      * <p>The remark.</p>
-     * <p>This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.</p>
+     * <p>This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns an HTTP 500 error with the error code -100.</p>
      */
     @NameInMap("Remark")
     public java.util.List<String> remark;
+
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The name of the rule.</p>
@@ -145,7 +157,7 @@ public class UpdateFileProtectClientEventRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The event status. Valid values:</p>
+     * <p>The status of the event. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Unhandled.</li>
      * <li><strong>1</strong>: Handled.</li>
@@ -274,6 +286,14 @@ public class UpdateFileProtectClientEventRequest extends TeaModel {
     }
     public java.util.List<String> getRemark() {
         return this.remark;
+    }
+
+    public UpdateFileProtectClientEventRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateFileProtectClientEventRequest setRuleName(String ruleName) {

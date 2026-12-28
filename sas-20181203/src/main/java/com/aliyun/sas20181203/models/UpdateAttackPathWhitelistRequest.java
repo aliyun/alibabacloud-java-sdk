@@ -13,7 +13,7 @@ public class UpdateAttackPathWhitelistRequest extends TeaModel {
     /**
      * <p>The ID of the attack path whitelist.</p>
      * <blockquote>
-     * <p>You can call <a href="~~ListAttackPathWhitelist~~">ListAttackPathWhitelist</a> to query the ID of the attack path whitelist.</p>
+     * <p>You can call the <a href="~~ListAttackPathWhitelist~~">ListAttackPathWhitelist</a> operation to query the ID of the attack path whitelist.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -26,7 +26,7 @@ public class UpdateAttackPathWhitelistRequest extends TeaModel {
     /**
      * <p>The path name.</p>
      * <blockquote>
-     * <p>You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query the path name.</p>
+     * <p>You can call the <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> operation to query the path name.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -38,7 +38,7 @@ public class UpdateAttackPathWhitelistRequest extends TeaModel {
     /**
      * <p>The path type.</p>
      * <blockquote>
-     * <p>You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query the path type.</p>
+     * <p>You can call the <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> operation to query the path type.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -57,6 +57,18 @@ public class UpdateAttackPathWhitelistRequest extends TeaModel {
     public String remark;
 
     /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The name of the whitelist.</p>
      * 
      * <strong>example:</strong>
@@ -68,8 +80,8 @@ public class UpdateAttackPathWhitelistRequest extends TeaModel {
     /**
      * <p>The whitelist type. Valid values:</p>
      * <ul>
-     * <li><strong>ALL_ASSET</strong>: All assets.</li>
-     * <li><strong>PART_ASSET</strong>: Partial assets.</li>
+     * <li><strong>ALL_ASSET</strong>: all assets</li>
+     * <li><strong>PART_ASSET</strong>: partial assets</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -123,6 +135,14 @@ public class UpdateAttackPathWhitelistRequest extends TeaModel {
         return this.remark;
     }
 
+    public UpdateAttackPathWhitelistRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public UpdateAttackPathWhitelistRequest setWhitelistName(String whitelistName) {
         this.whitelistName = whitelistName;
         return this;
@@ -143,7 +163,7 @@ public class UpdateAttackPathWhitelistRequest extends TeaModel {
         /**
          * <p>The subtype of the cloud service asset.</p>
          * <blockquote>
-         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the subtype of the cloud service asset.</p>
+         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the subtype of the cloud service asset.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -155,7 +175,7 @@ public class UpdateAttackPathWhitelistRequest extends TeaModel {
         /**
          * <p>The type of the cloud service asset.</p>
          * <blockquote>
-         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the type of the cloud service asset.</p>
+         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the type of the cloud service asset.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -167,7 +187,7 @@ public class UpdateAttackPathWhitelistRequest extends TeaModel {
         /**
          * <p>Instance ID of the cloud service asset instance.</p>
          * <blockquote>
-         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query instance ID of the cloud service asset instance.</p>
+         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query instance ID of the cloud service asset instance.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -179,8 +199,8 @@ public class UpdateAttackPathWhitelistRequest extends TeaModel {
         /**
          * <p>The node type. Valid values:</p>
          * <ul>
-         * <li><strong>start</strong>: The start node.</li>
-         * <li><strong>end</strong>: The end node.</li>
+         * <li><strong>start</strong>: start node</li>
+         * <li><strong>end</strong>: end node</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -192,7 +212,7 @@ public class UpdateAttackPathWhitelistRequest extends TeaModel {
         /**
          * <p>The region ID of the cloud service asset instance.</p>
          * <blockquote>
-         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the region ID of the cloud service asset instance.</p>
+         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the region ID of the cloud service asset instance.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -204,7 +224,7 @@ public class UpdateAttackPathWhitelistRequest extends TeaModel {
         /**
          * <p>The vendor of the cloud service asset.</p>
          * <blockquote>
-         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the vendor of the cloud service asset.</p>
+         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the vendor of the cloud service asset.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

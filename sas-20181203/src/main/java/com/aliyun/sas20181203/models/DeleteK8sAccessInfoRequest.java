@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteK8sAccessInfoRequest extends TeaModel {
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated. You can ignore it.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -15,7 +15,7 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
     public String aliyunYundunGatewayApiName;
 
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated. You can ignore it.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -25,7 +25,7 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
     public String aliyunYundunGatewayPopName;
 
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated. You can ignore it.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -35,7 +35,7 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
     public String aliyunYundunGatewayProjectName;
 
     /**
-     * <p>The cluster ID. To delete a multi-cloud installation, you must provide both the folder ClusterId and the record Id. If this parameter is omitted, the legacy self-managed path is retained.</p>
+     * <p>Both the directory cluster ID and the record ID are required to delete a multi-cloud installation. If omitted, the legacy self-managed path is retained.</p>
      * 
      * <strong>example:</strong>
      * <p>cf3824769c85441b4bf3****</p>
@@ -44,7 +44,7 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The default value generated when connecting to Kubernetes. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2623602.html">GenerateK8sAccessInfo</a> operation.</p>
+     * <p>The default value generated for Kubernetes access. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2623602.html">GenerateK8sAccessInfo</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,6 +53,15 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
     @NameInMap("Id")
     public Long id;
 
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

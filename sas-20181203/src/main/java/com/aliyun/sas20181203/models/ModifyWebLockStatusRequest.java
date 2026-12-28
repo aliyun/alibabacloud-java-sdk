@@ -7,8 +7,8 @@ public class ModifyWebLockStatusRequest extends TeaModel {
     /**
      * <p>Specifies the language of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -16,6 +16,18 @@ public class ModifyWebLockStatusRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The source IP address.</p>
@@ -30,10 +42,10 @@ public class ModifyWebLockStatusRequest extends TeaModel {
      * <p>Specifies the protection status of the server. Valid values:</p>
      * <ul>
      * <li><strong>on</strong>: Enables protection.</li>
-     * <li><strong>off</strong>: Initiates a shutdown of protection.</li>
+     * <li><strong>off</strong>: Disables protection.</li>
      * </ul>
      * <blockquote>
-     * <p>After you initiate a shutdown of web tamper-proofing for the current server, a tamper-proofing authorization quota is released.</p>
+     * <p>After you disable web tamper-proofing for the current server, a tamper-proofing authorization quota is released.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -44,8 +56,8 @@ public class ModifyWebLockStatusRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The UUID of the server for which you want to modify the protection status against brute-force attacks.
-     * You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</p>
+     * <p>The UUID of the server whose brute-force attack protection status you want to modify.
+     * You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the server UUID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -65,6 +77,14 @@ public class ModifyWebLockStatusRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public ModifyWebLockStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyWebLockStatusRequest setSourceIp(String sourceIp) {

@@ -39,7 +39,19 @@ public class ModifyInterceptionTargetRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The list of labels.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The list of tags.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeContainerTags~~">DescribeContainerTags</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -73,7 +85,7 @@ public class ModifyInterceptionTargetRequest extends TeaModel {
     /**
      * <p>The target type. Valid values:</p>
      * <ul>
-     * <li><strong>IMAGE</strong>: image.</li>
+     * <li><strong>IMAGE</strong>: image</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -110,6 +122,14 @@ public class ModifyInterceptionTargetRequest extends TeaModel {
     }
     public String getNamespace() {
         return this.namespace;
+    }
+
+    public ModifyInterceptionTargetRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyInterceptionTargetRequest setTagList(java.util.List<String> tagList) {

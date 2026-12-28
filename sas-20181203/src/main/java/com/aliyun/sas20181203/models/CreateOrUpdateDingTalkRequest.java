@@ -5,19 +5,17 @@ import com.aliyun.tea.*;
 
 public class CreateOrUpdateDingTalkRequest extends TeaModel {
     /**
-     * <p>The alerts for which you want the chatbot to send notifications. The value is a JSON array that contains the following fields:</p>
+     * <p>The notification scope. The value is a JSON array that contains the following keys:</p>
      * <ul>
-     * <li><p><strong>type</strong>: the types of alerts. The valid values are listed in the &quot;Additional description of parameters&quot; section in this topic.</p>
-     * </li>
-     * <li><p><strong>configItemList</strong>: the list of check items. The value is a JSON array that contains the following fields:</p>
-     * <ul>
-     * <li><strong>key</strong>: the key of the check item.</li>
-     * <li><strong>valueList</strong>: the values of the check item. The value of valueList is a JSON array.</li>
+     * <li><strong>type</strong>: the type of the notification scope. Valid values:</li>
+     * <li><strong>configItemList</strong>: the list of check item notification configurations. The value is a JSON array that contains the following keys:<ul>
+     * <li><strong>key</strong>: the key of the check item notification configuration.</li>
+     * <li><strong>valueList</strong>: the values of the check item notification configuration. The value is a JSON array.</li>
      * </ul>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>For more information about the value of this parameter, see the &quot;Addition description of parameters&quot; section in this topic.</p>
+     * <p>For more information about the valid values, refer to the supplementary parameter descriptions.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -27,7 +25,7 @@ public class CreateOrUpdateDingTalkRequest extends TeaModel {
     public String configList;
 
     /**
-     * <p>The language of the notifications. Valid values:</p>
+     * <p>The language of the notification.</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -40,9 +38,9 @@ public class CreateOrUpdateDingTalkRequest extends TeaModel {
     public String dingTalkLang;
 
     /**
-     * <p>The IDs of asset groups for which you want the chatbot to send notifications. The value is a JSON array.</p>
+     * <p>The IDs of the asset groups for threat detection notifications. The value is a JSON array.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeGroupStruct~~">DescribeGroupStruct</a> operation to query the IDs of asset groups.</p>
+     * <p>The value is a JSON array. You can call the <a href="~~DescribeGroupStruct~~">DescribeGroupStruct</a> operation to query the IDs of the asset groups.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -52,9 +50,9 @@ public class CreateOrUpdateDingTalkRequest extends TeaModel {
     public String groupIdList;
 
     /**
-     * <p>The ID of the chatbot.</p>
+     * <p>Specifies the ID of the notification chatbot to modify.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-describedingtalk/?spm=a2c63.p38356.0.0.681e4360Qd1eb1">DescribeDingTalk</a> operation to query the IDs of chatbots.</p>
+     * <p>You can call the <a href="~~DescribeDingTalk~~">DescribeDingTalk</a> operation to query the value of this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -64,9 +62,9 @@ public class CreateOrUpdateDingTalkRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The time interval at which the chatbot sends notifications.</p>
+     * <p>The notification frequency, in seconds.</p>
      * <blockquote>
-     * <p>The value <strong>0</strong> indicates unlimited.</p>
+     * <p>A value of <strong>0</strong> indicates that the notification frequency is not limited.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -75,13 +73,22 @@ public class CreateOrUpdateDingTalkRequest extends TeaModel {
     @NameInMap("IntervalTime")
     public Long intervalTime;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
      * <p>The name of the chatbot.</p>
      * <blockquote>
-     * <p>The name of a chatbot must be 2 to 64 characters in length.</p>
+     * <p>The DingTalk notification name must be 2 to 64 characters in length.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

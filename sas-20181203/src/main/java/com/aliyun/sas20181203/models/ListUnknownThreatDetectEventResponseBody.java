@@ -17,7 +17,7 @@ public class ListUnknownThreatDetectEventResponseBody extends TeaModel {
     public ListUnknownThreatDetectEventResponseBodyPageInfo pageInfo;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>7532B7EE-7CE7-5F4D-BF04-B12447******</p>
@@ -59,7 +59,7 @@ public class ListUnknownThreatDetectEventResponseBody extends TeaModel {
          * <p>The description of the analysis result.</p>
          * 
          * <strong>example:</strong>
-         * <p>The detection result is a normal process</p>
+         * <p>The detection result indicates a normal process</p>
          */
         @NameInMap("AnalyzeDesc")
         public String analyzeDesc;
@@ -67,9 +67,9 @@ public class ListUnknownThreatDetectEventResponseBody extends TeaModel {
         /**
          * <p>The analysis result. Valid values:</p>
          * <ul>
-         * <li><strong>black</strong>: Malicious process</li>
-         * <li><strong>white</strong>: Normal process</li>
-         * <li><strong>abnormal</strong>: Abnormal process</li>
+         * <li><strong>black</strong>: Malicious process.</li>
+         * <li><strong>white</strong>: Normal process.</li>
+         * <li><strong>abnormal</strong>: Abnormal process.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class ListUnknownThreatDetectEventResponseBody extends TeaModel {
         public Long firstTime;
 
         /**
-         * <p>The remarks on the handling.</p>
+         * <p>The remarks for the handling action.</p>
          * 
          * <strong>example:</strong>
          * <p>Confirmed and handled</p>
@@ -187,7 +187,7 @@ public class ListUnknownThreatDetectEventResponseBody extends TeaModel {
         public Long lastTime;
 
         /**
-         * <p>The MD5 hash value of the file.</p>
+         * <p>The MD5 hash of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>5b394b54ca632fe51c4ab4a6dbaf****</p>
@@ -241,7 +241,7 @@ public class ListUnknownThreatDetectEventResponseBody extends TeaModel {
         public String processPath;
 
         /**
-         * <p>The SHA-256 hash value of the file.</p>
+         * <p>The SHA-256 hash of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>3a6fed5fc11392b3ee9f81caf017b48640d7458766a8eb0382899a605b41****</p>
@@ -483,7 +483,7 @@ public class ListUnknownThreatDetectEventResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries returned on each page for paging in a paged query.</p>
+         * <p>The maximum number of entries returned per page for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

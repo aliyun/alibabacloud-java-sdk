@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PageImageRegistryRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paged query.</p>
+     * <p>The page number of the current page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class PageImageRegistryRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries per page in a paged query. Default value: 20.</p>
+     * <p>The maximum number of entries to return on each page in a paging query. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class PageImageRegistryRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The image repository name. Fuzzy match is supported.</p>
+     * <p>The name of the image repository. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>asa</p>
@@ -32,7 +32,7 @@ public class PageImageRegistryRequest extends TeaModel {
     public String registryNameLike;
 
     /**
-     * <p>The list of image repository types to include.</p>
+     * <p>The list of image repository types.</p>
      */
     @NameInMap("RegistryTypeInList")
     public java.util.List<String> registryTypeInList;
@@ -42,6 +42,18 @@ public class PageImageRegistryRequest extends TeaModel {
      */
     @NameInMap("RegistryTypeNotInList")
     public java.util.List<String> registryTypeNotInList;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The source IP address of the request.</p>
@@ -95,6 +107,14 @@ public class PageImageRegistryRequest extends TeaModel {
     }
     public java.util.List<String> getRegistryTypeNotInList() {
         return this.registryTypeNotInList;
+    }
+
+    public PageImageRegistryRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public PageImageRegistryRequest setSourceIp(String sourceIp) {

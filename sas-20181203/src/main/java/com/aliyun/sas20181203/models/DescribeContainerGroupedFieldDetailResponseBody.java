@@ -11,7 +11,7 @@ public class DescribeContainerGroupedFieldDetailResponseBody extends TeaModel {
     public DescribeContainerGroupedFieldDetailResponseBodyData data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>7532B7EE-7CE7-5F4D-BF04-B12447DD****</p>
@@ -60,7 +60,7 @@ public class DescribeContainerGroupedFieldDetailResponseBody extends TeaModel {
         public String appName;
 
         /**
-         * <p>The version of the current online server in the cluster.</p>
+         * <p>The current version of the online servers in the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>1.14.8-aliyun.1</p>
@@ -87,16 +87,16 @@ public class DescribeContainerGroupedFieldDetailResponseBody extends TeaModel {
         public String clusterName;
 
         /**
-         * <p>The cluster status. Valid values:</p>
+         * <p>The cluster state. Valid values:</p>
          * <ul>
          * <li>STARTING: Starting.</li>
-         * <li>START_FAILED: Failed to start.</li>
-         * <li>BOOTSTRAPPING: Initializing bootstrap actions.</li>
+         * <li>START_FAILED: Start failed.</li>
+         * <li>BOOTSTRAPPING: Bootstrapping.</li>
          * <li>RUNNING: Running.</li>
          * <li>TERMINATING: Terminating.</li>
          * <li>TERMINATED: Terminated.</li>
          * <li>TERMINATED_WITH_ERRORS: Terminated due to an exception.</li>
-         * <li>TERMINATE_FAILED: Failed to terminate.</li>
+         * <li>TERMINATE_FAILED: Termination failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,9 +108,9 @@ public class DescribeContainerGroupedFieldDetailResponseBody extends TeaModel {
         /**
          * <p>The cluster type. Valid values:</p>
          * <ul>
-         * <li><strong>Kubernetes</strong>: dedicated Kubernetes cluster.</li>
-         * <li><strong>ManagedKubernetes</strong>: standard managed cluster (edge cluster).</li>
-         * <li><strong>Ask</strong>: standard serverless cluster.</li>
+         * <li><strong>Kubernetes</strong>: Dedicated Serverless cluster.</li>
+         * <li><strong>ManagedKubernetes</strong>: Managed Serverless cluster (edge cluster).</li>
+         * <li><strong>Ask</strong>: Serverless Serverless cluster.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -165,7 +165,7 @@ public class DescribeContainerGroupedFieldDetailResponseBody extends TeaModel {
         public String nodeName;
 
         /**
-         * <p>The POD name.</p>
+         * <p>The pod name.</p>
          * 
          * <strong>example:</strong>
          * <p>node-local-dns-zwsxl</p>
@@ -174,7 +174,7 @@ public class DescribeContainerGroupedFieldDetailResponseBody extends TeaModel {
         public String pod;
 
         /**
-         * <p>The number of PODs.</p>
+         * <p>The number of pods.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -183,7 +183,7 @@ public class DescribeContainerGroupedFieldDetailResponseBody extends TeaModel {
         public Integer podCount;
 
         /**
-         * <p>The IP address of the POD.</p>
+         * <p>The pod IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.1.1</p>

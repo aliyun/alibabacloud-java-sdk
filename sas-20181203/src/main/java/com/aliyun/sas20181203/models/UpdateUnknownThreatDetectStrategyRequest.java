@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateUnknownThreatDetectStrategyRequest extends TeaModel {
     /**
-     * <p>Specifies the number of days the model continues to learn after initial creation.</p>
+     * <p>The number of days to continue learning after the model is initially created.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class UpdateUnknownThreatDetectStrategyRequest extends TeaModel {
     public Integer durationDaysAfterInit;
 
     /**
-     * <p>Specifies the number of days without new processes before the model stops.</p>
+     * <p>The number of days after which the model stops if no new processes are added.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -40,6 +40,18 @@ public class UpdateUnknownThreatDetectStrategyRequest extends TeaModel {
      */
     @NameInMap("Name")
     public String name;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The whitelist mode. Valid values:</p>
@@ -89,6 +101,14 @@ public class UpdateUnknownThreatDetectStrategyRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public UpdateUnknownThreatDetectStrategyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateUnknownThreatDetectStrategyRequest setStudyMode(String studyMode) {

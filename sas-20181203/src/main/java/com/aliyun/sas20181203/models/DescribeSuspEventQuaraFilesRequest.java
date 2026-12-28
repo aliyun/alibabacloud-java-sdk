@@ -42,7 +42,7 @@ public class DescribeSuspEventQuaraFilesRequest extends TeaModel {
     public Long groupingId;
 
     /**
-     * <p>The maximum number of entries to return on each page during paging.</p>
+     * <p>The maximum number of entries to return on each page during paging for a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -60,6 +60,11 @@ public class DescribeSuspEventQuaraFilesRequest extends TeaModel {
     public String quaraTag;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -81,8 +86,8 @@ public class DescribeSuspEventQuaraFilesRequest extends TeaModel {
      * <li><strong>quaraFailed</strong>: Quarantine failed.</li>
      * <li><strong>quaraDone</strong>: Quarantine succeeded.</li>
      * <li><strong>quaraing</strong>: Quarantining.</li>
-     * <li><strong>rollbackFailed</strong>: Restore failed.</li>
-     * <li><strong>rollbackDone</strong>: Restore succeeded.</li>
+     * <li><strong>rollbackFailed</strong>: Restoration failed.</li>
+     * <li><strong>rollbackDone</strong>: Restoration succeeded.</li>
      * <li><strong>rollbacking</strong>: Restoring.</li>
      * </ul>
      * 

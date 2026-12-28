@@ -5,14 +5,11 @@ import com.aliyun.tea.*;
 
 public class ModifyConcernNecessityRequest extends TeaModel {
     /**
-     * <p>The list of vulnerability fix necessity levels.</p>
+     * <p>The list of vulnerability priorities. Valid values:</p>
      * <ul>
-     * <li><p>asap: High</p>
-     * </li>
-     * <li><p>later: Medium</p>
-     * </li>
-     * <li><p>nntf: Low</p>
-     * </li>
+     * <li>asap: High.</li>
+     * <li>later: Medium.</li>
+     * <li>nntf: Low.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyCloudVendorAccountAKRequest extends TeaModel {
     /**
-     * <p>The unique ID of the AccessKey (AK).</p>
+     * <p>The unique ID of the AK.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -20,7 +20,7 @@ public class ModifyCloudVendorAccountAKRequest extends TeaModel {
     /**
      * <p>The list of codes for the modules associated with the AK. Valid values:</p>
      * <ul>
-     * <li><strong>HOST</strong>: hosts</li>
+     * <li><strong>HOST</strong>: host</li>
      * <li><strong>CSPM</strong>: cloud product configuration check</li>
      * <li><strong>SIEM</strong>: threat analysis and response</li>
      * <li><strong>TRIAL</strong>: log audit<blockquote>
@@ -49,11 +49,11 @@ public class ModifyCloudVendorAccountAKRequest extends TeaModel {
      * <ul>
      * <li><strong>china</strong>: China</li>
      * <li><strong>global</strong>: global</li>
-     * <li><strong>europe</strong>: HUAWEI CLOUD Europe site<blockquote>
+     * <li><strong>europe</strong>: Huawei Cloud Europe site</li>
+     * </ul>
+     * <blockquote>
      * <p>This parameter is valid and required only when <strong>Vendor</strong> is set to <strong>HUAWEICLOUD</strong>, <strong>Azure</strong>, <strong>AWS</strong>, <strong>VOLCENGINE</strong>, <strong>KingsoftCloud</strong>, <strong>UCloud</strong>, <strong>BaiduCloud</strong>, or <strong>OracleCloud</strong>. For <strong>KingsoftCloud</strong> and <strong>BaiduCloud</strong>, this parameter is fixed to <strong>china</strong>. For <strong>OracleCloud</strong>, this parameter is fixed to <strong>global</strong>.</p>
      * </blockquote>
-     * </li>
-     * </ul>
      * 
      * <strong>example:</strong>
      * <p>global</p>
@@ -64,8 +64,7 @@ public class ModifyCloudVendorAccountAKRequest extends TeaModel {
     /**
      * <p>The extended information.</p>
      * <blockquote>
-     * <p>This parameter is used to record the extended information of different vendors.
-     * Google Cloud is connected through a service account. ExtendInfo stores the JSON-formatted service key file, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. If the vendor is <strong>OracleCloud</strong>, this parameter contains the <strong>fingerprint</strong> key, which indicates the fingerprint.</p>
+     * <p>This parameter is used to record the extended information of different vendors. Google Cloud is accessed through a service account. ExtendInfo stores the JSON-formatted service key file, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. If the vendor is <strong>OracleCloud</strong>, this parameter contains the <strong>fingerprint</strong> key, which indicates the fingerprint.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -75,7 +74,7 @@ public class ModifyCloudVendorAccountAKRequest extends TeaModel {
     public String extendInfo;
 
     /**
-     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language type of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -97,6 +96,11 @@ public class ModifyCloudVendorAccountAKRequest extends TeaModel {
     public java.util.List<String> regions;
 
     /**
+     * <p>The member accounts ID in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -106,84 +110,34 @@ public class ModifyCloudVendorAccountAKRequest extends TeaModel {
     /**
      * <p>The ID of the AK parameter. Valid values:</p>
      * <ul>
-     * <li>If AkType is set to primary:</li>
-     * <li><ul>
+     * <li>If AkType is set to primary:<ul>
      * <li><strong>Tencent</strong>: the AccessKey ID of the primary account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
      * <li><strong>HUAWEICLOUD</strong>: the AccessKey ID of the primary account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
      * <li><strong>Azure</strong>: the client ID</li>
-     * </ul>
-     * </li>
-     * <li><ul>
      * <li><strong>AWS</strong>: the AccessKey ID of the primary account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
      * <li><strong>VOLCENGINE</strong>: the AccessKey ID of the primary account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
      * <li><strong>KingsoftCloud</strong>: the AccessKey ID of the primary account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
      * <li><strong>UCloud</strong>: the AccessKey ID of the primary account</li>
      * </ul>
      * </li>
-     * <li>If AkType is set to sub:</li>
-     * <li><ul>
+     * <li>If AkType is set to sub:<ul>
      * <li><strong>Tencent</strong>: the AccessKey ID of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
      * <li><strong>HUAWEICLOUD</strong>: the AccessKey ID of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
      * <li><strong>Azure</strong>: the client ID</li>
-     * </ul>
-     * </li>
-     * <li><ul>
      * <li><strong>AWS</strong>: the AccessKey ID of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
      * <li><strong>VOLCENGINE</strong>: the AccessKey ID of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>google</strong>: the private_key_id</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>OracleCloud</strong>: the OCID of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
+     * <li><strong>google</strong>: the private key ID</li>
+     * <li><strong>OracleCloud</strong>: the OCID of the sub-user</li>
      * <li><strong>BaiduCloud</strong>: the AccessKey ID of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
      * <li><strong>KingsoftCloud</strong>: the AccessKey ID of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
      * <li><strong>UCloud</strong>: the AccessKey ID of the sub-account</li>
+     * <li><strong>StateCloud</strong>: the AccessKey ID of the sub-account</li>
      * </ul>
      * </li>
-     * <li><ul>
-     * <li><strong>StateCloud</strong>: the AccessKey ID of the sub-account<blockquote>
-     * <p>If AkType is set to <strong>primary</strong>, this value is the SecretID of the primary account for the third-party cloud. If AkType is set to <strong>sub</strong>, this value is the AccessKey ID of the sub-account for the third-party cloud. For <strong>Azure</strong>, this value is not differentiated and is the <strong>appId</strong> of the authentication information. Google Cloud is connected through a service account, and AkType defaults to <strong>sub</strong>. This value is obtained from the private_key_id property in the JSON-formatted service key file. If the vendor is <strong>OracleCloud</strong>, this value is the OCID of the sub-account.</p>
+     * </ul>
+     * <blockquote>
+     * <p>If AkType is set to <strong>primary</strong>, this value is the SecretID of the primary account on the third-party cloud. If AkType is set to <strong>sub</strong>, this value is the AccessKey ID of the sub-account on the third-party cloud. For <strong>Azure</strong>, this value is not distinguished and is the <strong>appId</strong> of the authentication information. Google Cloud is accessed through a service account, and AkType defaults to <strong>sub</strong>. This value is obtained from the private_key_id property in the JSON-formatted service key file. If the vendor is <strong>OracleCloud</strong>, this value is the OCID of the sub-user.</p>
      * </blockquote>
-     * </li>
-     * </ul>
-     * </li>
-     * </ul>
      * 
      * <strong>example:</strong>
      * <p>S3D6c4O***</p>
@@ -194,75 +148,28 @@ public class ModifyCloudVendorAccountAKRequest extends TeaModel {
     /**
      * <p>The secret of the AK parameter. Valid values:</p>
      * <ul>
-     * <li>If AkType is set to primary:</li>
-     * <li><ul>
-     * <li><strong>Tencent</strong>: the SecretAccessKey of the primary account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>HUAWEICLOUD</strong>: the SecretAccessKey of the primary account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
+     * <li>If AkType is set to primary:<ul>
+     * <li><strong>Tencent</strong>: the secret access key of the primary account</li>
+     * <li><strong>HUAWEICLOUD</strong>: the secret access key of the primary account</li>
      * <li><strong>Azure</strong>: the client secret</li>
+     * <li><strong>AWS</strong>: the secret access key of the primary account</li>
+     * <li><strong>VOLCENGINE</strong>: the secret access key of the primary account</li>
+     * <li><strong>KingsoftCloud</strong>: the secret access key of the primary account</li>
+     * <li><strong>UCloud</strong>: the secret access key of the primary account</li>
      * </ul>
      * </li>
-     * <li><ul>
-     * <li><strong>AWS</strong>: the SecretAccessKey of the primary account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>VOLCENGINE</strong>: the SecretAccessKey of the primary account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>KingsoftCloud</strong>: the SecretAccessKey of the primary account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>UCloud</strong>: the SecretAccessKey of the primary account</li>
-     * </ul>
-     * </li>
-     * <li>If AkType is set to sub:</li>
-     * <li><ul>
-     * <li><strong>Tencent</strong>: the SecretAccessKey of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>HUAWEICLOUD</strong>: the SecretAccessKey of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
+     * <li>If AkType is set to sub:<ul>
+     * <li><strong>Tencent</strong>: the secret access key of the sub-account</li>
+     * <li><strong>HUAWEICLOUD</strong>: the secret access key of the sub-account</li>
      * <li><strong>Azure</strong>: the client secret</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>AWS</strong>: the SecretAccessKey of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>google</strong>: the private_key</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>OracleCloud</strong>: the private_key of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>BaiduCloud</strong>: the SecretAccessKey of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>KingsoftCloud</strong>: the SecretAccessKey of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>UCloud</strong>: the SecretAccessKey of the sub-account</li>
-     * </ul>
-     * </li>
-     * <li><ul>
-     * <li><strong>StateCloud</strong>: the SecretAccessKey of the sub-account<blockquote>
-     * <p>If AkType is set to <strong>primary</strong>, this value is the Secret Access Key of the primary account for the third-party cloud. If AkType is set to <strong>sub</strong>, this value is the Secret Access Key of the sub-account for the third-party cloud. For <strong>Azure</strong>, this value is not differentiated and is the <strong>password</strong> of the authentication information. Google Cloud is connected through a service account, and AkType defaults to <strong>sub</strong>. This value is obtained from the private_key property in the JSON-formatted service key file. For <strong>OracleCloud</strong>, this value is obtained from the content of the corresponding private key file.</p>
+     * <li><strong>AWS</strong>: the secret access key of the sub-account</li>
+     * <li><strong>google</strong>: the private key</li>
+     * <li><strong>OracleCloud</strong>: the private key of the sub-user</li>
+     * <li><strong>BaiduCloud</strong>: the secret access key of the sub-account</li>
+     * <li><strong>KingsoftCloud</strong>: the secret access key of the sub-account</li>
+     * <li><strong>UCloud</strong>: the secret access key of the sub-account</li>
+     * <li><strong>StateCloud</strong>: the secret access key of the sub-account<blockquote>
+     * <p>If AkType is set to <strong>primary</strong>, this value is the secret access key of the primary account on the third-party cloud. If AkType is set to <strong>sub</strong>, this value is the secret access key of the sub-account on the third-party cloud. For <strong>Azure</strong>, this value is not distinguished and is the <strong>password</strong> of the authentication information. Google Cloud is accessed through a service account, and AkType defaults to <strong>sub</strong>. This value is obtained from the private_key property in the JSON-formatted service key file. For <strong>OracleCloud</strong>, this value is the content of the corresponding private key file.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -291,7 +198,7 @@ public class ModifyCloudVendorAccountAKRequest extends TeaModel {
     /**
      * <p>The list of subscription IDs.</p>
      * <blockquote>
-     * <p>This parameter is no longer valid.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is no longer valid.</p>
      * </blockquote>
      */
     @NameInMap("SubscriptionIds")

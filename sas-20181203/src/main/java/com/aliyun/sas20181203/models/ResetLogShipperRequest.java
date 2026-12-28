@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ResetLogShipperRequest extends TeaModel {
     /**
-     * <p>The global data retention period in the hot storage tier.</p>
+     * <p>The global retention period of data in the hot storage tier.</p>
      * <blockquote>
-     * <p>Valid values: greater than or equal to 7 days and less than the log retention period.</p>
+     * <p>The value must be greater than or equal to 7 days and less than the log retention period.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,10 +17,22 @@ public class ResetLogShipperRequest extends TeaModel {
     public Integer hotTtl;
 
     /**
-     * <p>The configuration information for log analysis in Security Center.</p>
+     * <p>The configuration information of the log analysis feature in Security Center.</p>
      */
     @NameInMap("LogMetaList")
     public java.util.List<ResetLogShipperRequestLogMetaList> logMetaList;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The global log retention period in days.</p>
@@ -55,6 +67,14 @@ public class ResetLogShipperRequest extends TeaModel {
         return this.logMetaList;
     }
 
+    public ResetLogShipperRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public ResetLogShipperRequest setTtl(Integer ttl) {
         this.ttl = ttl;
         return this;
@@ -77,9 +97,9 @@ public class ResetLogShipperRequest extends TeaModel {
         public String configLogStore;
 
         /**
-         * <p>The data retention period in the hot storage tier of the Logstore.</p>
+         * <p>The retention period of data in the hot storage tier of the Logstore.</p>
          * <blockquote>
-         * <p>Valid values: greater than or equal to 7 days and less than the log retention period. Specifying the data retention period in the hot storage tier for a single Logstore overrides the global settings.</p>
+         * <p>The value must be greater than or equal to 7 days and less than the log retention period. Specifying the retention period of data in the hot storage tier for a single Logstore overrides the global settings.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -91,8 +111,8 @@ public class ResetLogShipperRequest extends TeaModel {
         /**
          * <p>The current enabling status. Valid values:</p>
          * <ul>
-         * <li><strong>disabled</strong>: The feature is disabled.</li>
-         * <li><strong>enabled</strong>: The feature is enabled.</li>
+         * <li><strong>disabled</strong>: Disabled.</li>
+         * <li><strong>enabled</strong>: Enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -14,7 +14,7 @@ public class GetVulWhitelistResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The detailed information about the vulnerability whitelist.</p>
+     * <p>The details of the vulnerability whitelist.</p>
      */
     @NameInMap("VulWhitelist")
     public GetVulWhitelistResponseBodyVulWhitelist vulWhitelist;
@@ -80,10 +80,10 @@ public class GetVulWhitelistResponseBody extends TeaModel {
         /**
          * <p>The scope of the rule. The value is a JSON string that contains the following fields:</p>
          * <ul>
-         * <li><p><strong>type</strong>: The application type. Valid values:</p>
+         * <li><p><strong>type</strong>: The applicable type. Valid values:</p>
          * <ul>
-         * <li><strong>Uuid</strong>: server</li>
-         * <li><strong>GroupId</strong>: group</li>
+         * <li><strong>Uuid</strong>: Server</li>
+         * <li><strong>GroupId</strong>: Group</li>
          * </ul>
          * </li>
          * <li><p><strong>groupIds</strong>: The IDs of the applicable asset groups.</p>
@@ -126,8 +126,8 @@ public class GetVulWhitelistResponseBody extends TeaModel {
          * <li><strong>cve</strong>: Linux vulnerability</li>
          * <li><strong>sys</strong>: Windows vulnerability</li>
          * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-         * <li><strong>app</strong>: application vulnerability</li>
-         * <li><strong>emg</strong>: emergency vulnerability</li>
+         * <li><strong>app</strong>: Application vulnerability</li>
+         * <li><strong>emg</strong>: Emergency vulnerability</li>
          * </ul>
          * </li>
          * <li><p><strong>AliasName</strong>: The alias of the vulnerability.</p>

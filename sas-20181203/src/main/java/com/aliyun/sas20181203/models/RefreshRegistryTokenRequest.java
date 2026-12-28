@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class RefreshRegistryTokenRequest extends TeaModel {
     /**
-     * <p>The ID of the image repository.</p>
-     * <blockquote>
-     * <p> You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain the ID.</p>
-     * </blockquote>
+     * <p>The image registry ID. You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to retrieve this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,6 +13,15 @@ public class RefreshRegistryTokenRequest extends TeaModel {
      */
     @NameInMap("RegistryId")
     public Long registryId;
+
+    /**
+     * <p>The ID of the member account in the resource folder, which is an Alibaba Cloud account. You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static RefreshRegistryTokenRequest build(java.util.Map<String, ?> map) throws Exception {
         RefreshRegistryTokenRequest self = new RefreshRegistryTokenRequest();
@@ -28,6 +34,14 @@ public class RefreshRegistryTokenRequest extends TeaModel {
     }
     public Long getRegistryId() {
         return this.registryId;
+    }
+
+    public RefreshRegistryTokenRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PublicPreCheckImageScanTaskRequest extends TeaModel {
     /**
-     * <p>The SHA-256 value of the image digest. Separate multiple SHA-256 values with commas (,).</p>
+     * <p>The SHA-256 values of the image digests. Separate multiple SHA-256 values with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>6a5e103187b31a94592a47a5858617f7****</p>
@@ -14,7 +14,7 @@ public class PublicPreCheckImageScanTaskRequest extends TeaModel {
     public String digests;
 
     /**
-     * <p>The ID of the Container Registry instance in which the image repository is created. Separate multiple IDs with commas (,).</p>
+     * <p>The IDs of the ACR image repository instances. Separate multiple instance IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>i-uf6j8vq9l4r5ntht****</p>
@@ -23,7 +23,7 @@ public class PublicPreCheckImageScanTaskRequest extends TeaModel {
     public String instanceIds;
 
     /**
-     * <p>The region ID of the image. Separate multiple IDs with commas (,).</p>
+     * <p>The region IDs of the images. Separate multiple region IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -32,7 +32,7 @@ public class PublicPreCheckImageScanTaskRequest extends TeaModel {
     public String regionIds;
 
     /**
-     * <p>The type of the image repository. Separate multiple types with commas (,). Valid values:</p>
+     * <p>The types of image repositories. Separate multiple types with commas (,). Valid values:</p>
      * <ul>
      * <li><strong>acr</strong></li>
      * <li><strong>harbor</strong></li>
@@ -46,7 +46,7 @@ public class PublicPreCheckImageScanTaskRequest extends TeaModel {
     public String registryTypes;
 
     /**
-     * <p>The ID of the image repository. Separate multiple IDs with commas (,).</p>
+     * <p>The IDs of the image repositories. Separate multiple image repository IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>crr-vridcl4****</p>
@@ -55,7 +55,7 @@ public class PublicPreCheckImageScanTaskRequest extends TeaModel {
     public String repoIds;
 
     /**
-     * <p>The name of the image repository. Separate multiple names with commas (,).</p>
+     * <p>The names of the image repositories. Separate multiple image repository names with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>centos</p>
@@ -64,7 +64,7 @@ public class PublicPreCheckImageScanTaskRequest extends TeaModel {
     public String repoNames;
 
     /**
-     * <p>The namespace to which the image repository belongs. Separate multiple namespaces with commas (,).</p>
+     * <p>The namespaces of the image repositories. Separate multiple namespaces with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>hanghai-namespace</p>
@@ -73,7 +73,19 @@ public class PublicPreCheckImageScanTaskRequest extends TeaModel {
     public String repoNamespaces;
 
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.XX.XX</p>
@@ -82,7 +94,7 @@ public class PublicPreCheckImageScanTaskRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The tag that is added to the image. Separate multiple tags with commas (,).</p>
+     * <p>The tags of the images. Separate multiple tags with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>0.2</p>
@@ -149,6 +161,14 @@ public class PublicPreCheckImageScanTaskRequest extends TeaModel {
     }
     public String getRepoNamespaces() {
         return this.repoNamespaces;
+    }
+
+    public PublicPreCheckImageScanTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public PublicPreCheckImageScanTaskRequest setSourceIp(String sourceIp) {

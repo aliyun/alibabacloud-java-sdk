@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDingTalkRequest extends TeaModel {
     /**
-     * <p>The page number of the current page to display in a paged query.</p>
+     * <p>The page number of the current page during paging.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeDingTalkRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of notifications to display per page in a paged query. Default value: <strong>20</strong>, which indicates that up to 20 entries are displayed per page.</p>
+     * <p>The maximum number of notifications displayed per page during paging. Default value: <strong>20</strong>, which indicates that 20 entries are displayed per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -22,6 +22,12 @@ public class DescribeDingTalkRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member account in the resource directory. This is an Alibaba Cloud account ID. You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

@@ -7,8 +7,8 @@ public class ModifyVulTargetConfigRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable or disable vulnerability detection. Valid values:</p>
      * <ul>
-     * <li><strong>on</strong>: Enable vulnerability detection.</li>
-     * <li><strong>off</strong>: Disable vulnerability detection.</li>
+     * <li><strong>on</strong>: Enables vulnerability detection.</li>
+     * <li><strong>off</strong>: Disables vulnerability detection.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -19,7 +19,19 @@ public class ModifyVulTargetConfigRequest extends TeaModel {
     public String config;
 
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>1.2.XX.XX</p>
@@ -33,7 +45,7 @@ public class ModifyVulTargetConfigRequest extends TeaModel {
      * <li><strong>cve</strong>: Linux software vulnerability</li>
      * <li><strong>sys</strong>: Windows system vulnerability</li>
      * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-     * <li><strong>emg</strong>: urgent vulnerability.</li>
+     * <li><strong>emg</strong>: Emergency vulnerability</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -64,6 +76,14 @@ public class ModifyVulTargetConfigRequest extends TeaModel {
     }
     public String getConfig() {
         return this.config;
+    }
+
+    public ModifyVulTargetConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyVulTargetConfigRequest setSourceIp(String sourceIp) {

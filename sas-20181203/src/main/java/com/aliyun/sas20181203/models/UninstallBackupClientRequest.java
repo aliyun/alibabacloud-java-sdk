@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class UninstallBackupClientRequest extends TeaModel {
     /**
-     * <p>The version of the protection policy. You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to query the version. Valid values:</p>
+     * <p>The version of the mitigation policies. You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to query the version. Valid values:</p>
      * <ul>
-     * <li><strong>1.0.0</strong>: The version of the protection policy is 1.0.0.</li>
-     * <li><strong>2.0.0</strong>: The version of the protection policy is 2.0.0.</li>
+     * <li><strong>1.0.0</strong>: The version of the mitigation policies is 1.0.0.</li>
+     * <li><strong>2.0.0</strong>: The version of the mitigation policies is 2.0.0.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -19,7 +19,19 @@ public class UninstallBackupClientRequest extends TeaModel {
     public String policyVersion;
 
     /**
-     * <p>The UUID of the server from which you want to uninstall the anti-ransomware client.</p>
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The UUID of the server from which to uninstall the anti-ransomware client.</p>
      * <blockquote>
      * <p>UuidList.N and UUID cannot both be empty.</p>
      * </blockquote>
@@ -31,10 +43,13 @@ public class UninstallBackupClientRequest extends TeaModel {
     public String uuid;
 
     /**
-     * <p>The list of UUIDs of the servers from which you want to uninstall the anti-ransomware client.</p>
+     * <p>The UUIDs of the servers from which to uninstall the anti-ransomware client.</p>
      * <blockquote>
      * <p>UuidList and UUID cannot both be empty.</p>
      * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;D0D6E6E4-CB8C-4897-B852-46AEFDA0****&quot;, &quot;3bb30859-b3b5-4f28-868f-b0892c98****&quot;]</p>
      */
     @NameInMap("UuidList")
     public java.util.List<String> uuidList;
@@ -50,6 +65,14 @@ public class UninstallBackupClientRequest extends TeaModel {
     }
     public String getPolicyVersion() {
         return this.policyVersion;
+    }
+
+    public UninstallBackupClientRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UninstallBackupClientRequest setUuid(String uuid) {

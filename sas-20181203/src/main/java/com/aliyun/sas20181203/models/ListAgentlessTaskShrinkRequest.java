@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentlessTaskShrinkRequest extends TeaModel {
     /**
-     * <p>The page number of the current page returned for a paging query.</p>
+     * <p>The page number of the current page during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListAgentlessTaskShrinkRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The end timestamp.</p>
+     * <p>The timestamp of the end time.</p>
      * 
      * <strong>example:</strong>
      * <p>1635575219000</p>
@@ -54,7 +54,7 @@ public class ListAgentlessTaskShrinkRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The name of the instance.</p>
+     * <p>The instance name.</p>
      * 
      * <strong>example:</strong>
      * <p>oracle-win-001****</p>
@@ -63,7 +63,7 @@ public class ListAgentlessTaskShrinkRequest extends TeaModel {
     public String machineName;
 
     /**
-     * <p>The maximum number of entries per page returned for a paging query.</p>
+     * <p>The maximum number of entries to return on each page during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -71,14 +71,23 @@ public class ListAgentlessTaskShrinkRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>Specifies whether to query the root task list. Valid values:</p>
+     * <p>Specifies whether to query root tasks. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: root task</li>
-     * <li><strong>false</strong>: subtask</li>
+     * <li><strong>true</strong>: root tasks</li>
+     * <li><strong>false</strong>: subtasks</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,7 +106,7 @@ public class ListAgentlessTaskShrinkRequest extends TeaModel {
     public String rootTaskId;
 
     /**
-     * <p>The start timestamp.</p>
+     * <p>The timestamp of the start time.</p>
      * 
      * <strong>example:</strong>
      * <p>1651290987000</p>
@@ -106,9 +115,9 @@ public class ListAgentlessTaskShrinkRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The scan status. Valid values:</p>
+     * <p>The detection status. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: scanning</li>
+     * <li><strong>1</strong>: detecting</li>
      * <li><strong>2</strong>: completed</li>
      * <li><strong>3</strong>: failed</li>
      * <li><strong>4</strong>: timed out</li>
@@ -121,7 +130,7 @@ public class ListAgentlessTaskShrinkRequest extends TeaModel {
     public Integer status;
 
     /**
-     * <p>The name of the scan target.</p>
+     * <p>The name of the detection object.</p>
      * 
      * <strong>example:</strong>
      * <p>source-test-obj-0****</p>
@@ -130,7 +139,7 @@ public class ListAgentlessTaskShrinkRequest extends TeaModel {
     public String targetName;
 
     /**
-     * <p>The object type of the scan target. Valid values:</p>
+     * <p>The object type of the scanned object. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: snapshot </li>
      * <li><strong>2</strong>: image</li>
@@ -143,7 +152,7 @@ public class ListAgentlessTaskShrinkRequest extends TeaModel {
     public Integer targetType;
 
     /**
-     * <p>The ID of the root task. Specify this parameter to query the subtasks of a root task.</p>
+     * <p>The ID of the root task. This parameter is required if you query the subtasks under a root task.</p>
      * 
      * <strong>example:</strong>
      * <p>d7b2acf8d362742123e4a84e1bf8****</p>
@@ -152,7 +161,7 @@ public class ListAgentlessTaskShrinkRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask, and you cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.</p>
+     * <p>The list of task IDs to return. A maximum of 100 IDs can be specified. RootTask must be specified, and this parameter cannot be specified together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is also specified, the intersection is returned.</p>
      */
     @NameInMap("TaskIdList")
     public String taskIdListShrink;

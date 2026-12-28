@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRiskTypeRequest extends TeaModel {
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -20,7 +20,7 @@ public class DescribeRiskTypeRequest extends TeaModel {
     /**
      * <p>The data source. Valid values:</p>
      * <ul>
-     * <li><strong>default</strong>: host baseline</li>
+     * <li><strong>default</strong>: server baseline</li>
      * <li><strong>agentless</strong>: agentless baseline</li>
      * </ul>
      * 
@@ -31,7 +31,7 @@ public class DescribeRiskTypeRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.X.X</p>

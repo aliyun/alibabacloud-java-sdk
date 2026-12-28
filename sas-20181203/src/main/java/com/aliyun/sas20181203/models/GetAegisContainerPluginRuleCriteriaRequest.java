@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAegisContainerPluginRuleCriteriaRequest extends TeaModel {
     /**
-     * <p>The language type for requesting and receiving messages. Valid values:</p>
+     * <p>The language of the request and response messages. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -17,11 +17,20 @@ public class GetAegisContainerPluginRuleCriteriaRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The matching condition value of the plugin.</p>
+     * <p>The value of the matching condition for the plug-in.</p>
      * 
      * <strong>example:</strong>
      * <p>ss</p>

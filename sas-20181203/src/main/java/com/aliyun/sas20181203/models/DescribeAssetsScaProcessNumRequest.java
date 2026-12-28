@@ -7,8 +7,8 @@ public class DescribeAssetsScaProcessNumRequest extends TeaModel {
     /**
      * <p>The type of the application process. Default value: java. Valid values:</p>
      * <ul>
-     * <li><strong>java</strong>: Java process.</li>
-     * <li><strong>php</strong>: PHP process.</li>
+     * <li><strong>java</strong>: Java processes.</li>
+     * <li><strong>php</strong>: PHP processes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -17,11 +17,20 @@ public class DescribeAssetsScaProcessNumRequest extends TeaModel {
     @NameInMap("BizType")
     public String bizType;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The UUIDs of the servers.</p>
+     * <p>The list of server UUIDs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("UuidList")

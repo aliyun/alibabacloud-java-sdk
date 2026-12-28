@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeImageLatestScanTaskRequest extends TeaModel {
     /**
-     * <p>The digest of the image.</p>
+     * <p>The digest value of the image.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +14,15 @@ public class DescribeImageLatestScanTaskRequest extends TeaModel {
     @NameInMap("Digest")
     public String digest;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

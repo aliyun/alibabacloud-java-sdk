@@ -13,7 +13,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends TeaModel {
      * </li>
      * <li><p>2: Suspicious.</p>
      * </li>
-     * <li><p>3: High risk.</p>
+     * <li><p>3: High-risk.</p>
      * </li>
      * </ul>
      * 
@@ -30,7 +30,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends TeaModel {
     public java.util.List<Long> excludeIdList;
 
     /**
-     * <p>The name of the file.</p>
+     * <p>The file name.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -45,7 +45,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends TeaModel {
     public java.util.List<Long> idList;
 
     /**
-     * <p>The type of the operating system. Valid values:</p>
+     * <p>The operating system type. Valid values:</p>
      * <ul>
      * <li><strong>windows</strong>: Windows.</li>
      * <li><strong>linux</strong>: Linux.</li>
@@ -56,6 +56,18 @@ public class UpdateFileProtectClientRuleStatusRequest extends TeaModel {
      */
     @NameInMap("Platform")
     public String platform;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The action of the rule. Valid values:</p>
@@ -150,6 +162,14 @@ public class UpdateFileProtectClientRuleStatusRequest extends TeaModel {
     }
     public String getPlatform() {
         return this.platform;
+    }
+
+    public UpdateFileProtectClientRuleStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateFileProtectClientRuleStatusRequest setRuleAction(String ruleAction) {

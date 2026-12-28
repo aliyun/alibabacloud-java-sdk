@@ -7,8 +7,8 @@ public class ValidateHcWarningsRequest extends TeaModel {
     /**
      * <p>The IDs of the check items. Separate multiple IDs with commas (,).</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/116179.html">DescribeCheckWarningSummary</a> operation to obtain the IDs of the check items.
-     * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns the HcIllegalParameter error.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/116179.html">DescribeCheckWarningSummary</a> operation to obtain the check item IDs.
+     * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns an HcIllegalParameter error.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,10 +18,22 @@ public class ValidateHcWarningsRequest extends TeaModel {
     public String checkIds;
 
     /**
-     * <p>The list of IDs of the risk items to be verified. Separate multiple IDs with commas (,).</p>
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeCheckWarnings~~">DescribeCheckWarnings</a> operation to obtain the parameter value.
-     * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns the HcIllegalParameter error.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The IDs of the risk items to be verified. Separate multiple IDs with commas (,).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeCheckWarnings~~">DescribeCheckWarnings</a> operation to obtain this parameter.
+     * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns an HcIllegalParameter error.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -31,7 +43,7 @@ public class ValidateHcWarningsRequest extends TeaModel {
     public String riskIds;
 
     /**
-     * <p>The status of the check items. Valid values:</p>
+     * <p>The status of the verified check item. Valid values:</p>
      * <ul>
      * <li><p>1: Failed.</p>
      * </li>
@@ -70,6 +82,14 @@ public class ValidateHcWarningsRequest extends TeaModel {
     }
     public String getCheckIds() {
         return this.checkIds;
+    }
+
+    public ValidateHcWarningsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ValidateHcWarningsRequest setRiskIds(String riskIds) {

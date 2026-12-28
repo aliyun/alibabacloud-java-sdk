@@ -68,7 +68,7 @@ public class DescribeContainerScanConfigResponseBody extends TeaModel {
         public Integer allCount;
 
         /**
-         * <p>The container application name.</p>
+         * <p>The names of the container applications.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;alicloud-monitor-controller&quot;]</p>

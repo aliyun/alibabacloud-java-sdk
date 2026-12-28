@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifyWebPathRequest extends TeaModel {
     /**
-     * <p>The configuration of the web directory. The value of this parameter is in the JSON format and contains the following fields:</p>
+     * <p>The web path configuration information in JSON format. The JSON string contains the following fields:</p>
      * <ul>
-     * <li><strong>webPathType</strong>: the type of the web directory</li>
-     * <li><strong>webPath</strong>: the web directory</li>
+     * <li><strong>webPathType</strong>: the web path type.</li>
+     * <li><strong>webPath</strong>: the web path.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -21,11 +21,23 @@ public class ModifyWebPathRequest extends TeaModel {
     public String config;
 
     /**
-     * <p>The protected asset to which the web directory belongs. The value of this parameter is in the JSON format and contains the following fields:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The asset protected by web directory protection in JSON format. The JSON string contains the following fields:</p>
      * <ul>
      * <li><strong>target</strong>: the protected asset.</li>
-     * <li><strong>targetType</strong>: the type of the asset. Set the value to uuid.</li>
-     * <li><strong>flag</strong>: the type of the operation.</li>
+     * <li><strong>targetType</strong>: the asset type. Set the value to uuid.</li>
+     * <li><strong>flag</strong>: the operation type.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -35,7 +47,7 @@ public class ModifyWebPathRequest extends TeaModel {
     public String target;
 
     /**
-     * <p>The type of the configuration item. Set the value to <strong>web_path</strong>.</p>
+     * <p>The configuration type. Set the value to <strong>web_path</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>web_path</p>
@@ -54,6 +66,14 @@ public class ModifyWebPathRequest extends TeaModel {
     }
     public String getConfig() {
         return this.config;
+    }
+
+    public ModifyWebPathRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyWebPathRequest setTarget(String target) {

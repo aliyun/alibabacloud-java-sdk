@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OperateBucketScanTaskRequest extends TeaModel {
     /**
-     * <p>The name of the bucket. Note: This parameter is required. If it is not provided, the API returns InvalidBucketName (400).</p>
+     * <p>The name of the bucket. Note: This parameter is actually required. If it is not provided, the API returns InvalidBucketName (400).</p>
      * 
      * <strong>example:</strong>
      * <p>iboxpublic****</p>
@@ -26,10 +26,22 @@ public class OperateBucketScanTaskRequest extends TeaModel {
     public Integer operateCode;
 
     /**
+     * <p>The ID of the member account in the resource directory. This is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The business source. Valid values:</p>
      * <ul>
-     * <li><strong>OSS</strong>: OSS</li>
-     * <li><strong>NAS</strong>: NAS</li>
+     * <li><strong>OSS</strong>: OSS.</li>
+     * <li><strong>NAS</strong>: NAS.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -57,6 +69,14 @@ public class OperateBucketScanTaskRequest extends TeaModel {
     }
     public Integer getOperateCode() {
         return this.operateCode;
+    }
+
+    public OperateBucketScanTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public OperateBucketScanTaskRequest setSource(String source) {

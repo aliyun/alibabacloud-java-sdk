@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SetImageBuildRiskStatusRequest extends TeaModel {
     /**
-     * <p>The image UUIDs. Separate multiple UUIDs with commas (,).</p>
+     * <p>The list of image UUIDs. Separate multiple UUIDs with commas.</p>
      * <blockquote>
      * <p>Call the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -15,6 +15,18 @@ public class SetImageBuildRiskStatusRequest extends TeaModel {
      */
     @NameInMap("ImageUuids")
     public String imageUuids;
+
+    /**
+     * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The risk keyword.</p>
@@ -50,6 +62,14 @@ public class SetImageBuildRiskStatusRequest extends TeaModel {
     }
     public String getImageUuids() {
         return this.imageUuids;
+    }
+
+    public SetImageBuildRiskStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public SetImageBuildRiskStatusRequest setRiskKey(String riskKey) {

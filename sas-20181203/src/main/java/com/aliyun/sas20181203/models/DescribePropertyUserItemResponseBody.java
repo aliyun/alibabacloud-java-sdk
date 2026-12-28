@@ -4,12 +4,24 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribePropertyUserItemResponseBody extends TeaModel {
+    /**
+     * <p>The pagination information.</p>
+     */
     @NameInMap("PageInfo")
     public DescribePropertyUserItemResponseBodyPageInfo pageInfo;
 
+    /**
+     * <p>The account information.</p>
+     */
     @NameInMap("PropertyItems")
     public java.util.List<DescribePropertyUserItemResponseBodyPropertyItems> propertyItems;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>76068BE2-F9C4-4EDD-967B-F503B8CCDD3D</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
@@ -43,15 +55,39 @@ public class DescribePropertyUserItemResponseBody extends TeaModel {
     }
 
     public static class DescribePropertyUserItemResponseBodyPageInfo extends TeaModel {
+        /**
+         * <p>The number of entries on the current page for paging in a paged query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
         @NameInMap("Count")
         public Integer count;
 
+        /**
+         * <p>The page number of the current page for paging in a paged query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("CurrentPage")
         public Integer currentPage;
 
+        /**
+         * <p>The maximum number of entries per page for paging in a paged query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
         @NameInMap("PageSize")
         public Integer pageSize;
 
+        /**
+         * <p>The total number of entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>114</p>
+         */
         @NameInMap("TotalCount")
         public Integer totalCount;
 
@@ -95,9 +131,21 @@ public class DescribePropertyUserItemResponseBody extends TeaModel {
     }
 
     public static class DescribePropertyUserItemResponseBodyPropertyItems extends TeaModel {
+        /**
+         * <p>The number of servers associated with the account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>384</p>
+         */
         @NameInMap("Count")
         public Integer count;
 
+        /**
+         * <p>The name of the account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>adm</p>
+         */
         @NameInMap("User")
         public String user;
 

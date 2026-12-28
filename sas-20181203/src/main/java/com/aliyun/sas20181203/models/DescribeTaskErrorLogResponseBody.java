@@ -42,7 +42,7 @@ public class DescribeTaskErrorLogResponseBody extends TeaModel {
 
     public static class DescribeTaskErrorLogResponseBodyLogs extends TeaModel {
         /**
-         * <p>The text content of the log.</p>
+         * <p>The text content of the log entry.</p>
          * 
          * <strong>example:</strong>
          * <p>mv: cannot move &quot;CentOS-Base.repo&quot; to &quot;CentOS-Base.repo.backup&quot;: Permission denied</p>

@@ -84,7 +84,7 @@ public class ListOssBucketResponseBody extends TeaModel {
         public String storageClass;
 
         /**
-         * <p>Specifies whether detection is supported. Valid values:</p>
+         * <p>Indicates whether detection is supported. Valid values:</p>
          * <ul>
          * <li>true: Supported.</li>
          * <li>false: Not supported.</li>
@@ -97,7 +97,7 @@ public class ListOssBucketResponseBody extends TeaModel {
         public Boolean support;
 
         /**
-         * <p>Specifies whether configuration is supported. Valid values:</p>
+         * <p>Indicates whether configuration is supported. Valid values:</p>
          * <ul>
          * <li>true: Supported.</li>
          * <li>false: Not supported.</li>

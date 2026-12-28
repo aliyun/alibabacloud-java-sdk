@@ -4,6 +4,15 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeCommonOverallConfigListRequest extends TeaModel {
+    /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -17,7 +26,10 @@ public class DescribeCommonOverallConfigListRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The list of configuration types. A single query supports a maximum of 50 configuration types.</p>
+     * <p>The list of configuration types.</p>
+     * <blockquote>
+     * <p>A single query supports a maximum of 50 configuration types.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      */
     @NameInMap("TypeList")

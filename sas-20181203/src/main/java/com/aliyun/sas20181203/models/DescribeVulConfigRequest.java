@@ -14,16 +14,16 @@ public class DescribeVulConfigRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The type of vulnerability management configuration. By default, all types of configurations are queried. Valid values:</p>
+     * <p>The type of the vulnerability management configuration. By default, configurations of all types are queried. Valid values:</p>
      * <ul>
      * <li><strong>cve</strong>: Linux software vulnerability</li>
      * <li><strong>sys</strong>: Windows system vulnerability</li>
      * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-     * <li><strong>app</strong>: application vulnerability (web scanner)</li>
-     * <li><strong>emg</strong>: emergency vulnerability</li>
-     * <li><strong>scanMode</strong>: display real-risk vulnerabilities</li>
-     * <li><strong>imageVulClean</strong>: vulnerability retention period</li>
-     * <li><strong>yum</strong>: prioritize Alibaba Cloud sources for vulnerability fixing.</li>
+     * <li><strong>app</strong>: Application vulnerability (web scanner)</li>
+     * <li><strong>emg</strong>: Emergency vulnerability</li>
+     * <li><strong>scanMode</strong>: Show actual risk vulnerabilities</li>
+     * <li><strong>imageVulClean</strong>: Vulnerability retention period</li>
+     * <li><strong>yum</strong>: Prioritize Alibaba Cloud repositories for vulnerability fixing</li>
      * </ul>
      * 
      * <strong>example:</strong>

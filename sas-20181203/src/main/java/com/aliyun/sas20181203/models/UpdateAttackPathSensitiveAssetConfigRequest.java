@@ -21,6 +21,18 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends TeaModel {
     @NameInMap("AttackPathSensitiveAssetConfigId")
     public String attackPathSensitiveAssetConfigId;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static UpdateAttackPathSensitiveAssetConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateAttackPathSensitiveAssetConfigRequest self = new UpdateAttackPathSensitiveAssetConfigRequest();
         return TeaModel.build(map, self);
@@ -42,11 +54,19 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends TeaModel {
         return this.attackPathSensitiveAssetConfigId;
     }
 
+    public UpdateAttackPathSensitiveAssetConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static class UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList extends TeaModel {
         /**
          * <p>The subtype of the cloud service asset.</p>
          * <blockquote>
-         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the subtype of the cloud service asset.</p>
+         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the subtype of the cloud service asset.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -59,7 +79,7 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends TeaModel {
         /**
          * <p>The type of the cloud service asset.</p>
          * <blockquote>
-         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the type of the cloud service asset.</p>
+         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the type of the cloud service asset.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -72,7 +92,7 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends TeaModel {
         /**
          * <p>Instance ID of the cloud service asset instance.</p>
          * <blockquote>
-         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query instance ID of the cloud service asset instance.</p>
+         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query instance ID of the cloud service asset instance.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -85,7 +105,7 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends TeaModel {
         /**
          * <p>The region ID of the cloud service asset instance.</p>
          * <blockquote>
-         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the region ID of the cloud service asset instance.</p>
+         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the region ID of the cloud service asset instance.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -98,7 +118,7 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends TeaModel {
         /**
          * <p>The vendor of the cloud service asset.</p>
          * <blockquote>
-         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the vendor of the cloud service asset.</p>
+         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the vendor of the cloud service asset.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

@@ -7,15 +7,11 @@ public class FixCheckWarningsRequest extends TeaModel {
     /**
      * <p>The parameters of the baseline check items to be fixed. The parameters are described as follows:</p>
      * <ul>
-     * <li><strong>checkId</strong>: The ID of the check item.</li>
-     * <li><strong>rules</strong>: The fix rules. Format: array.<ul>
-     * <li><strong>value</strong>: Specifies whether the fix method is selected. Valid values: <strong>0</strong> (not selected) and <strong>1</strong> (selected).</li>
-     * <li><strong>ruleId</strong>: The ID of the fix method.</li>
-     * <li><strong>paramList</strong>: The list of fix methods. Format: array.  <ul>
-     * <li><strong>paramName</strong>: The name of the fix method.  </li>
-     * <li><strong>value</strong>: The specific value of the fix method.</li>
-     * </ul>
-     * </li>
+     * <li><strong>checkId</strong>: the ID of the check item.</li>
+     * <li><strong>rules</strong>: the fix rules. This parameter is an array.<ul>
+     * <li><strong>value</strong>: specifies whether the fix method is selected. Valid values: <strong>0</strong> (not selected) and <strong>1</strong> (selected).</li>
+     * <li><strong>ruleId</strong>: the ID of the fix method.</li>
+     * <li><strong>paramList</strong>: the list of fix methods. This parameter is an array.<br>      • <strong>paramName</strong>: the name of the fix method.<br>      • <strong>value</strong>: the specific value of the fix method.</li>
      * </ul>
      * </li>
      * </ul>
@@ -40,6 +36,15 @@ public class FixCheckWarningsRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

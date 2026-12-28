@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteGroupRequest extends TeaModel {
     /**
-     * <p>Specifies the ID of the server group to delete.</p>
+     * <p>The ID of the server group to delete.</p>
      * <blockquote>
      * <p>To delete a server group, you must provide the server group ID. You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to obtain the ID.</p>
      * </blockquote>
@@ -18,6 +18,11 @@ public class DeleteGroupRequest extends TeaModel {
     public Long groupId;
 
     /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

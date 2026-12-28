@@ -5,10 +5,11 @@ import com.aliyun.tea.*;
 
 public class ModifyInterceptionRuleSwitchRequest extends TeaModel {
     /**
-     * <p>The ID of the cluster that you want to modify.</p>
+     * <p>The ID of the cluster to modify.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
+     * <p>This parameter is required. If it is not provided, the service returns HTTP 400, error code -101, and the error message illegal parameter, param is clusterId.</p>
      * 
      * <strong>example:</strong>
      * <p>ce5c29aba99694ade9ba85dc620b4****</p>
@@ -17,7 +18,19 @@ public class ModifyInterceptionRuleSwitchRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The list of rule IDs to operate on. Separate multiple IDs with commas (,).</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The IDs of the rules to manage. Separate multiple IDs with commas (,).</p>
      * <blockquote>
      * <p>You can call the <a href="~~ListInterceptionRulePage~~">ListInterceptionRulePage</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -52,6 +65,14 @@ public class ModifyInterceptionRuleSwitchRequest extends TeaModel {
     }
     public String getClusterId() {
         return this.clusterId;
+    }
+
+    public ModifyInterceptionRuleSwitchRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyInterceptionRuleSwitchRequest setRuleIds(String ruleIds) {

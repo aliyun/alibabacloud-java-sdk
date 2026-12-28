@@ -5,7 +5,19 @@ import com.aliyun.tea.*;
 
 public class ModifyPushAllTaskRequest extends TeaModel {
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>1.2.XX.XX</p>
@@ -14,11 +26,11 @@ public class ModifyPushAllTaskRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The check items to include in the security check. Separate multiple check items with commas (,). Valid values:</p>
+     * <p>The check items for the security check. Separate multiple check items with commas (,). Valid values:</p>
      * <ul>
      * <li><strong>OVAL_ENTITY</strong>: CVE vulnerabilities</li>
-     * <li><strong>CMS</strong>: Web-CMS vulnerabilities</li>
-     * <li><strong>SYSVUL</strong>: system vulnerabilities</li>
+     * <li><strong>CMS</strong>: CMS vulnerabilities</li>
+     * <li><strong>SYSVUL</strong>: system vulnerability</li>
      * <li><strong>SCA</strong>: application vulnerabilities</li>
      * <li><strong>HEALTH_CHECK</strong>: baselines</li>
      * <li><strong>WEBSHELL</strong>: web shells</li>
@@ -27,10 +39,10 @@ public class ModifyPushAllTaskRequest extends TeaModel {
      * <li><strong>ACCOUNT_SNAPSHOT</strong>: accounts</li>
      * <li><strong>SOFTWARE_SNAPSHOT</strong>: software</li>
      * <li><strong>SCA_SNAPSHOT</strong>: middleware, databases, and web services</li>
-     * <li><strong>CROND_SNAPSHOT</strong>: scheduled tasks</li>
+     * <li><strong>CROND_SNAPSHOT</strong>: scheduled nodes</li>
      * <li><strong>AUTORUN_SNAPSHOT</strong>: startup items</li>
      * <li><strong>LKM_SNAPSHOT</strong>: kernel modules</li>
-     * <li><strong>SCA_PROXY_SNAPSHOT</strong>: websites.</li>
+     * <li><strong>SCA_PROXY_SNAPSHOT</strong>: websites</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -41,7 +53,7 @@ public class ModifyPushAllTaskRequest extends TeaModel {
     public String tasks;
 
     /**
-     * <p>The UUIDs of the servers on which you want to perform security checks. Separate multiple UUIDs with commas (,).</p>
+     * <p>The UUIDs of the servers for which you want to perform security checks. Separate multiple UUIDs with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,6 +65,14 @@ public class ModifyPushAllTaskRequest extends TeaModel {
     public static ModifyPushAllTaskRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyPushAllTaskRequest self = new ModifyPushAllTaskRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ModifyPushAllTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyPushAllTaskRequest setSourceIp(String sourceIp) {

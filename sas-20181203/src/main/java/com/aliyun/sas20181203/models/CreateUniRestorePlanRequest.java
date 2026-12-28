@@ -14,7 +14,7 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     public String database;
 
     /**
-     * <p>The unique identifier of the database backup client on the target server for recovery.</p>
+     * <p>The unique identifier of the database backup client on the target server for restoration.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -37,7 +37,7 @@ public class CreateUniRestorePlanRequest extends TeaModel {
      * <li>Call the CreateUniBackupPolicy operation to create a backup policy and obtain the PolicyId.</li>
      * <li>Wait for the policy to complete at least one successful backup.</li>
      * </ol>
-     * <p>Dependency sequence: Database and agent preparation → Database discovery → Backup policy creation → Successful backup → Recovery plan creation.</p>
+     * <p>Dependency sequence: Database and agent preparation → Database discovery → Backup policy creation → Successful backup → Restoration plan creation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     public Long policyId;
 
     /**
-     * <p>The <strong>reset_scn</strong> value of the selected record among the queried recoverable points in time for an Oracle database backup.</p>
+     * <p>The <strong>reset_scn</strong> value of the selected record in the queried restorable points in time for an Oracle database backup.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -59,7 +59,7 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     public String resetScn;
 
     /**
-     * <p>The <strong>reset_time</strong> value of the selected record among the queried recoverable points in time for an Oracle database backup.</p>
+     * <p>The <strong>reset_time</strong> value of the selected record in the queried restorable points in time for an Oracle database backup.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter. The format is YYYY-MM-DD HH:mm:ss.</p>
      * </blockquote>
@@ -70,14 +70,23 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     @NameInMap("ResetTime")
     public String resetTime;
 
+    /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The database recovery information when the recovered database type is MSSQL. The value is a JSON string that contains the following fields:</p>
+     * <p>The database restoration information when the restored database type is MSSQL. The value is a JSON string that contains the following fields:</p>
      * <ul>
-     * <li><strong>name</strong>: the name of the database.</li>
-     * <li><strong>files</strong>: the path of the database files.<blockquote>
+     * <li><strong>name</strong>: The name of the database.</li>
+     * <li><strong>files</strong>: The path of the database files.<blockquote>
      * <p>You can call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter.</p>
      * </blockquote>
      * </li>
@@ -91,7 +100,7 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     public String restoreInfo;
 
     /**
-     * <p>The recovery point in time.</p>
+     * <p>The restoration point in time.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeRestorePlans~~">DescribeRestorePlans</a> operation to obtain this parameter. The value is a UNIX timestamp in milliseconds.</p>
      * </blockquote>

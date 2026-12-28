@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeTotalStatisticsRequest extends TeaModel {
     /**
-     * <p>The source of the data request. Default value: <strong>aqs</strong>. Valid values:</p>
+     * <p>The request source of the data. Default value: <strong>aqs</strong>. Valid values:</p>
      * <ul>
      * <li><strong>sas</strong>: The data request source is Security Center.</li>
      * <li><strong>aqs</strong>: The data request source is Server Guard.</li>
@@ -20,7 +20,7 @@ public class DescribeTotalStatisticsRequest extends TeaModel {
     /**
      * <p>The ID of the asset group to query.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/130972.html">DescribeAllGroups</a> operation to obtain the value of this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/130972.html">DescribeAllGroups</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class DescribeTotalStatisticsRequest extends TeaModel {
     public Long groupId;
 
     /**
-     * <p>The name or public IP address of the asset.</p>
+     * <p>The asset name or public IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>222.185.XX.XX</p>
@@ -38,6 +38,15 @@ public class DescribeTotalStatisticsRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

@@ -17,13 +17,13 @@ public class DescribeImageBaselineItemListRequest extends TeaModel {
      * <p>The key of the baseline name.</p>
      * 
      * <strong>example:</strong>
-     * <p>Access key leakage</p>
+     * <p>AccessKey leak</p>
      */
     @NameInMap("BaselineNameKey")
     public String baselineNameKey;
 
     /**
-     * <p>The page number of the current page in a paged query.</p>
+     * <p>The page number of the current page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -42,10 +42,10 @@ public class DescribeImageBaselineItemListRequest extends TeaModel {
     public String imageUuid;
 
     /**
-     * <p>The language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,7 +55,7 @@ public class DescribeImageBaselineItemListRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of entries per page in a paged query.</p>
+     * <p>The number of entries to return per page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -63,11 +63,20 @@ public class DescribeImageBaselineItemListRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The scan scope collection.</p>
+     * <p>The scan ranges.</p>
      */
     @NameInMap("ScanRange")
     public java.util.List<String> scanRange;
@@ -78,7 +87,7 @@ public class DescribeImageBaselineItemListRequest extends TeaModel {
      * <li><strong>0</strong>: unfixed</li>
      * <li><strong>1</strong>: fixed</li>
      * <li><strong>2</strong>: pending verification</li>
-     * <li><strong>3</strong>: fix failed.</li>
+     * <li><strong>3</strong>: fix failed</li>
      * </ul>
      * 
      * <strong>example:</strong>

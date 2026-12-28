@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyProcessWhiteListRequest extends TeaModel {
     /**
-     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -20,7 +20,7 @@ public class ModifyProcessWhiteListRequest extends TeaModel {
     /**
      * <p>The MD5 hash value of the process startup file.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeWhiteListProcess~~">DescribeWhiteListProcess</a> operation to query the value.</p>
+     * <p>You can call the <a href="~~DescribeWhiteListProcess~~">DescribeWhiteListProcess</a> operation to query the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -29,6 +29,18 @@ public class ModifyProcessWhiteListRequest extends TeaModel {
      */
     @NameInMap("Md5s")
     public String md5s;
+
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.</p>
@@ -40,10 +52,10 @@ public class ModifyProcessWhiteListRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>Specifies the whitelist status of the process. Valid values:</p>
+     * <p>The whitelist status of the process. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: remove from whitelist</li>
-     * <li><strong>2</strong>: add to whitelist</li>
+     * <li><strong>1</strong>: remove from the whitelist</li>
+     * <li><strong>2</strong>: add to the whitelist</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -54,9 +66,9 @@ public class ModifyProcessWhiteListRequest extends TeaModel {
     public Integer status;
 
     /**
-     * <p>The policy ID.</p>
+     * <p>The ID of the policy.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to query the ID.</p>
+     * <p>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to query the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -85,6 +97,14 @@ public class ModifyProcessWhiteListRequest extends TeaModel {
     }
     public String getMd5s() {
         return this.md5s;
+    }
+
+    public ModifyProcessWhiteListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyProcessWhiteListRequest setSourceIp(String sourceIp) {

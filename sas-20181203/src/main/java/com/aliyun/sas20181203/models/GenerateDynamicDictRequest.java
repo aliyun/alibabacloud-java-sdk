@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class GenerateDynamicDictRequest extends TeaModel {
     /**
-     * <p>The keyword of the dictionary.</p>
+     * <p>The custom keywords for weak passwords.</p>
      * 
      * <strong>example:</strong>
-     * <p>keyword</p>
+     * <p>Admin</p>
      */
     @NameInMap("ArgKeywords")
     public String argKeywords;
 
     /**
-     * <p>The domain name for custom weak passwords.</p>
+     * <p>The custom domain names for weak passwords.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://www.aliyun.com">https://www.aliyun.com</a></p>
@@ -23,7 +23,7 @@ public class GenerateDynamicDictRequest extends TeaModel {
     public String domains;
 
     /**
-     * <p>The company name for custom weak passwords.</p>
+     * <p>The custom company names for weak passwords.</p>
      * 
      * <strong>example:</strong>
      * <p>Alibaba</p>
@@ -31,11 +31,17 @@ public class GenerateDynamicDictRequest extends TeaModel {
     @NameInMap("Names")
     public String names;
 
+    /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>58.248.XX.XX</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyWebLockStartRequest extends TeaModel {
     /**
-     * <p>The protection mode. Valid values:</p>
+     * <p>Specifies the Defense mode (pattern). Valid values:</p>
      * <ul>
      * <li><strong>block</strong>: block</li>
      * <li><strong>audit</strong>: alerting</li>
@@ -19,8 +19,8 @@ public class ModifyWebLockStartRequest extends TeaModel {
     public String defenceMode;
 
     /**
-     * <p>Specifies the protected directory. Separate multiple directories with commas (,).</p>
-     * <p>When the server stores the directory, a slash (/) is automatically appended to the end of the directory path. Use a path format with a trailing slash to avoid matching inconsistencies.</p>
+     * <p>Specifies the protected directories. Separate multiple directories with commas (,).</p>
+     * <p>When stored on the server, a forward slash (/) is automatically appended to the end of the directory path. We recommend that you use a unified path format with a trailing slash to avoid matching inconsistencies.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,9 +30,9 @@ public class ModifyWebLockStartRequest extends TeaModel {
     public String dir;
 
     /**
-     * <p>Specifies the directory addresses for which web tamper-proofing protection is not required, which are excluded directories.</p>
+     * <p>Specifies the folder paths for which web tamper-proofing is not required (excluded folders).</p>
      * <blockquote>
-     * <p>If the protection mode <strong>Mode</strong> is set to <strong>blacklist</strong>, you must configure this parameter.</p>
+     * <p>You must configure this parameter when the Defense mode (pattern) <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -42,9 +42,9 @@ public class ModifyWebLockStartRequest extends TeaModel {
     public String exclusiveDir;
 
     /**
-     * <p>Specifies the files for which web tamper-proofing protection is not required, which are excluded files.</p>
+     * <p>Specifies the files for which web tamper-proofing is not enabled (excluded files).</p>
      * <blockquote>
-     * <p>If the protection mode <strong>Mode</strong> is set to <strong>blacklist</strong>, you must configure this parameter.</p>
+     * <p>You must configure this parameter when the Defense mode (pattern) <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class ModifyWebLockStartRequest extends TeaModel {
     public String exclusiveFile;
 
     /**
-     * <p>Specifies the file types for which web tamper-proofing protection is not required, which are excluded file types. Separate multiple file types with semicolons. Valid values:</p>
+     * <p>Specifies the file types for which web tamper-proofing is not required (excluded file types). Separate multiple file types with semicolons. Valid values:</p>
      * <ul>
      * <li>php</li>
      * <li>jsp</li>
@@ -72,7 +72,7 @@ public class ModifyWebLockStartRequest extends TeaModel {
      * <li>png</li>
      * </ul>
      * <blockquote>
-     * <p>If the protection mode <strong>Mode</strong> is set to <strong>blacklist</strong>, you must configure this parameter.</p>
+     * <p>You must configure this parameter when the Defense mode (pattern) <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -82,7 +82,7 @@ public class ModifyWebLockStartRequest extends TeaModel {
     public String exclusiveFileType;
 
     /**
-     * <p>Specifies the file types that require web tamper-proofing protection. Separate multiple file types with semicolons. Valid values:</p>
+     * <p>Specifies the file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:</p>
      * <ul>
      * <li>php</li>
      * <li>jsp</li>
@@ -100,7 +100,7 @@ public class ModifyWebLockStartRequest extends TeaModel {
      * <li>png</li>
      * </ul>
      * <blockquote>
-     * <p>If the protection mode <strong>Mode</strong> is set to <strong>whitelist</strong>, you must configure this parameter.</p>
+     * <p>You must configure this parameter when the Defense mode (pattern) <strong>Mode</strong> is set to <strong>whitelist</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -110,7 +110,7 @@ public class ModifyWebLockStartRequest extends TeaModel {
     public String inclusiveFileType;
 
     /**
-     * <p>Configures the local backup path to securely back up the protected directory.<br>The format of the protected directory address may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:</p>
+     * <p>Configures the local backup path to securely back up the protected directories.<br>The format of the protected directory path may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:</p>
      * <ul>
      * <li>Linux server: /usr/local/aegis/bak</li>
      * <li>Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak</li>
@@ -124,10 +124,10 @@ public class ModifyWebLockStartRequest extends TeaModel {
     public String localBackupDir;
 
     /**
-     * <p>Specifies the protection type. Valid values:</p>
+     * <p>Specifies the protection mode. Valid values:</p>
      * <ul>
-     * <li><strong>whitelist</strong>: whitelist mode. Protects the added protected directories and file types.</li>
-     * <li><strong>blacklist</strong>: blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.</li>
+     * <li><strong>whitelist</strong>: whitelist mode, which protects the added protected directories and file types</li>
+     * <li><strong>blacklist</strong>: blacklist mode, which protects all subdirectories, file types, and specified files that are not excluded under the added protected directories</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -136,6 +136,18 @@ public class ModifyWebLockStartRequest extends TeaModel {
      */
     @NameInMap("Mode")
     public String mode;
+
+    /**
+     * <p>The ID of the Resource Directory (folder) member accounts (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>Specifies the UUID of the server to be protected.</p>
@@ -214,6 +226,14 @@ public class ModifyWebLockStartRequest extends TeaModel {
     }
     public String getMode() {
         return this.mode;
+    }
+
+    public ModifyWebLockStartRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyWebLockStartRequest setUuid(String uuid) {

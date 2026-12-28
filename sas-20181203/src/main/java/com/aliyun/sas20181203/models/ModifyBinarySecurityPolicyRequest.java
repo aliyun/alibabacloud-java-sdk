@@ -15,7 +15,8 @@ public class ModifyBinarySecurityPolicyRequest extends TeaModel {
     public String clusters;
 
     /**
-     * <p>The policy name. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</p>
+     * <p>The policy name.</p>
+     * <p>This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).</p>
      * 
      * <strong>example:</strong>
      * <p>test-policy-04-11</p>
@@ -38,7 +39,8 @@ public class ModifyBinarySecurityPolicyRequest extends TeaModel {
     public String policy;
 
     /**
-     * <p>The remark. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</p>
+     * <p>The remark.</p>
+     * <p>This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).</p>
      * 
      * <strong>example:</strong>
      * <p>Remark</p>
@@ -47,6 +49,11 @@ public class ModifyBinarySecurityPolicyRequest extends TeaModel {
     public String remark;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -71,7 +78,7 @@ public class ModifyBinarySecurityPolicyRequest extends TeaModel {
      * <li><strong>enabled</strong>: enables the mitigation policies.</li>
      * <li><strong>disabled</strong>: disables the mitigation policies.</li>
      * </ul>
-     * <p>This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</p>
+     * <p>This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).</p>
      * 
      * <strong>example:</strong>
      * <p>enabled</p>

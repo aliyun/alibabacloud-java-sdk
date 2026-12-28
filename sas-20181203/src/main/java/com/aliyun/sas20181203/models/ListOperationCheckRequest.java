@@ -8,7 +8,7 @@ public class ListOperationCheckRequest extends TeaModel {
      * <p>The ID of the check item.</p>
      * <blockquote>
      * <p>Call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain this parameter.
-     * This parameter is required. If this parameter is not provided, the operation returns the CspmParamIllegal (invalid parameter) error.</p>
+     * This parameter is required. If it is not provided, the operation returns a CspmParamIllegal (invalid parameter) error.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class ListOperationCheckRequest extends TeaModel {
     public Long checkId;
 
     /**
-     * <p>The timestamp of the end time of the queried task, in milliseconds.</p>
+     * <p>The end time of the queried tasks. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1719923175001</p>
@@ -42,7 +42,7 @@ public class ListOperationCheckRequest extends TeaModel {
     /**
      * <p>The information about the instances to be operated.</p>
      * <blockquote>
-     * <p>Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.</p>
+     * <p>Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns a CspmParamIllegal (invalid parameter) error.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -50,6 +50,11 @@ public class ListOperationCheckRequest extends TeaModel {
     public java.util.List<ListOperationCheckRequestOperationTaskInstances> operationTaskInstances;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -57,7 +62,7 @@ public class ListOperationCheckRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The timestamp of the start time of the queried task, in milliseconds.</p>
+     * <p>The start time of the queried tasks. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1719923175000</p>
@@ -68,8 +73,8 @@ public class ListOperationCheckRequest extends TeaModel {
     /**
      * <p>The type of the task. Valid values:</p>
      * <ul>
-     * <li><strong>REPAIR</strong>: repair task</li>
-     * <li><strong>ROLLBACK</strong>: rollback task</li>
+     * <li><strong>REPAIR</strong>: Repair task</li>
+     * <li><strong>ROLLBACK</strong>: Rollback task</li>
      * </ul>
      * <blockquote>
      * <p>If the value is invalid, the default value REPAIR is used.</p>

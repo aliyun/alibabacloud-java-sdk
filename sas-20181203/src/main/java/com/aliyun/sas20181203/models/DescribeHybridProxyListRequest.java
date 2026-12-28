@@ -14,7 +14,7 @@ public class DescribeHybridProxyListRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The number of the page to return in a paged query.</p>
+     * <p>The page number of the current page during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DescribeHybridProxyListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries to return on each page in a paged query. Default value: 20.</p>
+     * <p>The maximum number of entries to return on each page during paging in a paged query. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -31,6 +31,15 @@ public class DescribeHybridProxyListRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

@@ -7,7 +7,7 @@ public class DescribeTaskErrorLogRequest extends TeaModel {
     /**
      * <p>The ID of the image fix task.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeImageFixTask~~">DescribeImageFixTask</a> operation to query image vulnerability fix tasks and obtain the BuildTaskId.</p>
+     * <p>You can obtain the BuildTaskId by calling the <a href="~~DescribeImageFixTask~~">DescribeImageFixTask</a> operation to query image vulnerability fix tasks.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -17,6 +17,15 @@ public class DescribeTaskErrorLogRequest extends TeaModel {
     @NameInMap("BuildTaskId")
     public String buildTaskId;
 
+    /**
+     * <p>The ID of the member account of the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

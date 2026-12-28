@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DeleteMonitorAccountRequest extends TeaModel {
     /**
-     * <p>The ID of the member account that you want to delete from the Security Center monitoring account list.</p>
+     * <p>The ID of the member account to be deleted from the Security Center monitoring account list.</p>
      * <blockquote>
-     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the list of member accounts IDs that are managed by Security Center.</p>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve the list of member account IDs managed by Security Center.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -17,6 +17,15 @@ public class DeleteMonitorAccountRequest extends TeaModel {
     @NameInMap("AccountId")
     public String accountId;
 
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

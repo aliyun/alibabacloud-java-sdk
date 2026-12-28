@@ -5,7 +5,19 @@ import com.aliyun.tea.*;
 
 public class UpgradeVersionByUuidsRequest extends TeaModel {
     /**
-     * <p>The target version to which the agent is upgraded.</p>
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>Specifies the target version for the upgrade.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +27,7 @@ public class UpgradeVersionByUuidsRequest extends TeaModel {
     public String upgradeVersion;
 
     /**
-     * <p>The UUIDs of the assets to be checked.</p>
+     * <p>Specifies the list of UUIDs of the assets to be checked.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("UuidList")
@@ -24,6 +36,14 @@ public class UpgradeVersionByUuidsRequest extends TeaModel {
     public static UpgradeVersionByUuidsRequest build(java.util.Map<String, ?> map) throws Exception {
         UpgradeVersionByUuidsRequest self = new UpgradeVersionByUuidsRequest();
         return TeaModel.build(map, self);
+    }
+
+    public UpgradeVersionByUuidsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpgradeVersionByUuidsRequest setUpgradeVersion(String upgradeVersion) {

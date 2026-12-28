@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyBackupPolicyStatusRequest extends TeaModel {
     /**
-     * <p>The ID of the protection policy to start or shutdown.</p>
+     * <p>The ID of the mitigation policy that you want to enable or disable.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ModifyBackupPolicyStatusRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The version of the policy to enable or disable. Set the value to <strong>2.0.0</strong>, which indicates that the version of the policy to enable or disable is 2.0.0.</p>
+     * <p>The version of the policy that you want to enable or disable. Set the value to <strong>2.0.0</strong>, which indicates version 2.0.0.</p>
      * 
      * <strong>example:</strong>
      * <p>2.0.0</p>
@@ -25,6 +25,11 @@ public class ModifyBackupPolicyStatusRequest extends TeaModel {
     public String policyVersion;
 
     /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -32,13 +37,13 @@ public class ModifyBackupPolicyStatusRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>Specifies whether to enable or disable the protection policy. Valid values:</p>
+     * <p>Specifies whether to enable or disable the mitigation policy. Valid values:</p>
      * <ul>
-     * <li><strong>enabled</strong>: enables the protection policy. After the policy is enabled, the anti-ransomware feature protects your server data by backing up data on specified servers based on the protection policy.</li>
-     * <li><strong>disabled</strong>: disables the protection policy. After the policy is disabled, running backup nodes are stopped.</li>
+     * <li><strong>enabled</strong>: Enables the mitigation policy. After the policy is enabled, the anti-ransomware feature protects your server data by backing up data on specified servers based on the policy.</li>
+     * <li><strong>disabled</strong>: Disables the mitigation policy. After the policy is disabled, running backup tasks are stopped.</li>
      * </ul>
      * <blockquote>
-     * <p>Backup nodes consume network bandwidth when you execute them. We recommend that you enable the policy and execute data backup nodes during off-peak hours.</p>
+     * <p>Executing backup tasks consumes network bandwidth. Enable the policy during off-peak hours to run data backup tasks.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

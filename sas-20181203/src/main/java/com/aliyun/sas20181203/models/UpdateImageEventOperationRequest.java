@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class UpdateImageEventOperationRequest extends TeaModel {
     /**
-     * <p>The rule conditions. The value is in JSON format. The following keys are supported:</p>
+     * <p>The conditions of the rule. The value is in JSON format. Valid keys:</p>
      * <ul>
-     * <li><strong>condition</strong>: the matching condition.</li>
-     * <li><strong>type</strong>: the matching type.</li>
-     * <li><strong>value</strong>: the matching value.</li>
+     * <li><strong>condition</strong>: the match condition.</li>
+     * <li><strong>type</strong>: the match type.</li>
+     * <li><strong>value</strong>: the match value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -21,7 +21,7 @@ public class UpdateImageEventOperationRequest extends TeaModel {
     /**
      * <p>The ID of the alert handling rule.</p>
      * <blockquote>
-     * <p>You can call <a href="~~DescribeImageEventOperationPage~~">DescribeImageEventOperationPage</a> to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeImageEventOperationPage~~">DescribeImageEventOperationPage</a> operation to query this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class UpdateImageEventOperationRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The remarks to add.</p>
+     * <p>The note to be added.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -40,11 +40,23 @@ public class UpdateImageEventOperationRequest extends TeaModel {
     public String note;
 
     /**
-     * <p>The rule scope. The value is in JSON format. The following keys are supported:</p>
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The scope of the rule. The value is in JSON format. Valid keys:</p>
      * <ul>
      * <li><strong>type</strong>: the scope type.</li>
      * <li><strong>value</strong>: the scope value.<blockquote>
-     * <p>This parameter and Source cannot both be empty. If Source is set to agentless, this parameter does not take effect.</p>
+     * <p>This parameter and the Source parameter cannot be left empty at the same time. If the Source parameter is set to agentless, this parameter does not take effect.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -56,11 +68,11 @@ public class UpdateImageEventOperationRequest extends TeaModel {
     public String scenarios;
 
     /**
-     * <p>The whitelist source. Valid values:</p>
+     * <p>The source of the whitelist. Valid values:</p>
      * <ul>
      * <li><strong>image</strong>: image.</li>
      * <li><strong>agentless</strong>: agentless detection.<blockquote>
-     * <p>This parameter and Scenarios cannot both be empty. If this parameter is set to agentless, the Scenarios parameter does not take effect.</p>
+     * <p>This parameter and the Scenarios parameter cannot be left empty at the same time. If this parameter is set to agentless, the Scenarios parameter does not take effect.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -98,6 +110,14 @@ public class UpdateImageEventOperationRequest extends TeaModel {
     }
     public String getNote() {
         return this.note;
+    }
+
+    public UpdateImageEventOperationRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateImageEventOperationRequest setScenarios(String scenarios) {

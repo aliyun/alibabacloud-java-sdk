@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListUnknownThreatDetectStrategyRequest extends TeaModel {
     /**
-     * <p>The page number of the current page when using paged query. This is used for paging.</p>
+     * <p>The page number of the current page when paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class ListUnknownThreatDetectStrategyRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The number of entries to display on each page when using paged query. This is used for paging.</p>
+     * <p>The number of entries to return on the current page when paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,6 +42,15 @@ public class ListUnknownThreatDetectStrategyRequest extends TeaModel {
     @NameInMap("PageSize")
     public String pageSize;
 
+    /**
+     * <p>The ID of the member accounts (Alibaba Cloud accounts) in the resource directory folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

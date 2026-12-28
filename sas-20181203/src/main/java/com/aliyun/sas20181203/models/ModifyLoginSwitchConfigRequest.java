@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class ModifyLoginSwitchConfigRequest extends TeaModel {
     /**
-     * <p>The type of the logon security settings that you want to enable or disable. Valid values:</p>
+     * <p>Specifies the type of the switch to enable or disable. Valid values:</p>
      * <ul>
-     * <li><strong>login_common_ip</strong>: unapproved logon IP addresses</li>
-     * <li><strong>login_common_time</strong>: unapproved logon time ranges</li>
-     * <li><strong>login_common_account</strong>: unapproved logon accounts</li>
+     * <li><strong>login_common_ip</strong>: Unusual logon IP address alerts.</li>
+     * <li><strong>login_common_time</strong>: Unusual logon time alerts.</li>
+     * <li><strong>login_common_account</strong>: Unusual logon account alerts.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -20,10 +20,22 @@ public class ModifyLoginSwitchConfigRequest extends TeaModel {
     public String item;
 
     /**
-     * <p>Specifies whether to enable the logon security settings. Valid values:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>Specifies the status of the switch to configure. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: no</li>
-     * <li><strong>1</strong>: yes</li>
+     * <li><strong>0</strong>: Disabled.</li>
+     * <li><strong>1</strong>: Enabled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -44,6 +56,14 @@ public class ModifyLoginSwitchConfigRequest extends TeaModel {
     }
     public String getItem() {
         return this.item;
+    }
+
+    public ModifyLoginSwitchConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyLoginSwitchConfigRequest setStatus(Integer status) {

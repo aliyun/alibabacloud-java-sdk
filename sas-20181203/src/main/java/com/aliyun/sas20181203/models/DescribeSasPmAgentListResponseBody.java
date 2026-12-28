@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSasPmAgentListResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>8EF3ACC2-9400-5B64-B72D-4A1D35113750</p>
@@ -14,7 +14,7 @@ public class DescribeSasPmAgentListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The query result list.</p>
+     * <p>The list of query results.</p>
      */
     @NameInMap("SasPmAgentList")
     public java.util.List<DescribeSasPmAgentListResponseBodySasPmAgentList> sasPmAgentList;
@@ -60,13 +60,13 @@ public class DescribeSasPmAgentListResponseBody extends TeaModel {
         public String aliyunMonitorId;
 
         /**
-         * <p>The installation execution result of Cloud Assistant. Valid values:</p>
+         * <p>The execution result of the Cloud Assistant installation. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: SUCCESS</li>
          * <li><strong>1</strong>: MISSING_PARAM</li>
          * <li><strong>2</strong>: UNKNOWN_SYSTEM</li>
          * <li><strong>3</strong>: DOWNLOAD_FAILED</li>
-         * <li><strong>4</strong>: INSTALL_FAILED.</li>
+         * <li><strong>4</strong>: INSTALL_FAILED</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -78,10 +78,10 @@ public class DescribeSasPmAgentListResponseBody extends TeaModel {
         /**
          * <p>The installation status of Cloud Assistant. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Installing.</li>
-         * <li><strong>1</strong>: Installed.</li>
-         * <li><strong>2</strong>: Installation failed.</li>
-         * <li><strong>3</strong>: Installation timed out.</li>
+         * <li><strong>0</strong>: Installing</li>
+         * <li><strong>1</strong>: Installed</li>
+         * <li><strong>2</strong>: Installation failed</li>
+         * <li><strong>3</strong>: Installation timed out</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -91,10 +91,10 @@ public class DescribeSasPmAgentListResponseBody extends TeaModel {
         public Integer assistInstallStatus;
 
         /**
-         * <p>The installation execution result of CloudMonitor. Valid values:</p>
+         * <p>The execution result of the CloudMonitor installation. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Failed.</li>
-         * <li><strong>1</strong>: Succeeded.</li>
+         * <li><strong>0</strong>: Failed</li>
+         * <li><strong>1</strong>: Succeeded</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,8 +106,8 @@ public class DescribeSasPmAgentListResponseBody extends TeaModel {
         /**
          * <p>The installation status of CloudMonitor. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Failed.</li>
-         * <li><strong>1</strong>: Succeeded.</li>
+         * <li><strong>0</strong>: Failed</li>
+         * <li><strong>1</strong>: Succeeded</li>
          * </ul>
          * 
          * <strong>example:</strong>

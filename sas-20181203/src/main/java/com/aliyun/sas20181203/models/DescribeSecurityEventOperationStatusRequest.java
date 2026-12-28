@@ -4,6 +4,15 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeSecurityEventOperationStatusRequest extends TeaModel {
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -11,7 +20,7 @@ public class DescribeSecurityEventOperationStatusRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The list of security alert event IDs.</p>
+     * <p>The IDs of the security alert events.</p>
      * <blockquote>
      * <p>Both TaskId and SecurityEventIds.N are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).</p>
      * </blockquote>
@@ -24,7 +33,7 @@ public class DescribeSecurityEventOperationStatusRequest extends TeaModel {
     public java.util.List<String> securityEventIds;
 
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.XX.XX</p>

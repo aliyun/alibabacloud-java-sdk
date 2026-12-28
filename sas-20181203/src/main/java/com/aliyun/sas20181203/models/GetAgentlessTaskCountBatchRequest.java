@@ -4,11 +4,20 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class GetAgentlessTaskCountBatchRequest extends TeaModel {
+    /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The object type for detection. Valid values:</p>
+     * <p>The detection object type. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: host snapshot</li>
      * <li><strong>2</strong>: host image</li>

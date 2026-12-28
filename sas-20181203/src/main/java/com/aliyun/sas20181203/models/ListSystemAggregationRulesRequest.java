@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListSystemAggregationRulesRequest extends TeaModel {
     /**
-     * <p>The ID of the rule aggregation.</p>
+     * <p>The IDs of the rule clusters.</p>
      */
     @NameInMap("AggregationIds")
     public java.util.List<Integer> aggregationIds;
 
     /**
-     * <p>The page number of the current page for a paging query.</p>
+     * <p>The page number of the current page returned during paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,10 +21,10 @@ public class ListSystemAggregationRulesRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Specifies the language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ListSystemAggregationRulesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries returned per page for a paging query.</p>
+     * <p>The maximum number of entries returned per page during paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,6 +43,15 @@ public class ListSystemAggregationRulesRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

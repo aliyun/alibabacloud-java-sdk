@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteImageEventOperationResponseBody extends TeaModel {
     /**
-     * <p>The status code of the API call.</p>
+     * <p>The status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -20,7 +20,7 @@ public class DeleteImageEventOperationResponseBody extends TeaModel {
     public DeleteImageEventOperationResponseBodyData data;
 
     /**
-     * <p>The message returned in the response.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -38,10 +38,10 @@ public class DeleteImageEventOperationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call was successful. Valid values:</p>
+     * <p>Indicates whether the API call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
-     * <li><strong>false</strong>: The call failed.</li>
+     * <li><strong>true</strong>: Successful.</li>
+     * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

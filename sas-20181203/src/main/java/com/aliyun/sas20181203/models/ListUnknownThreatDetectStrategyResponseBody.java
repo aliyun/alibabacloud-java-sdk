@@ -65,7 +65,7 @@ public class ListUnknownThreatDetectStrategyResponseBody extends TeaModel {
         public String assetSelectionType;
 
         /**
-         * <p>The number of days after the model is initially created before learning ends.</p>
+         * <p>The number of days the model continues to learn after it is initially created.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -74,7 +74,7 @@ public class ListUnknownThreatDetectStrategyResponseBody extends TeaModel {
         public Integer durationDaysAfterInit;
 
         /**
-         * <p>The number of days after which the model ends when no new processes are added.</p>
+         * <p>The number of days after which the model stops if no new processes are added.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -187,7 +187,7 @@ public class ListUnknownThreatDetectStrategyResponseBody extends TeaModel {
 
     public static class ListUnknownThreatDetectStrategyResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries on the current page.</p>
+         * <p>The number of entries returned on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -196,7 +196,7 @@ public class ListUnknownThreatDetectStrategyResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page in a paged query. This is used for paging.</p>
+         * <p>The page number of the current page when paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -205,7 +205,7 @@ public class ListUnknownThreatDetectStrategyResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries per page in a paged query. This is used for paging.</p>
+         * <p>The maximum number of entries returned per page when paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

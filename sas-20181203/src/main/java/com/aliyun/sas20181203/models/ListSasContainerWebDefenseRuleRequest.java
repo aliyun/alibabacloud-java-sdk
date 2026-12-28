@@ -7,11 +7,11 @@ public class ListSasContainerWebDefenseRuleRequest extends TeaModel {
     /**
      * <p>Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:</p>
      * <ul>
-     * <li><strong>name</strong>: The search field.</li>
-     * <li><strong>value</strong>: The value of the search field.</li>
-     * <li><strong>logicalExp</strong>: The logical relationship between multiple values of the search field. Valid values:<ul>
-     * <li><strong>OR</strong>: The values have an <strong>OR</strong> relationship.</li>
-     * <li><strong>AND</strong>: The values have an <strong>AND</strong> relationship.</li>
+     * <li><strong>name</strong>: The search item.</li>
+     * <li><strong>value</strong>: The value of the search item.</li>
+     * <li><strong>logicalExp</strong>: The logical relationship that applies to multiple search item values. Valid values:<ul>
+     * <li><strong>OR</strong>: The logical relationship between multiple search item values is OR.</li>
+     * <li><strong>AND</strong>: The logical relationship between multiple search item values is AND.</li>
      * </ul>
      * </li>
      * </ul>
@@ -23,7 +23,7 @@ public class ListSasContainerWebDefenseRuleRequest extends TeaModel {
     public String criteria;
 
     /**
-     * <p>The page number of the current page during paging in a paged query. Pages start from 1. Default value: 1.</p>
+     * <p>Sets the page number of the current page to display during a paged query. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,10 +32,10 @@ public class ListSasContainerWebDefenseRuleRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Sets the logical relationship between multiple search conditions. Valid values:</p>
+     * <p>Sets the logical relationship that applies to multiple search conditions. Valid values:</p>
      * <ul>
-     * <li><strong>OR</strong>: The search conditions have an <strong>OR</strong> relationship.</li>
-     * <li><strong>AND</strong>: The search conditions have an <strong>AND</strong> relationship.</li>
+     * <li><strong>OR</strong>: The logical relationship between multiple search conditions is OR.</li>
+     * <li><strong>AND</strong>: The logical relationship between multiple search conditions is AND.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class ListSasContainerWebDefenseRuleRequest extends TeaModel {
     public String logicalExp;
 
     /**
-     * <p>Settings for paging in a paged query. The number of assets displayed on each page. Default value: <strong>20</strong>, which indicates that 20 assets are displayed on each page.</p>
+     * <p>Sets the number of assets to display on each page during a paged query. Default value: <strong>20</strong>, which indicates that 20 assets are displayed on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -54,6 +54,11 @@ public class ListSasContainerWebDefenseRuleRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

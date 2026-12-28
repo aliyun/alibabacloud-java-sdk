@@ -46,7 +46,7 @@ public class PublicCreateImageScanTaskRequest extends TeaModel {
     public String registryTypes;
 
     /**
-     * <p>The IDs of the image repositories. Separate multiple image repository IDs with commas (,).</p>
+     * <p>The IDs of the image repositories. Separate multiple repository IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>crr-vridcl4****</p>
@@ -55,7 +55,7 @@ public class PublicCreateImageScanTaskRequest extends TeaModel {
     public String repoIds;
 
     /**
-     * <p>The names of the image repositories. Separate multiple image repository names with commas (,).</p>
+     * <p>The names of the image repositories. Separate multiple repository names with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>centos</p>
@@ -71,6 +71,18 @@ public class PublicCreateImageScanTaskRequest extends TeaModel {
      */
     @NameInMap("RepoNamespaces")
     public String repoNamespaces;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The IP address of the access source.</p>
@@ -149,6 +161,14 @@ public class PublicCreateImageScanTaskRequest extends TeaModel {
     }
     public String getRepoNamespaces() {
         return this.repoNamespaces;
+    }
+
+    public PublicCreateImageScanTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public PublicCreateImageScanTaskRequest setSourceIp(String sourceIp) {

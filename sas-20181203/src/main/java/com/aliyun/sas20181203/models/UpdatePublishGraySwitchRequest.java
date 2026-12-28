@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdatePublishGraySwitchRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable the canary release feature. Valid values:</p>
+     * <p>Specifies whether to enable the feature. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: enabled.</p>
-     * </li>
-     * <li><p><strong>0</strong>: disabled.</p>
-     * </li>
+     * <li><strong>1</strong>: Enabled.</li>
+     * <li><strong>0</strong>: Disabled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -19,6 +17,18 @@ public class UpdatePublishGraySwitchRequest extends TeaModel {
      */
     @NameInMap("GraySwitchStatus")
     public Integer graySwitchStatus;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static UpdatePublishGraySwitchRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdatePublishGraySwitchRequest self = new UpdatePublishGraySwitchRequest();
@@ -31,6 +41,14 @@ public class UpdatePublishGraySwitchRequest extends TeaModel {
     }
     public Integer getGraySwitchStatus() {
         return this.graySwitchStatus;
+    }
+
+    public UpdatePublishGraySwitchRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

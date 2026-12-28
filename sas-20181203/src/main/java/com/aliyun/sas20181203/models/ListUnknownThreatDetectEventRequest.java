@@ -7,8 +7,8 @@ public class ListUnknownThreatDetectEventRequest extends TeaModel {
     /**
      * <p>The analysis result. Valid values:</p>
      * <ul>
-     * <li><strong>black</strong>: Abnormal process</li>
-     * <li><strong>white</strong>: Normal process</li>
+     * <li><strong>black</strong>: Abnormal process.</li>
+     * <li><strong>white</strong>: Normal process.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,8 +38,8 @@ public class ListUnknownThreatDetectEventRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -76,7 +76,7 @@ public class ListUnknownThreatDetectEventRequest extends TeaModel {
     public String processPath;
 
     /**
-     * <p>The keyword used to filter results by instance name or IP address.</p>
+     * <p>Filters alerts by instance name or IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>10.167.XX.XX</p>
@@ -84,6 +84,15 @@ public class ListUnknownThreatDetectEventRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

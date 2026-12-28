@@ -5,6 +5,11 @@ import com.aliyun.tea.*;
 
 public class DeleteAutoTagRulesRequest extends TeaModel {
     /**
+     * <p>The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -12,9 +17,9 @@ public class DeleteAutoTagRulesRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The rule IDs. Separate multiple IDs with commas (,).</p>
+     * <p>The IDs of the rules. Separate multiple IDs with commas.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListAutoTagRules~~">ListAutoTagRules</a> operation to obtain the value of this parameter.</p>
+     * <p>You can call the <a href="~~ListAutoTagRules~~">ListAutoTagRules</a> operation to query the IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteVulAutoRepairConfigRequest extends TeaModel {
     /**
-     * <p>The alias of the vulnerability.</p>
+     * <p>The vulnerability alias.</p>
      * 
      * <strong>example:</strong>
      * <p>RHSA-2017:0184-Important: mysql security update</p>
@@ -16,12 +16,21 @@ public class DeleteVulAutoRepairConfigRequest extends TeaModel {
     /**
      * <p>The list of configuration IDs to delete.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListVulAutoRepairConfig~~">ListVulAutoRepairConfig</a> operation to retrieve the configuration IDs.</p>
+     * <p>You can call the <a href="~~ListVulAutoRepairConfig~~">ListVulAutoRepairConfig</a> operation to retrieve configuration IDs.</p>
      * </blockquote>
      */
     @NameInMap("ConfigIdList")
     public java.util.List<Long> configIdList;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

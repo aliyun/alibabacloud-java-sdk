@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentlessRelateMaliciousRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paging query.</p>
+     * <p>The page number of the current page for the paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -41,7 +41,7 @@ public class ListAgentlessRelateMaliciousRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return per page in a paging query.</p>
+     * <p>The maximum number of entries to return per page for the paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,13 +50,22 @@ public class ListAgentlessRelateMaliciousRequest extends TeaModel {
     @NameInMap("PageSize")
     public String pageSize;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The scenario for batch processing. Valid values:</p>
+     * <p>The batch processing scenario. Valid values:</p>
      * <ul>
-     * <li>same_file_md5: Same file MD5.</li>
+     * <li>same_file_md5: Same file MD5 hash.</li>
      * <li>default: Same alerting type. This is the default value.</li>
      * </ul>
      * 

@@ -11,14 +11,23 @@ public class HandleUnknownThreatDetectEventRequest extends TeaModel {
     public java.util.List<String> eventIdList;
 
     /**
-     * <p>The handling remarks.</p>
+     * <p>The handling remark.</p>
      * 
      * <strong>example:</strong>
-     * <p>Confirmed and handled</p>
+     * <p>Confirmed</p>
      */
     @NameInMap("HandleRemark")
     public String handleRemark;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

@@ -7,8 +7,8 @@ public class UpdatePostPaidBindRelRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable automatic binding for newly added assets. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Disable.</li>
-     * <li><strong>1</strong>: Enable.</li>
+     * <li><strong>0</strong>: Disabled.</li>
+     * <li><strong>1</strong>: Enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class UpdatePostPaidBindRelRequest extends TeaModel {
     public Integer autoBind;
 
     /**
-     * <p>Specifies the protection edition to automatically bind to newly added assets. Valid values:</p>
+     * <p>The edition to automatically bind to newly added assets. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: Free Edition </li>
      * <li><strong>3</strong>: Enterprise Edition</li>
@@ -34,13 +34,13 @@ public class UpdatePostPaidBindRelRequest extends TeaModel {
     public Integer autoBindVersion;
 
     /**
-     * <p>Specifies the action parameters for the binding operation.</p>
+     * <p>The action parameters for binding.</p>
      */
     @NameInMap("BindAction")
     public java.util.List<UpdatePostPaidBindRelRequestBindAction> bindAction;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>02fb3da4-130e-11e9-8e44-0016e04115b</p>
@@ -49,13 +49,18 @@ public class UpdatePostPaidBindRelRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run on the request. true: performs a dry run and does not perform the actual operation. false: performs the actual operation. Default value: false.</p>
+     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+     * <ul>
+     * <li>true: performs a dry run only and does not perform the actual operation.</li>
+     * <li>false: performs the actual operation.
+     * Default value: false.</li>
+     * </ul>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
     /**
-     * <p>Specifies the abbreviated name of the cloud service. Valid values:</p>
+     * <p>The abbreviation of the cloud service. Valid values:</p>
      * <ul>
      * <li><strong>sas</strong>: Security Center</li>
      * </ul>
@@ -65,6 +70,18 @@ public class UpdatePostPaidBindRelRequest extends TeaModel {
      */
     @NameInMap("ProductCode")
     public String productCode;
+
+    /**
+     * <p>The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>Specifies whether to forcibly upgrade the edition.</p>
@@ -128,6 +145,14 @@ public class UpdatePostPaidBindRelRequest extends TeaModel {
         return this.productCode;
     }
 
+    public UpdatePostPaidBindRelRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public UpdatePostPaidBindRelRequest setUpdateIfNecessary(Boolean updateIfNecessary) {
         this.updateIfNecessary = updateIfNecessary;
         return this;
@@ -151,7 +176,7 @@ public class UpdatePostPaidBindRelRequest extends TeaModel {
         public Boolean bindAll;
 
         /**
-         * <p>Specifies the type of free quota used for the binding action.</p>
+         * <p>The type of free quota used for the binding action.</p>
          * 
          * <strong>example:</strong>
          * <p>freeEnterprise</p>
@@ -160,13 +185,13 @@ public class UpdatePostPaidBindRelRequest extends TeaModel {
         public String freeType;
 
         /**
-         * <p>Specifies the list of server UUIDs.</p>
+         * <p>The list of server UUIDs.</p>
          */
         @NameInMap("UuidList")
         public java.util.List<String> uuidList;
 
         /**
-         * <p>Specifies the Security Center protection edition to bind. Valid values:  </p>
+         * <p>The Security Center protection edition to bind. Valid values:  </p>
          * <ul>
          * <li><strong>1</strong>: Free Edition </li>
          * <li><strong>3</strong>: Enterprise Edition</li>

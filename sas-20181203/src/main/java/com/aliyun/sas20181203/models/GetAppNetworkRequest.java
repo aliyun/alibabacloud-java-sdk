@@ -8,7 +8,7 @@ public class GetAppNetworkRequest extends TeaModel {
      * <p>The ID of the container cluster to query.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.
-     * This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.</p>
+     * This parameter is required. If it is not provided, the API returns HTTP 400 with error code -101.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,9 +18,9 @@ public class GetAppNetworkRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The end timestamp. Unit: milliseconds.</p>
+     * <p>The timestamp of the end time. Unit: milliseconds.</p>
      * <blockquote>
-     * <p>Both <strong>StartTime</strong> and <strong>EndTime</strong> are required, and <strong>StartTime</strong> must be earlier than <strong>EndTime</strong>. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</p>
+     * <p>Both <strong>StartTime</strong> and <strong>EndTime</strong> are required. <strong>StartTime</strong> must be earlier than <strong>EndTime</strong>, and the interval between them cannot exceed 7 days. If either parameter is missing or the requirements are not met, the API returns HTTP 400 with error code -101.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,13 +29,22 @@ public class GetAppNetworkRequest extends TeaModel {
     @NameInMap("EndTime")
     public Long endTime;
 
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The start timestamp. Unit: milliseconds.</p>
+     * <p>The timestamp of the start time. Unit: milliseconds.</p>
      * <blockquote>
-     * <p>Both <strong>StartTime</strong> and <strong>EndTime</strong> are required, and <strong>StartTime</strong> must be earlier than <strong>EndTime</strong>. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</p>
+     * <p>Both <strong>StartTime</strong> and <strong>EndTime</strong> are required. <strong>StartTime</strong> must be earlier than <strong>EndTime</strong>, and the interval between them cannot exceed 7 days. If either parameter is missing or the requirements are not met, the API returns HTTP 400 with error code -101.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

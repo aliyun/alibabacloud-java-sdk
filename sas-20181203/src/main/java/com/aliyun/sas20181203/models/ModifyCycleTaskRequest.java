@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyCycleTaskRequest extends TeaModel {
     /**
-     * <p>The ID of the configuration.</p>
-     * <blockquote>
-     * <p>Call the <a href="~~DescribeCycleTaskList~~">DescribeCycleTaskList</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The ID of the configuration. You can call the <a href="~~DescribeCycleTaskList~~">DescribeCycleTaskList</a> operation to query the value of this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -20,8 +17,8 @@ public class ModifyCycleTaskRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the task. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: enabled.</li>
-     * <li><strong>0</strong>: disabled.</li>
+     * <li><strong>1</strong>: enabled</li>
+     * <li><strong>0</strong>: disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -73,8 +70,8 @@ public class ModifyCycleTaskRequest extends TeaModel {
     /**
      * <p>The unit of the scan cycle. Valid values:</p>
      * <ul>
-     * <li><strong>day</strong>: day.</li>
-     * <li><strong>hour</strong>: hour.</li>
+     * <li><strong>day</strong>: day</li>
+     * <li><strong>hour</strong>: hour</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -84,7 +81,7 @@ public class ModifyCycleTaskRequest extends TeaModel {
     public String periodUnit;
 
     /**
-     * <p>The task end time, in hours.</p>
+     * <p>The end time of the task, in hours.</p>
      * 
      * <strong>example:</strong>
      * <p>6</p>
@@ -93,7 +90,7 @@ public class ModifyCycleTaskRequest extends TeaModel {
     public Integer targetEndTime;
 
     /**
-     * <p>The task start time, in hours.</p>
+     * <p>The start time of the task, in hours.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -102,11 +99,11 @@ public class ModifyCycleTaskRequest extends TeaModel {
     public Integer targetStartTime;
 
     /**
-     * <p>The node name. Valid values:</p>
+     * <p>The name of the node. Valid values:</p>
      * <ul>
-     * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scan.</li>
-     * <li><strong>IMAGE_SCAN</strong>: image scan.</li>
-     * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning.</li>
+     * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning</li>
+     * <li><strong>IMAGE_SCAN</strong>: image scanning</li>
+     * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -116,11 +113,11 @@ public class ModifyCycleTaskRequest extends TeaModel {
     public String taskName;
 
     /**
-     * <p>The node type. Valid values:</p>
+     * <p>The type of the node. Valid values:</p>
      * <ul>
-     * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scan.</li>
-     * <li><strong>IMAGE_SCAN</strong>: image scan.</li>
-     * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning.</li>
+     * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning</li>
+     * <li><strong>IMAGE_SCAN</strong>: image scanning</li>
+     * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning</li>
      * </ul>
      * 
      * <strong>example:</strong>

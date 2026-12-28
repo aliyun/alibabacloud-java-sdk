@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListAgentlessRelateMaliciousResponseBody extends TeaModel {
     /**
-     * <p>The list of servers associated with the risks.</p>
+     * <p>The list of servers associated with the risk.</p>
      */
     @NameInMap("List")
     public java.util.List<ListAgentlessRelateMaliciousResponseBodyList> list;
 
     /**
-     * <p>The page information for a paging query.</p>
+     * <p>The page information for the paging query.</p>
      */
     @NameInMap("PageInfo")
     public ListAgentlessRelateMaliciousResponseBodyPageInfo pageInfo;
@@ -512,7 +512,7 @@ public class ListAgentlessRelateMaliciousResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page in a paging query.</p>
+         * <p>The page number of the current page for the paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -521,7 +521,7 @@ public class ListAgentlessRelateMaliciousResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries to return per page in a paging query.</p>
+         * <p>The maximum number of entries to return per page for the paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

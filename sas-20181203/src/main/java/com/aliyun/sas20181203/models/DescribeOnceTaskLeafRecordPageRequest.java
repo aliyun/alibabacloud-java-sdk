@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeOnceTaskLeafRecordPageRequest extends TeaModel {
     /**
-     * <p>The number of the current page when paging in a paged query.</p>
+     * <p>The number of the current page in a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribeOnceTaskLeafRecordPageRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>Specifies the maximum number of entries to return on each page when paging in a paged query. Default value: 20.</p>
+     * <p>The maximum number of entries to return per page in a paging query. Default value: 20.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,6 +43,15 @@ public class DescribeOnceTaskLeafRecordPageRequest extends TeaModel {
     @NameInMap("RelateInfo")
     public Boolean relateInfo;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -71,7 +80,7 @@ public class DescribeOnceTaskLeafRecordPageRequest extends TeaModel {
     public java.util.List<String> statusList;
 
     /**
-     * <p>The ID of the task to query.</p>
+     * <p>The ID of the task to retrieve.</p>
      * 
      * <strong>example:</strong>
      * <p>1471d8ebb96795b41ede090b9758****</p>
@@ -82,8 +91,8 @@ public class DescribeOnceTaskLeafRecordPageRequest extends TeaModel {
     /**
      * <p>The task type. Valid values:</p>
      * <ul>
-     * <li><strong>IMAGE_SCAN</strong>: Image scanning.</li>
-     * <li><strong>IMAGE_REGISTRY_PULL</strong>: Image asset synchronization.</li>
+     * <li><strong>IMAGE_SCAN</strong>: image scanning.</li>
+     * <li><strong>IMAGE_REGISTRY_PULL</strong>: image asset synchronization.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

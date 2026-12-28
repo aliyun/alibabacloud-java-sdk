@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyBackupPolicyRequest extends TeaModel {
     /**
-     * <p>The ID of the anti-ransomware policy to modify.</p>
+     * <p>The ID of the anti-ransomware policy to be modified.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ModifyBackupPolicyRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The name of the anti-ransomware policy to modify.</p>
+     * <p>The name of the anti-ransomware policy to be modified.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,26 +25,26 @@ public class ModifyBackupPolicyRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The content of the policy to modify. The value is a JSON string that contains the following fields:</p>
+     * <p>The content of the policy to be modified. The value is a JSON string that contains the following fields:</p>
      * <ul>
-     * <li><p><strong>Source</strong>: the server directories to protect. To protect all directories, set this field to [].</p>
+     * <li><p><strong>Source</strong>: the server directories to be protected. To protect all directories, set this field to [].</p>
      * </li>
-     * <li><p><strong>Include</strong>: the file types to protect. Examples: &quot;*.jpg&quot; and &quot;*.doc&quot;.</p>
+     * <li><p><strong>Include</strong>: the file types to be protected. Examples: &quot;*.jpg&quot; and &quot;*.doc&quot;.</p>
      * </li>
-     * <li><p><strong>Exclude</strong>: the custom directories to exclude. To exclude a directory such as &quot;/home/user&quot;, call the DescribeExcludeSystemPath operation to query all directories and then add the directory to exclude.</p>
+     * <li><p><strong>Exclude</strong>: the custom directories to be excluded. To exclude the &quot;/home/user&quot; directory, call the DescribeExcludeSystemPath operation to obtain all directories and then add the directory to be excluded. Example: exclude the &quot;/home/user&quot; directory.</p>
      * </li>
-     * <li><p><strong>Schedule</strong>: the start time and interval for the data backup task. We recommend that you specify a time during off-peak hours and avoid the top of the hour.</p>
+     * <li><p><strong>Schedule</strong>: the execution start time and execution interval of the data backup task. Specify a time during off-peak hours, preferably not on the hour.</p>
      * <ul>
-     * <li><p>Example 1: I|1583216092|P21D indicates that the start time is 2020-03-03 14:14:52 and the interval is 3 weeks.</p>
+     * <li><p>Example 1: I|1583216092|P21D indicates that the execution start time is 2020-03-03 14:14:52 and the execution interval is 3 weeks.</p>
      * </li>
-     * <li><p>Example 2: I|1583216092|PT24H indicates that the start time is 2020-03-03 14:14:52 and the interval is 24 hours.</p>
+     * <li><p>Example 2: I|1583216092|PT24H indicates that the execution start time is 2020-03-03 14:14:52 and the execution interval is 24 hours.</p>
      * </li>
      * </ul>
      * </li>
-     * <li><p><strong>Retention</strong>: the retention period of backup data. Unit: days. A value of 7 indicates 1 week, 365 indicates 1 year, and -1 indicates permanent retention.</p>
+     * <li><p><strong>Retention</strong>: the retention period of backup data, in days. 7 indicates 1 week, 365 indicates 1 year, and -1 indicates permanent retention.</p>
      * </li>
-     * <li><p><strong>SpeedLimiter</strong>: the network bandwidth limit for backup. Example: 12:15:15360|6:12:5120 indicates a limit of 15 MB from 12:00 to 15:00 and 5 MB from 06:00 to 12:00.
-     * If the cloud server is connected to the internal network, we recommend that you do not limit the backup network bandwidth. To remove the network bandwidth limit, set this parameter to an empty string (&quot;&quot;).</p>
+     * <li><p><strong>SpeedLimiter</strong>: the backup network bandwidth limit. Example: 12:15:15360|6:12:5120 indicates a limit of 15 MB from 12:00 to 15:00 and 5 MB from 06:00 to 12:00.
+     * For cloud servers connected to the internal network, do not limit the backup network bandwidth. To remove the network bandwidth limit, set this parameter to an empty string (&quot;&quot;).</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -56,7 +56,7 @@ public class ModifyBackupPolicyRequest extends TeaModel {
     public java.util.Map<String, ?> policy;
 
     /**
-     * <p>The region where the server protected by the policy resides.</p>
+     * <p>The region where the server to which the policy applies resides.</p>
      * <p>You can call the <a href="~~DescribeSupportRegion~~">DescribeSupportRegion</a> operation to query the regions supported by the anti-ransomware feature.</p>
      * 
      * <strong>example:</strong>
@@ -79,6 +79,11 @@ public class ModifyBackupPolicyRequest extends TeaModel {
     public String policyVersion;
 
     /**
+     * <p>The ID of the member account (Alibaba Cloud account) in the resource directory.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -103,9 +108,9 @@ public class ModifyBackupPolicyRequest extends TeaModel {
     /**
      * <p>The server type. Valid values:</p>
      * <ul>
-     * <li><strong>ALIYUN</strong>: Alibaba Cloud servers</li>
-     * <li><strong>OUT_CLOUD</strong>: servers outside Alibaba Cloud</li>
-     * <li><strong>TRIPARTITE</strong>: Simple Application Server instances</li>
+     * <li><strong>ALIYUN</strong>: Alibaba Cloud server</li>
+     * <li><strong>OUT_CLOUD</strong>: non-Alibaba Cloud server</li>
+     * <li><strong>TRIPARTITE</strong>: simple application server</li>
      * </ul>
      * 
      * <strong>example:</strong>

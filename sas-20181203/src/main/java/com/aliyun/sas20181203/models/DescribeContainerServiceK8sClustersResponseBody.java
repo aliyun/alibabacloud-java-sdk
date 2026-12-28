@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeContainerServiceK8sClustersResponseBody extends TeaModel {
     /**
-     * <p>The information about the clusters.</p>
+     * <p>The cluster information.</p>
      */
     @NameInMap("K8sClusters")
     public java.util.List<DescribeContainerServiceK8sClustersResponseBodyK8sClusters> k8sClusters;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>20456DD5-5CBF-5015-9173-12CA4246B***</p>

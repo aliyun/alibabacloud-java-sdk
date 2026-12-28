@@ -5,9 +5,21 @@ import com.aliyun.tea.*;
 
 public class ModifyWebLockUnbindRequest extends TeaModel {
     /**
+     * <p>The ID of the Resource Directory member account (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The UUID of the server from which you want to dissociate the protected directory.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeWebLockBindList~~">DescribeWebLockBindList</a> operation to retrieve the UUID of the server.</p>
+     * <p>You can call the <a href="~~DescribeWebLockBindList~~">DescribeWebLockBindList</a> operation to obtain the UUID of the server.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -19,6 +31,14 @@ public class ModifyWebLockUnbindRequest extends TeaModel {
     public static ModifyWebLockUnbindRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyWebLockUnbindRequest self = new ModifyWebLockUnbindRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ModifyWebLockUnbindRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyWebLockUnbindRequest setUuid(String uuid) {

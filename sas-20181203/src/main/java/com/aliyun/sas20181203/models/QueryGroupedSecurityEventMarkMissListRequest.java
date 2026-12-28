@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryGroupedSecurityEventMarkMissListRequest extends TeaModel {
     /**
-     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -16,8 +16,8 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends TeaModel {
     /**
      * <p>The handling method. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Automatically Added to Whitelist</li>
-     * <li><strong>2</strong>: Defense Without Notification</li>
+     * <li><strong>1</strong>: automatic whitelisting</li>
+     * <li><strong>2</strong>: defense only without notification</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends TeaModel {
     public String disposalWay;
 
     /**
-     * <p>The name of the alert event. The value indicates a subtype.</p>
+     * <p>The name of the alert event (subtype).</p>
      * 
      * <strong>example:</strong>
      * <p>Login with unusual location</p>
@@ -36,7 +36,7 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends TeaModel {
     public String eventName;
 
     /**
-     * <p>The ID of the request source. Set the value to sas.</p>
+     * <p>The source of the request. Set the value to sas.</p>
      * 
      * <strong>example:</strong>
      * <p>sas</p>
@@ -45,7 +45,7 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -58,7 +58,7 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of entries to return on each page. Default value: <strong>20</strong>.</p>
+     * <p>The number of whitelist rules to return on each page during paging. Default value: <strong>20</strong>, which indicates that 20 whitelist rules are displayed on each page in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -67,12 +67,12 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The condition that is used to query alert events by asset. You can specify a value of the following types:</p>
+     * <p>The asset search criterion. Valid values:</p>
      * <ul>
-     * <li>The IP address of the asset.</li>
-     * <li>The public IP address of the asset.</li>
-     * <li>The private IP address of the asset.</li>
-     * <li>The name of the asset.</li>
+     * <li>asset IP address</li>
+     * <li>public IP address</li>
+     * <li>internal IP address</li>
+     * <li>asset name</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,6 +80,18 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends TeaModel {
      */
     @NameInMap("Remark")
     public String remark;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The source IP address of the request.</p>
@@ -149,6 +161,14 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public QueryGroupedSecurityEventMarkMissListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public QueryGroupedSecurityEventMarkMissListRequest setSourceIp(String sourceIp) {

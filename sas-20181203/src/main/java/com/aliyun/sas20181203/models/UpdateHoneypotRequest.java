@@ -7,7 +7,7 @@ public class UpdateHoneypotRequest extends TeaModel {
     /**
      * <p>The ID of the honeypot.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain the value.</p>
+     * <p>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain this value.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -42,7 +42,7 @@ public class UpdateHoneypotRequest extends TeaModel {
     /**
      * <p>The custom configuration of the honeypot.</p>
      * <blockquote>
-     * <p>The value of this parameter is derived from the <strong>Template</strong> field returned by the <a href="~~ListAvailableHoneypot~~">ListAvailableHoneypot</a> operation.</p>
+     * <p>This field is derived from the <strong>Template</strong> field returned by the <a href="~~ListAvailableHoneypot~~">ListAvailableHoneypot</a> operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -50,6 +50,18 @@ public class UpdateHoneypotRequest extends TeaModel {
      */
     @NameInMap("Meta")
     public String meta;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static UpdateHoneypotRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateHoneypotRequest self = new UpdateHoneypotRequest();
@@ -86,6 +98,14 @@ public class UpdateHoneypotRequest extends TeaModel {
     }
     public String getMeta() {
         return this.meta;
+    }
+
+    public UpdateHoneypotRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

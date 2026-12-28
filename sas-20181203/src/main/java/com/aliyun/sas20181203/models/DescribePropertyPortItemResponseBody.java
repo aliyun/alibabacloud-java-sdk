@@ -4,12 +4,24 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribePropertyPortItemResponseBody extends TeaModel {
+    /**
+     * <p>The pagination information.</p>
+     */
     @NameInMap("PageInfo")
     public DescribePropertyPortItemResponseBodyPageInfo pageInfo;
 
+    /**
+     * <p>The port information.</p>
+     */
     @NameInMap("PropertyItems")
     public java.util.List<DescribePropertyPortItemResponseBodyPropertyItems> propertyItems;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>7E0618A9-D5EF-4220-9471-C42B5E92719F</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
@@ -43,15 +55,39 @@ public class DescribePropertyPortItemResponseBody extends TeaModel {
     }
 
     public static class DescribePropertyPortItemResponseBodyPageInfo extends TeaModel {
+        /**
+         * <p>The number of entries returned on the current page in a paging query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
         @NameInMap("Count")
         public Integer count;
 
+        /**
+         * <p>The page number of the current page in a paging query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("CurrentPage")
         public Integer currentPage;
 
+        /**
+         * <p>The maximum number of entries per page in a paging query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
         @NameInMap("PageSize")
         public Integer pageSize;
 
+        /**
+         * <p>The total number of entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>163</p>
+         */
         @NameInMap("TotalCount")
         public Integer totalCount;
 
@@ -95,12 +131,30 @@ public class DescribePropertyPortItemResponseBody extends TeaModel {
     }
 
     public static class DescribePropertyPortItemResponseBodyPropertyItems extends TeaModel {
+        /**
+         * <p>The number of servers corresponding to the port.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>495</p>
+         */
         @NameInMap("Count")
         public Integer count;
 
+        /**
+         * <p>The listening port number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>22</p>
+         */
         @NameInMap("Port")
         public String port;
 
+        /**
+         * <p>The network protocol corresponding to the port.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>tcp</p>
+         */
         @NameInMap("Proto")
         public String proto;
 

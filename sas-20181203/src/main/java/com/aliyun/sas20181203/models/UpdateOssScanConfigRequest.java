@@ -33,7 +33,7 @@ public class UpdateOssScanConfigRequest extends TeaModel {
     public java.util.List<String> bucketNameList;
 
     /**
-     * <p>The maximum number of files to decompress. Valid values: 1 to 1000. If the number of files exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.</p>
+     * <p>The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -42,7 +42,7 @@ public class UpdateOssScanConfigRequest extends TeaModel {
     public Integer decompressMaxFileCount;
 
     /**
-     * <p>The maximum number of decompression layers for nested compressed files. Valid values: 1 to 5. If the number of layers exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.</p>
+     * <p>The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -94,13 +94,13 @@ public class UpdateOssScanConfigRequest extends TeaModel {
     public java.util.List<String> keyPrefixList;
 
     /**
-     * <p>The list of file name extensions.</p>
+     * <p>The list of file suffixes.</p>
      */
     @NameInMap("KeySuffixList")
     public java.util.List<String> keySuffixList;
 
     /**
-     * <p>The start timestamp for the last modification time of the files to be scanned. Unit: milliseconds.</p>
+     * <p>Scans files that were last modified after the specified timestamp. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1724301769834</p>
@@ -109,7 +109,7 @@ public class UpdateOssScanConfigRequest extends TeaModel {
     public Long lastModifiedStartTime;
 
     /**
-     * <p>The configuration policy name.</p>
+     * <p>The policy name.</p>
      * 
      * <strong>example:</strong>
      * <p>testStrategy</p>
@@ -127,13 +127,25 @@ public class UpdateOssScanConfigRequest extends TeaModel {
     public Boolean realTimeIncr;
 
     /**
-     * <p>The days of the week when scans are performed. A number represents a day of the week.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The days of the week to perform scans. A number represents a day of the week.</p>
      */
     @NameInMap("ScanDayList")
     public java.util.List<Integer> scanDayList;
 
     /**
-     * <p>The service source. Valid values:</p>
+     * <p>The business source. Valid values:</p>
      * <ul>
      * <li><strong>OSS</strong>: OSS.</li>
      * <li><strong>NAS</strong>: NAS.</li>
@@ -269,6 +281,14 @@ public class UpdateOssScanConfigRequest extends TeaModel {
     }
     public Boolean getRealTimeIncr() {
         return this.realTimeIncr;
+    }
+
+    public UpdateOssScanConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateOssScanConfigRequest setScanDayList(java.util.List<Integer> scanDayList) {

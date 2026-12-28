@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListVirusScanMachineRequest extends TeaModel {
     /**
-     * <p>The current page number for a paging query.</p>
+     * <p>The page number of the current page for paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListVirusScanMachineRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The number of entries per page for a paging query.</p>
+     * <p>The number of entries to display on the current page for paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,6 +34,11 @@ public class ListVirusScanMachineRequest extends TeaModel {
     public String remark;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

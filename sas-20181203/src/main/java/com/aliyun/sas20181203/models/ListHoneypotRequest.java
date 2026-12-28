@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListHoneypotRequest extends TeaModel {
     /**
-     * <p>The page number of the current page when paging is used.</p>
+     * <p>The page number of the current page in paging queries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -47,7 +47,7 @@ public class ListHoneypotRequest extends TeaModel {
     public String nodeName;
 
     /**
-     * <p>The maximum number of entries to return on each page when paging is used.</p>
+     * <p>The maximum number of entries to return on each page in paging queries.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -55,6 +55,15 @@ public class ListHoneypotRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

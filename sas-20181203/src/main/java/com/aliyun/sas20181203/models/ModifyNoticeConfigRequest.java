@@ -7,7 +7,7 @@ public class ModifyNoticeConfigRequest extends TeaModel {
     /**
      * <p>The notification configuration type. Default value: SMS, email, and internal message. Valid values:</p>
      * <ul>
-     * <li><strong>cms</strong>: CloudMonitor push.</li>
+     * <li><strong>cms</strong>: CloudMonitor push notification.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,9 +28,8 @@ public class ModifyNoticeConfigRequest extends TeaModel {
     /**
      * <p>Specifies whether to only precheck the request. Valid values:</p>
      * <ul>
-     * <li>true: The request is prechecked, but the actual operation is not performed.</li>
-     * <li>false: The request is prechecked and the actual operation is performed.
-     * Default value: false.</li>
+     * <li>true: Only prechecks the request without performing the actual operation.</li>
+     * <li>false: Performs the actual operation.</li>
      * </ul>
      */
     @NameInMap("DryRun")
@@ -38,7 +37,7 @@ public class ModifyNoticeConfigRequest extends TeaModel {
 
     /**
      * <p>The focus level. Separate multiple levels with commas.</p>
-     * <p>Valid values when <strong>Project</strong> is <strong>yundun_soar_incident_generate</strong> or <strong>yundun_soar_incident_update</strong>:</p>
+     * <p>When Project is <strong>yundun_soar_incident_generate</strong> or <strong>yundun_soar_incident_update</strong>, valid values:</p>
      * <ul>
      * <li><strong>CRITICAL</strong>: Critical.</li>
      * <li><strong>HIGH</strong>: High.</li>
@@ -46,7 +45,7 @@ public class ModifyNoticeConfigRequest extends TeaModel {
      * <li><strong>LOW</strong>: Low.</li>
      * <li><strong>INFO</strong>: Info.</li>
      * </ul>
-     * <p>Valid values when <strong>Project</strong> is <strong>yundun_sas_antiransomware_task</strong>:</p>
+     * <p>When Project is <strong>yundun_sas_antiransomware_task</strong>, valid values:</p>
      * <ul>
      * <li><strong>Success</strong>: Execution succeeded.</li>
      * <li><strong>Failed</strong>: Execution failed.</li>
@@ -60,19 +59,19 @@ public class ModifyNoticeConfigRequest extends TeaModel {
 
     /**
      * <h3>Project identity</h3>
-     * <h4>When the BizType field is empty: valid values</h4>
+     * <h4>When the BizType field is empty: Valid values</h4>
      * <ul>
      * <li><strong>yundun_security_Weekreport</strong>: Security weekly report (email only).</li>
      * <li><strong>sas_healthcheck</strong>: Baseline check.</li>
      * <li><strong>yundun_defennce_antiRansomware_overflow</strong>: Anti-ransomware storage quota exceeded.</li>
      * <li><strong>yundun_sas_cloudsiem_log</strong>: Threat analysis log quota exceeded reminder.</li>
-     * <li><strong>sas_suspicious</strong>: Security alerting.</li>
-     * <li><strong>yundun_aegis_AV_true</strong>: Precise defense.</li>
+     * <li><strong>sas_suspicious</strong>: Security alert.</li>
+     * <li><strong>yundun_aegis_AV_true</strong>: Precision defense.</li>
      * <li><strong>yundun_sas_ak_leakage AccessKey</strong>: AccessKey leak intelligence.</li>
      * <li><strong>yundun_sas_config_alert</strong>: Cloud platform configuration check.</li>
      * <li><strong>yundun_sas_vul_Emergency</strong>: Emergency vulnerability intelligence.</li>
      * <li><strong>yundun_webguard_event</strong>: Web tamper-proofing.</li>
-     * <li><strong>yundun_sas_cloud_native_firewall</strong>: Container firewall anomaly alerting notification (email only).</li>
+     * <li><strong>yundun_sas_cloud_native_firewall</strong>: Container firewall anomaly alert notification (email only).</li>
      * <li><strong>yundun_sas_cloud_native_firewall_Defense</strong>: Container firewall proactive defense notification (email only).</li>
      * <li><strong>yundun_IP_Blocking</strong>: Malicious IP blocking alerting notification.</li>
      * <li><strong>yundun_sas_anti_virus_config</strong>: Virus scan notification.</li>
@@ -86,7 +85,7 @@ public class ModifyNoticeConfigRequest extends TeaModel {
      * </li>
      * </ul>
      * <hr>
-     * <h4>When the BizType field is <code>cms</code>: valid values</h4>
+     * <h4>When the BizType field is cms: Valid values</h4>
      * <ul>
      * <li><strong>Vul_event</strong>: Vulnerability result details.</li>
      * <li><strong>Hc_summary</strong>: Baseline check result summary.</li>
@@ -104,22 +103,34 @@ public class ModifyNoticeConfigRequest extends TeaModel {
     public String project;
 
     /**
-     * <h3>Notification method</h3>
+     * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <h3>Notification methods</h3>
      * <h4>When BizType is empty</h4>
      * <ul>
-     * <li>0: disabled</li>
-     * <li>1: SMS enabled</li>
-     * <li>2: email enabled</li>
-     * <li>4: internal message enabled</li>
-     * <li>3: SMS and email enabled</li>
-     * <li>5: SMS and internal message enabled</li>
-     * <li>6: email and internal message enabled</li>
-     * <li>7: SMS, email, and internal message enabled</li>
+     * <li>0: Disabled.</li>
+     * <li>1: SMS notifications enabled.</li>
+     * <li>2: Email notifications enabled.</li>
+     * <li>4: Internal message notifications enabled.</li>
+     * <li>3: SMS and email notifications enabled.</li>
+     * <li>5: SMS and internal message notifications enabled.</li>
+     * <li>6: Email and internal message notifications enabled.</li>
+     * <li>7: SMS, email, and internal message notifications enabled.</li>
      * </ul>
-     * <h4>When BizType is <code>cms</code></h4>
+     * <h4>When BizType is cms</h4>
      * <ul>
-     * <li>0: CloudMonitor push disabled</li>
-     * <li>1: CloudMonitor push enabled</li>
+     * <li>0: cms push notifications disabled.</li>
+     * <li>1: cms push notifications enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -139,13 +150,13 @@ public class ModifyNoticeConfigRequest extends TeaModel {
 
     /**
      * <h3>Notification time limit</h3>
-     * <h4>When the BizType field is empty: valid values</h4>
+     * <h4>When the BizType field is empty: Valid values</h4>
      * <ul>
      * <li><strong>0</strong>: No limit.</li>
      * <li><strong>1</strong>: Send notifications between 08:00 and 22:00.</li>
      * </ul>
-     * <h4>When the BizType field is <code>cms</code>: description</h4>
-     * <p>Specifies the limit on the push frequency, in seconds. The minimum value is <strong>60</strong>.</p>
+     * <h4>When the BizType field is cms: Description</h4>
+     * <p>Specifies the push frequency limit in seconds. The minimum value is <strong>60</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -196,6 +207,14 @@ public class ModifyNoticeConfigRequest extends TeaModel {
     }
     public String getProject() {
         return this.project;
+    }
+
+    public ModifyNoticeConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyNoticeConfigRequest setRoute(Integer route) {

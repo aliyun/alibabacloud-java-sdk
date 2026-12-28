@@ -5,6 +5,11 @@ import com.aliyun.tea.*;
 
 public class InstallAegisForLingjunRequest extends TeaModel {
     /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -12,7 +17,7 @@ public class InstallAegisForLingjunRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The list of UUIDs that uniquely identify the Lingjun bare metal instances.</p>
+     * <p>The list of UUIDs that uniquely identify Lingjun bare metal instances.</p>
      */
     @NameInMap("Uuids")
     public java.util.List<String> uuids;

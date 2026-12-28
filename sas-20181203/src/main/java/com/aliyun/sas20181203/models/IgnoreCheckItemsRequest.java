@@ -5,28 +5,28 @@ import com.aliyun.tea.*;
 
 public class IgnoreCheckItemsRequest extends TeaModel {
     /**
-     * <p>The information about check items.</p>
+     * <p>The list of check items to ignore. You must specify at least one of CheckIds and CheckAndRiskTypeList. If neither is specified, the service returns HcIllegalParameter (HTTP 400).</p>
      */
     @NameInMap("CheckAndRiskTypeList")
     public java.util.List<IgnoreCheckItemsRequestCheckAndRiskTypeList> checkAndRiskTypeList;
 
     /**
-     * <p>The IDs of check items.</p>
+     * <p>The list of check item IDs. You must specify at least one of CheckIds and CheckAndRiskTypeList. If neither is specified, the service returns HcIllegalParameter (HTTP 400).</p>
      */
     @NameInMap("CheckIds")
     public java.util.List<Long> checkIds;
 
     /**
-     * <p>List of container names that need to be whitelisted.</p>
+     * <p>The list of names of the containers to add to the whitelist.</p>
      */
     @NameInMap("ContainerItems")
     public java.util.List<IgnoreCheckItemsRequestContainerItems> containerItems;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class IgnoreCheckItemsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The reason why you add the risk item to the whitelist.</p>
+     * <p>The reason for whitelisting.</p>
      * 
      * <strong>example:</strong>
      * <p>already config in another way</p>
@@ -44,14 +44,20 @@ public class IgnoreCheckItemsRequest extends TeaModel {
     @NameInMap("Reason")
     public String reason;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
      * <p>The data source. Valid values:</p>
      * <ul>
-     * <li><strong>default</strong>: host baseline</li>
-     * <li><strong>agentless</strong>: agentless baseline</li>
+     * <li><strong>default</strong>: Host baseline.</li>
+     * <li><strong>agentless</strong>: Agentless baseline.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -61,10 +67,10 @@ public class IgnoreCheckItemsRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The operation that you want to perform on the risk item.Valid values:</p>
+     * <p>The operation type. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: adds the risk item to the whitelist</li>
-     * <li><strong>2</strong>: removes the risk item from the whitelist</li>
+     * <li><strong>1</strong>: Ignore.</li>
+     * <li><strong>2</strong>: Cancel ignore.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -75,10 +81,7 @@ public class IgnoreCheckItemsRequest extends TeaModel {
     public Integer type;
 
     /**
-     * <p>The UUIDs of the servers.</p>
-     * <blockquote>
-     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</p>
-     * </blockquote>
+     * <p>The list of UUIDs of the servers to ignore. You can call the <a href="https://help.aliyun.com/document_detail/141932.html">DescribeCloudCenterInstances</a> operation to obtain the UUIDs of the servers.</p>
      */
     @NameInMap("UuidList")
     public java.util.List<String> uuidList;
@@ -171,7 +174,7 @@ public class IgnoreCheckItemsRequest extends TeaModel {
         public Long checkId;
 
         /**
-         * <p>The baseline type of the check item.</p>
+         * <p>The baseline risk type.</p>
          * 
          * <strong>example:</strong>
          * <p>weak_password</p>
@@ -204,7 +207,7 @@ public class IgnoreCheckItemsRequest extends TeaModel {
 
     public static class IgnoreCheckItemsRequestContainerItems extends TeaModel {
         /**
-         * <p>The names of the containers that need to be whitelisted for the current asset, separated by English commas.</p>
+         * <p>The names of the containers to add to the whitelist for the current asset, separated by commas.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;anythingllm,ChuanhuChat&quot;</p>
@@ -213,10 +216,7 @@ public class IgnoreCheckItemsRequest extends TeaModel {
         public String containerNames;
 
         /**
-         * <p>The UUID of the server.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/141932.html">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</p>
-         * </blockquote>
+         * <p>The UUID of the asset. You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>14eb2fb6-ab02-4869-a1e1-2cdb0f7*****</p>

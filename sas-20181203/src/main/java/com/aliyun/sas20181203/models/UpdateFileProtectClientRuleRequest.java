@@ -13,7 +13,7 @@ public class UpdateFileProtectClientRuleRequest extends TeaModel {
      * </li>
      * <li><p>2: suspicious</p>
      * </li>
-     * <li><p>3: high-risk.</p>
+     * <li><p>3: high-risk</p>
      * </li>
      * </ul>
      * 
@@ -30,7 +30,7 @@ public class UpdateFileProtectClientRuleRequest extends TeaModel {
     public java.util.List<String> excludeUsers;
 
     /**
-     * <p>The list of operations performed on the file.</p>
+     * <p>The list of operations performed on files.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("FileOps")
@@ -50,7 +50,7 @@ public class UpdateFileProtectClientRuleRequest extends TeaModel {
     public java.util.List<String> fileTypes;
 
     /**
-     * <p>The unique ID.</p>
+     * <p>The unique identifier.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,20 +60,32 @@ public class UpdateFileProtectClientRuleRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The list of process listening paths. Wildcards are supported.</p>
+     * <p>The list of paths monitored by the process. Wildcards are supported.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ProcPaths")
     public java.util.List<String> procPaths;
 
     /**
-     * <p>The action of the rule. Valid values:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The rule action. Valid values:</p>
      * <ul>
-     * <li><p><strong>block</strong>: Block.</p>
+     * <li><p><strong>block</strong>: Blocks the request.</p>
      * </li>
-     * <li><p><strong>monitor</strong>: Monitor.</p>
+     * <li><p><strong>monitor</strong>: Monitors the request.</p>
      * </li>
-     * <li><p><strong>pass</strong>: Allow.</p>
+     * <li><p><strong>pass</strong>: Allows the request.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -98,7 +110,7 @@ public class UpdateFileProtectClientRuleRequest extends TeaModel {
      * <p>The status of the rule. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: disabled</li>
-     * <li><strong>1</strong>: enabled.</li>
+     * <li><strong>1</strong>: enabled</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -167,6 +179,14 @@ public class UpdateFileProtectClientRuleRequest extends TeaModel {
     }
     public java.util.List<String> getProcPaths() {
         return this.procPaths;
+    }
+
+    public UpdateFileProtectClientRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateFileProtectClientRuleRequest setRuleAction(String ruleAction) {

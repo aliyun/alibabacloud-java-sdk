@@ -42,7 +42,7 @@ public class DescribeImageBaselineDetailResponseBody extends TeaModel {
 
     public static class DescribeImageBaselineDetailResponseBodyBaselineDetail extends TeaModel {
         /**
-         * <p>The hardening suggestions for the baseline check risk item.</p>
+         * <p>The hardening suggestions for the risk items of the baseline check.</p>
          * 
          * <strong>example:</strong>
          * <p>Delete the leaked AccessKey information</p>
@@ -90,13 +90,13 @@ public class DescribeImageBaselineDetailResponseBody extends TeaModel {
          * <p>The description of the baseline risk item.</p>
          * 
          * <strong>example:</strong>
-         * <p>AccessKey leakage may lead to the risk of AccessKey misuse</p>
+         * <p>AccessKey leakage poses the risk of unauthorized use of the AccessKey</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
-         * <p>The risk level of the check item. Valid values:</p>
+         * <p>The risk level of the check item.</p>
          * <ul>
          * <li><p><strong>high</strong>: High. Indicates a high risk level.</p>
          * </li>

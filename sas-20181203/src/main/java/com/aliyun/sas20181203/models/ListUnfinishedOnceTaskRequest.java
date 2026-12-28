@@ -4,14 +4,23 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class ListUnfinishedOnceTaskRequest extends TeaModel {
+    /**
+     * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The value of the target object. This parameter is required for all task types. If this parameter is not provided, the service returns HTTP 400 with the error code -101 (ILLEGAL_PARAM). The semantic meaning of the value depends on the task type:</p>
+     * <p>The value of the target object. This parameter is required for all TaskType values. If this parameter is not provided, the service returns HTTP 400 with the error code -101 (ILLEGAL_PARAM). The semantics of the value vary based on TaskType:</p>
      * <ul>
-     * <li>If TaskType is IMAGE_SCAN, provide the image digest.</li>
-     * <li>If TaskType is ASSETS_COLLECTION, provide the machine UUID.</li>
+     * <li>If TaskType is set to IMAGE_SCAN, provide the image digest.</li>
+     * <li>If TaskType is set to ASSETS_COLLECTION, provide the machine UUID.</li>
      * </ul>
      * 
      * <strong>example:</strong>

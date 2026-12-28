@@ -20,7 +20,7 @@ public class ListFileProtectClientEventRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The end timestamp.</p>
+     * <p>The end time. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1650470399999</p>
@@ -65,7 +65,7 @@ public class ListFileProtectClientEventRequest extends TeaModel {
     public String internetIp;
 
     /**
-     * <p>The internal IP address.</p>
+     * <p>The private IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>172.26.XX.XX</p>
@@ -80,7 +80,7 @@ public class ListFileProtectClientEventRequest extends TeaModel {
      * <li><strong>WRITE</strong>: File write.</li>
      * <li><strong>READ</strong>: File read.</li>
      * <li><strong>RENAME</strong>: File rename.</li>
-     * <li><strong>CHOWN</strong>: Change of file owner and group.</li>
+     * <li><strong>CHOWN</strong>: File owner and group change.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -107,11 +107,20 @@ public class ListFileProtectClientEventRequest extends TeaModel {
     @NameInMap("ProcPath")
     public String procPath;
 
+    /**
+     * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The name of the configured rule.</p>
+     * <p>The name of the rule.</p>
      * 
      * <strong>example:</strong>
      * <p>text-001</p>
@@ -129,7 +138,7 @@ public class ListFileProtectClientEventRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The status of the event. Valid values:</p>
+     * <p>The event status. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Unhandled.</li>
      * <li><strong>1</strong>: Handled.</li>

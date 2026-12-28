@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteTagWithUuidRequest extends TeaModel {
     /**
-     * <p>The label name.</p>
+     * <p>The tag name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class DeleteTagWithUuidRequest extends TeaModel {
     /**
      * <p>The list of server UUIDs.</p>
      * <blockquote>
-     * <p>If UuidList is specified, Security Center deletes the label only from the servers included in UuidList. If UuidList is empty, Security Center deletes the label from all servers.</p>
+     * <p>If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is empty, Security Center deletes the tag from all servers.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

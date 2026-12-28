@@ -27,7 +27,7 @@ public class ListCheckTypesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned per page during paging.</p>
+     * <p>The maximum number of entries to return on each page in a paged query. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default during paging.</p>
      * <blockquote>
      * <p>Specify a value for this parameter.</p>
      * </blockquote>
@@ -38,6 +38,15 @@ public class ListCheckTypesRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -69,7 +78,7 @@ public class ListCheckTypesRequest extends TeaModel {
     /**
      * <p>The source of the data. Valid values:</p>
      * <ul>
-     * <li><strong>default</strong>: host baseline</li>
+     * <li><strong>default</strong>: server baseline</li>
      * <li><strong>agentless</strong>: agentless baseline</li>
      * </ul>
      * 

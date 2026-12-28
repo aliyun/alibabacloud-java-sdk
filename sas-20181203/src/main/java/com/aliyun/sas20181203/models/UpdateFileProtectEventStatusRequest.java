@@ -64,11 +64,11 @@ public class UpdateFileProtectEventStatusRequest extends TeaModel {
     /**
      * <p>The type of operation performed on the file. Valid values:</p>
      * <ul>
-     * <li><strong>DELETE</strong>: Deletes a file.</li>
-     * <li><strong>WRITE</strong>: Writes to a file.</li>
-     * <li><strong>READ</strong>: Reads a file.</li>
-     * <li><strong>RENAME</strong>: Renames a file.</li>
-     * <li><strong>CHOWN</strong>: Changes the file owner and associated file group.</li>
+     * <li><strong>DELETE</strong>: Deletes the file.</li>
+     * <li><strong>WRITE</strong>: Writes to the file.</li>
+     * <li><strong>READ</strong>: Reads the file.</li>
+     * <li><strong>RENAME</strong>: Renames the file.</li>
+     * <li><strong>CHOWN</strong>: Changes the owner and associated group of the file.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,7 +78,19 @@ public class UpdateFileProtectEventStatusRequest extends TeaModel {
     public String operation;
 
     /**
-     * <p>The rule name.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The name of the rule.</p>
      * 
      * <strong>example:</strong>
      * <p>tetsRule</p>
@@ -89,8 +101,8 @@ public class UpdateFileProtectEventStatusRequest extends TeaModel {
     /**
      * <p>Specifies whether to select all items across pages. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Selected.</li>
-     * <li><strong>false</strong>: Not selected.</li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      */
     @NameInMap("SelectAllAcrossPages")
@@ -106,11 +118,11 @@ public class UpdateFileProtectEventStatusRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The event handling status.</p>
+     * <p>The processing status of the event. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Unhandled</li>
      * <li><strong>1</strong>: Manually handled</li>
-     * <li><strong>2</strong>: Added to whitelist</li>
+     * <li><strong>2</strong>: Whitelisted</li>
      * <li><strong>3</strong>: Ignored</li>
      * </ul>
      * 
@@ -196,6 +208,14 @@ public class UpdateFileProtectEventStatusRequest extends TeaModel {
     }
     public String getOperation() {
         return this.operation;
+    }
+
+    public UpdateFileProtectEventStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateFileProtectEventStatusRequest setRuleName(String ruleName) {

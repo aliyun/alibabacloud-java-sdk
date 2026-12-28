@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradeHoneypotNodeRequest extends TeaModel {
     /**
-     * <p>Specifies whether to allow honeypots to access the Internet. Valid values:</p>
+     * <p>Specifies whether to allow the honeypot to access the Internet. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Allowed.</li>
      * <li><strong>false</strong>: Not allowed.</li>
@@ -18,10 +18,10 @@ public class UpgradeHoneypotNodeRequest extends TeaModel {
     public Boolean allowHoneypotAccessInternet;
 
     /**
-     * <p>The language of the request and response messages. Valid values:</p>
+     * <p>The language of the request and response.</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class UpgradeHoneypotNodeRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the management node to upgrade.</p>
+     * <p>The ID of the management node to be upgraded.</p>
      * <blockquote>
      * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.
      * Note: This parameter is actually required. If it is not provided, the API returns InvalidParam(400).</p>
@@ -42,6 +42,18 @@ public class UpgradeHoneypotNodeRequest extends TeaModel {
      */
     @NameInMap("NodeId")
     public String nodeId;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static UpgradeHoneypotNodeRequest build(java.util.Map<String, ?> map) throws Exception {
         UpgradeHoneypotNodeRequest self = new UpgradeHoneypotNodeRequest();
@@ -70,6 +82,14 @@ public class UpgradeHoneypotNodeRequest extends TeaModel {
     }
     public String getNodeId() {
         return this.nodeId;
+    }
+
+    public UpgradeHoneypotNodeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -5,8 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetHoneypotPresetRequest extends TeaModel {
     /**
-     * <p>The unique ID of the honeypot template.
-     * You can call the <a href="~~ListHoneypotPreset~~">ListHoneypotPreset</a> operation to obtain this parameter.</p>
+     * <p>The unique ID of the honeypot template.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~ListHoneypotPreset~~">ListHoneypotPreset</a> operation to obtain this parameter.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,7 +18,7 @@ public class GetHoneypotPresetRequest extends TeaModel {
     public String honeypotPresetId;
 
     /**
-     * <p>The language of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -29,6 +31,11 @@ public class GetHoneypotPresetRequest extends TeaModel {
     public String lang;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

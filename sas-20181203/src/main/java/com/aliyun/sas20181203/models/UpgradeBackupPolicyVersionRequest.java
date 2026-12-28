@@ -7,9 +7,9 @@ public class UpgradeBackupPolicyVersionRequest extends TeaModel {
     /**
      * <p>The ID of the anti-ransomware mitigation policies.</p>
      * <blockquote>
-     * <p>You can invoke <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> to obtain this parameter.</p>
+     * <p>You can invoke the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</p>
      * </blockquote>
-     * <p>Only policy IDs with PolicyVersion set to 1.0.0 and UpgradeStatus set to NotUpgraded are supported. Otherwise, the API returns an InvalidParam fault.</p>
+     * <p>Only a policy ID whose PolicyVersion is 1.0.0 and UpgradeStatus is NotUpgraded is supported. Otherwise, the API returns an InvalidParam fault.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,6 +17,18 @@ public class UpgradeBackupPolicyVersionRequest extends TeaModel {
      */
     @NameInMap("Id")
     public Long id;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static UpgradeBackupPolicyVersionRequest build(java.util.Map<String, ?> map) throws Exception {
         UpgradeBackupPolicyVersionRequest self = new UpgradeBackupPolicyVersionRequest();
@@ -29,6 +41,14 @@ public class UpgradeBackupPolicyVersionRequest extends TeaModel {
     }
     public Long getId() {
         return this.id;
+    }
+
+    public UpgradeBackupPolicyVersionRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

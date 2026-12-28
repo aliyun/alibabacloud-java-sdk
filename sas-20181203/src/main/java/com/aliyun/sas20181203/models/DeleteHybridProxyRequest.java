@@ -15,6 +15,8 @@ public class DeleteHybridProxyRequest extends TeaModel {
     public String clusterName;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -22,7 +24,7 @@ public class DeleteHybridProxyRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The UUID of the proxy server to delete. The UUID starts with inet-proxy-.</p>
+     * <p>The UUID of the proxy server to delete, which starts with inet-proxy-.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetImageScanNumInPeriodRequest extends TeaModel {
     /**
-     * <p>The number of days.</p>
+     * <p>The number of days to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +14,15 @@ public class GetImageScanNumInPeriodRequest extends TeaModel {
     @NameInMap("PastDay")
     public String pastDay;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder. This is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

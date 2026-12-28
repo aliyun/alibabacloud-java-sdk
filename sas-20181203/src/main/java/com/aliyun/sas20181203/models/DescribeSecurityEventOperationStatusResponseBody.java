@@ -14,7 +14,7 @@ public class DescribeSecurityEventOperationStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The processing status result of the security alert event.</p>
+     * <p>The processing status results of the security alert events.</p>
      */
     @NameInMap("SecurityEventOperationStatusResponse")
     public DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatusResponse securityEventOperationStatusResponse;
@@ -42,7 +42,7 @@ public class DescribeSecurityEventOperationStatusResponseBody extends TeaModel {
 
     public static class DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatusResponseSecurityEventOperationStatuses extends TeaModel {
         /**
-         * <p>The error code returned when the security alert event is processed.</p>
+         * <p>The error code returned when processing the security alert event.</p>
          * 
          * <strong>example:</strong>
          * <p>ignore.Success</p>
@@ -60,11 +60,11 @@ public class DescribeSecurityEventOperationStatusResponseBody extends TeaModel {
         public String securityEventId;
 
         /**
-         * <p>The processing status of the security alert. Valid values:</p>
+         * <p>The processing status of the security alert.</p>
          * <ul>
          * <li><strong>Processing</strong>: The task is being processed.</li>
-         * <li><strong>Success</strong>: The task is executed successfully.</li>
-         * <li><strong>Failed</strong>: The task fails to be executed.</li>
+         * <li><strong>Success</strong>: The task succeeded.</li>
+         * <li><strong>Failed</strong>: The task failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -112,11 +112,11 @@ public class DescribeSecurityEventOperationStatusResponseBody extends TeaModel {
         public java.util.List<DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatusResponseSecurityEventOperationStatuses> securityEventOperationStatuses;
 
         /**
-         * <p>The status of the task that handles the security alert event. Valid values:</p>
+         * <p>The status of the task that handles the security alert events.</p>
          * <ul>
          * <li><strong>Processing</strong>: The task is being processed.</li>
-         * <li><strong>Success</strong>: The task is processed successfully.</li>
-         * <li><strong>Failure</strong>: The task fails to be processed.</li>
+         * <li><strong>Success</strong>: The task succeeded.</li>
+         * <li><strong>Failure</strong>: The task failed.</li>
          * <li><strong>Pending</strong>: The task is pending.</li>
          * </ul>
          * 

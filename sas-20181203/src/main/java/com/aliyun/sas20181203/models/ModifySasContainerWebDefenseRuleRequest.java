@@ -5,10 +5,22 @@ import com.aliyun.tea.*;
 
 public class ModifySasContainerWebDefenseRuleRequest extends TeaModel {
     /**
-     * <p>The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.</p>
+     * <p>The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns HTTP 400 with error code -101.</p>
      */
     @NameInMap("PathConfDTOList")
     public java.util.List<ModifySasContainerWebDefenseRuleRequestPathConfDTOList> pathConfDTOList;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The rule ID.</p>
@@ -40,6 +52,14 @@ public class ModifySasContainerWebDefenseRuleRequest extends TeaModel {
     }
     public java.util.List<ModifySasContainerWebDefenseRuleRequestPathConfDTOList> getPathConfDTOList() {
         return this.pathConfDTOList;
+    }
+
+    public ModifySasContainerWebDefenseRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifySasContainerWebDefenseRuleRequest setRuleId(Long ruleId) {
@@ -120,9 +140,9 @@ public class ModifySasContainerWebDefenseRuleRequest extends TeaModel {
         public String excludeFileType;
 
         /**
-         * <p>The Defense mode. Valid values:</p>
+         * <p>The defense mode. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Basic pattern (whitelist). </li>
+         * <li><strong>0</strong>: Basic pattern (whitelist).</li>
          * <li><strong>1</strong>: Complex pattern (blacklist).</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -161,7 +181,7 @@ public class ModifySasContainerWebDefenseRuleRequest extends TeaModel {
         public Long pathConfId;
 
         /**
-         * <p>The list of whitelisted processes.</p>
+         * <p>The process whitelist.</p>
          */
         @NameInMap("ProcessPathList")
         public java.util.List<String> processPathList;

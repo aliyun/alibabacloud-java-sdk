@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class UpdateWhiteListRequest extends TeaModel {
     /**
-     * <p>The ID of the image registry. &gt; You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</p>
+     * <p>The ID of the image repository.
+     * You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +16,17 @@ public class UpdateWhiteListRequest extends TeaModel {
     public Long registryId;
 
     /**
-     * <p>The whitelist. If you want to add multiple IP addresses to the whitelist, separate them with semicolons (;). You can add up to 20 IP addresses. Each entry supports a single IPv4 address or a CIDR block. Only the /8, /16, and /24 subnet masks are supported. If you use commas (,) as separators, the validation fails and an IllegalParameter error (HTTP 400, error code -101) is returned.</p>
+     * <p>The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+     * You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The whitelist. If multiple IP addresses are added to the whitelist, separate them with semicolons (;). You can add up to 20 IP addresses. Each address can be a single IPv4 address or a CIDR block. Only the /8, /16, and /24 subnet masks are supported. If you use commas (,) as separators, the verification fails and the IllegalParameter error (HTTP 400, error code -101) is returned.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,6 +46,14 @@ public class UpdateWhiteListRequest extends TeaModel {
     }
     public Long getRegistryId() {
         return this.registryId;
+    }
+
+    public UpdateWhiteListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateWhiteListRequest setWhiteList(String whiteList) {

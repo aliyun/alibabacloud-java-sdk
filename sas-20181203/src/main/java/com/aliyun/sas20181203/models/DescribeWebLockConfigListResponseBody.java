@@ -62,7 +62,7 @@ public class DescribeWebLockConfigListResponseBody extends TeaModel {
          * <p>The protection pattern. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: Block</li>
-         * <li><strong>audit</strong>: Alert</li>
+         * <li><strong>audit</strong>: Alerting</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -81,9 +81,9 @@ public class DescribeWebLockConfigListResponseBody extends TeaModel {
         public String dir;
 
         /**
-         * <p>The directories excluded from tamper-proofing protection.</p>
+         * <p>The directories excluded from web tamper-proofing.</p>
          * <blockquote>
-         * <p>This parameter is returned when the protection pattern <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
+         * <p>This parameter is returned only when the protection pattern <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -93,9 +93,9 @@ public class DescribeWebLockConfigListResponseBody extends TeaModel {
         public String exclusiveDir;
 
         /**
-         * <p>The files excluded from tamper-proofing protection.</p>
+         * <p>The files excluded from web tamper-proofing.</p>
          * <blockquote>
-         * <p>This parameter is returned when the protection pattern <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
+         * <p>This parameter is returned only when the protection pattern <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -105,9 +105,9 @@ public class DescribeWebLockConfigListResponseBody extends TeaModel {
         public String exclusiveFile;
 
         /**
-         * <p>The file types excluded from tamper-proofing protection.</p>
+         * <p>The file types excluded from web tamper-proofing.</p>
          * <blockquote>
-         * <p>This parameter is returned when the protection pattern <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
+         * <p>This parameter is returned only when the protection pattern <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -126,9 +126,9 @@ public class DescribeWebLockConfigListResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The files protected by tamper-proofing.</p>
+         * <p>The files protected by web tamper-proofing.</p>
          * <blockquote>
-         * <p>This parameter is returned when the protection pattern <strong>Mode</strong> is set to <strong>whitelist</strong>.</p>
+         * <p>This parameter is returned only when the protection pattern <strong>Mode</strong> is set to <strong>whitelist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -138,9 +138,9 @@ public class DescribeWebLockConfigListResponseBody extends TeaModel {
         public String inclusiveFile;
 
         /**
-         * <p>The file types protected by tamper-proofing.</p>
+         * <p>The file types protected by web tamper-proofing.</p>
          * <blockquote>
-         * <p>This parameter is returned when the protection pattern <strong>Mode</strong> is set to <strong>whitelist</strong>.</p>
+         * <p>This parameter is returned only when the protection pattern <strong>Mode</strong> is set to <strong>whitelist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -161,8 +161,8 @@ public class DescribeWebLockConfigListResponseBody extends TeaModel {
         /**
          * <p>The web tamper-proofing protection pattern. Valid values:</p>
          * <ul>
-         * <li><strong>whitelist</strong>: Whitelist mode. Protects the added protected directories and file types.</li>
-         * <li><strong>blacklist</strong>: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.</li>
+         * <li><strong>whitelist</strong>: whitelist mode. Protects the added protected directories and file types.</li>
+         * <li><strong>blacklist</strong>: blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directories.</li>
          * </ul>
          * 
          * <strong>example:</strong>

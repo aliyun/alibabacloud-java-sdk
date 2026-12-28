@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBinarySecurityPoliciesResponseBody extends TeaModel {
     /**
-     * <p>The information about security policies.</p>
+     * <p>The security policy information.</p>
      */
     @NameInMap("BinarySecurityPolicies")
     public java.util.List<DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies> binarySecurityPolicies;
@@ -17,7 +17,7 @@ public class DescribeBinarySecurityPoliciesResponseBody extends TeaModel {
     public DescribeBinarySecurityPoliciesResponseBodyPageInfo pageInfo;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1EE7B150-D67E-53FD-A52D-3E8E669A****</p>
@@ -56,7 +56,7 @@ public class DescribeBinarySecurityPoliciesResponseBody extends TeaModel {
 
     public static class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPoliciesClusters extends TeaModel {
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c316702acdf5f45e1a9dc7fc52f21****</p>
@@ -95,13 +95,13 @@ public class DescribeBinarySecurityPoliciesResponseBody extends TeaModel {
 
     public static class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies extends TeaModel {
         /**
-         * <p>The information about clusters.</p>
+         * <p>The cluster information.</p>
          */
         @NameInMap("Clusters")
         public java.util.List<DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPoliciesClusters> clusters;
 
         /**
-         * <p>The name of the policy.</p>
+         * <p>The policy name.</p>
          * 
          * <strong>example:</strong>
          * <p>logtail</p>
@@ -110,10 +110,10 @@ public class DescribeBinarySecurityPoliciesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The content of the policy. The value is in the JSON format. A key supports the following values:</p>
+         * <p>The policy content in JSON format. Valid keys:</p>
          * <ul>
-         * <li><strong>policyMode</strong>: the type of the policy. Default value: requireAttestor.</li>
-         * <li><strong>requiredAttestors</strong>: the required witnesses.</li>
+         * <li><strong>policyMode</strong>: the policy type. Default value: requireAttestor.</li>
+         * <li><strong>requiredAttestors</strong>: the required attestors.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -123,7 +123,7 @@ public class DescribeBinarySecurityPoliciesResponseBody extends TeaModel {
         public java.util.Map<String, ?> policy;
 
         /**
-         * <p>The description.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -132,10 +132,10 @@ public class DescribeBinarySecurityPoliciesResponseBody extends TeaModel {
         public String remark;
 
         /**
-         * <p>The status of the policy. Valid values:</p>
+         * <p>The policy status. Valid values:</p>
          * <ul>
-         * <li><strong>enabled</strong></li>
-         * <li><strong>disabled</strong></li>
+         * <li><strong>enabled</strong>: Enabled.</li>
+         * <li><strong>disabled</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -193,7 +193,7 @@ public class DescribeBinarySecurityPoliciesResponseBody extends TeaModel {
 
     public static class DescribeBinarySecurityPoliciesResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries returned on each page.</p>
+         * <p>The total number of entries returned in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -202,7 +202,7 @@ public class DescribeBinarySecurityPoliciesResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number of the current page returned in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -211,7 +211,7 @@ public class DescribeBinarySecurityPoliciesResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The maximum number of entries per page returned in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -220,7 +220,7 @@ public class DescribeBinarySecurityPoliciesResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries returned in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>218</p>

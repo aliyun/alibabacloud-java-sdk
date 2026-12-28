@@ -17,7 +17,7 @@ public class DescribePropertyProcItemResponseBody extends TeaModel {
     public java.util.List<DescribePropertyProcItemResponseBodyPropertyItems> propertyItems;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>BD8AD4C6-A169-4FA3-BA1F-ED40ED52973B</p>
@@ -56,7 +56,7 @@ public class DescribePropertyProcItemResponseBody extends TeaModel {
 
     public static class DescribePropertyProcItemResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries returned on the current page for a paging query.</p>
+         * <p>The number of entries returned on the current page during paging for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -65,7 +65,7 @@ public class DescribePropertyProcItemResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The current page number for a paging query.</p>
+         * <p>The page number of the current page returned during paging for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -74,7 +74,7 @@ public class DescribePropertyProcItemResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries to return per page for a paging query.</p>
+         * <p>The maximum number of entries to return per page during paging for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

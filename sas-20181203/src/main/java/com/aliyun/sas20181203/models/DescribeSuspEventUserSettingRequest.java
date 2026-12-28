@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSuspEventUserSettingRequest extends TeaModel {
     /**
-     * <p>The ID of the request source. Set the value to <strong>sas</strong>.</p>
+     * <p>The request source identifier. Set the value to <strong>sas</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>sas</p>
@@ -14,7 +14,7 @@ public class DescribeSuspEventUserSettingRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>The ID. You do not need to specify this parameter.</p>
+     * <p>The ID. You do not need to specify this parameter when you initiate a request.</p>
      * 
      * <strong>example:</strong>
      * <p>123</p>
@@ -22,11 +22,20 @@ public class DescribeSuspEventUserSettingRequest extends TeaModel {
     @NameInMap("Id")
     public Integer id;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The IP address of the request. You do not need to specify this parameter.</p>
+     * <p>The source IP address. You do not need to specify this parameter when you initiate a request.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.XX.XX</p>

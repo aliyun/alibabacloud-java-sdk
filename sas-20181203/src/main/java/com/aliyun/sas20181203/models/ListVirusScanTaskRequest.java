@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListVirusScanTaskRequest extends TeaModel {
     /**
-     * <p>Specifies the number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListVirusScanTaskRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The end time of the task to query. The value is a timestamp in milliseconds.</p>
+     * <p>The end time of the task to query. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1680919232999</p>
@@ -32,7 +32,7 @@ public class ListVirusScanTaskRequest extends TeaModel {
     public String internetIp;
 
     /**
-     * <p>The internal IP address.</p>
+     * <p>The private IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>172.26.XX.XX</p>
@@ -41,11 +41,10 @@ public class ListVirusScanTaskRequest extends TeaModel {
     public String intranetIp;
 
     /**
-     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>.
-     * Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -64,7 +63,7 @@ public class ListVirusScanTaskRequest extends TeaModel {
     public String machineName;
 
     /**
-     * <p>The Settings for paging in a paged query. Specifies the number of nodes to return on each page. Default value: <strong>20</strong>, which indicates that each page contains 20 nodes.</p>
+     * <p>The number of tasks to include on each page during paging. Default value: <strong>20</strong>, which indicates 20 tasks per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -73,6 +72,8 @@ public class ListVirusScanTaskRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -89,10 +90,7 @@ public class ListVirusScanTaskRequest extends TeaModel {
     public Boolean rootTask;
 
     /**
-     * <p>The ID of the root task.</p>
-     * <blockquote>
-     * <p>You can call the <a href="~~GetVirusScanLatestTaskStatistic~~">GetVirusScanLatestTaskStatistic</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The ID of the root task. You can call the <a href="~~GetVirusScanLatestTaskStatistic~~">GetVirusScanLatestTaskStatistic</a> operation to obtain this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>89f5d7813bd59dd237580a8664b3xxxx</p>
@@ -101,11 +99,10 @@ public class ListVirusScanTaskRequest extends TeaModel {
     public String rootTaskId;
 
     /**
-     * <p>Specifies the scan type of the virus scan task to query.
-     * Valid values:</p>
+     * <p>The scan type of the virus scan task to query. Valid values:</p>
      * <ul>
-     * <li><strong>system</strong>: automatic system scan</li>
-     * <li><strong>user</strong>: custom scan</li>
+     * <li><strong>system</strong>: Automatic system scan.</li>
+     * <li><strong>user</strong>: User-defined scan.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -115,7 +112,7 @@ public class ListVirusScanTaskRequest extends TeaModel {
     public String scanType;
 
     /**
-     * <p>The start time of the task to query. The value is a timestamp in milliseconds.</p>
+     * <p>The start time of the task to query. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1680919232000</p>
@@ -124,13 +121,12 @@ public class ListVirusScanTaskRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The execution status of the virus scan task.
-     * Valid values:</p>
+     * <p>The execution status of the virus scan task. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: scanning</li>
-     * <li><strong>2</strong>: completed</li>
-     * <li><strong>3</strong>: failed</li>
-     * <li><strong>4</strong>: timed out</li>
+     * <li><strong>1</strong>: Scanning.</li>
+     * <li><strong>2</strong>: Completed.</li>
+     * <li><strong>3</strong>: Failed.</li>
+     * <li><strong>4</strong>: Timed out.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -140,16 +136,13 @@ public class ListVirusScanTaskRequest extends TeaModel {
     public Integer status;
 
     /**
-     * <p>The list of statuses used for filtering.</p>
+     * <p>The list of statuses for filtering.</p>
      */
     @NameInMap("StatusList")
     public java.util.List<Integer> statusList;
 
     /**
-     * <p>Specifies the ID of the virus scan task to query.</p>
-     * <blockquote>
-     * <p>You can call the <a href="~~ListVirusScanTask~~">ListVirusScanTask</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The ID of the virus scan task to query. You can call the <a href="~~ListVirusScanTask~~">ListVirusScanTask</a> operation to obtain this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>1471d8ebb96795b41ede090b9758****</p>

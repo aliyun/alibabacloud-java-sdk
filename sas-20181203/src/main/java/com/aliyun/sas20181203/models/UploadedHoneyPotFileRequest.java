@@ -9,7 +9,7 @@ public class UploadedHoneyPotFileRequest extends TeaModel {
      * <blockquote>
      * <p>Format: HONEYPOT_FILE/{timestamp}_{custom file name}</p>
      * </blockquote>
-     * <p>You must obtain this value by calling GetHoneyPotUploadPolicyInfo and using the returned Data.Key. Do not construct this value based on the format. Obtain the upload policy first, use the policy to upload the file, and then call this operation to register the upload result.</p>
+     * <p>You must obtain this value from GetHoneyPotUploadPolicyInfo by using the returned Data.Key. Do not construct this value based on the format. Obtain the upload policy first, use the policy to upload the file, and then call this operation to register the upload result.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class UploadedHoneyPotFileRequest extends TeaModel {
 
     /**
      * <p>The name of the honeypot image.</p>
-     * <p>Valid values must be obtained by calling ListAvailableHoneypot. Use the value of the HoneypotImageName field in the response.</p>
+     * <p>To obtain a valid value, call ListAvailableHoneypot and use the HoneypotImageName field in the response.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,7 +50,7 @@ public class UploadedHoneyPotFileRequest extends TeaModel {
     public String honeypotImageName;
 
     /**
-     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language type for sending requests and receiving messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -66,7 +66,7 @@ public class UploadedHoneyPotFileRequest extends TeaModel {
      * <p>The ID of the honeypot management node.</p>
      * <blockquote>
      * <p>Call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.
-     * Note: This parameter is required. If it is not provided, the API returns InvalidParam(400). Call ListHoneypotNode to obtain a valid NodeId.</p>
+     * Note: This parameter is actually required. If you do not specify this parameter, the API returns InvalidParam(400). Call ListHoneypotNode to obtain a valid NodeId.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -74,6 +74,18 @@ public class UploadedHoneyPotFileRequest extends TeaModel {
      */
     @NameInMap("NodeId")
     public String nodeId;
+
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The template prompt for the uploaded file.</p>
@@ -136,6 +148,14 @@ public class UploadedHoneyPotFileRequest extends TeaModel {
     }
     public String getNodeId() {
         return this.nodeId;
+    }
+
+    public UploadedHoneyPotFileRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UploadedHoneyPotFileRequest setTemplateExtra(String templateExtra) {

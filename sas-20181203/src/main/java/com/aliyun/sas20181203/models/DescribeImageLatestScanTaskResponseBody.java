@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeImageLatestScanTaskResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>0B48AB3C-84FC-424D-A01D-B9270EF4****</p>
@@ -60,7 +60,7 @@ public class DescribeImageLatestScanTaskResponseBody extends TeaModel {
         public Integer finish;
 
         /**
-         * <p>The time when the task ended. This parameter is returned only when the task status is Finished. Otherwise, an empty value is returned. This value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The end time of the task. This parameter has a value only when the task status is Finished. Otherwise, an empty value is returned. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1669693430977</p>
@@ -69,7 +69,7 @@ public class DescribeImageLatestScanTaskResponseBody extends TeaModel {
         public Long finishTime;
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>9755662</p>
@@ -87,7 +87,7 @@ public class DescribeImageLatestScanTaskResponseBody extends TeaModel {
         public String modified;
 
         /**
-         * <p>The task name.</p>
+         * <p>The name of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>IMAGE_SCAN</p>
@@ -96,10 +96,10 @@ public class DescribeImageLatestScanTaskResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The creation method. The task can be created from the console or by calling an API operation. Valid values:</p>
+         * <p>The creation method. The task can be created in the console or by calling an API operation. Valid values:</p>
          * <ul>
          * <li><strong>console_batch</strong>: console</li>
-         * <li><strong>openapi</strong>: API</li>
+         * <li><strong>openapi</strong>: OpenAPI</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -109,7 +109,7 @@ public class DescribeImageLatestScanTaskResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The time when the task started. This value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The start time of the task. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1668614400000</p>
@@ -118,13 +118,13 @@ public class DescribeImageLatestScanTaskResponseBody extends TeaModel {
         public Long startTime;
 
         /**
-         * <p>The task status. Valid values:</p>
+         * <p>The status of the task. Valid values:</p>
          * <ul>
-         * <li><strong>PROCESSING</strong>: The task is being executed.</li>
+         * <li><strong>PROCESSING</strong>: The task is running.</li>
          * <li><strong>START</strong>: The task is starting.</li>
-         * <li><strong>MESSAGE_SEND</strong>: The scan is being distributed.</li>
+         * <li><strong>MESSAGE_SEND</strong>: The detection task is being distributed.</li>
          * <li><strong>PRE_ANALYZER</strong>: The image is being pre-checked.</li>
-         * <li><strong>SUCCESS</strong>: The task is executed.</li>
+         * <li><strong>SUCCESS</strong>: The task succeeded.</li>
          * <li><strong>FAIL</strong>: The task failed.</li>
          * <li><strong>TIMOUT</strong>: The task timed out.</li>
          * </ul>
@@ -145,7 +145,7 @@ public class DescribeImageLatestScanTaskResponseBody extends TeaModel {
         public String target;
 
         /**
-         * <p>The scan target type. Valid values:</p>
+         * <p>The type of the scan target. Valid values:</p>
          * <ul>
          * <li><strong>IMAGE</strong>: image</li>
          * </ul>
@@ -166,7 +166,7 @@ public class DescribeImageLatestScanTaskResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The task type. Valid values:</p>
+         * <p>The type of the task. Valid values:</p>
          * <ul>
          * <li><strong>IMAGE_SCAN</strong>: image scan</li>
          * </ul>

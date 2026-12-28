@@ -29,7 +29,7 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>A3D7C47D-3F11-57BB-90E8-E5C20C61****</p>
@@ -38,10 +38,10 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The API call was successful.</li>
-     * <li><strong>false</strong>: The API call failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,11 +97,11 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
 
     public static class DescribeImageEventOperationPageResponseBodyDataList extends TeaModel {
         /**
-         * <p>The rule conditions in JSON format. Valid keys:</p>
+         * <p>The rule conditions. The value is in JSON format. Valid keys:</p>
          * <ul>
-         * <li><strong>condition</strong>: the matching condition.</li>
-         * <li><strong>type</strong>: the matching type.</li>
-         * <li><strong>value</strong>: the matching value.</li>
+         * <li><strong>condition</strong>: The matching condition.</li>
+         * <li><strong>type</strong>: The matching type.</li>
+         * <li><strong>value</strong>: The matching value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -111,7 +111,7 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
         public String conditions;
 
         /**
-         * <p>The keyword of the alert metric.</p>
+         * <p>The keyword of the alert item.</p>
          * 
          * <strong>example:</strong>
          * <p>PEM</p>
@@ -120,7 +120,7 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
         public String eventKey;
 
         /**
-         * <p>The name of the alert metric.</p>
+         * <p>The name of the alert item.</p>
          * 
          * <strong>example:</strong>
          * <p>PEM</p>
@@ -129,9 +129,9 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
         public String eventName;
 
         /**
-         * <p>The alerting type. Valid values:</p>
+         * <p>The alerting Alarm Metric. Valid values:</p>
          * <ul>
-         * <li><strong>sensitiveFile</strong>: sensitive file tampering.</li>
+         * <li><strong>sensitiveFile</strong>: Sensitive files.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -153,7 +153,7 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
          * <p>The remarks.</p>
          * 
          * <strong>example:</strong>
-         * <p>已检查该告警。</p>
+         * <p>The alert has been checked</p>
          */
         @NameInMap("Note")
         public String note;
@@ -161,7 +161,7 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
         /**
          * <p>The operation code. Valid values:</p>
          * <ul>
-         * <li><strong>whitelist</strong>: whitelist.</li>
+         * <li><strong>whitelist</strong>: Whitelist.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -171,10 +171,10 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
         public String operationCode;
 
         /**
-         * <p>The rule scope in JSON format. Valid keys:</p>
+         * <p>The rule scope. The value is in JSON format. Valid keys:</p>
          * <ul>
-         * <li><strong>type</strong>: the scope type.</li>
-         * <li><strong>value</strong>: the scope value.</li>
+         * <li><strong>type</strong>: The scope type.</li>
+         * <li><strong>value</strong>: The scope value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -186,8 +186,8 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
         /**
          * <p>The source of the alert handling rule. Valid values:</p>
          * <ul>
-         * <li><strong>default</strong>: image</li>
-         * <li><strong>agentless</strong>: agentless.</li>
+         * <li><strong>default</strong>: Image.</li>
+         * <li><strong>agentless</strong>: Agentless.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -277,7 +277,7 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
 
     public static class DescribeImageEventOperationPageResponseBodyDataPageInfo extends TeaModel {
         /**
-         * <p>The number of the page to return in a paged query.</p>
+         * <p>The page number of the current page in a paged query with paging.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -286,7 +286,7 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries to return on each page in a paged query.</p>
+         * <p>The maximum number of entries to return on each page in a paged query with paging.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -342,7 +342,7 @@ public class DescribeImageEventOperationPageResponseBody extends TeaModel {
         public java.util.List<DescribeImageEventOperationPageResponseBodyDataList> list;
 
         /**
-         * <p>The paged query parameters.</p>
+         * <p>The query parameter for paging in a paged query.</p>
          */
         @NameInMap("PageInfo")
         public DescribeImageEventOperationPageResponseBodyDataPageInfo pageInfo;

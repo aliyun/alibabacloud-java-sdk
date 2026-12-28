@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRiskTypeResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request, which is used to locate and troubleshoot issues.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>F22037B5-FCE4-5178-A9E7-71798E1F9270</p>
@@ -14,7 +14,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>An array that consists of the information about baseline types.</p>
+     * <p>The baseline types.</p>
      */
     @NameInMap("RiskTypes")
     public java.util.List<DescribeRiskTypeResponseBodyRiskTypes> riskTypes;
@@ -42,7 +42,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
 
     public static class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParamList extends TeaModel {
         /**
-         * <p>If the value of paramType is 1, this parameter is empty. If the value of paramType is 2, this parameter provides the options that can be selected for paramType.</p>
+         * <p>This value is empty when ParamType is set to 1. When ParamType is set to 2, this value indicates the available options.</p>
          * 
          * <strong>example:</strong>
          * <p>0,1,2,3</p>
@@ -51,7 +51,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public String enumValue;
 
         /**
-         * <p>The maximum value of the parameter.</p>
+         * <p>The maximum value of the rule parameter for the check item of the baseline subtype.</p>
          * 
          * <strong>example:</strong>
          * <p>999</p>
@@ -60,7 +60,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public Integer maxValue;
 
         /**
-         * <p>The minimum value of the parameter.</p>
+         * <p>The minimum value of the rule parameter for the check item of the baseline subtype.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -69,7 +69,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public Integer minValue;
 
         /**
-         * <p>The default value of the parameter.</p>
+         * <p>The default value of the configurable parameter for the custom check item.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -78,7 +78,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public String paramDefaultValue;
 
         /**
-         * <p>The description of the parameter.</p>
+         * <p>The description of the rule parameter for the check item of the baseline subtype.</p>
          * 
          * <strong>example:</strong>
          * <p>The setting value is 0 means no definition, 1 means success, 2 means failure, 3 means success and failure</p>
@@ -87,7 +87,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public String paramDesc;
 
         /**
-         * <p>The name of the parameter.</p>
+         * <p>The name of the rule parameter for the check item of the baseline subtype.</p>
          * 
          * <strong>example:</strong>
          * <p>range_val</p>
@@ -96,7 +96,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public String paramName;
 
         /**
-         * <p>The configuration type of the parameter. Valid values:</p>
+         * <p>The configuration type of the rule parameter for the check item of the baseline subtype. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: input</li>
          * <li><strong>2</strong>: selection</li>
@@ -173,10 +173,10 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
 
     public static class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules extends TeaModel {
         /**
-         * <p>Indicates whether the baseline can be edited. Valid values:</p>
+         * <p>Specifies whether the check item of the baseline subtype can be edited. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: no</li>
-         * <li><strong>1</strong>: yes</li>
+         * <li><strong>0</strong>: No.</li>
+         * <li><strong>1</strong>: Yes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -186,13 +186,13 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public Integer optional;
 
         /**
-         * <p>An array that consists of the parameters in the rule for the baseline.</p>
+         * <p>The rule parameters of the check item for the baseline subtype.</p>
          */
         @NameInMap("ParamList")
         public java.util.List<DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParamList> paramList;
 
         /**
-         * <p>The description of the rule for the baseline.</p>
+         * <p>The description of the check item rule for the baseline subtype.</p>
          * 
          * <strong>example:</strong>
          * <p>Please customize the password expiration time detection standard as</p>
@@ -201,7 +201,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public String ruleDesc;
 
         /**
-         * <p>The ID of the rule for the baseline.</p>
+         * <p>The ID of the check item rule for the baseline subtype.</p>
          * 
          * <strong>example:</strong>
          * <p>audit.audit_policy.auditpolicychange.cus</p>
@@ -250,7 +250,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
 
     public static class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails extends TeaModel {
         /**
-         * <p>The description of the baseline.</p>
+         * <p>The description of the check item for the baseline subtype.</p>
          * 
          * <strong>example:</strong>
          * <p>Set password expiration time, force regular modification of password, reduce password leakage and guess risk.Use non-password login (e.g. key pair) please ignore this item.</p>
@@ -259,7 +259,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public String checkDesc;
 
         /**
-         * <p>The ID of the baseline.</p>
+         * <p>The unique ID of the check item for the baseline subtype.</p>
          * 
          * <strong>example:</strong>
          * <p>1299</p>
@@ -268,7 +268,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public Long checkId;
 
         /**
-         * <p>The baseline.</p>
+         * <p>The check item of the baseline subtype.</p>
          * 
          * <strong>example:</strong>
          * <p>Ensure password expiration period is set.</p>
@@ -277,7 +277,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public String checkItem;
 
         /**
-         * <p>An array that consists of the rule details about the baseline.</p>
+         * <p>The rule details of the check item for the baseline subtype.</p>
          */
         @NameInMap("Rules")
         public java.util.List<DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules> rules;
@@ -332,10 +332,10 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public String alias;
 
         /**
-         * <p>The baseline subtype permission flag of the current user version. Valid values:</p>
+         * <p>Indicates whether the current user edition has permissions on the baseline. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Have access</li>
-         * <li><strong>false</strong>: No permissions</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -345,13 +345,13 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public Boolean authFlag;
 
         /**
-         * <p>An array that consists of the check details about the baseline subtype.</p>
+         * <p>The check details of the baseline subtype.</p>
          */
         @NameInMap("CheckDetails")
         public java.util.List<DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails> checkDetails;
 
         /**
-         * <p>The operating system type of the server. Valid values:</p>
+         * <p>The supported operating systems. Valid values:</p>
          * <ul>
          * <li><strong>windows</strong></li>
          * <li><strong>linux</strong></li>
@@ -430,10 +430,10 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public String alias;
 
         /**
-         * <p>The baseline type flag of the current user version. Valid values:</p>
+         * <p>Indicates whether the current user edition has permissions on the category. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Have access</li>
-         * <li><strong>false</strong>: No permissions</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -443,7 +443,7 @@ public class DescribeRiskTypeResponseBody extends TeaModel {
         public Boolean authFlag;
 
         /**
-         * <p>An array that consists of the information about baseline subtypes.</p>
+         * <p>The baseline subtypes.</p>
          */
         @NameInMap("SubTypes")
         public java.util.List<DescribeRiskTypeResponseBodyRiskTypesSubTypes> subTypes;
