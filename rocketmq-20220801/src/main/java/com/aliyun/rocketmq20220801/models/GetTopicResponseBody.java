@@ -56,7 +56,7 @@ public class GetTopicResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID. Each request has a unique ID that you can use to troubleshoot and locate issues.</p>
+     * <p>The request ID. Each request ID is unique and can be used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>AF9A8B10-C426-530F-A0DD-96320B39****</p>
@@ -65,7 +65,7 @@ public class GetTopicResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -144,13 +144,23 @@ public class GetTopicResponseBody extends TeaModel {
 
     public static class GetTopicResponseBodyData extends TeaModel {
         /**
-         * <p>The time when the topic was created, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the topic was created. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("createTime")
+        @Deprecated
         public String createTime;
+
+        /**
+         * <p>The time when the topic was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794464884946</p>
+         */
+        @NameInMap("createTimestamp")
+        public Long createTimestamp;
 
         /**
          * <p>The ID of the instance to which the topic belongs.</p>
@@ -171,7 +181,7 @@ public class GetTopicResponseBody extends TeaModel {
         public Long liteTopicExpiration;
 
         /**
-         * <p>The maximum TPS for sending messages.</p>
+         * <p>The maximum transactions per second (TPS) for sending messages.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -180,14 +190,7 @@ public class GetTopicResponseBody extends TeaModel {
         public Long maxSendTps;
 
         /**
-         * <p>The message type of the topic. Valid values:</p>
-         * <ul>
-         * <li>TRANSACTION: transactional message</li>
-         * <li>FIFO: ordered message</li>
-         * <li>DELAY: scheduled message or delayed message</li>
-         * <li>LITE: lightweight topic message</li>
-         * <li>NORMAL: normal message</li>
-         * </ul>
+         * <p>The message type of the topic.</p>
          * 
          * <strong>example:</strong>
          * <p>NORMAL</p>
@@ -196,7 +199,7 @@ public class GetTopicResponseBody extends TeaModel {
         public String messageType;
 
         /**
-         * <p>The maximum message priority allowed for the topic. Valid values: 0 to 9. A higher value indicates a higher priority.</p>
+         * <p>The maximum message priority allowed for the topic. Valid values: 0 to 9. A larger value indicates a higher priority.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -225,8 +228,8 @@ public class GetTopicResponseBody extends TeaModel {
         /**
          * <p>The status of the topic. Valid values:</p>
          * <ul>
-         * <li>RUNNING: running</li>
-         * <li>CREATING: creating</li>
+         * <li>RUNNING: The topic is running.</li>
+         * <li>CREATING: The topic is being created.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -236,7 +239,7 @@ public class GetTopicResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The topic name.</p>
+         * <p>The name of the topic.</p>
          * 
          * <strong>example:</strong>
          * <p>topic_test</p>
@@ -245,25 +248,44 @@ public class GetTopicResponseBody extends TeaModel {
         public String topicName;
 
         /**
-         * <p>The last time the topic was modified, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the topic was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("updateTime")
+        @Deprecated
         public String updateTime;
+
+        /**
+         * <p>The time when the topic was last updated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794464884946</p>
+         */
+        @NameInMap("updateTimestamp")
+        public Long updateTimestamp;
 
         public static GetTopicResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetTopicResponseBodyData self = new GetTopicResponseBodyData();
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public GetTopicResponseBodyData setCreateTime(String createTime) {
             this.createTime = createTime;
             return this;
         }
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        public GetTopicResponseBodyData setCreateTimestamp(Long createTimestamp) {
+            this.createTimestamp = createTimestamp;
+            return this;
+        }
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         public GetTopicResponseBodyData setInstanceId(String instanceId) {
@@ -338,12 +360,21 @@ public class GetTopicResponseBody extends TeaModel {
             return this.topicName;
         }
 
+        @Deprecated
         public GetTopicResponseBodyData setUpdateTime(String updateTime) {
             this.updateTime = updateTime;
             return this;
         }
         public String getUpdateTime() {
             return this.updateTime;
+        }
+
+        public GetTopicResponseBodyData setUpdateTimestamp(Long updateTimestamp) {
+            this.updateTimestamp = updateTimestamp;
+            return this;
+        }
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
         }
 
     }

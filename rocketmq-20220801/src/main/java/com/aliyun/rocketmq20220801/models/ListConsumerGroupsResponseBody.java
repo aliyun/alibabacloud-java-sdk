@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListConsumerGroupsResponseBody extends TeaModel {
     /**
-     * <p>The fault code.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>MissingInstanceId</p>
@@ -14,13 +14,13 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public ListConsumerGroupsResponseBodyData data;
 
     /**
-     * <p>The dynamic fault code.</p>
+     * <p>The dynamic error code.</p>
      * 
      * <strong>example:</strong>
      * <p>InstanceId</p>
@@ -29,7 +29,7 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic fault message.</p>
+     * <p>The dynamic error message.</p>
      * 
      * <strong>example:</strong>
      * <p>instanceId</p>
@@ -47,7 +47,7 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The fault message.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>Parameter InstanceId is mandatory for this action .</p>
@@ -56,7 +56,7 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID. Each request has a unique ID, which is active for troubleshooting and locating issues.</p>
+     * <p>The ID of the request. Each request ID is unique and can be used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>5503A460-98ED-5543-92CF-4853DE28****</p>
@@ -65,7 +65,7 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation is execute successfully.</p>
+     * <p>Indicates whether the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -144,7 +144,7 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
 
     public static class ListConsumerGroupsResponseBodyDataList extends TeaModel {
         /**
-         * <p>The consumer group ID.</p>
+         * <p>The ID of the consumer group.</p>
          * 
          * <strong>example:</strong>
          * <p>GID-TEST</p>
@@ -153,13 +153,23 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
         public String consumerGroupId;
 
         /**
-         * <p>The creation time of the consumer group, in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The time when the consumer group was created. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("createTime")
+        @Deprecated
         public String createTime;
+
+        /**
+         * <p>The creation timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794464141954</p>
+         */
+        @NameInMap("createTimestamp")
+        public Long createTimestamp;
 
         /**
          * <p>The instance ID.</p>
@@ -171,7 +181,7 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The maximum TPS for consuming messages.</p>
+         * <p>The maximum transactions per second (TPS) for message consumption.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -180,7 +190,7 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
         public Long maxReceiveTps;
 
         /**
-         * <p>The consumption pattern.</p>
+         * <p>The consumption mode.</p>
          * 
          * <strong>example:</strong>
          * <p>LITE_SELECTIVE</p>
@@ -198,7 +208,7 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The remarks of the consumer group.</p>
+         * <p>The remarks for the consumer group.</p>
          * 
          * <strong>example:</strong>
          * <p>This is the remark for test.</p>
@@ -216,7 +226,7 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The topic name for the lite type.</p>
+         * <p>The topic name of the lite type.</p>
          * 
          * <strong>example:</strong>
          * <p>test1</p>
@@ -225,13 +235,23 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
         public String topicName;
 
         /**
-         * <p>The last update time of the consumer group, in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The time when the consumer group was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("updateTime")
+        @Deprecated
         public String updateTime;
+
+        /**
+         * <p>The update timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794464141954</p>
+         */
+        @NameInMap("updateTimestamp")
+        public Long updateTimestamp;
 
         public static ListConsumerGroupsResponseBodyDataList build(java.util.Map<String, ?> map) throws Exception {
             ListConsumerGroupsResponseBodyDataList self = new ListConsumerGroupsResponseBodyDataList();
@@ -246,12 +266,21 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
             return this.consumerGroupId;
         }
 
+        @Deprecated
         public ListConsumerGroupsResponseBodyDataList setCreateTime(String createTime) {
             this.createTime = createTime;
             return this;
         }
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        public ListConsumerGroupsResponseBodyDataList setCreateTimestamp(Long createTimestamp) {
+            this.createTimestamp = createTimestamp;
+            return this;
+        }
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         public ListConsumerGroupsResponseBodyDataList setInstanceId(String instanceId) {
@@ -310,6 +339,7 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
             return this.topicName;
         }
 
+        @Deprecated
         public ListConsumerGroupsResponseBodyDataList setUpdateTime(String updateTime) {
             this.updateTime = updateTime;
             return this;
@@ -318,11 +348,19 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
             return this.updateTime;
         }
 
+        public ListConsumerGroupsResponseBodyDataList setUpdateTimestamp(Long updateTimestamp) {
+            this.updateTimestamp = updateTimestamp;
+            return this;
+        }
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
+        }
+
     }
 
     public static class ListConsumerGroupsResponseBodyData extends TeaModel {
         /**
-         * <p>The paging data.</p>
+         * <p>The paginated data.</p>
          */
         @NameInMap("list")
         public java.util.List<ListConsumerGroupsResponseBodyDataList> list;
@@ -337,7 +375,7 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The paging size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -346,7 +384,7 @@ public class ListConsumerGroupsResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>The total number of returned results.</p>
+         * <p>The total number of returned entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

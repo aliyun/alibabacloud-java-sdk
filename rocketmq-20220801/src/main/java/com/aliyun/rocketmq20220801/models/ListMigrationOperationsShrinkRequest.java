@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMigrationOperationsShrinkRequest extends TeaModel {
     /**
-     * <p>The business status of the operation.</p>
+     * <p>The operation business status.</p>
      */
     @NameInMap("businessStatus")
     public String businessStatusShrink;
@@ -14,12 +14,12 @@ public class ListMigrationOperationsShrinkRequest extends TeaModel {
      * <p>The filter conditions for the query.</p>
      * <blockquote>
      * <ul>
-     * <li>Supports filtering based on the operationKey, which is the topic name.</li>
+     * <li>Supports filtering by operationKey, which is the topic name.</li>
      * </ul>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>xx</p>
+     * <p>normal-topic-1</p>
      */
     @NameInMap("filter")
     public String filter;
@@ -50,7 +50,7 @@ public class ListMigrationOperationsShrinkRequest extends TeaModel {
     public String operationType;
 
     /**
-     * <p>The page number.</p>
+     * <p>The page number of the returned results.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class ListMigrationOperationsShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of entries to return per page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

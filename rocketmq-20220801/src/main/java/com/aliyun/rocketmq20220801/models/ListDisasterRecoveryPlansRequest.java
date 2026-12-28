@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListDisasterRecoveryPlansRequest extends TeaModel {
     /**
-     * <p>The filter condition. Filters backup plans by backup name or backup description.</p>
+     * <p>The filter conditions used to filter backup plans by backup name or backup description.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>demo-plan</p>
      */
     @NameInMap("filter")
     public String filter;
@@ -23,7 +23,7 @@ public class ListDisasterRecoveryPlansRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The page number of the page to return.</p>
+     * <p>The page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class ListDisasterRecoveryPlansRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The maximum number of entries to return on each page.</p>
+     * <p>The number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

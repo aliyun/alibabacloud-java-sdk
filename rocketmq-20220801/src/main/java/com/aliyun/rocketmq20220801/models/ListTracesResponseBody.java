@@ -65,7 +65,7 @@ public class ListTracesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -144,13 +144,23 @@ public class ListTracesResponseBody extends TeaModel {
 
     public static class ListTracesResponseBodyDataList extends TeaModel {
         /**
-         * <p>The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
          */
         @NameInMap("bornTime")
+        @Deprecated
         public String bornTime;
+
+        /**
+         * <p>The time when the message was generated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794462191973</p>
+         */
+        @NameInMap("bornTimestamp")
+        public Long bornTimestamp;
 
         /**
          * <p>The instance ID.</p>
@@ -171,7 +181,7 @@ public class ListTracesResponseBody extends TeaModel {
         public String messageId;
 
         /**
-         * <p>The message key.</p>
+         * <p>The message keys.</p>
          */
         @NameInMap("messageKeys")
         public java.util.List<String> messageKeys;
@@ -180,7 +190,7 @@ public class ListTracesResponseBody extends TeaModel {
          * <p>The list of tags.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>demo-tag</p>
          */
         @NameInMap("messageTag")
         public String messageTag;
@@ -208,12 +218,21 @@ public class ListTracesResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListTracesResponseBodyDataList setBornTime(String bornTime) {
             this.bornTime = bornTime;
             return this;
         }
         public String getBornTime() {
             return this.bornTime;
+        }
+
+        public ListTracesResponseBodyDataList setBornTimestamp(Long bornTimestamp) {
+            this.bornTimestamp = bornTimestamp;
+            return this;
+        }
+        public Long getBornTimestamp() {
+            return this.bornTimestamp;
         }
 
         public ListTracesResponseBodyDataList setInstanceId(String instanceId) {
@@ -283,7 +302,7 @@ public class ListTracesResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

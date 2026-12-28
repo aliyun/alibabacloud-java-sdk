@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTracesRequest extends TeaModel {
     /**
-     * <p>The end time in YYYY-MM-DD HH:mm:ss format.</p>
+     * <p>The end time. Format: YYYY-MM-DD HH:mm:ss.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListTracesRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The lightweight topic name.</p>
+     * <p>The lite topic name.</p>
      * 
      * <strong>example:</strong>
      * <p>abc</p>
@@ -25,7 +25,7 @@ public class ListTracesRequest extends TeaModel {
 
     /**
      * <p>The message ID.</p>
-     * <p>Required if queryType is set to MESSAGE_ID.</p>
+     * <p>This parameter is required when queryType is set to MESSAGE_ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0100163E0EC1F1965C04C7906700000000</p>
@@ -35,7 +35,7 @@ public class ListTracesRequest extends TeaModel {
 
     /**
      * <p>The message key.</p>
-     * <p>Required if queryType is set to MESSAGE_KEY.</p>
+     * <p>This parameter is required when queryType is set to MESSAGE_KEY.</p>
      * 
      * <strong>example:</strong>
      * <p>order_ceating</p>
@@ -54,7 +54,7 @@ public class ListTracesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of results to display per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -74,7 +74,7 @@ public class ListTracesRequest extends TeaModel {
     public String queryType;
 
     /**
-     * <p>The start time in YYYY-MM-DD HH:mm:ss format.</p>
+     * <p>The start time. Format: YYYY-MM-DD HH:mm:ss.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

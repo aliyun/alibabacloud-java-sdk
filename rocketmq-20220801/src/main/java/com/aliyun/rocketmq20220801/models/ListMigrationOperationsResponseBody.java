@@ -14,7 +14,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public ListMigrationOperationsResponseBodyData data;
@@ -218,10 +218,20 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
          * <p>2022-08-01 00:00:00</p>
          */
         @NameInMap("createTime")
+        @Deprecated
         public String createTime;
 
         /**
-         * <p>The migration ID.</p>
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794465989911</p>
+         */
+        @NameInMap("createTimestamp")
+        public Long createTimestamp;
+
+        /**
+         * <p>The ID of the migration.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -230,7 +240,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
         public Long migrationId;
 
         /**
-         * <p>The migration operation ID.</p>
+         * <p>The ID of the migration operation.</p>
          * 
          * <strong>example:</strong>
          * <p>183</p>
@@ -283,7 +293,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
         public String operationType;
 
         /**
-         * <p>The migration stage type.</p>
+         * <p>The type of the migration stage.</p>
          * 
          * <strong>example:</strong>
          * <p>MIGRATE_MESSAGE</p>
@@ -298,7 +308,17 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("updateTime")
+        @Deprecated
         public String updateTime;
+
+        /**
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794465989911</p>
+         */
+        @NameInMap("updateTimestamp")
+        public Long updateTimestamp;
 
         public static ListMigrationOperationsResponseBodyDataList build(java.util.Map<String, ?> map) throws Exception {
             ListMigrationOperationsResponseBodyDataList self = new ListMigrationOperationsResponseBodyDataList();
@@ -313,12 +333,21 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
             return this.businessStatus;
         }
 
+        @Deprecated
         public ListMigrationOperationsResponseBodyDataList setCreateTime(String createTime) {
             this.createTime = createTime;
             return this;
         }
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        public ListMigrationOperationsResponseBodyDataList setCreateTimestamp(Long createTimestamp) {
+            this.createTimestamp = createTimestamp;
+            return this;
+        }
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         public ListMigrationOperationsResponseBodyDataList setMigrationId(Long migrationId) {
@@ -385,12 +414,21 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
             return this.stageType;
         }
 
+        @Deprecated
         public ListMigrationOperationsResponseBodyDataList setUpdateTime(String updateTime) {
             this.updateTime = updateTime;
             return this;
         }
         public String getUpdateTime() {
             return this.updateTime;
+        }
+
+        public ListMigrationOperationsResponseBodyDataList setUpdateTimestamp(Long updateTimestamp) {
+            this.updateTimestamp = updateTimestamp;
+            return this;
+        }
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
         }
 
     }
@@ -412,7 +450,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

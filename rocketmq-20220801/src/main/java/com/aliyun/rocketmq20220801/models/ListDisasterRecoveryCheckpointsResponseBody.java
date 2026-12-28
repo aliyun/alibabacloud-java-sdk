@@ -65,7 +65,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -187,7 +187,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The instance type.</p>
+         * <p>The instance type. Valid values:</p>
          * <ul>
          * <li>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</li>
          * <li>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</li>
@@ -340,7 +340,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The instance type.</p>
+         * <p>The instance type. Valid values:</p>
          * <ul>
          * <li>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</li>
          * <li>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</li>
@@ -459,6 +459,15 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
         public Long checkpointId;
 
         /**
+         * <p>The creation timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1797324922000</p>
+         */
+        @NameInMap("createTimestamp")
+        public Long createTimestamp;
+
+        /**
          * <p>The ID of the backup mapping.</p>
          * 
          * <strong>example:</strong>
@@ -497,6 +506,15 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
         @NameInMap("targetProgress")
         public ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress targetProgress;
 
+        /**
+         * <p>The update timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1797324955000</p>
+         */
+        @NameInMap("updateTimestamp")
+        public Long updateTimestamp;
+
         public static ListDisasterRecoveryCheckpointsResponseBodyDataList build(java.util.Map<String, ?> map) throws Exception {
             ListDisasterRecoveryCheckpointsResponseBodyDataList self = new ListDisasterRecoveryCheckpointsResponseBodyDataList();
             return TeaModel.build(map, self);
@@ -508,6 +526,14 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
         }
         public Long getCheckpointId() {
             return this.checkpointId;
+        }
+
+        public ListDisasterRecoveryCheckpointsResponseBodyDataList setCreateTimestamp(Long createTimestamp) {
+            this.createTimestamp = createTimestamp;
+            return this;
+        }
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         public ListDisasterRecoveryCheckpointsResponseBodyDataList setItemId(Long itemId) {
@@ -548,6 +574,14 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
         }
         public ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress getTargetProgress() {
             return this.targetProgress;
+        }
+
+        public ListDisasterRecoveryCheckpointsResponseBodyDataList setUpdateTimestamp(Long updateTimestamp) {
+            this.updateTimestamp = updateTimestamp;
+            return this;
+        }
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
         }
 
     }

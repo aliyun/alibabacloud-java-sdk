@@ -215,7 +215,17 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("createTime")
+        @Deprecated
         public String createTime;
+
+        /**
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794465899918</p>
+         */
+        @NameInMap("createTimestamp")
+        public Long createTimestamp;
 
         /**
          * <p>The migration ID.</p>
@@ -290,7 +300,17 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("updateTime")
+        @Deprecated
         public String updateTime;
+
+        /**
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794465899918</p>
+         */
+        @NameInMap("updateTimestamp")
+        public Long updateTimestamp;
 
         public static ExecuteMigrationOperationResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             ExecuteMigrationOperationResponseBodyData self = new ExecuteMigrationOperationResponseBodyData();
@@ -305,12 +325,21 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
             return this.businessStatus;
         }
 
+        @Deprecated
         public ExecuteMigrationOperationResponseBodyData setCreateTime(String createTime) {
             this.createTime = createTime;
             return this;
         }
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        public ExecuteMigrationOperationResponseBodyData setCreateTimestamp(Long createTimestamp) {
+            this.createTimestamp = createTimestamp;
+            return this;
+        }
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         public ExecuteMigrationOperationResponseBodyData setMigrationId(Long migrationId) {
@@ -377,12 +406,21 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
             return this.stageType;
         }
 
+        @Deprecated
         public ExecuteMigrationOperationResponseBodyData setUpdateTime(String updateTime) {
             this.updateTime = updateTime;
             return this;
         }
         public String getUpdateTime() {
             return this.updateTime;
+        }
+
+        public ExecuteMigrationOperationResponseBodyData setUpdateTimestamp(Long updateTimestamp) {
+            this.updateTimestamp = updateTimestamp;
+            return this;
+        }
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
         }
 
     }

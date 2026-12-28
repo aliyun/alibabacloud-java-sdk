@@ -65,7 +65,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -162,7 +162,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
         public Integer bodySize;
 
         /**
-         * <p>The host from which the message originated.</p>
+         * <p>The host where the message was generated.</p>
          * 
          * <strong>example:</strong>
          * <p>xxx.xx.xxx.xx</p>
@@ -171,13 +171,23 @@ public class GetMessageDetailResponseBody extends TeaModel {
         public String bornHost;
 
         /**
-         * <p>The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the message was generated, in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
          */
         @NameInMap("bornTime")
+        @Deprecated
         public String bornTime;
+
+        /**
+         * <p>The timestamp when the message was generated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794461882000</p>
+         */
+        @NameInMap("bornTimestamp")
+        public Long bornTimestamp;
 
         /**
          * <p>The instance ID.</p>
@@ -198,10 +208,10 @@ public class GetMessageDetailResponseBody extends TeaModel {
         public String liteTopicName;
 
         /**
-         * <p>The former sharding key. This field applies only to ordered messages.</p>
+         * <p>The previous sharding key, which is unique to ordered messages.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>demo-group</p>
          */
         @NameInMap("messageGroup")
         public String messageGroup;
@@ -216,16 +226,16 @@ public class GetMessageDetailResponseBody extends TeaModel {
         public String messageId;
 
         /**
-         * <p>The message key.</p>
+         * <p>The message keys.</p>
          */
         @NameInMap("messageKeys")
         public java.util.List<String> messageKeys;
 
         /**
-         * <p>The tag list.</p>
+         * <p>The message tag.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>demo-tag</p>
          */
         @NameInMap("messageTag")
         public String messageTag;
@@ -258,7 +268,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The log broker host where the message is stored.</p>
+         * <p>The host of the log broker.</p>
          * 
          * <strong>example:</strong>
          * <p>xxx.xx.xxx.xx</p>
@@ -267,13 +277,23 @@ public class GetMessageDetailResponseBody extends TeaModel {
         public String storeHost;
 
         /**
-         * <p>The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the message is stored in the log broker, in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
          */
         @NameInMap("storeTime")
+        @Deprecated
         public String storeTime;
+
+        /**
+         * <p>The timestamp when the message is stored in the log broker.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794461882000</p>
+         */
+        @NameInMap("storeTimestamp")
+        public Long storeTimestamp;
 
         /**
          * <p>The default system properties.</p>
@@ -325,12 +345,21 @@ public class GetMessageDetailResponseBody extends TeaModel {
             return this.bornHost;
         }
 
+        @Deprecated
         public GetMessageDetailResponseBodyData setBornTime(String bornTime) {
             this.bornTime = bornTime;
             return this;
         }
         public String getBornTime() {
             return this.bornTime;
+        }
+
+        public GetMessageDetailResponseBodyData setBornTimestamp(Long bornTimestamp) {
+            this.bornTimestamp = bornTimestamp;
+            return this;
+        }
+        public Long getBornTimestamp() {
+            return this.bornTimestamp;
         }
 
         public GetMessageDetailResponseBodyData setInstanceId(String instanceId) {
@@ -413,12 +442,21 @@ public class GetMessageDetailResponseBody extends TeaModel {
             return this.storeHost;
         }
 
+        @Deprecated
         public GetMessageDetailResponseBodyData setStoreTime(String storeTime) {
             this.storeTime = storeTime;
             return this;
         }
         public String getStoreTime() {
             return this.storeTime;
+        }
+
+        public GetMessageDetailResponseBodyData setStoreTimestamp(Long storeTimestamp) {
+            this.storeTimestamp = storeTimestamp;
+            return this;
+        }
+        public Long getStoreTimestamp() {
+            return this.storeTimestamp;
         }
 
         public GetMessageDetailResponseBodyData setSystemProperties(java.util.Map<String, String> systemProperties) {

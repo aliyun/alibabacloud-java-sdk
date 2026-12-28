@@ -14,7 +14,7 @@ public class ListAvailableZonesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned results.</p>
      */
     @NameInMap("data")
     public java.util.List<ListAvailableZonesResponseBodyData> data;
@@ -65,7 +65,7 @@ public class ListAvailableZonesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -144,22 +144,42 @@ public class ListAvailableZonesResponseBody extends TeaModel {
 
     public static class ListAvailableZonesResponseBodyData extends TeaModel {
         /**
-         * <p>The creation time, in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("createTime")
+        @Deprecated
         public String createTime;
 
         /**
-         * <p>The update time, in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The creation timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794468483908</p>
+         */
+        @NameInMap("createTimestamp")
+        public Long createTimestamp;
+
+        /**
+         * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("updateTime")
+        @Deprecated
         public String updateTime;
+
+        /**
+         * <p>The update timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794468483908</p>
+         */
+        @NameInMap("updateTimestamp")
+        public Long updateTimestamp;
 
         /**
          * <p>The zone ID.</p>
@@ -184,6 +204,7 @@ public class ListAvailableZonesResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListAvailableZonesResponseBodyData setCreateTime(String createTime) {
             this.createTime = createTime;
             return this;
@@ -192,12 +213,29 @@ public class ListAvailableZonesResponseBody extends TeaModel {
             return this.createTime;
         }
 
+        public ListAvailableZonesResponseBodyData setCreateTimestamp(Long createTimestamp) {
+            this.createTimestamp = createTimestamp;
+            return this;
+        }
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
+        }
+
+        @Deprecated
         public ListAvailableZonesResponseBodyData setUpdateTime(String updateTime) {
             this.updateTime = updateTime;
             return this;
         }
         public String getUpdateTime() {
             return this.updateTime;
+        }
+
+        public ListAvailableZonesResponseBodyData setUpdateTimestamp(Long updateTimestamp) {
+            this.updateTimestamp = updateTimestamp;
+            return this;
+        }
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
         }
 
         public ListAvailableZonesResponseBodyData setZoneId(String zoneId) {

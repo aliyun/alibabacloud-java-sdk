@@ -14,7 +14,7 @@ public class ListMessagesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned result.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public ListMessagesResponseBodyData data;
@@ -65,7 +65,7 @@ public class ListMessagesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -171,13 +171,23 @@ public class ListMessagesResponseBody extends TeaModel {
         public String bornHost;
 
         /**
-         * <p>The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The time when the message was generated, in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
          */
         @NameInMap("bornTime")
+        @Deprecated
         public String bornTime;
+
+        /**
+         * <p>The time when the message was generated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794461994976</p>
+         */
+        @NameInMap("bornTimestamp")
+        public Long bornTimestamp;
 
         /**
          * <p>The instance ID.</p>
@@ -198,10 +208,10 @@ public class ListMessagesResponseBody extends TeaModel {
         public String liteTopicName;
 
         /**
-         * <p>The message group. This parameter is exclusive to ordered messages.</p>
+         * <p>The message group. This parameter is unique to ordered messages.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>demo-group</p>
          */
         @NameInMap("messageGroup")
         public String messageGroup;
@@ -225,7 +235,7 @@ public class ListMessagesResponseBody extends TeaModel {
          * <p>The message tag.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>demo-tag</p>
          */
         @NameInMap("messageTag")
         public String messageTag;
@@ -249,7 +259,7 @@ public class ListMessagesResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The log broker server that stored the message.</p>
+         * <p>The log broker server.</p>
          * 
          * <strong>example:</strong>
          * <p>xx.xx.xx.xx</p>
@@ -258,13 +268,23 @@ public class ListMessagesResponseBody extends TeaModel {
         public String storeHost;
 
         /**
-         * <p>The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The time when the message was stored in the log broker, in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
          */
         @NameInMap("storeTime")
+        @Deprecated
         public String storeTime;
+
+        /**
+         * <p>The time when the message was stored in the log broker.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794461994976</p>
+         */
+        @NameInMap("storeTimestamp")
+        public Long storeTimestamp;
 
         /**
          * <p>The topic name.</p>
@@ -310,12 +330,21 @@ public class ListMessagesResponseBody extends TeaModel {
             return this.bornHost;
         }
 
+        @Deprecated
         public ListMessagesResponseBodyDataList setBornTime(String bornTime) {
             this.bornTime = bornTime;
             return this;
         }
         public String getBornTime() {
             return this.bornTime;
+        }
+
+        public ListMessagesResponseBodyDataList setBornTimestamp(Long bornTimestamp) {
+            this.bornTimestamp = bornTimestamp;
+            return this;
+        }
+        public Long getBornTimestamp() {
+            return this.bornTimestamp;
         }
 
         public ListMessagesResponseBodyDataList setInstanceId(String instanceId) {
@@ -390,12 +419,21 @@ public class ListMessagesResponseBody extends TeaModel {
             return this.storeHost;
         }
 
+        @Deprecated
         public ListMessagesResponseBodyDataList setStoreTime(String storeTime) {
             this.storeTime = storeTime;
             return this;
         }
         public String getStoreTime() {
             return this.storeTime;
+        }
+
+        public ListMessagesResponseBodyDataList setStoreTimestamp(Long storeTimestamp) {
+            this.storeTimestamp = storeTimestamp;
+            return this;
+        }
+        public Long getStoreTimestamp() {
+            return this.storeTimestamp;
         }
 
         public ListMessagesResponseBodyDataList setTopicName(String topicName) {
@@ -418,7 +456,7 @@ public class ListMessagesResponseBody extends TeaModel {
 
     public static class ListMessagesResponseBodyData extends TeaModel {
         /**
-         * <p>The paged data.</p>
+         * <p>The paginated data.</p>
          */
         @NameInMap("list")
         public java.util.List<ListMessagesResponseBodyDataList> list;
@@ -442,8 +480,8 @@ public class ListMessagesResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>The scroll ID for the request.</p>
-         * <p>This value is automatically generated by the system. You must include this value in subsequent page requests to continue pagination.</p>
+         * <p>The scroll ID of the request.</p>
+         * <p>This ID is automatically generated by the system. You must include this ID in subsequent pagination requests to continue pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>B13D0B07-F24B-4790-88D8-D47A38063D00</p>

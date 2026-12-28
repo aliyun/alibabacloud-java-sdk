@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial. This parameter is returned only when the request is denied because of insufficient RAM permissions.</p>
+     * <p>The details of the access denial. This field is returned only when user access is denied due to lack of RAM permissions.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>{&quot;AuthAction&quot;:&quot;rocketmq:ListDisasterRecoveryItems&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
      */
     @NameInMap("accessDeniedDetail")
     public String accessDeniedDetail;
@@ -59,7 +59,7 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
      * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>Sample error: Access denied</p>
      */
     @NameInMap("message")
     public String message;
@@ -74,7 +74,7 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -161,7 +161,7 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
 
     public static class ListDisasterRecoveryItemsResponseBodyDataListTopics extends TeaModel {
         /**
-         * <p>The consumer group ID.</p>
+         * <p>The ID of the consumer group.</p>
          * 
          * <strong>example:</strong>
          * <p>group-test</p>
@@ -171,8 +171,7 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
         public String consumerGroupId;
 
         /**
-         * <p>The ordering of messages delivered to the target instance.</p>
-         * <p>The parameter has the following valid values:</p>
+         * <p>The delivery order of messages to the target instance. Valid values of the parameter:</p>
          * <ul>
          * <li>Concurrently: Concurrent delivery.</li>
          * <li>Orderly: Ordered delivery.</li>
@@ -194,7 +193,7 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The instance type.</p>
+         * <p>The type of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>ALIYUN_ROCKETMQ</p>
@@ -212,7 +211,7 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The topic name.</p>
+         * <p>The name of the topic.</p>
          * 
          * <strong>example:</strong>
          * <p>topic-test</p>
@@ -278,13 +277,23 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
 
     public static class ListDisasterRecoveryItemsResponseBodyDataList extends TeaModel {
         /**
-         * <p>The creation time, in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-20 03:38:28</p>
          */
         @NameInMap("createTime")
+        @Deprecated
         public String createTime;
+
+        /**
+         * <p>The creation timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1798428574158</p>
+         */
+        @NameInMap("createTimestamp")
+        public Long createTimestamp;
 
         /**
          * <p>The extended information.</p>
@@ -302,13 +311,13 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
         public Long itemId;
 
         /**
-         * <p>The backup mapping status. Valid values:</p>
+         * <p>The status of the backup mapping. Valid values:</p>
          * <ul>
-         * <li>CREATING: Being created.</li>
-         * <li>CHANGING: Being modified.</li>
-         * <li>RUNNING: Running.</li>
-         * <li>MANUAL_STOPPED: Manually stopped.</li>
-         * <li>OVERDUE_STOPPED: Stopped due to overdue payment.</li>
+         * <li>CREATING: The mapping is being created.</li>
+         * <li>CHANGING: The mapping is being changed.</li>
+         * <li>RUNNING: The mapping is running.</li>
+         * <li>MANUAL_STOPPED: The mapping is manually stopped.</li>
+         * <li>OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -318,7 +327,7 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
         public String itemStatus;
 
         /**
-         * <p>The mapping ID.</p>
+         * <p>The ID of the mapping.</p>
          * 
          * <strong>example:</strong>
          * <p>1300000016</p>
@@ -333,25 +342,44 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
         public java.util.List<ListDisasterRecoveryItemsResponseBodyDataListTopics> topics;
 
         /**
-         * <p>The update time, in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The update time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-10-04 02:19:44</p>
          */
         @NameInMap("updateTime")
+        @Deprecated
         public String updateTime;
+
+        /**
+         * <p>The update timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1798428574158</p>
+         */
+        @NameInMap("updateTimestamp")
+        public Long updateTimestamp;
 
         public static ListDisasterRecoveryItemsResponseBodyDataList build(java.util.Map<String, ?> map) throws Exception {
             ListDisasterRecoveryItemsResponseBodyDataList self = new ListDisasterRecoveryItemsResponseBodyDataList();
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListDisasterRecoveryItemsResponseBodyDataList setCreateTime(String createTime) {
             this.createTime = createTime;
             return this;
         }
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        public ListDisasterRecoveryItemsResponseBodyDataList setCreateTimestamp(Long createTimestamp) {
+            this.createTimestamp = createTimestamp;
+            return this;
+        }
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         public ListDisasterRecoveryItemsResponseBodyDataList setExtInfo(java.util.Map<String, String> extInfo) {
@@ -394,6 +422,7 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
             return this.topics;
         }
 
+        @Deprecated
         public ListDisasterRecoveryItemsResponseBodyDataList setUpdateTime(String updateTime) {
             this.updateTime = updateTime;
             return this;
@@ -402,11 +431,19 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
             return this.updateTime;
         }
 
+        public ListDisasterRecoveryItemsResponseBodyDataList setUpdateTimestamp(Long updateTimestamp) {
+            this.updateTimestamp = updateTimestamp;
+            return this;
+        }
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
+        }
+
     }
 
     public static class ListDisasterRecoveryItemsResponseBodyData extends TeaModel {
         /**
-         * <p>The paged data.</p>
+         * <p>The paginated data.</p>
          */
         @NameInMap("list")
         public java.util.List<ListDisasterRecoveryItemsResponseBodyDataList> list;
@@ -421,7 +458,7 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -430,7 +467,7 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>The scroll ID of the request. This value is automatically generated by the system. Include this value in subsequent paged requests to continue pagination.</p>
+         * <p>The scroll ID. This ID is automatically generated by the system. You must include this ID in subsequent pagination requests to continue pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>B13D0B07-F24B-4790-88D8-D47A38063D00</p>
@@ -439,7 +476,7 @@ public class ListDisasterRecoveryItemsResponseBody extends TeaModel {
         public String scrollId;
 
         /**
-         * <p>The total number of records.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>49</p>

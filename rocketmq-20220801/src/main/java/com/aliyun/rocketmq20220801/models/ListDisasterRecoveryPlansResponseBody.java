@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
     /**
-     * <p>The access denied details. This field is returned only when access is denied due to insufficient RAM permissions.</p>
+     * <p>The access denial details, returned only when user access is denied due to insufficient RAM permissions.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>{&quot;AuthAction&quot;:&quot;rocketmq:ListDisasterRecoveryPlans&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
      */
     @NameInMap("accessDeniedDetail")
     public String accessDeniedDetail;
@@ -59,7 +59,7 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
      * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>Sample error: Access denied</p>
      */
     @NameInMap("message")
     public String message;
@@ -74,7 +74,7 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -212,7 +212,7 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
         public String authType;
 
         /**
-         * <p>The consumer group ID, used to pull messages from the source instance.</p>
+         * <p>The consumer group ID, which is used to pull messages from the source instance.</p>
          * 
          * <strong>example:</strong>
          * <p>GID_xxx</p>
@@ -221,10 +221,10 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
         public String consumerGroupId;
 
         /**
-         * <p>The endpoint address.</p>
+         * <p>The endpoint URL.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>rmq-cn-20p36ja4m0y-vpc.cn-hangzhou.rmq.aliyuncs.com:8080</p>
          */
         @NameInMap("endpointUrl")
         public String endpointUrl;
@@ -257,7 +257,7 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The message properties.</p>
+         * <p>The message property.</p>
          */
         @NameInMap("messageProperty")
         public ListDisasterRecoveryPlansResponseBodyDataListInstancesMessageProperty messageProperty;
@@ -272,16 +272,16 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
         public String networkType;
 
         /**
-         * <p>The authentication password.</p>
+         * <p>The password for authentication.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>Demo@123456</p>
          */
         @NameInMap("password")
         public String password;
 
         /**
-         * <p>The region where the instance resides.</p>
+         * <p>The region ID of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -299,10 +299,10 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The authentication username.</p>
+         * <p>The username for authentication.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demouser</p>
          */
         @NameInMap("username")
         public String username;
@@ -446,7 +446,7 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
 
     public static class ListDisasterRecoveryPlansResponseBodyDataList extends TeaModel {
         /**
-         * <p>Specifies whether automatic synchronization of the consumer offset is enabled.</p>
+         * <p>Indicates whether automatic synchronization of consumer offsets is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -455,13 +455,23 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
         public Boolean autoSyncCheckpoint;
 
         /**
-         * <p>The creation time, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("createTime")
+        @Deprecated
         public String createTime;
+
+        /**
+         * <p>The creation timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794467620888</p>
+         */
+        @NameInMap("createTimestamp")
+        public Long createTimestamp;
 
         /**
          * <p>The extended information.</p>
@@ -470,7 +480,7 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
         public java.util.Map<String, String> extInfo;
 
         /**
-         * <p>The instances participating in the backup plan.</p>
+         * <p>The instances involved in the backup plan.</p>
          */
         @NameInMap("instances")
         public java.util.List<ListDisasterRecoveryPlansResponseBodyDataListInstances> instances;
@@ -479,7 +489,7 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
          * <p>The plan description.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>This is a sample plan</p>
          */
         @NameInMap("planDesc")
         public String planDesc;
@@ -497,7 +507,7 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
          * <p>The plan name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demo-plan</p>
          */
         @NameInMap("planName")
         public String planName;
@@ -505,9 +515,9 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
         /**
          * <p>The plan status. Valid values:</p>
          * <ul>
-         * <li>CREATED: created.</li>
-         * <li>RUNNING: running.</li>
-         * <li>DELETED: deleted.</li>
+         * <li>CREATED: Created.</li>
+         * <li>RUNNING: Running.</li>
+         * <li>DELETED: Deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -519,8 +529,8 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
         /**
          * <p>The plan type. Valid values:</p>
          * <ul>
-         * <li>ACTIVE_PASSIVE: one-way backup.</li>
-         * <li>ACTIVE_ACTIVE: two-way backup.</li>
+         * <li>ACTIVE_PASSIVE: One-way backup.</li>
+         * <li>ACTIVE_ACTIVE: Two-way backup.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -539,13 +549,23 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
         public Boolean syncCheckpointEnabled;
 
         /**
-         * <p>The modification time, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("updateTime")
+        @Deprecated
         public String updateTime;
+
+        /**
+         * <p>The update timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794467620888</p>
+         */
+        @NameInMap("updateTimestamp")
+        public Long updateTimestamp;
 
         public static ListDisasterRecoveryPlansResponseBodyDataList build(java.util.Map<String, ?> map) throws Exception {
             ListDisasterRecoveryPlansResponseBodyDataList self = new ListDisasterRecoveryPlansResponseBodyDataList();
@@ -560,12 +580,21 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
             return this.autoSyncCheckpoint;
         }
 
+        @Deprecated
         public ListDisasterRecoveryPlansResponseBodyDataList setCreateTime(String createTime) {
             this.createTime = createTime;
             return this;
         }
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        public ListDisasterRecoveryPlansResponseBodyDataList setCreateTimestamp(Long createTimestamp) {
+            this.createTimestamp = createTimestamp;
+            return this;
+        }
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         public ListDisasterRecoveryPlansResponseBodyDataList setExtInfo(java.util.Map<String, String> extInfo) {
@@ -632,6 +661,7 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
             return this.syncCheckpointEnabled;
         }
 
+        @Deprecated
         public ListDisasterRecoveryPlansResponseBodyDataList setUpdateTime(String updateTime) {
             this.updateTime = updateTime;
             return this;
@@ -640,11 +670,19 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
             return this.updateTime;
         }
 
+        public ListDisasterRecoveryPlansResponseBodyDataList setUpdateTimestamp(Long updateTimestamp) {
+            this.updateTimestamp = updateTimestamp;
+            return this;
+        }
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
+        }
+
     }
 
     public static class ListDisasterRecoveryPlansResponseBodyData extends TeaModel {
         /**
-         * <p>The paged data.</p>
+         * <p>The paginated data.</p>
          */
         @NameInMap("list")
         public java.util.List<ListDisasterRecoveryPlansResponseBodyDataList> list;
@@ -668,7 +706,7 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>The scroll ID for the request. The system generates this value automatically. You must include this value in subsequent paginated requests to continue pagination.</p>
+         * <p>The scroll ID for the request. This ID is automatically generated by the system. You must include this ID in subsequent pagination requests to continue pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>B13D0B07-F24B-4790-88D8-D47A38063D00</p>
@@ -677,7 +715,7 @@ public class ListDisasterRecoveryPlansResponseBody extends TeaModel {
         public String scrollId;
 
         /**
-         * <p>The total number of records.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>28</p>

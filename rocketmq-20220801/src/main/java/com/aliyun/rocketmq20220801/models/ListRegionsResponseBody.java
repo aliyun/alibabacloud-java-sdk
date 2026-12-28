@@ -14,7 +14,7 @@ public class ListRegionsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public java.util.List<ListRegionsResponseBodyData> data;
@@ -147,7 +147,7 @@ public class ListRegionsResponseBody extends TeaModel {
          * <p>The tag code.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>SUPPORT_ROCKETMQ_V5</p>
          */
         @NameInMap("tagCode")
         public String tagCode;
@@ -186,13 +186,23 @@ public class ListRegionsResponseBody extends TeaModel {
 
     public static class ListRegionsResponseBodyData extends TeaModel {
         /**
-         * <p>The creation time, in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("createTime")
+        @Deprecated
         public String createTime;
+
+        /**
+         * <p>The creation timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794468399909</p>
+         */
+        @NameInMap("createTimestamp")
+        public Long createTimestamp;
 
         /**
          * <p>The region ID, such as cn-hangzhou.</p>
@@ -204,7 +214,7 @@ public class ListRegionsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The Chinese name of the region, such as Hangzhou.</p>
+         * <p>The region name in Chinese, such as Hangzhou.</p>
          * 
          * <strong>example:</strong>
          * <p>杭州</p>
@@ -213,7 +223,7 @@ public class ListRegionsResponseBody extends TeaModel {
         public String regionName;
 
         /**
-         * <p>Indicates whether RocketMQ V4 is activated.</p>
+         * <p>Indicates whether Message Queue for Apache RocketMQ version 4.0 is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -222,7 +232,7 @@ public class ListRegionsResponseBody extends TeaModel {
         public Boolean supportRocketmqV4;
 
         /**
-         * <p>Indicates whether RocketMQ V5 is activated.</p>
+         * <p>Indicates whether Message Queue for Apache RocketMQ version 5.0 is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -237,25 +247,44 @@ public class ListRegionsResponseBody extends TeaModel {
         public java.util.List<ListRegionsResponseBodyDataTags> tags;
 
         /**
-         * <p>The update time, in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("updateTime")
+        @Deprecated
         public String updateTime;
+
+        /**
+         * <p>The creation timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794468399909</p>
+         */
+        @NameInMap("updateTimestamp")
+        public Long updateTimestamp;
 
         public static ListRegionsResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             ListRegionsResponseBodyData self = new ListRegionsResponseBodyData();
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListRegionsResponseBodyData setCreateTime(String createTime) {
             this.createTime = createTime;
             return this;
         }
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        public ListRegionsResponseBodyData setCreateTimestamp(Long createTimestamp) {
+            this.createTimestamp = createTimestamp;
+            return this;
+        }
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         public ListRegionsResponseBodyData setRegionId(String regionId) {
@@ -298,12 +327,21 @@ public class ListRegionsResponseBody extends TeaModel {
             return this.tags;
         }
 
+        @Deprecated
         public ListRegionsResponseBodyData setUpdateTime(String updateTime) {
             this.updateTime = updateTime;
             return this;
         }
         public String getUpdateTime() {
             return this.updateTime;
+        }
+
+        public ListRegionsResponseBodyData setUpdateTimestamp(Long updateTimestamp) {
+            this.updateTimestamp = updateTimestamp;
+            return this;
+        }
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
         }
 
     }

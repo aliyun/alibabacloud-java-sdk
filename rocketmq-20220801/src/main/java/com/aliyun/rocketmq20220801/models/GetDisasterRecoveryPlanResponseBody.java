@@ -257,7 +257,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The message filtering property.</p>
+         * <p>The message filtering properties.</p>
          */
         @NameInMap("messageProperty")
         public GetDisasterRecoveryPlanResponseBodyDataInstancesMessageProperty messageProperty;
@@ -448,7 +448,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
         /**
          * <p>Specifies whether automatic synchronization of consumer offsets is enabled.</p>
          * <blockquote>
-         * <p>This parameter takes effect only when consumer offset synchronization is enabled. That is, the <code>syncCheckpointEnabled</code> field is set to true.</p>
+         * <p>This parameter takes effect only when consumer offset synchronization is enabled, which means the <code>syncCheckpointEnabled</code> field is set to true.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -458,13 +458,23 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
         public Boolean autoSyncCheckpoint;
 
         /**
-         * <p>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("createTime")
+        @Deprecated
         public String createTime;
+
+        /**
+         * <p>The creation timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794467522889</p>
+         */
+        @NameInMap("createTimestamp")
+        public Long createTimestamp;
 
         /**
          * <p>The extended information.</p>
@@ -508,9 +518,9 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
         /**
          * <p>The status of the plan. Valid values:</p>
          * <ul>
-         * <li>CREATED: Created.</li>
-         * <li>RUNNING: Running.</li>
-         * <li>DELETED: Deleted.</li>
+         * <li>CREATED: created.</li>
+         * <li>RUNNING: running.</li>
+         * <li>DELETED: deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -522,8 +532,8 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
         /**
          * <p>The type of the plan. Valid values:</p>
          * <ul>
-         * <li>ACTIVE_PASSIVE: One-way backup.</li>
-         * <li>ACTIVE_ACTIVE: Two-way backup.</li>
+         * <li>ACTIVE_PASSIVE: one-way backup.</li>
+         * <li>ACTIVE_ACTIVE: two-way backup.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -542,13 +552,23 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
         public Boolean syncCheckpointEnabled;
 
         /**
-         * <p>The update time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
          */
         @NameInMap("updateTime")
+        @Deprecated
         public String updateTime;
+
+        /**
+         * <p>The update timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794467522889</p>
+         */
+        @NameInMap("updateTimestamp")
+        public Long updateTimestamp;
 
         public static GetDisasterRecoveryPlanResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetDisasterRecoveryPlanResponseBodyData self = new GetDisasterRecoveryPlanResponseBodyData();
@@ -563,12 +583,21 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             return this.autoSyncCheckpoint;
         }
 
+        @Deprecated
         public GetDisasterRecoveryPlanResponseBodyData setCreateTime(String createTime) {
             this.createTime = createTime;
             return this;
         }
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        public GetDisasterRecoveryPlanResponseBodyData setCreateTimestamp(Long createTimestamp) {
+            this.createTimestamp = createTimestamp;
+            return this;
+        }
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         public GetDisasterRecoveryPlanResponseBodyData setExtInfo(java.util.Map<String, String> extInfo) {
@@ -635,12 +664,21 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             return this.syncCheckpointEnabled;
         }
 
+        @Deprecated
         public GetDisasterRecoveryPlanResponseBodyData setUpdateTime(String updateTime) {
             this.updateTime = updateTime;
             return this;
         }
         public String getUpdateTime() {
             return this.updateTime;
+        }
+
+        public GetDisasterRecoveryPlanResponseBodyData setUpdateTimestamp(Long updateTimestamp) {
+            this.updateTimestamp = updateTimestamp;
+            return this;
+        }
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
         }
 
     }

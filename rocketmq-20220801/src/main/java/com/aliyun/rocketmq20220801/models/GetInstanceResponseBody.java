@@ -14,7 +14,7 @@ public class GetInstanceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The result.</p>
      */
     @NameInMap("data")
     public GetInstanceResponseBodyData data;
@@ -65,7 +65,7 @@ public class GetInstanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the execution is successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -144,7 +144,7 @@ public class GetInstanceResponseBody extends TeaModel {
 
     public static class GetInstanceResponseBodyDataAccountInfo extends TeaModel {
         /**
-         * <p>The username of the instance. When using public network access, you must configure the username and password of the instance in the SDK code to authenticate.</p>
+         * <p>The username of the instance. When you use public network access, you must configure the username and password of the instance in the SDK code to authenticate and perform identity verification.</p>
          * 
          * <strong>example:</strong>
          * <p>6W0xz2uPfiwp****</p>
@@ -169,7 +169,7 @@ public class GetInstanceResponseBody extends TeaModel {
 
     public static class GetInstanceResponseBodyDataAclInfo extends TeaModel {
         /**
-         * <p>The authentication type of the instance. <strong>[Deprecated]</strong> We recommend that you use the aclTypes field.</p>
+         * <p>The authentication type of the instance. <strong>[Deprecated]</strong> Use the aclTypes field instead.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -185,7 +185,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public java.util.List<String> aclTypes;
 
         /**
-         * <p>Specifies whether authentication-free access over the internal network is enabled.</p>
+         * <p>Specifies whether authentication is exempted for access over the internal network.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -236,7 +236,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public String aclType;
 
         /**
-         * <p>Specifies whether to enable the burstable elastic capability beyond the instance specifications.</p>
+         * <p>Specifies whether to enable the burstable elastic capability beyond the specifications.</p>
          * <p>This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.</p>
          * 
          * <strong>example:</strong>
@@ -265,7 +265,7 @@ public class GetInstanceResponseBody extends TeaModel {
 
         /**
          * <p>Specifies whether public network access is enabled.</p>
-         * <p>By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see <a href="https://help.aliyun.com/document_detail/427240.html">Public network access fees</a>.</p>
+         * <p>By default, the instance supports VPC access. If public network access is enabled, MSMQ queue RocketMQ Edition charges fees for public network downstream bandwidth. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427240.html">Public network access fees</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>enable</p>
@@ -276,7 +276,7 @@ public class GetInstanceResponseBody extends TeaModel {
         /**
          * <p>The message retention period. Unit: hours.</p>
          * <p>For the valid values, see <a href="https://help.aliyun.com/document_detail/440347.html">Limits</a> &gt; Resource quotas &gt; Message retention period.</p>
-         * <p>The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see <a href="https://help.aliyun.com/document_detail/427238.html">Storage fees</a>.</p>
+         * <p>The MSMQ queue RocketMQ Edition log broker is fully serverless and elastic, and charges fees based on the actual storage space used. You can adjust the message retention period to control the storage capacity. For more information, see <a href="https://help.aliyun.com/document_detail/427238.html">Storage fees</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>72</p>
@@ -285,7 +285,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public Integer messageRetentionTime;
 
         /**
-         * <p>The message processing specification. For the maximum TPS for sending and receiving messages, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</p>
+         * <p>The message processing specification. For the upper limit of TPS for sending and receiving messages, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>rmq.s2.2xlarge</p>
@@ -303,8 +303,8 @@ public class GetInstanceResponseBody extends TeaModel {
         public Float sendReceiveRatio;
 
         /**
-         * <p>Indicates whether the instance is capable of enabling the burstable elastic capability beyond the base specifications.</p>
-         * <p>After you enable the burstable elastic capability, the message queue allows the instance to exceed the base TPS limit within a certain range. You are charged additional fees for the TPS that exceeds the base specifications. For billing information, see <a href="https://help.aliyun.com/document_detail/427237.html">Computing capability fees</a>.</p>
+         * <p>Specifies whether the instance supports the burstable elastic capability beyond the specifications.</p>
+         * <p>After the burstable elastic capability is enabled, MSMQ queue RocketMQ allows the instance to exceed the baseline TPS limit within a certain range. Additional fees are charged for the TPS that exceeds the baseline limit. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427237.html">Computing power fees</a>.</p>
          * <blockquote>
          * <p>Only instances of specific specifications support the burstable elastic capability. For more information about the supported instances, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</p>
          * </blockquote>
@@ -405,7 +405,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public Double freeCount;
 
         /**
-         * <p>The name of the instance quota.</p>
+         * <p>The quota name of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>TOPIC_COUNT</p>
@@ -472,7 +472,7 @@ public class GetInstanceResponseBody extends TeaModel {
 
     public static class GetInstanceResponseBodyDataNetworkInfoEndpoints extends TeaModel {
         /**
-         * <p>The associated PrivateLink endpoint instance.</p>
+         * <p>The associated PrivateLink endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>ep-bpxxx</p>
@@ -501,8 +501,8 @@ public class GetInstanceResponseBody extends TeaModel {
         /**
          * <p>The IP address whitelist for public network access. Only Internet endpoints support IP address whitelists. VPC endpoints do not support this feature.</p>
          * <ul>
-         * <li>If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ message queue for RocketMQ server over the Internet by default.</li>
-         * <li>If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ message queue for RocketMQ server over the Internet.</li>
+         * <li>If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ RocketMQ server over the Internet by default.</li>
+         * <li>If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ RocketMQ server over the Internet.</li>
          * </ul>
          * <p>This field is deprecated. Use the internetInfo.ipWhitelist field instead.</p>
          */
@@ -569,7 +569,7 @@ public class GetInstanceResponseBody extends TeaModel {
 
         /**
          * <p>Specifies whether public network access is enabled.</p>
-         * <p>By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see <a href="https://help.aliyun.com/document_detail/427240.html">Public network access fees</a>.</p>
+         * <p>By default, the instance supports VPC access. If public network access is enabled, MSMQ queue RocketMQ Edition charges fees for public network downstream bandwidth. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427240.html">Public network access fees</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>enable</p>
@@ -580,8 +580,8 @@ public class GetInstanceResponseBody extends TeaModel {
         /**
          * <p>The IP address whitelist for public network access.</p>
          * <ul>
-         * <li>If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the message queue server over the public network by default.</li>
-         * <li>If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the message queue server over the public network.</li>
+         * <li>If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ queue RocketMQ Edition server over the public network by default.</li>
+         * <li>If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ queue RocketMQ Edition server over the public network.</li>
          * </ul>
          */
         @NameInMap("ipWhitelist")
@@ -680,7 +680,7 @@ public class GetInstanceResponseBody extends TeaModel {
 
         /**
          * <p>The ID of the vSwitch with which the instance is associated.</p>
-         * <p><notice>This field is deprecated. Use the vSwitches field instead. For compatibility purposes, this field currently returns only one vSwitch.</notice></p>
+         * <p><notice>This field is deprecated. Use the vSwitches field instead. For compatibility, this field currently returns only one vSwitch.</notice></p>
          * 
          * <strong>example:</strong>
          * <p>vsw-uf6gwtbn6etadpvz7****</p>
@@ -690,7 +690,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The list of vSwitches.</p>
+         * <p>The vSwitch list.</p>
          */
         @NameInMap("vSwitches")
         public java.util.List<GetInstanceResponseBodyDataNetworkInfoVpcInfoVSwitches> vSwitches;
@@ -805,7 +805,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public Boolean adaptiveElasticity;
 
         /**
-         * <p>Specifies whether to enable the lossless burstable elastic capability beyond the instance specifications.</p>
+         * <p>Specifies whether to enable the lossless burstable elastic capability beyond the specifications.</p>
          * <p>This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.</p>
          * 
          * <strong>example:</strong>
@@ -824,7 +824,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public String capacityType;
 
         /**
-         * <p>The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among them, only Professional Edition and Platinum Edition instances support Hygon.</p>
+         * <p>The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among these instances, only Professional Edition and Platinum Edition instances support Hygon.</p>
          * 
          * <strong>example:</strong>
          * <p>general</p>
@@ -842,7 +842,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public String drReplicationMode;
 
         /**
-         * <p>The maximum interval for scheduled messages. Unit: seconds.</p>
+         * <p>The maximum interval for scheduled messages, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>3456000</p>
@@ -853,7 +853,7 @@ public class GetInstanceResponseBody extends TeaModel {
         /**
          * <p>The message retention period. Unit: hours.</p>
          * <p>For the valid values, see <a href="https://help.aliyun.com/document_detail/440347.html">Limits</a> &gt; Resource quotas &gt; Message retention period.</p>
-         * <p>The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see <a href="https://help.aliyun.com/document_detail/427238.html">Storage fees</a>.</p>
+         * <p>The MSMQ queue RocketMQ Edition log broker is fully serverless and elastic, and charges fees based on the actual storage space used. You can adjust the message retention period to control the storage capacity. For more information, see <a href="https://help.aliyun.com/document_detail/427238.html">Storage fees</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>72</p>
@@ -862,7 +862,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public Integer messageRetentionTime;
 
         /**
-         * <p>The message processing specification. For the maximum TPS for sending and receiving messages, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</p>
+         * <p>The message processing specification. For the upper limit of TPS for sending and receiving messages, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>rmq.s2.2xlarge</p>
@@ -907,10 +907,10 @@ public class GetInstanceResponseBody extends TeaModel {
         public String storageSecretKey;
 
         /**
-         * <p>Specifies whether burstable elasticity beyond the defined specifications is supported.</p>
-         * <p>After you enable the burstable elasticity feature, Message Queue for Apache RocketMQ allows the instance to exceed the TPS limit of the basic specifications within a specific range. You are charged extra fees for the elastic specifications that exceed the basic specifications. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427237.html">Computing power fees</a>.</p>
+         * <p>Specifies whether burstable elastic scaling beyond the base specifications is supported.</p>
+         * <p>After you enable the burstable elastic scaling feature, the MSMQ for RocketMQ queue allows the instance to exceed the TPS limit of the base specifications within a specific range. You are charged additional fees for the burstable capacity that exceeds the base specifications. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427237.html">Computing power fees</a>.</p>
          * <blockquote>
-         * <p>Only instances of specific specifications support the burstable elastic specification feature. For more information about the supported instances, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</p>
+         * <p>Only instances of specific specifications support the burstable elastic scaling feature. For more information about the supported instances, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -920,14 +920,14 @@ public class GetInstanceResponseBody extends TeaModel {
         public Boolean supportAutoScaling;
 
         /**
-         * <p>Specifies whether the message trace feature is enabled. Valid values:</p>
+         * <p>Specifies whether the message trace feature is enabled.</p>
          * <ul>
          * <li>true: The message trace feature is enabled.</li>
          * <li>false: The message trace feature is disabled.</li>
          * </ul>
          * <p>&lt;props=&quot;intl&quot;&gt;This parameter does not take effect. The instance supports the message trace feature by default regardless of whether this parameter is enabled.
-         * &lt;props=&quot;china&quot;&gt;This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged message trace fees. For more information about billing, see <a href="https://help.aliyun.com/document_detail/2586280.html">Billing of serverless instances</a>.</p>
-         * <p>&lt;props=&quot;china&quot;&gt;This parameter does not take effect for pay-as-you-go and subscription instances. The instances support the message trace feature by default regardless of whether this parameter is enabled.</p>
+         * &lt;props=&quot;china&quot;&gt;This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged for message traces. For more information about billing, see <a href="https://help.aliyun.com/document_detail/2586280.html">Billing of serverless instances</a>.</p>
+         * <p>&lt;props=&quot;china&quot;&gt;This parameter does not take effect for pay-as-you-go and subscription instances. These instances support the message trace feature by default regardless of whether this parameter is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1056,7 +1056,7 @@ public class GetInstanceResponseBody extends TeaModel {
 
     public static class GetInstanceResponseBodyDataSoftware extends TeaModel {
         /**
-         * <p>The upgrade time window. Format: HH:mm-HH:mm.</p>
+         * <p>The upgrade time window, in the HH:mm-HH:mm format.</p>
          * 
          * <strong>example:</strong>
          * <p>02:00-06:00</p>
@@ -1189,7 +1189,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public Integer autoRenewPeriod;
 
         /**
-         * <p>The business ID (BID) of the sales channel for the commodity.</p>
+         * <p>The BID of the sales channel.</p>
          * 
          * <strong>example:</strong>
          * <p>26842</p>
@@ -1198,7 +1198,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public String bid;
 
         /**
-         * <p>The commodity code of the instance. For example, the commodity code of an MSMQ message queue for RocketMQ 5.x series instance is similar to ons_rmqsub_public_cn.</p>
+         * <p>The commodity code of the MSMQ RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.</p>
          * 
          * <strong>example:</strong>
          * <p>ons_rmqsub_public_cn</p>
@@ -1213,7 +1213,17 @@ public class GetInstanceResponseBody extends TeaModel {
          * <p>2022-08-01 00:00:00</p>
          */
         @NameInMap("createTime")
+        @Deprecated
         public String createTime;
+
+        /**
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794462716968</p>
+         */
+        @NameInMap("createTimestamp")
+        public Long createTimestamp;
 
         /**
          * <p>The expiration time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
@@ -1222,7 +1232,17 @@ public class GetInstanceResponseBody extends TeaModel {
          * <p>2022-09-01 00:00:00</p>
          */
         @NameInMap("expireTime")
+        @Deprecated
         public String expireTime;
+
+        /**
+         * <p>The time when the instance expires.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794462716968</p>
+         */
+        @NameInMap("expireTimestamp")
+        public Long expireTimestamp;
 
         /**
          * <p>The extended configuration. This field is deprecated. Use fields such as productInfo, internetInfo, and aclInfo instead.</p>
@@ -1230,6 +1250,24 @@ public class GetInstanceResponseBody extends TeaModel {
         @NameInMap("extConfig")
         @Deprecated
         public GetInstanceResponseBodyDataExtConfig extConfig;
+
+        /**
+         * <p>The timestamp when the version ends.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1797411322000</p>
+         */
+        @NameInMap("gmtEndTimestamp")
+        public Long gmtEndTimestamp;
+
+        /**
+         * <p>The timestamp when the version starts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1797324922000</p>
+         */
+        @NameInMap("gmtStartTimestamp")
+        public Long gmtStartTimestamp;
 
         /**
          * <p>The number of consumer groups.</p>
@@ -1301,10 +1339,20 @@ public class GetInstanceResponseBody extends TeaModel {
          * <p>2022-09-07 00:00:00</p>
          */
         @NameInMap("releaseTime")
+        @Deprecated
         public String releaseTime;
 
         /**
-         * <p>The remarks of the instance.</p>
+         * <p>The time when the instance was released.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794462716968</p>
+         */
+        @NameInMap("releaseTimestamp")
+        public Long releaseTimestamp;
+
+        /**
+         * <p>The remark of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>This is remark for instance.</p>
@@ -1313,7 +1361,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public String remark;
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfm3tmjruyribi</p>
@@ -1331,7 +1379,7 @@ public class GetInstanceResponseBody extends TeaModel {
         public String seriesCode;
 
         /**
-         * <p>The service encoding of the instance. The service encoding of MSMQ message queue for RocketMQ is rmq.</p>
+         * <p>The service code of the instance. The service code for MSMQ RocketMQ is rmq.</p>
          * 
          * <strong>example:</strong>
          * <p>rmq</p>
@@ -1352,7 +1400,17 @@ public class GetInstanceResponseBody extends TeaModel {
          * <p>2022-08-01 00:00:00</p>
          */
         @NameInMap("startTime")
+        @Deprecated
         public String startTime;
+
+        /**
+         * <p>The time when the instance was started.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794462716968</p>
+         */
+        @NameInMap("startTimestamp")
+        public Long startTimestamp;
 
         /**
          * <p>The instance status.</p>
@@ -1394,10 +1452,20 @@ public class GetInstanceResponseBody extends TeaModel {
          * <p>2022-08-02 00:00:00</p>
          */
         @NameInMap("updateTime")
+        @Deprecated
         public String updateTime;
 
         /**
-         * <p>The ID of the user to whom the instance belongs.</p>
+         * <p>The time when the instance was updated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1794462716968</p>
+         */
+        @NameInMap("updateTimestamp")
+        public Long updateTimestamp;
+
+        /**
+         * <p>The ID of the user to which the instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>111111111111111</p>
@@ -1458,6 +1526,7 @@ public class GetInstanceResponseBody extends TeaModel {
             return this.commodityCode;
         }
 
+        @Deprecated
         public GetInstanceResponseBodyData setCreateTime(String createTime) {
             this.createTime = createTime;
             return this;
@@ -1466,12 +1535,29 @@ public class GetInstanceResponseBody extends TeaModel {
             return this.createTime;
         }
 
+        public GetInstanceResponseBodyData setCreateTimestamp(Long createTimestamp) {
+            this.createTimestamp = createTimestamp;
+            return this;
+        }
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
+        }
+
+        @Deprecated
         public GetInstanceResponseBodyData setExpireTime(String expireTime) {
             this.expireTime = expireTime;
             return this;
         }
         public String getExpireTime() {
             return this.expireTime;
+        }
+
+        public GetInstanceResponseBodyData setExpireTimestamp(Long expireTimestamp) {
+            this.expireTimestamp = expireTimestamp;
+            return this;
+        }
+        public Long getExpireTimestamp() {
+            return this.expireTimestamp;
         }
 
         @Deprecated
@@ -1481,6 +1567,22 @@ public class GetInstanceResponseBody extends TeaModel {
         }
         public GetInstanceResponseBodyDataExtConfig getExtConfig() {
             return this.extConfig;
+        }
+
+        public GetInstanceResponseBodyData setGmtEndTimestamp(Long gmtEndTimestamp) {
+            this.gmtEndTimestamp = gmtEndTimestamp;
+            return this;
+        }
+        public Long getGmtEndTimestamp() {
+            return this.gmtEndTimestamp;
+        }
+
+        public GetInstanceResponseBodyData setGmtStartTimestamp(Long gmtStartTimestamp) {
+            this.gmtStartTimestamp = gmtStartTimestamp;
+            return this;
+        }
+        public Long getGmtStartTimestamp() {
+            return this.gmtStartTimestamp;
         }
 
         public GetInstanceResponseBodyData setGroupCount(Long groupCount) {
@@ -1547,12 +1649,21 @@ public class GetInstanceResponseBody extends TeaModel {
             return this.regionId;
         }
 
+        @Deprecated
         public GetInstanceResponseBodyData setReleaseTime(String releaseTime) {
             this.releaseTime = releaseTime;
             return this;
         }
         public String getReleaseTime() {
             return this.releaseTime;
+        }
+
+        public GetInstanceResponseBodyData setReleaseTimestamp(Long releaseTimestamp) {
+            this.releaseTimestamp = releaseTimestamp;
+            return this;
+        }
+        public Long getReleaseTimestamp() {
+            return this.releaseTimestamp;
         }
 
         public GetInstanceResponseBodyData setRemark(String remark) {
@@ -1595,12 +1706,21 @@ public class GetInstanceResponseBody extends TeaModel {
             return this.software;
         }
 
+        @Deprecated
         public GetInstanceResponseBodyData setStartTime(String startTime) {
             this.startTime = startTime;
             return this;
         }
         public String getStartTime() {
             return this.startTime;
+        }
+
+        public GetInstanceResponseBodyData setStartTimestamp(Long startTimestamp) {
+            this.startTimestamp = startTimestamp;
+            return this;
+        }
+        public Long getStartTimestamp() {
+            return this.startTimestamp;
         }
 
         public GetInstanceResponseBodyData setStatus(String status) {
@@ -1635,12 +1755,21 @@ public class GetInstanceResponseBody extends TeaModel {
             return this.topicCount;
         }
 
+        @Deprecated
         public GetInstanceResponseBodyData setUpdateTime(String updateTime) {
             this.updateTime = updateTime;
             return this;
         }
         public String getUpdateTime() {
             return this.updateTime;
+        }
+
+        public GetInstanceResponseBodyData setUpdateTimestamp(Long updateTimestamp) {
+            this.updateTimestamp = updateTimestamp;
+            return this;
+        }
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
         }
 
         public GetInstanceResponseBodyData setUserId(String userId) {

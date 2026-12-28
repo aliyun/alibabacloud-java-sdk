@@ -45,20 +45,20 @@ public class ExecuteMigrationOperationRequest extends TeaModel {
          * <p>The parameter information. The parameter type is a JSON string. Refer to the examples.</p>
          * <p>Valid values for the action field:</p>
          * <ul>
-         * <li>MIGRATE_FORWARD: Migrate forward.</li>
-         * <li>MIGRATE_BACKWARD: Migrate backward.</li>
+         * <li>MIGRATE_FORWARD: migrate forward</li>
+         * <li>MIGRATE_BACKWARD: migrate backward</li>
          * </ul>
          * <p>Valid values for the targetStage field:</p>
          * <ul>
-         * <li>MIGRATE_WAIT: Read and write the source cluster.</li>
-         * <li>DOUBLE_READ: Write to the source cluster with redundant reads.</li>
-         * <li>SWITCH_WRITE: Write to the destination cluster with redundant reads.</li>
-         * <li>MIGRATE_FINISH: Read and write the destination cluster.</li>
+         * <li>MIGRATE_WAIT: read and write the source cluster</li>
+         * <li>DOUBLE_READ: write to the source cluster with redundant reads</li>
+         * <li>SWITCH_WRITE: write to the destination cluster with redundant reads</li>
+         * <li>MIGRATE_FINISH: read and write the destination cluster</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>For forward migration, you can only advance to the next stage sequentially.</li>
-         * <li>For rollback, you can roll back to any previous stage.</li>
+         * <li>For migrating forward, you can only advance to the next stage sequentially.</li>
+         * <li>For rolling back, you can roll back to any previous stage.</li>
          * </ul>
          * </blockquote>
          * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTopicsShrinkRequest extends TeaModel {
     /**
-     * <p>The filter condition for the query. If not specified, all topics in the instance are returned.</p>
+     * <p>The filter condition for the query. If this parameter is not specified, all topics of the instance are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>topic_test</p>
@@ -14,13 +14,13 @@ public class ListTopicsShrinkRequest extends TeaModel {
     public String filter;
 
     /**
-     * <p>The message type of the topic.</p>
+     * <p>The message types of the topics.</p>
      */
     @NameInMap("messageTypes")
     public String messageTypesShrink;
 
     /**
-     * <p>The page number of the results to return.</p>
+     * <p>The page number of the returned results.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -29,10 +29,10 @@ public class ListTopicsShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The maximum number of results to display per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
-     * <p>3</p>
+     * <p>10</p>
      */
     @NameInMap("pageSize")
     public Integer pageSize;

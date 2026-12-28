@@ -8,7 +8,7 @@ public class ListMigrationsRequest extends TeaModel {
      * <p>The filter conditions for the query.</p>
      * 
      * <strong>example:</strong>
-     * <p>xx</p>
+     * <p>demo-migration</p>
      */
     @NameInMap("filter")
     public String filter;

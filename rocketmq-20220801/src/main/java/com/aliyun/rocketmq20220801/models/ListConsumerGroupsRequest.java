@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListConsumerGroupsRequest extends TeaModel {
     /**
-     * <p>The filter condition for the query. If you do not specify this parameter, all consumer groups under the specified instance are queried.</p>
+     * <p>The filter condition for the query. If this parameter is not specified, all consumer groups of the specified instance are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>CID-TEST</p>
@@ -14,7 +14,7 @@ public class ListConsumerGroupsRequest extends TeaModel {
     public String filter;
 
     /**
-     * <p>The paging page number. Specifies which page of results to return.</p>
+     * <p>The page number of the returned results.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,8 +23,8 @@ public class ListConsumerGroupsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The paging size. The maximum number of results to return per page.</p>
-     * <p>Valid values: [10,100].</p>
+     * <p>The number of entries per page.</p>
+     * <p>Valid values: 10 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
