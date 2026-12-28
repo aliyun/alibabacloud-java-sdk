@@ -2337,6 +2337,47 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.</p>
+     * 
+     * @param request DeleteSessionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteSessionResponse
+     */
+    public DeleteSessionResponse deleteSessionWithOptions(String SessionID, DeleteSessionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteSession"),
+            new TeaPair("version", "2015-12-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/intelligence/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(SessionID) + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteSessionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.</p>
+     * 
+     * @param request DeleteSessionRequest
+     * @return DeleteSessionResponse
+     */
+    public DeleteSessionResponse deleteSession(String SessionID, DeleteSessionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteSessionWithOptions(SessionID, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Deletes an orchestration template that is no longer needed.</p>
      * 
      * @param headers map
@@ -4399,6 +4440,98 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.describeResourcesDeleteProtectionWithOptions(ClusterId, ResourceType, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.</p>
+     * 
+     * @param request DescribeSessionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeSessionResponse
+     */
+    public DescribeSessionResponse describeSessionWithOptions(String SessionID, DescribeSessionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeSession"),
+            new TeaPair("version", "2015-12-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/intelligence/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(SessionID) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeSessionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.</p>
+     * 
+     * @param request DescribeSessionRequest
+     * @return DescribeSessionResponse
+     */
+    public DescribeSessionResponse describeSession(String SessionID, DescribeSessionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.describeSessionWithOptions(SessionID, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.</p>
+     * 
+     * @param request DescribeSessionMessagesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeSessionMessagesResponse
+     */
+    public DescribeSessionMessagesResponse describeSessionMessagesWithOptions(String SessionID, DescribeSessionMessagesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("max_results", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("next_token", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeSessionMessages"),
+            new TeaPair("version", "2015-12-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/intelligence/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(SessionID) + "/messages"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeSessionMessagesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.</p>
+     * 
+     * @param request DescribeSessionMessagesRequest
+     * @return DescribeSessionMessagesResponse
+     */
+    public DescribeSessionMessagesResponse describeSessionMessages(String SessionID, DescribeSessionMessagesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.describeSessionMessagesWithOptions(SessionID, request, headers, runtime);
     }
 
     /**

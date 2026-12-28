@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSessionsResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of sessions returned per page for this query.</p>
+     * <p>The maximum number of sessions to return per page for this query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -76,7 +76,7 @@ public class ListSessionsResponseBody extends TeaModel {
 
     public static class ListSessionsResponseBodySessions extends TeaModel {
         /**
-         * <p>The session summary. The content varies depending on the session source and may be empty if no summary is generated.</p>
+         * <p>The session summary. The content varies based on the session source and may be empty if no summary is generated.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;title&quot;:&quot;Query cluster status&quot;}</p>
@@ -94,7 +94,7 @@ public class ListSessionsResponseBody extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The session context. The specific content varies depending on the session scenario.</p>
+         * <p>The session context. The specific content varies based on the session scenario.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;cluster_id&quot;:&quot;c0123456789abcdef0123456789abcdef&quot;}</p>
@@ -103,7 +103,7 @@ public class ListSessionsResponseBody extends TeaModel {
         public java.util.Map<String, ?> context;
 
         /**
-         * <p>The time when the session was created, in RFC 3339 format and the UTC time zone.</p>
+         * <p>The time when the session was created. The time follows the RFC 3339 standard and is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-22T08:00:00Z</p>
@@ -121,7 +121,7 @@ public class ListSessionsResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The ID of the session.</p>
+         * <p>The session ID, which is used to identify a session.</p>
          * 
          * <strong>example:</strong>
          * <p>3ab93bc4c0f842f18f12db2ea11cbfa7</p>
@@ -148,7 +148,7 @@ public class ListSessionsResponseBody extends TeaModel {
         public String title;
 
         /**
-         * <p>The time when the session was last updated, in RFC 3339 format and the UTC time zone.</p>
+         * <p>The time when the session was last updated. The time follows the RFC 3339 standard and is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-22T08:01:00Z</p>

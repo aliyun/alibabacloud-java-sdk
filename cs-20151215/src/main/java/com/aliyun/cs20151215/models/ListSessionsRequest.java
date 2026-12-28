@@ -23,7 +23,7 @@ public class ListSessionsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Omit this parameter for the first request. To retrieve the next page, keep the filter conditions unchanged and pass the next token returned in the previous response.</p>
+     * <p>The pagination token. Omit this parameter for the first query. To query the next page, keep the filter conditions unchanged and pass the next_token returned from the previous request as is.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJpZCI6MTAwfQ==</p>
