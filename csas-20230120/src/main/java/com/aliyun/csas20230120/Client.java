@@ -5836,7 +5836,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of user terminal devices under the current Alibaba Cloud account.</p>
+     * <p>Queries the details of user terminal devices in the current Alibaba Cloud account.</p>
      * 
      * @param request GetUserDeviceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5864,7 +5864,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of user terminal devices under the current Alibaba Cloud account.</p>
+     * <p>Queries the details of user terminal devices in the current Alibaba Cloud account.</p>
      * 
      * @param request GetUserDeviceRequest
      * @return GetUserDeviceResponse
@@ -8924,7 +8924,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of user endpoint devices under the current Alibaba Cloud account.</p>
+     * <p>Queries the user terminal devices within the current Alibaba Cloud account.</p>
      * 
      * @param request ListUserDevicesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9029,6 +9029,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("SortBy", request.sortBy);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.tunnelStatuses)) {
+            query.put("TunnelStatuses", request.tunnelStatuses);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.username)) {
             query.put("Username", request.username);
         }
@@ -9056,7 +9060,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of user endpoint devices under the current Alibaba Cloud account.</p>
+     * <p>Queries the user terminal devices within the current Alibaba Cloud account.</p>
      * 
      * @param request ListUserDevicesRequest
      * @return ListUserDevicesResponse

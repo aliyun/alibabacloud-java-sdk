@@ -11,19 +11,19 @@ public class ListUserDevicesRequest extends TeaModel {
     public java.util.List<String> appStatuses;
 
     /**
-     * <p>The client versions.</p>
+     * <p>The collection of client versions.</p>
      */
     @NameInMap("AppVersions")
     public java.util.List<String> appVersions;
 
     /**
-     * <p>The passwordless logon statuses of user endpoint devices.</p>
+     * <p>Filters user terminal devices by auto-login status.</p>
      */
     @NameInMap("AutoLoginStatuses")
     public java.util.List<String> autoLoginStatuses;
 
     /**
-     * <p>The page number of the current page for paging. Valid values: 1 to 10000.</p>
+     * <p>The page number of the current page displayed in a paging query. Valid values: 1 to 10000.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class ListUserDevicesRequest extends TeaModel {
     public Long currentPage;
 
     /**
-     * <p>The department to which the user belongs. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces.</p>
+     * <p>The department to which the user belongs. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces.</p>
      * 
      * <strong>example:</strong>
      * <p>Test Department</p>
@@ -42,10 +42,10 @@ public class ListUserDevicesRequest extends TeaModel {
     public String department;
 
     /**
-     * <p>The ownership of the endpoint device. Valid values:</p>
+     * <p>The ownership of the terminal device. Valid values:</p>
      * <ul>
      * <li><strong>Personal</strong>: Personal device.</li>
-     * <li><strong>Company</strong>: Corporate device.</li>
+     * <li><strong>Company</strong>: Company device.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,7 +55,7 @@ public class ListUserDevicesRequest extends TeaModel {
     public String deviceBelong;
 
     /**
-     * <p>The device group ID.</p>
+     * <p>The ID of the device group.</p>
      * 
      * <strong>example:</strong>
      * <p>device-group-5191cf830a5e****</p>
@@ -64,25 +64,25 @@ public class ListUserDevicesRequest extends TeaModel {
     public String deviceGroupId;
 
     /**
-     * <p>The endpoint device statuses.</p>
+     * <p>The terminal device statuses.</p>
      */
     @NameInMap("DeviceStatuses")
     public java.util.List<String> deviceStatuses;
 
     /**
-     * <p>The endpoint device IDs.</p>
+     * <p>The IDs of the terminal devices.</p>
      */
     @NameInMap("DeviceTags")
     public java.util.List<String> deviceTags;
 
     /**
-     * <p>The operating system types of the endpoint devices.</p>
+     * <p>The operating system types of the terminal devices.</p>
      */
     @NameInMap("DeviceTypes")
     public java.util.List<String> deviceTypes;
 
     /**
-     * <p>Filters user endpoint devices by disk encryption status. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user endpoint devices that have not reported their disk encryption status.</p>
+     * <p>Filters user terminal devices by disk encryption status. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user terminal devices that have not reported their disk encryption status.</p>
      */
     @NameInMap("DiskEncryptStatuses")
     public java.util.List<String> diskEncryptStatuses;
@@ -94,7 +94,7 @@ public class ListUserDevicesRequest extends TeaModel {
     public java.util.List<String> dlpStatuses;
 
     /**
-     * <p>The name of the endpoint device. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (<em>), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (</em>), the system also queries all endpoint devices whose names contain 4-byte UTF-8 characters.</p>
+     * <p>The name of the terminal device. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (<em>), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (</em>), the system also queries all terminal devices whose names contain 4-byte UTF-8 characters.</p>
      * 
      * <strong>example:</strong>
      * <p>win10-64bit</p>
@@ -109,7 +109,7 @@ public class ListUserDevicesRequest extends TeaModel {
     public java.util.List<String> iaStatuses;
 
     /**
-     * <p>The internal IP address of the endpoint device.</p>
+     * <p>The internal IP address of the terminal device.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.XX.XX</p>
@@ -118,7 +118,7 @@ public class ListUserDevicesRequest extends TeaModel {
     public String innerIp;
 
     /**
-     * <p>The MAC address of the endpoint device.</p>
+     * <p>The MAC address of the terminal device.</p>
      * 
      * <strong>example:</strong>
      * <p>00:16:XX:XX:7c:46</p>
@@ -139,7 +139,7 @@ public class ListUserDevicesRequest extends TeaModel {
     public java.util.List<String> paStatuses;
 
     /**
-     * <p>The number of entries per page for paging. Valid values: 1 to 500.</p>
+     * <p>The number of entries to return on each page in a paging query. Valid values: 1 to 500.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -151,8 +151,8 @@ public class ListUserDevicesRequest extends TeaModel {
     /**
      * <p>The user ID. You can obtain the value from the following operations:</p>
      * <ul>
-     * <li><a href="~~GetUserDevice~~">GetUserDevice</a>: Queries the details of a user endpoint device.</li>
-     * <li><a href="~~ListUserDevices~~">ListUserDevices</a>: Queries user endpoint devices in batches.</li>
+     * <li><a href="~~GetUserDevice~~">GetUserDevice</a>: Queries the details of a user terminal device.</li>
+     * <li><a href="~~ListUserDevices~~">ListUserDevices</a>: Lists user terminal devices.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -164,8 +164,8 @@ public class ListUserDevicesRequest extends TeaModel {
     /**
      * <p>Specifies whether sharing is enabled for the device. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Enabled.</li>
-     * <li><strong>false</strong>: Disabled.</li>
+     * <li><strong>true</strong>: Sharing is enabled.</li>
+     * <li><strong>false</strong>: Sharing is disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -193,7 +193,7 @@ public class ListUserDevicesRequest extends TeaModel {
     public String snSystem;
 
     /**
-     * <p>The sort parameter. Valid values:</p>
+     * <p>The sorting parameter. Valid values:</p>
      * <ul>
      * <li><strong>Username</strong>: Sorts by Username in ascending order.</li>
      * <li><strong>AppVersion</strong>: Sorts by AppVersion in descending order.</li>
@@ -208,7 +208,13 @@ public class ListUserDevicesRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>The username. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), hyphens (-), asterisks (*), at signs (@), and spaces.</p>
+     * <p>Filters user terminal devices by network access control configuration status. You can specify up to two statuses, and each status can be specified only once. If you do not specify any status or specify both statuses, user terminal devices are not filtered by network access control status.</p>
+     */
+    @NameInMap("TunnelStatuses")
+    public java.util.List<String> tunnelStatuses;
+
+    /**
+     * <p>The username. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), hyphens (-), asterisks (*), at signs (@), and spaces.</p>
      * 
      * <strong>example:</strong>
      * <p>Mr. Wang</p>
@@ -217,10 +223,10 @@ public class ListUserDevicesRequest extends TeaModel {
     public String username;
 
     /**
-     * <p>The name of the office zone.</p>
+     * <p>The name of the workspace.</p>
      * 
      * <strong>example:</strong>
-     * <p>Test Office Zone</p>
+     * <p>Test workspace</p>
      */
     @NameInMap("Workshop")
     public String workshop;
@@ -420,6 +426,14 @@ public class ListUserDevicesRequest extends TeaModel {
     }
     public String getSortBy() {
         return this.sortBy;
+    }
+
+    public ListUserDevicesRequest setTunnelStatuses(java.util.List<String> tunnelStatuses) {
+        this.tunnelStatuses = tunnelStatuses;
+        return this;
+    }
+    public java.util.List<String> getTunnelStatuses() {
+        return this.tunnelStatuses;
     }
 
     public ListUserDevicesRequest setUsername(String username) {
