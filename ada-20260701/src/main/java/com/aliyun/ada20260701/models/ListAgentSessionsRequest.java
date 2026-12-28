@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentSessionsRequest extends TeaModel {
     /**
-     * <p>The correlation identifier for this call. This identifier is echoed in the response and does not provide idempotency guarantees.</p>
+     * <p>The correlation identifier for this call. It is echoed in the response and does not provide idempotency guarantees.</p>
      * 
      * <strong>example:</strong>
      * <p>request-001</p>
@@ -14,7 +14,7 @@ public class ListAgentSessionsRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The JSON-RPC protocol version. Set this parameter to 2.0.</p>
+     * <p>The JSON-RPC protocol version. Set the value to <code>2.0</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>2.0</p>
@@ -63,7 +63,7 @@ public class ListAgentSessionsRequest extends TeaModel {
 
     public static class ListAgentSessionsRequestParams extends TeaModel {
         /**
-         * <p>Optional. Filters sessions by agent name. The maximum length is 64 characters.</p>
+         * <p>Optional. Filters sessions by agent name. The maximum length is 64.</p>
          * 
          * <strong>example:</strong>
          * <p>review-agent-demo</p>
@@ -81,7 +81,7 @@ public class ListAgentSessionsRequest extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The NextToken returned from the previous page. Do not pass this parameter on the first page. In the first phase, the default uses a native opaque cursor. Keep the same filter conditions and pass the token back as is.</p>
+         * <p>The NextToken returned in the previous response. Do not specify this parameter for the first page. In Phase 1, native opaque cursors are used by default. Keep the same filter conditions and pass the token back unchanged.</p>
          * 
          * <strong>example:</strong>
          * <p>next-token-example</p>

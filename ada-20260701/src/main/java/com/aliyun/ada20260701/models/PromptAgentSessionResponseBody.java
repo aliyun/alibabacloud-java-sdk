@@ -50,7 +50,7 @@ public class PromptAgentSessionResponseBody extends TeaModel {
     public Object params;
 
     /**
-     * <p>The request diagnostic identifier. This identifier is not guaranteed to be included in every frame. You should also retain the diagnostic information in the response headers.</p>
+     * <p>The request diagnostic identifier. This field is not guaranteed to be included in every frame. You should also retain the diagnostic information in the response headers.</p>
      * 
      * <strong>example:</strong>
      * <p>0A1B2C3D-4E5F-6789-ABCD-EF0123456789</p>

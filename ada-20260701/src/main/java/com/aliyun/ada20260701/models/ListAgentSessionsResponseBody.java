@@ -14,7 +14,7 @@ public class ListAgentSessionsResponseBody extends TeaModel {
     public ListAgentSessionsResponseBodyJsonRpcResponse jsonRpcResponse;
 
     /**
-     * <p>The server-side request ID used to troubleshoot this call.</p>
+     * <p>The server-side request ID. It is used to troubleshoot this call.</p>
      * 
      * <strong>example:</strong>
      * <p>0A1B2C3D-4E5F-6789-ABCD-EF0123456789</p>
@@ -54,7 +54,7 @@ public class ListAgentSessionsResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The credential for querying the next page. Pass this value as is to Params.NextToken. Pagination ends when this value is not returned or is empty.</p>
+         * <p>The token for querying the next page. Pass it as is to Params.NextToken. Pagination ends when it is not returned or is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>next-token-example</p>
@@ -104,7 +104,7 @@ public class ListAgentSessionsResponseBody extends TeaModel {
 
     public static class ListAgentSessionsResponseBodyJsonRpcResponse extends TeaModel {
         /**
-         * <p>The Id from the request, echoed as is.</p>
+         * <p>The Id in the request, echoed as is.</p>
          * 
          * <strong>example:</strong>
          * <p>request-001</p>
@@ -122,7 +122,7 @@ public class ListAgentSessionsResponseBody extends TeaModel {
         public String jsonrpc;
 
         /**
-         * <p>The paginated result.</p>
+         * <p>The paged result.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;MaxResults&quot;:20,&quot;NextToken&quot;:&quot;next-token-example&quot;,&quot;SessionList&quot;:[{&quot;sessionId&quot;:&quot;0123456789abcdef0123456789abcdef&quot;}]}</p>

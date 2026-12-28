@@ -23,7 +23,7 @@ public class PromptAgentSessionRequest extends TeaModel {
     public String jsonrpc;
 
     /**
-     * <p>The structure of the business parameters. For core nested fields, refer to the supplementary instructions.</p>
+     * <p>The business parameter structure. For core nested fields, see the supplementary description.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

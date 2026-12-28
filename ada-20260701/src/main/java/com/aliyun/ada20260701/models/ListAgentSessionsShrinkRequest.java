@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentSessionsShrinkRequest extends TeaModel {
     /**
-     * <p>The correlation identifier for this call. This identifier is echoed in the response and does not provide idempotency guarantees.</p>
+     * <p>The correlation identifier for this call. It is echoed in the response and does not provide idempotency guarantees.</p>
      * 
      * <strong>example:</strong>
      * <p>request-001</p>
@@ -14,7 +14,7 @@ public class ListAgentSessionsShrinkRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The JSON-RPC protocol version. Set this parameter to 2.0.</p>
+     * <p>The JSON-RPC protocol version. Set the value to <code>2.0</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>2.0</p>
