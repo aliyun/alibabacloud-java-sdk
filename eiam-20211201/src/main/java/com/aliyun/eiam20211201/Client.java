@@ -17953,7 +17953,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disassociates the TOTP from a specified user.</p>
+     * <p>Unbinds the TOTP of a specified user.</p>
      * 
      * @param request UnbindTotpAuthenticatorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17964,6 +17964,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
             query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.totpAuthenticatorId)) {
+            query.put("TotpAuthenticatorId", request.totpAuthenticatorId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.userId)) {
@@ -17989,7 +17993,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disassociates the TOTP from a specified user.</p>
+     * <p>Unbinds the TOTP of a specified user.</p>
      * 
      * @param request UnbindTotpAuthenticatorRequest
      * @return UnbindTotpAuthenticatorResponse

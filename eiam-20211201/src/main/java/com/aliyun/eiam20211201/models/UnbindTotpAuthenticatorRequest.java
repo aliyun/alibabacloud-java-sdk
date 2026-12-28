@@ -15,6 +15,15 @@ public class UnbindTotpAuthenticatorRequest extends TeaModel {
     public String instanceId;
 
     /**
+     * <p>The unique identifier of the OTP server. If this parameter is not specified, the default value is iauthn_totp (standard TOTP).</p>
+     * 
+     * <strong>example:</strong>
+     * <p>iauthn_totp</p>
+     */
+    @NameInMap("TotpAuthenticatorId")
+    public String totpAuthenticatorId;
+
+    /**
      * <p>UserID</p>
      * <p>This parameter is required.</p>
      * 
@@ -35,6 +44,14 @@ public class UnbindTotpAuthenticatorRequest extends TeaModel {
     }
     public String getInstanceId() {
         return this.instanceId;
+    }
+
+    public UnbindTotpAuthenticatorRequest setTotpAuthenticatorId(String totpAuthenticatorId) {
+        this.totpAuthenticatorId = totpAuthenticatorId;
+        return this;
+    }
+    public String getTotpAuthenticatorId() {
+        return this.totpAuthenticatorId;
     }
 
     public UnbindTotpAuthenticatorRequest setUserId(String userId) {
