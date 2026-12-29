@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Boundary extends TeaModel {
     /**
-     * <p>Height</p>
+     * <p>The height in pixels (px).</p>
      * 
      * <strong>example:</strong>
      * <p>300</p>
@@ -14,7 +14,7 @@ public class Boundary extends TeaModel {
     public Long height;
 
     /**
-     * <p>Left</p>
+     * <p>The distance of the vertex X-coordinate from the left edge, in pixels (px).</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,13 +23,13 @@ public class Boundary extends TeaModel {
     public Long left;
 
     /**
-     * <p>The polygon coordinate list.</p>
+     * <p>The closed polygon area enclosed by multiple points. This is valid when the boundary describes a polygon box instead of a rectangular box. &gt;Notice: This field and the rectangular area parameters composed of Width, Height, Left, and Top are mutually exclusive. The boundary description can only be a rectangular box or a polygon box, and the specific type matches the shape of the box content.</p>
      */
     @NameInMap("Polygon")
     public java.util.List<PointInt64> polygon;
 
     /**
-     * <p>Top</p>
+     * <p>The distance of the vertex Y-coordinate from the top edge, in pixels (px).</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -38,7 +38,7 @@ public class Boundary extends TeaModel {
     public Long top;
 
     /**
-     * <p>Width</p>
+     * <p>The width in pixels (px).</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

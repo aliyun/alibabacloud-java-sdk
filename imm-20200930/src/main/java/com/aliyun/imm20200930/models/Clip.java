@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Clip extends TeaModel {
     /**
-     * <p>The time range of the event clip</p>
+     * <p>The time range of the event snippet.</p>
      */
     @NameInMap("TimeRange")
     public java.util.List<Long> timeRange;

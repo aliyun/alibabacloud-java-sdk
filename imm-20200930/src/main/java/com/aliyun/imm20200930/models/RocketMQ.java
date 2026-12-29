@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RocketMQ extends TeaModel {
     /**
-     * <p>InstanceId</p>
+     * <p>The ID of the RocketMQ instance. This parameter is required if you use RocketMQ for message notifications.</p>
      * 
      * <strong>example:</strong>
      * <p>MQ_INST_11111111111_BYcNy2Nc</p>
@@ -14,7 +14,7 @@ public class RocketMQ extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>TopicName</p>
+     * <p>The name of the RocketMQ topic. This parameter is required if you use RocketMQ for message notifications.</p>
      * 
      * <strong>example:</strong>
      * <p>topic1</p>

@@ -5,13 +5,16 @@ import com.aliyun.tea.*;
 
 public class InputFile extends TeaModel {
     /**
-     * <p>Addresses</p>
+     * <p>The list of address information.</p>
+     * <blockquote>
+     * <p>Notice: This field takes effect only for the UpdateFileMeta and BatchUpdateFileMeta operations.</notice></p>
+     * </blockquote>
      */
     @NameInMap("Addresses")
     public java.util.List<Address> addresses;
 
     /**
-     * <p>Album</p>
+     * <p>The album.</p>
      * 
      * <strong>example:</strong>
      * <p>FirstAlbum</p>
@@ -20,7 +23,7 @@ public class InputFile extends TeaModel {
     public String album;
 
     /**
-     * <p>AlbumArtist</p>
+     * <p>The album artist.</p>
      * 
      * <strong>example:</strong>
      * <p>Jane</p>
@@ -29,7 +32,7 @@ public class InputFile extends TeaModel {
     public String albumArtist;
 
     /**
-     * <p>Artist</p>
+     * <p>The artist.</p>
      * 
      * <strong>example:</strong>
      * <p>Jane</p>
@@ -38,7 +41,7 @@ public class InputFile extends TeaModel {
     public String artist;
 
     /**
-     * <p>Composer</p>
+     * <p>The composer.</p>
      * 
      * <strong>example:</strong>
      * <p>Jane</p>
@@ -47,7 +50,7 @@ public class InputFile extends TeaModel {
     public String composer;
 
     /**
-     * <p>ContentType</p>
+     * <p>Optional. Leave this field empty in most cases. The content type (MIME type) of the file.</p>
      * 
      * <strong>example:</strong>
      * <p>image/jpeg</p>
@@ -56,7 +59,8 @@ public class InputFile extends TeaModel {
     public String contentType;
 
     /**
-     * <p>CustomId</p>
+     * <p>Optional. The custom ID of the file. After the file is indexed into the dataset, this ID is stored as an attribute of the row metadata to associate and map the file with your business system. You can specify this value based on your business requirements, such as associating a URI with an ID in your system. Specify a globally unique value.</p>
+     * <p>During queries, this field supports prefix queries and sorting. For more information, see <a href="https://help.aliyun.com/document_detail/2743991.html">Supported fields and operators</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>member-image-id-0001</p>
@@ -65,7 +69,7 @@ public class InputFile extends TeaModel {
     public String customId;
 
     /**
-     * <p>CustomLabels</p>
+     * <p>Optional. The list of custom labels for the file. This field stores custom key names and key-value pairs for your business. You can use these labels as filters during queries. For more information, see <a href="https://help.aliyun.com/document_detail/2743991.html">Supported fields and operators</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -78,13 +82,16 @@ public class InputFile extends TeaModel {
     public java.util.Map<String, ?> customLabels;
 
     /**
-     * <p>Figures</p>
+     * <p>Optional. The list of figures to be updated. This field is used to remove a figure from a figure group or modify a figure group. For more information, see <a href="https://help.aliyun.com/document_detail/477175.html">Face clustering</a>.</p>
+     * <blockquote>
+     * <p>Notice: This field takes effect only for the UpdateFileMeta and BatchUpdateFileMeta operations.</notice></p>
+     * </blockquote>
      */
     @NameInMap("Figures")
     public java.util.List<InputFileFigures> figures;
 
     /**
-     * <p>FileHash</p>
+     * <p>Optional. Leave this field empty in most cases. The hash value of the file. This field is required only when the URI is a PDS URI.</p>
      * 
      * <strong>example:</strong>
      * <p>1d9c280a7c4f67f7ef873e28449dbe17</p>
@@ -93,13 +100,16 @@ public class InputFile extends TeaModel {
     public String fileHash;
 
     /**
-     * <p>Labels</p>
+     * <p>The list of intelligent labels.</p>
+     * <blockquote>
+     * <p>Notice: This field takes effect only for the UpdateFileMeta and BatchUpdateFileMeta operations.</notice></p>
+     * </blockquote>
      */
     @NameInMap("Labels")
     public java.util.List<Label> labels;
 
     /**
-     * <p>LatLong</p>
+     * <p>The GPS latitude and longitude information.</p>
      * 
      * <strong>example:</strong>
      * <p>30.134390,120.074997</p>
@@ -108,7 +118,7 @@ public class InputFile extends TeaModel {
     public String latLong;
 
     /**
-     * <p>MediaType</p>
+     * <p>Optional. Leave this field empty in most cases. The media type of the file.</p>
      * 
      * <strong>example:</strong>
      * <p>image</p>
@@ -117,7 +127,7 @@ public class InputFile extends TeaModel {
     public String mediaType;
 
     /**
-     * <p>OSSURI</p>
+     * <p>Optional. Leave this field empty in most cases. The path of the OSS file. This field is optional only when the URI is a PDS URI.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://test-bucket/test-object.jpg</p>
@@ -126,7 +136,7 @@ public class InputFile extends TeaModel {
     public String OSSURI;
 
     /**
-     * <p>Performer</p>
+     * <p>The performer.</p>
      * 
      * <strong>example:</strong>
      * <p>Jane</p>
@@ -135,7 +145,7 @@ public class InputFile extends TeaModel {
     public String performer;
 
     /**
-     * <p>ProduceTime</p>
+     * <p>The time when the photo was taken.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-06-29T14:50:13.011643661+08:00</p>
@@ -144,7 +154,7 @@ public class InputFile extends TeaModel {
     public String produceTime;
 
     /**
-     * <p>Title</p>
+     * <p>The title of the file.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -153,7 +163,12 @@ public class InputFile extends TeaModel {
     public String title;
 
     /**
-     * <p>URI</p>
+     * <p>Required. The URI of the file object to be indexed or whose metadata is to be updated in the current request. OSS and PDS URIs are supported.</p>
+     * <p>The format of an OSS URI is <code>oss://${Bucket}/${Object}</code>, where <code>${Bucket}</code> is the name of the OSS bucket that resides in the same region as the current project, and <code>${Object}</code> is the full path of the file including the file name extension.</p>
+     * <p>The format of a PDS URI is <code>pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}</code>.</p>
+     * <blockquote>
+     * <p>Notice: URIs that start with <code>HTTP</code> are not supported.</notice></p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>oss://test-bucket/test-object</p>
@@ -312,7 +327,13 @@ public class InputFile extends TeaModel {
 
     public static class InputFileFigures extends TeaModel {
         /**
-         * <p>FigureClusterId</p>
+         * <p>The ID of the figure cluster. This includes the following reserved special cluster ID names:</p>
+         * <ul>
+         * <li><p>figure-cluster-id-independent: The face does not have a suitable group at the moment. When new images are added to the dataset and face clustering is performed, this face may be assigned to a group.</p>
+         * </li>
+         * <li><p>figure-cluster-id-unavailable: The face has not been clustered yet. That is, face clustering has not been performed after new images are added to the dataset.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Cluster-dbe72fec-b84c-4ab6-885b-3678e64****</p>
@@ -321,7 +342,7 @@ public class InputFile extends TeaModel {
         public String figureClusterId;
 
         /**
-         * <p>FigureId</p>
+         * <p>The ID of the figure object.</p>
          * 
          * <strong>example:</strong>
          * <p>2cb3c51e-b406-4b0c-af1b-897d88e1****</p>
@@ -330,7 +351,7 @@ public class InputFile extends TeaModel {
         public String figureId;
 
         /**
-         * <p>FigureType</p>
+         * <p>The figure type. Set this field to the fixed value <code>face</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>face</p>

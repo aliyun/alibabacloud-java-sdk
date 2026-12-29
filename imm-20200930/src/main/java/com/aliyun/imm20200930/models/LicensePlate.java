@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class LicensePlate extends TeaModel {
     /**
-     * <p>The boundary information of the license plate.</p>
+     * <p>The license plate bounding box.</p>
      */
     @NameInMap("Boundary")
     public Boundary boundary;
@@ -23,7 +23,7 @@ public class LicensePlate extends TeaModel {
      * <p>The license plate number.</p>
      * 
      * <strong>example:</strong>
-     * <p>川A0123</p>
+     * <p>鲁A8***8</p>
      */
     @NameInMap("Content")
     public String content;

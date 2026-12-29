@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PointInt64 extends TeaModel {
     /**
-     * <p>The distance from the X-coordinate of the vertex to the left edge. Unit: pixel.</p>
+     * <p>The distance of the vertex X-coordinate from the left edge, in pixels (px).</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,7 +14,7 @@ public class PointInt64 extends TeaModel {
     public Long x;
 
     /**
-     * <p>The distance from the Y-coordinate of the vertex to the top. Unit: pixel.</p>
+     * <p>The distance of the vertex Y-coordinate from the top edge, in pixels (px).</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

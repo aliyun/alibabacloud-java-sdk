@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Figure extends TeaModel {
     /**
-     * <p>Age</p>
+     * <p>The age.</p>
      * 
      * <strong>example:</strong>
      * <p>29</p>
@@ -14,7 +14,7 @@ public class Figure extends TeaModel {
     public Long age;
 
     /**
-     * <p>AgeSD</p>
+     * <p>The standard deviation of the age.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -23,7 +23,7 @@ public class Figure extends TeaModel {
     public Float ageSD;
 
     /**
-     * <p>Attractive</p>
+     * <p>The facial attractiveness score. A higher score indicates greater attractiveness. Valid values: 0 to 1.</p>
      * 
      * <strong>example:</strong>
      * <p>0.96</p>
@@ -32,7 +32,7 @@ public class Figure extends TeaModel {
     public Float attractive;
 
     /**
-     * <p>Beard</p>
+     * <p>Indicates whether the person has a beard.</p>
      * 
      * <strong>example:</strong>
      * <p>none</p>
@@ -41,7 +41,7 @@ public class Figure extends TeaModel {
     public String beard;
 
     /**
-     * <p>BeardConfidence</p>
+     * <p>The confidence level of the beard detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,13 +50,13 @@ public class Figure extends TeaModel {
     public Float beardConfidence;
 
     /**
-     * <p>Boundary</p>
+     * <p>The face boundary information.</p>
      */
     @NameInMap("Boundary")
     public Boundary boundary;
 
     /**
-     * <p>Emotion</p>
+     * <p>The emotion.</p>
      * 
      * <strong>example:</strong>
      * <p>happiness</p>
@@ -65,7 +65,7 @@ public class Figure extends TeaModel {
     public String emotion;
 
     /**
-     * <p>EmotionConfidence</p>
+     * <p>The confidence level of the emotion detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.</p>
      * 
      * <strong>example:</strong>
      * <p>0.707845687866210</p>
@@ -74,7 +74,7 @@ public class Figure extends TeaModel {
     public Float emotionConfidence;
 
     /**
-     * <p>FaceQuality</p>
+     * <p>The face quality score. This score evaluates whether the image quality is suitable for face recognition. A higher score indicates better quality. Valid values: 0 to 1.</p>
      * 
      * <strong>example:</strong>
      * <p>0.960875928401947</p>
@@ -83,7 +83,7 @@ public class Figure extends TeaModel {
     public Float faceQuality;
 
     /**
-     * <p>FigureClusterConfidence</p>
+     * <p>The confidence level of the clustering. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -92,7 +92,13 @@ public class Figure extends TeaModel {
     public Float figureClusterConfidence;
 
     /**
-     * <p>FigureClusterId</p>
+     * <p>The figure cluster ID. This includes the following reserved special cluster ID names:</p>
+     * <ul>
+     * <li><p>figure-cluster-id-independent: The face does not have a suitable group yet. The face may be assigned to a group when face clustering is performed after new images are added to the dataset.</p>
+     * </li>
+     * <li><p>figure-cluster-id-unavailable: The face has not been clustered yet. That is, face clustering has not been performed after new images are added to the dataset.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Cluster-dbe72fec-b84c-4ab6-885b-3678e64****</p>
@@ -101,7 +107,7 @@ public class Figure extends TeaModel {
     public String figureClusterId;
 
     /**
-     * <p>FigureConfidence</p>
+     * <p>The confidence level of the figure object. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -110,7 +116,7 @@ public class Figure extends TeaModel {
     public Float figureConfidence;
 
     /**
-     * <p>FigureId</p>
+     * <p>The figure object ID.</p>
      * 
      * <strong>example:</strong>
      * <p>868a9e74-cde5-4c7a-9013-28bb984****</p>
@@ -119,7 +125,7 @@ public class Figure extends TeaModel {
     public String figureId;
 
     /**
-     * <p>FigureType</p>
+     * <p>The figure type.</p>
      * 
      * <strong>example:</strong>
      * <p>face</p>
@@ -128,7 +134,7 @@ public class Figure extends TeaModel {
     public String figureType;
 
     /**
-     * <p>Gender</p>
+     * <p>The gender.</p>
      * 
      * <strong>example:</strong>
      * <p>female</p>
@@ -137,7 +143,7 @@ public class Figure extends TeaModel {
     public String gender;
 
     /**
-     * <p>GenderConfidence</p>
+     * <p>The confidence level of the gender detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -146,7 +152,7 @@ public class Figure extends TeaModel {
     public Float genderConfidence;
 
     /**
-     * <p>Glasses</p>
+     * <p>Indicates whether the person wears glasses.</p>
      * 
      * <strong>example:</strong>
      * <p>none</p>
@@ -155,7 +161,7 @@ public class Figure extends TeaModel {
     public String glasses;
 
     /**
-     * <p>GlassesConfidence</p>
+     * <p>The confidence level of the glasses detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.</p>
      * 
      * <strong>example:</strong>
      * <p>0.8</p>
@@ -164,7 +170,7 @@ public class Figure extends TeaModel {
     public Float glassesConfidence;
 
     /**
-     * <p>Hat</p>
+     * <p>Indicates whether the person wears a hat.</p>
      * 
      * <strong>example:</strong>
      * <p>none</p>
@@ -173,7 +179,7 @@ public class Figure extends TeaModel {
     public String hat;
 
     /**
-     * <p>HatConfidence</p>
+     * <p>The confidence level of the hat detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -181,11 +187,14 @@ public class Figure extends TeaModel {
     @NameInMap("HatConfidence")
     public Float hatConfidence;
 
+    /**
+     * <p>The head pose information.</p>
+     */
     @NameInMap("HeadPose")
     public HeadPose headPose;
 
     /**
-     * <p>Mask</p>
+     * <p>Indicates whether the person wears a mask.</p>
      * 
      * <strong>example:</strong>
      * <p>none</p>
@@ -194,7 +203,7 @@ public class Figure extends TeaModel {
     public String mask;
 
     /**
-     * <p>MaskConfidence</p>
+     * <p>The confidence level of the mask detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -203,7 +212,7 @@ public class Figure extends TeaModel {
     public Float maskConfidence;
 
     /**
-     * <p>Mouth</p>
+     * <p>Indicates whether the mouth is open.</p>
      * 
      * <strong>example:</strong>
      * <p>close</p>
@@ -212,7 +221,7 @@ public class Figure extends TeaModel {
     public String mouth;
 
     /**
-     * <p>MouthConfidence</p>
+     * <p>The confidence level of the mouth status detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -221,7 +230,7 @@ public class Figure extends TeaModel {
     public Float mouthConfidence;
 
     /**
-     * <p>Sharpness</p>
+     * <p>The sharpness score. A higher score indicates a clearer face. Valid values: 0 to 1.</p>
      * 
      * <strong>example:</strong>
      * <p>0.7</p>

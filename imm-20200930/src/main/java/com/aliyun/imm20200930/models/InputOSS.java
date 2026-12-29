@@ -15,13 +15,13 @@ public class InputOSS extends TeaModel {
     public String bucket;
 
     /**
-     * <p>The match expressions.</p>
+     * <p>The filter expression.</p>
      */
     @NameInMap("MatchExpressions")
     public java.util.List<String> matchExpressions;
 
     /**
-     * <p>The object key prefix.</p>
+     * <p>The prefix of the object key.</p>
      * 
      * <strong>example:</strong>
      * <p>test-object</p>

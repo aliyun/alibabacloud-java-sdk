@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class KdtreeOption extends TeaModel {
     /**
-     * <p>The compression level. Valid values: 0 to 10. A greater value specifies a higher compression ratio and ensures better detail effects.</p>
+     * <p>The compression level. Valid values: 0 to 10. A larger value indicates better detail effects and a higher compression ratio.</p>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>5</p>
      */
     @NameInMap("CompressionLevel")
     public Integer compressionLevel;
 
     /**
-     * <p>The name of the library supported by a k-d tree. Set the value to draco. Default value: draco.</p>
+     * <p>The library name. Currently, Kdtree only supports draco. Default value: draco.</p>
      * 
      * <strong>example:</strong>
      * <p>draco</p>
@@ -23,10 +23,10 @@ public class KdtreeOption extends TeaModel {
     public String libraryName;
 
     /**
-     * <p>The number of bits for quantization. Valid values: 0 to 31. A greater value ensures that more details are retained. A value of 0 specifies that vertex compression is not performed.</p>
+     * <p>The number of quantization bits. Valid values: 0 to 31. A larger value preserves more details. A value of 0 indicates that vertex compression is not performed.</p>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>10</p>
      */
     @NameInMap("QuantizationBits")
     public Integer quantizationBits;

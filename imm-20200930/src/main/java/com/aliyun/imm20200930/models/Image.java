@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class Image extends TeaModel {
     /**
-     * <p>The image cropping suggestions. This parameter is reserved and not available.</p>
+     * <p>The list of cropping suggestions for the image. This parameter is reserved and not currently provided.</p>
      */
     @NameInMap("CroppingSuggestions")
     public java.util.List<CroppingSuggestion> croppingSuggestions;
 
     /**
-     * <p>The original EXIF information about the image. The EXIF information is stored in the serialized JSON format. For more information, see <a href="https://help.aliyun.com/document_detail/44975.html">Query image information</a>.</p>
+     * <p>The original EXIF information of the image, stored in the serialized format of a JSON object. Refer to <a href="https://help.aliyun.com/document_detail/44975.html">Obtain image information</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;FileSize&quot;:{&quot;value&quot;:&quot;29304&quot;},&quot;Format&quot;:{&quot;value&quot;:&quot;jpg&quot;}}</p>
@@ -20,7 +20,7 @@ public class Image extends TeaModel {
     public String EXIF;
 
     /**
-     * <p>The height of the image. Unit: pixels.</p>
+     * <p>The height of the image, in pixels (px).</p>
      * 
      * <strong>example:</strong>
      * <p>820</p>
@@ -35,7 +35,7 @@ public class Image extends TeaModel {
     public ImageScore imageScore;
 
     /**
-     * <p>The width of the image. Unit: pixels.</p>
+     * <p>The width of the image, in pixels (px).</p>
      * 
      * <strong>example:</strong>
      * <p>500</p>
@@ -44,7 +44,7 @@ public class Image extends TeaModel {
     public Long imageWidth;
 
     /**
-     * <p>The results of optical character recognition (OCR). This parameter is reserved and not available.</p>
+     * <p>The list of OCR recognition results. This parameter is reserved and not currently provided.</p>
      */
     @NameInMap("OCRContents")
     public java.util.List<OCRContents> OCRContents;

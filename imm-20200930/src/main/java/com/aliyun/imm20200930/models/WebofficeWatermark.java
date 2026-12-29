@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class WebofficeWatermark extends TeaModel {
     /**
-     * <p>The color and transparency of the text watermark.</p>
+     * <p>The color and opacity of the text watermark.</p>
      * 
      * <strong>example:</strong>
      * <p>rgba(192, 192, 192, 0.6)</p>
@@ -14,7 +14,7 @@ public class WebofficeWatermark extends TeaModel {
     public String fillStyle;
 
     /**
-     * <p>The font of the text watermark.</p>
+     * <p>The font information of the text watermark.</p>
      * 
      * <strong>example:</strong>
      * <p>bold 20px Serif</p>
@@ -23,7 +23,7 @@ public class WebofficeWatermark extends TeaModel {
     public String font;
 
     /**
-     * <p>The horizontal spacing of the text watermark. Unit: pixel.</p>
+     * <p>The horizontal spacing of the text watermark, in pixels (px).</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -32,7 +32,7 @@ public class WebofficeWatermark extends TeaModel {
     public Long horizontal;
 
     /**
-     * <p>The rotation of the text watermark. Unit: radian.</p>
+     * <p>The rotation angle of the text watermark, in radians.</p>
      * 
      * <strong>example:</strong>
      * <p>-0.7853982</p>
@@ -43,8 +43,10 @@ public class WebofficeWatermark extends TeaModel {
     /**
      * <p>The watermark type. Valid values:</p>
      * <ul>
-     * <li>0: no watermark.</li>
-     * <li>1: text watermark.</li>
+     * <li><p>0: no watermark</p>
+     * </li>
+     * <li><p>1: text watermark</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -54,9 +56,9 @@ public class WebofficeWatermark extends TeaModel {
     public Long type;
 
     /**
-     * <p>The watermark text.</p>
+     * <p>The text of the text watermark.</p>
      * <blockquote>
-     * <p> This parameter takes effect only if you set the Type parameter to 1.</p>
+     * <p>You can specify this parameter only when Type is set to 1.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -66,7 +68,7 @@ public class WebofficeWatermark extends TeaModel {
     public String value;
 
     /**
-     * <p>The vertical spacing of the text watermark. Unit: pixel.</p>
+     * <p>The vertical spacing of the text watermark, in pixels (px).</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

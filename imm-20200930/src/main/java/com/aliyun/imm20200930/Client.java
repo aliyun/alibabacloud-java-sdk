@@ -1491,15 +1491,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you use this API, make sure that you understand the billing methods and pricing of Intelligent Media Management (IMM).<blockquote>
-     * <p>Notice: Asynchronous tasks are not guaranteed to be completed within a specific time frame.</p>
+     * <li>Before you call this operation, make sure that you fully understand the billing methods and pricing of Intelligent Media Management.<blockquote>
+     * <p>Notice: Asynchronous tasks do not guarantee real-time processing.</p>
      * </blockquote>
      * </li>
-     * <li>Make sure that a project is created in IMM. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</li>
-     * <li>Make sure the service region and project are the same as those used to add the blind watermark using the <a href="https://help.aliyun.com/document_detail/2743655.html">EncodeBlindWatermark</a> operation. Otherwise, the watermark cannot be extracted.</li>
-     * <li>The watermark can be extracted even after the image undergoes attacks such as compression, scaling, clipping, and color changes.</li>
-     * <li>This API is compatible with the previous version of the blind watermarking feature. Some parameters are from the previous DecodeBlindWatermark API.</li>
-     * <li>This is an asynchronous API. After a task starts, its information is saved for only 7 days. After this period, the information can no longer be retrieved. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> API to retrieve the TaskId and view task information. Alternatively, set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through asynchronous notification messages.</li>
+     * <li>Make sure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</li>
+     * <li>Make sure that the region and project used for extracting the blind watermark are the same as those used for adding the blind watermark (<a href="https://help.aliyun.com/document_detail/2743655.html">EncodeBlindWatermark</a>). Otherwise, the extraction fails.</li>
+     * <li>You can still extract the watermark content from an image with a blind watermark even if the image has undergone certain attacks, such as compression, scaling, cropping, and color transformation.</li>
+     * <li>This operation is compatible with the legacy blind watermark feature. Some operation parameters are from the legacy DecodeBlindWatermark operation.</li>
+     * <li>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot retrieve the information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1550,6 +1550,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("TargetURI", request.targetURI);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.userData)) {
+            query.put("UserData", request.userData);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.watermarkType)) {
             query.put("WatermarkType", request.watermarkType);
         }
@@ -1574,15 +1578,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you use this API, make sure that you understand the billing methods and pricing of Intelligent Media Management (IMM).<blockquote>
-     * <p>Notice: Asynchronous tasks are not guaranteed to be completed within a specific time frame.</p>
+     * <li>Before you call this operation, make sure that you fully understand the billing methods and pricing of Intelligent Media Management.<blockquote>
+     * <p>Notice: Asynchronous tasks do not guarantee real-time processing.</p>
      * </blockquote>
      * </li>
-     * <li>Make sure that a project is created in IMM. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</li>
-     * <li>Make sure the service region and project are the same as those used to add the blind watermark using the <a href="https://help.aliyun.com/document_detail/2743655.html">EncodeBlindWatermark</a> operation. Otherwise, the watermark cannot be extracted.</li>
-     * <li>The watermark can be extracted even after the image undergoes attacks such as compression, scaling, clipping, and color changes.</li>
-     * <li>This API is compatible with the previous version of the blind watermarking feature. Some parameters are from the previous DecodeBlindWatermark API.</li>
-     * <li>This is an asynchronous API. After a task starts, its information is saved for only 7 days. After this period, the information can no longer be retrieved. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> API to retrieve the TaskId and view task information. Alternatively, set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through asynchronous notification messages.</li>
+     * <li>Make sure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</li>
+     * <li>Make sure that the region and project used for extracting the blind watermark are the same as those used for adding the blind watermark (<a href="https://help.aliyun.com/document_detail/2743655.html">EncodeBlindWatermark</a>). Otherwise, the extraction fails.</li>
+     * <li>You can still extract the watermark content from an image with a blind watermark even if the image has undergone certain attacks, such as compression, scaling, cropping, and color transformation.</li>
+     * <li>This operation is compatible with the legacy blind watermark feature. Some operation parameters are from the legacy DecodeBlindWatermark operation.</li>
+     * <li>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot retrieve the information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</li>
      * </ul>
      * 
      * <b>summary</b> : 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Story extends TeaModel {
     /**
-     * <p>The addresses.</p>
+     * <p>The list of address information.</p>
      */
     @NameInMap("Addresses")
     public java.util.List<Address> addresses;
@@ -17,7 +17,7 @@ public class Story extends TeaModel {
     public File cover;
 
     /**
-     * <p>The time when the story was created.</p>
+     * <p>The creation time of the story.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-01-14T10:17:18.102700407+08:00</p>
@@ -44,7 +44,7 @@ public class Story extends TeaModel {
     public java.util.Map<String, ?> customLabels;
 
     /**
-     * <p>The name of the dataset.</p>
+     * <p>The dataset name.</p>
      * 
      * <strong>example:</strong>
      * <p>dataset001</p>
@@ -53,19 +53,19 @@ public class Story extends TeaModel {
     public String datasetName;
 
     /**
-     * <p>The fluster IDs.</p>
+     * <p>The list of figure cluster IDs.</p>
      */
     @NameInMap("FigureClusterIds")
     public java.util.List<String> figureClusterIds;
 
     /**
-     * <p>The story files.</p>
+     * <p>The list of files included in the story.</p>
      */
     @NameInMap("Files")
     public java.util.List<File> files;
 
     /**
-     * <p>The ID of the story object.</p>
+     * <p>The story object ID.</p>
      * 
      * <strong>example:</strong>
      * <p>id1</p>
@@ -74,7 +74,7 @@ public class Story extends TeaModel {
     public String objectId;
 
     /**
-     * <p>The type of the object.</p>
+     * <p>The story object type.</p>
      * 
      * <strong>example:</strong>
      * <p>story</p>
@@ -83,7 +83,7 @@ public class Story extends TeaModel {
     public String objectType;
 
     /**
-     * <p>The ID of the owner to which the story belongs.</p>
+     * <p>The ID of the story owner.</p>
      * 
      * <strong>example:</strong>
      * <p>102321002****</p>
@@ -92,7 +92,7 @@ public class Story extends TeaModel {
     public String ownerId;
 
     /**
-     * <p>The name of the project.</p>
+     * <p>The project name.</p>
      * 
      * <strong>example:</strong>
      * <p>immtest</p>
@@ -101,7 +101,7 @@ public class Story extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The time when the story ends.</p>
+     * <p>The end time of the story.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-01-14T10:17:18.102700407+08:00</p>
@@ -110,7 +110,7 @@ public class Story extends TeaModel {
     public String storyEndTime;
 
     /**
-     * <p>The name of the story.</p>
+     * <p>The story name.</p>
      * 
      * <strong>example:</strong>
      * <p>name1</p>
@@ -119,7 +119,7 @@ public class Story extends TeaModel {
     public String storyName;
 
     /**
-     * <p>The time when the story starts.</p>
+     * <p>The start time of the story.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-01-14T10:17:18.102700407+08:00</p>
@@ -128,7 +128,7 @@ public class Story extends TeaModel {
     public String storyStartTime;
 
     /**
-     * <p>The subtype of the story.</p>
+     * <p>The story subtype.</p>
      * 
      * <strong>example:</strong>
      * <p>ImportantPerson</p>
@@ -146,7 +146,7 @@ public class Story extends TeaModel {
     public String storyType;
 
     /**
-     * <p>The time when the story was updated.</p>
+     * <p>The update time of the story.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-01-14T10:17:18.102700407+08:00</p>
