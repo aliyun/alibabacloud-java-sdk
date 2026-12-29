@@ -23,7 +23,7 @@ public class UploadUserCertificateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The instance ID of the certificate to be operated on.</p>
+     * <p>The instance ID of the certificate to be operated.</p>
      * 
      * <strong>example:</strong>
      * <p>cas-upload-xki1d0</p>

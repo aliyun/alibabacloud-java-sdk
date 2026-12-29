@@ -20,7 +20,7 @@ public class ListUploadInstanceCertificatesRequest extends TeaModel {
     public String certificateStatus;
 
     /**
-     * <p>The identifier of the upload instance after upload certificate hosting is enabled.</p>
+     * <p>The identifier of the upload instance after uploaded certificate hosting is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>cas_dv-cn-123</p>
@@ -29,7 +29,7 @@ public class ListUploadInstanceCertificatesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The maximum number of entries to return in this request.</p>
+     * <p>The maximum number of entries to return for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -38,7 +38,7 @@ public class ListUploadInstanceCertificatesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query. If NextToken is empty, no more results are available.</p>
+     * <p>The token used to start the next query. If NextToken is empty, no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>1d2db86sca4384811e0b5e8707e68181f</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UploadUserCertificateRequest extends TeaModel {
     /**
-     * <p>The content of a non-ShangMi certificate in PEM format.</p>
+     * <p>The content of the non-ShangMi (SM) certificate in PEM format.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN CERTIFICATE----- MIIF...... -----END CERTIFICATE-----</p>
@@ -23,7 +23,22 @@ public class UploadUserCertificateRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.</p>
+     * <p>Specifies whether to perform a dry run on this request. Valid values:</p>
+     * <ul>
+     * <li><p><strong>true</strong>: sends a check request and does not create an application load balancing instance. The check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the <code>DryRunOperation</code> error code is returned.</p>
+     * </li>
+     * <li><p><strong>false</strong> (default): sends a normal request. If the check succeeds, the HTTP 2xx status code is returned and the operation is directly performed.</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
+
+    /**
+     * <p>The content of the ShangMi (SM) encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN CERTIFICATE-----
@@ -34,7 +49,7 @@ public class UploadUserCertificateRequest extends TeaModel {
     public String encryptCert;
 
     /**
-     * <p>The private key content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.</p>
+     * <p>The private key content of the ShangMi (SM) encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN EC PRIVATE KEY-----
@@ -54,7 +69,7 @@ public class UploadUserCertificateRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The private key content of a non-ShangMi certificate in PEM format.</p>
+     * <p>The private key content of the non-ShangMi (SM) certificate in PEM format.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN CERTIFICATE-----
@@ -65,9 +80,9 @@ public class UploadUserCertificateRequest extends TeaModel {
     public String key;
 
     /**
-     * <p>The custom certificate name. The maximum length is 63 characters. All character types are supported, including letters, digits, and underscores.</p>
+     * <p>The custom certificate name. Maximum length: 63 characters. All character types are supported, including letters, digits, and underscores.</p>
      * <blockquote>
-     * <p>Certificate names must be unique within the same account.</p>
+     * <p>The certificate name must be unique within the same account.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -87,7 +102,7 @@ public class UploadUserCertificateRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.</p>
+     * <p>The content of the ShangMi (SM) signing certificate in PEM format. This field is ignored if Cert and Key are not empty.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN CERTIFICATE-----
@@ -98,7 +113,7 @@ public class UploadUserCertificateRequest extends TeaModel {
     public String signCert;
 
     /**
-     * <p>The private key content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.</p>
+     * <p>The private key content of the ShangMi (SM) signing certificate in PEM format. This field is ignored if Cert and Key are not empty.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN EC PRIVATE KEY-----
@@ -133,6 +148,14 @@ public class UploadUserCertificateRequest extends TeaModel {
     }
     public String getClientToken() {
         return this.clientToken;
+    }
+
+    public UploadUserCertificateRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public UploadUserCertificateRequest setEncryptCert(String encryptCert) {

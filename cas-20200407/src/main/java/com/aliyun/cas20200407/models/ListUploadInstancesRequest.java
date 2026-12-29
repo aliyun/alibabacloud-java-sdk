@@ -7,10 +7,10 @@ public class ListUploadInstancesRequest extends TeaModel {
     /**
      * <p>The status of the certificate. Valid values:</p>
      * <ul>
-     * <li><strong>issued</strong>: issued</li>
-     * <li><strong>revoked</strong>: revoked</li>
-     * <li><strong>willExpire</strong>: about to expire</li>
-     * <li><strong>expired</strong>: expired</li>
+     * <li><strong>issued</strong>: Issued.</li>
+     * <li><strong>revoked</strong>: Revoked.</li>
+     * <li><strong>willExpire</strong>: Expiring soon.</li>
+     * <li><strong>expired</strong>: Expired.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +20,7 @@ public class ListUploadInstancesRequest extends TeaModel {
     public String certificateStatus;
 
     /**
-     * <p>The keyword for fuzzy match, which matches domain names, instance names, or corresponding resource IDs.</p>
+     * <p>The keyword for fuzzy match. The keyword matches domain names, instance names, or corresponding resource IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cert-instanceId</p>
@@ -29,7 +29,7 @@ public class ListUploadInstancesRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The maximum number of entries to return for a single request. Default value: 20.</p>
+     * <p>The maximum number of entries to return per page. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -38,7 +38,7 @@ public class ListUploadInstancesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query. If this parameter is empty, no more results are available.</p>
+     * <p>The token used to start the next query. An empty value indicates that no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>1d2db86sca4384811e0b5e8707e68181f</p>
@@ -56,7 +56,11 @@ public class ListUploadInstancesRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>Specifies whether hosting is enabled. Valid values: 1: yes. 0: no.</p>
+     * <p>Specifies whether hosting is enabled. Valid values:</p>
+     * <ul>
+     * <li>1: Yes.</li>
+     * <li>0: No.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateUploadInstanceTrusteeRequest extends TeaModel {
     /**
-     * <p>The ID of the certificate. You must specify either CertificateId or OrderId.</p>
+     * <p>The ID of the certificate. You must specify either CertificateId or OrderId. They cannot both be empty.</p>
      * 
      * <strong>example:</strong>
      * <p>18594156</p>
@@ -25,7 +25,7 @@ public class UpdateUploadInstanceTrusteeRequest extends TeaModel {
     /**
      * <p>The custom certificate name. The name can be up to 128 characters in length and can contain all types of characters, including letters, digits, and underscores.</p>
      * <blockquote>
-     * <p>Certificate names must be unique for the same user.</p>
+     * <p>Certificate names must be unique within the same account.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

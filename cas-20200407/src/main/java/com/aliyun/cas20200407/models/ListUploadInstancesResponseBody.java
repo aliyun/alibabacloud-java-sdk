@@ -11,7 +11,7 @@ public class ListUploadInstancesResponseBody extends TeaModel {
     public java.util.List<ListUploadInstancesResponseBodyInstanceList> instanceList;
 
     /**
-     * <p>The maximum number of entries to return for a single request. Default value: 20.</p>
+     * <p>The maximum number of entries to return per page. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListUploadInstancesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query. If this parameter is empty, no more results are available.</p>
+     * <p>The token used to start the next query. An empty value indicates that no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>1d2db86sca4384811e0b5e8707e68181f</p>
@@ -38,7 +38,7 @@ public class ListUploadInstancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of results.</p>
+     * <p>The total number of entries returned.</p>
      * 
      * <strong>example:</strong>
      * <p>23</p>
@@ -93,7 +93,7 @@ public class ListUploadInstancesResponseBody extends TeaModel {
 
     public static class ListUploadInstancesResponseBodyInstanceList extends TeaModel {
         /**
-         * <p>The key algorithm used by the CSR. Valid values: RSA, ECC, and SM2.</p>
+         * <p>The key algorithm used for the CSR. Valid values: RSA, ECC, and SM2.</p>
          * 
          * <strong>example:</strong>
          * <p>RSA_2048</p>
@@ -140,10 +140,10 @@ public class ListUploadInstancesResponseBody extends TeaModel {
         /**
          * <p>The status of the certificate. Valid values:</p>
          * <ul>
-         * <li><strong>issued</strong>: issued</li>
-         * <li><strong>revoked</strong>: revoked</li>
-         * <li><strong>willExpire</strong>: about to expire</li>
-         * <li><strong>expired</strong>: expired</li>
+         * <li><strong>issued</strong>: Issued.</li>
+         * <li><strong>revoked</strong>: Revoked.</li>
+         * <li><strong>willExpire</strong>: Expiring soon.</li>
+         * <li><strong>expired</strong>: Expired.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -153,7 +153,7 @@ public class ListUploadInstancesResponseBody extends TeaModel {
         public String certificateStatus;
 
         /**
-         * <p>The domain name associated with the certificate.</p>
+         * <p>The domain name bound to the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>test.com</p>
@@ -180,10 +180,10 @@ public class ListUploadInstancesResponseBody extends TeaModel {
         public String issuer;
 
         /**
-         * <p>The length of the key algorithm.</p>
+         * <p>The key length.</p>
          * <ul>
-         * <li>The length of the RSA algorithm is generally 2048, 3072, or 4096.</li>
-         * <li>The length of the ECC and SM2 algorithms is generally 256.</li>
+         * <li>For the RSA algorithm, the key length is typically 2048, 3072, or 4096.</li>
+         * <li>For the ECC and SM2 algorithms, the key length is typically 256.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -229,7 +229,7 @@ public class ListUploadInstancesResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The subject alternative names (SANs) of the certificate.</p>
+         * <p>The Subject Alternative Names (SANs) of the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>2019052465390263.ao.yrt-tech.com,<a href="http://www.2019052465390263.ao.yrt-tech.com">www.2019052465390263.ao.yrt-tech.com</a></p>
@@ -240,13 +240,13 @@ public class ListUploadInstancesResponseBody extends TeaModel {
         /**
          * <p>The instance status. Valid values:</p>
          * <ul>
-         * <li><strong>inactive</strong>: not in use</li>
-         * <li><strong>pending</strong>: under review, and the latest certificate is committed for review</li>
-         * <li><strong>willExpire</strong>: the instance is about to expire</li>
-         * <li><strong>expired</strong>: the instance has expired</li>
-         * <li><strong>refund</strong>: refunded</li>
-         * <li><strong>normal</strong>: normal</li>
-         * <li><strong>closed</strong>: shutdown and unavailable</li>
+         * <li><strong>inactive</strong>: Pending use.</li>
+         * <li><strong>pending</strong>: Under review. The latest certificate is committed for review.</li>
+         * <li><strong>willExpire</strong>: Expiring soon.</li>
+         * <li><strong>expired</strong>: Expired.</li>
+         * <li><strong>refund</strong>: Refunded.</li>
+         * <li><strong>normal</strong>: Normal.</li>
+         * <li><strong>closed</strong>: Shutdown and unavailable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -256,11 +256,10 @@ public class ListUploadInstancesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>Specifies whether hosting is enabled.</p>
-         * <p>Valid values:</p>
+         * <p>Specifies whether hosting is enabled. Valid values:</p>
          * <ul>
-         * <li>1: yes.</li>
-         * <li>0: no.</li>
+         * <li>1: Yes.</li>
+         * <li>0: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
