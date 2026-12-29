@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdateTaskAttributeRequest extends TeaModel {
     /**
-     * <p>Specifies whether to automatically execute the node. Default value: false.</p>
+     * <p>Specifies whether to automatically execute the task. Default value: false.</p>
      * <ul>
-     * <li>true: After the preview is complete (terraform plan), the execution (terraform apply) is automatically performed without manual confirmation.</li>
-     * <li>false: After the preview is complete (terraform plan), manual confirmation is required before the execution (terraform apply) starts.</li>
+     * <li>true: Automatically executes the task (terraform apply) after the preview (terraform plan) is completed, without requiring manual confirmation.</li>
+     * <li>false: Requires manual confirmation to start the execution (terraform apply) after the preview (terraform plan) is completed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,8 +20,8 @@ public class UpdateTaskAttributeRequest extends TeaModel {
     /**
      * <p>Specifies whether to automatically destroy resources after creation. Default value: false.</p>
      * <ul>
-     * <li>true: After the execution is complete (terraform apply), the destroy operation (terraform destroy) is automatically performed without manual confirmation.</li>
-     * <li>false: After the execution is complete (terraform apply), no further action is taken.</li>
+     * <li>true: Automatically executes the destroy operation (terraform destroy) after the execution (terraform apply) is completed, without requiring manual confirmation.</li>
+     * <li>false: Performs no operation after the execution (terraform apply) is completed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class UpdateTaskAttributeRequest extends TeaModel {
     public Boolean autoDestroy;
 
     /**
-     * <p>The idempotency token. Format: [0-9a-zA-Z-]{1,64}. Use a UUID.</p>
+     * <p>The idempotency token. Format: [0-9a-zA-Z-]{1,64}. A UUID is recommended.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,13 +50,22 @@ public class UpdateTaskAttributeRequest extends TeaModel {
     public String description;
 
     /**
+     * <p>The task execution engine. If this parameter is omitted, the original value is retained. The engine cannot be switched after the task is created.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Terraform</p>
+     */
+    @NameInMap("engineType")
+    public String engineType;
+
+    /**
      * <p>The project group information.</p>
      */
     @NameInMap("groupInfo")
     public UpdateTaskAttributeRequestGroupInfo groupInfo;
 
     /**
-     * <p>Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one node can use this parameter.</p>
+     * <p>Specifies whether to use a state file. Default value: false. This parameter applies when the template is sourced from resource export. Only one task can use the state file.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -74,11 +83,11 @@ public class UpdateTaskAttributeRequest extends TeaModel {
     public String moduleVersion;
 
     /**
-     * <p>The node name. The name must meet the following requirements:</p>
+     * <p>The task name. The name must meet the following requirements:</p>
      * <ul>
      * <li>The name must be 2 to 128 characters in length.</li>
-     * <li>The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). The name cannot start or end with a hyphen, underscore, or period.</li>
-     * <li>The name must be unique among all node resources within the current account.</li>
+     * <li>The name can contain uppercase and lowercase letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). It cannot start or end with a hyphen, underscore, or period.</li>
+     * <li>The name must be unique among the tasks within the current account.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -88,13 +97,13 @@ public class UpdateTaskAttributeRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The list of resource protection strategies.</p>
+     * <p>The list of resource protection policies.</p>
      */
     @NameInMap("protectionStrategy")
     public java.util.List<String> protectionStrategy;
 
     /**
-     * <p>The RAM role. The system assumes this role to execute the template when a new job is triggered. This parameter is required when the job trigger method is not manual.</p>
+     * <p>The Resource Access Management (RAM) role. The system assumes this role to execute the template when a new job is triggered. This parameter is required when the job trigger method is not manual.</p>
      * 
      * <strong>example:</strong>
      * <p>role</p>
@@ -112,19 +121,19 @@ public class UpdateTaskAttributeRequest extends TeaModel {
     public Boolean skipPropertyValidation;
 
     /**
-     * <p>Specifies whether to skip region validation. Valid values: true indicates skipping, false indicates not skipping.</p>
+     * <p>Specifies whether to skip region validation. A value of true indicates that region validation is skipped. A value of false indicates that region validation is not skipped.</p>
      */
     @NameInMap("skipRegionValidation")
     public Boolean skipRegionValidation;
 
     /**
-     * <p>The list of tags for the node.</p>
+     * <p>The list of tags for the task.</p>
      */
     @NameInMap("tags")
     public java.util.List<UpdateTaskAttributeRequestTags> tags;
 
     /**
-     * <p>The Terraform Provider version. Use the <strong>ListTerraformProviderVersions</strong> API to query the list of supported versions.</p>
+     * <p>The Terraform provider version. You can call the <strong>ListTerraformProviderVersions</strong> operation to query the list of supported versions.</p>
      * 
      * <strong>example:</strong>
      * <p>1.248.0</p>
@@ -133,7 +142,7 @@ public class UpdateTaskAttributeRequest extends TeaModel {
     public String terraformProviderVersion;
 
     /**
-     * <p>The Terraform version. Use the <strong>ListAvailableTerraformVersions</strong> API to obtain the list of supported versions. Default value: 1.5.7.</p>
+     * <p>The Terraform version. You can call the <strong>ListAvailableTerraformVersions</strong> operation to query the list of supported versions. Default value: 1.5.7.</p>
      * 
      * <strong>example:</strong>
      * <p>1.5.7</p>
@@ -142,14 +151,14 @@ public class UpdateTaskAttributeRequest extends TeaModel {
     public String terraformVersion;
 
     /**
-     * <p>The job trigger method.</p>
+     * <p>The job trigger method. Valid values:</p>
      * <ul>
-     * <li>Manual: manual trigger (default).</li>
-     * <li>NewVersion: triggered when a new template version is published.</li>
-     * <li>ParameterSetUpdated: triggered when the parameter set content changes or the parameter set attach relationship changes.</li>
-     * <li>Auto: automatically triggered when the node properties change, such as creating a node, changing the execution version, or changing the job trigger policy (when changed from another method to Auto).</li>
+     * <li>Manual: Manual trigger. This is the default value.</li>
+     * <li>NewVersion: Triggered when a new version of the template is published.</li>
+     * <li>ParameterSetUpdated: Triggered when the parameter content of the parameter set or the association of the parameter set changes.</li>
+     * <li>Auto: Automatically triggered when a property of the node itself changes, such as creating a node, executing a version, or changing the job trigger policy to Auto.</li>
      * </ul>
-     * <p>The <strong>ramRole</strong> parameter is required for non-manual triggers.</p>
+     * <p>The <strong>ramRole</strong> parameter is required when the trigger method is not manual.</p>
      * 
      * <strong>example:</strong>
      * <p>Manual</p>
@@ -192,6 +201,14 @@ public class UpdateTaskAttributeRequest extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public UpdateTaskAttributeRequest setEngineType(String engineType) {
+        this.engineType = engineType;
+        return this;
+    }
+    public String getEngineType() {
+        return this.engineType;
     }
 
     public UpdateTaskAttributeRequest setGroupInfo(UpdateTaskAttributeRequestGroupInfo groupInfo) {
@@ -334,7 +351,7 @@ public class UpdateTaskAttributeRequest extends TeaModel {
 
     public static class UpdateTaskAttributeRequestTags extends TeaModel {
         /**
-         * <p>The tag key of the node.</p>
+         * <p>The tag key of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -343,7 +360,7 @@ public class UpdateTaskAttributeRequest extends TeaModel {
         public String tagKey;
 
         /**
-         * <p>The tag value of the node.</p>
+         * <p>The tag value of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

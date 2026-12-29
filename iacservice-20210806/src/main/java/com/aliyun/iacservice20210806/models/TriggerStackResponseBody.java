@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TriggerStackResponseBody extends TeaModel {
     /**
-     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+     * <p>The unique identifier of the request. This parameter is used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>5FE84246-BB17-54BF-9F7A-F496270AC6DA</p>

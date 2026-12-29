@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetStackTriggerResultResponseBody extends TeaModel {
     /**
-     * <p>The unique identifier of the request. It is used for troubleshooting.</p>
+     * <p>The unique identifier of the request, which is used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>B39B62C5-3A20-5AA3-8A1C-DBCFD50C9142</p>
@@ -14,13 +14,13 @@ public class GetStackTriggerResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The execution results of the specified stack in this trigger operation.</p>
+     * <p>The execution results of the specified stack in the current trigger operation.</p>
      */
     @NameInMap("stackResult")
     public GetStackTriggerResultResponseBodyStackResult stackResult;
 
     /**
-     * <p>The ID of the trigger operation. It is used together with the stack ID to query the execution results of this operation.</p>
+     * <p>The ID of the trigger operation. This ID is used together with the stack ID to query the execution results.</p>
      * 
      * <strong>example:</strong>
      * <p>event-as151av2iadc5f6c2k0****</p>
@@ -86,7 +86,7 @@ public class GetStackTriggerResultResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The URL to view the execution details of the deployment.</p>
+         * <p>The URL used to view the execution details of the deployment.</p>
          */
         @NameInMap("url")
         public String url;
@@ -132,13 +132,13 @@ public class GetStackTriggerResultResponseBody extends TeaModel {
 
     public static class GetStackTriggerResultResponseBodyStackResult extends TeaModel {
         /**
-         * <p>The list of deployment details for the current stack. This list may be empty if deployment records have not been generated.</p>
+         * <p>The list of deployment details for the current stack. This list may be empty if the deployment records have not been generated.</p>
          */
         @NameInMap("deployments")
         public java.util.List<GetStackTriggerResultResponseBodyStackResultDeployments> deployments;
 
         /**
-         * <p>The error code returned when the execution of the current stack fails. For example, <code>StackDeployment.NotFound</code> may be returned if no deployment record is found.</p>
+         * <p>The error code returned when the execution of the current stack fails. For example, <code>StackDeployment.NotFound</code> may be returned if no deployment records are found.</p>
          * 
          * <strong>example:</strong>
          * <p>StackDeployment.NotFound</p>
@@ -147,7 +147,7 @@ public class GetStackTriggerResultResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The description of the execution result of the current stack. If the execution fails, you can troubleshoot the issue based on the error code and deployment details.</p>
+         * <p>The description of the execution results for the current stack. If the execution fails, you can troubleshoot the cause by checking the error code and deployment details.</p>
          * 
          * <strong>example:</strong>
          * <p>Stack execution failed</p>
@@ -174,7 +174,7 @@ public class GetStackTriggerResultResponseBody extends TeaModel {
         public String stackName;
 
         /**
-         * <p>The execution status of the current stack. For example, <code>Waiting</code> indicates that the execution is pending, <code>Deploying</code> indicates that the execution is in progress, <code>Deployed</code> indicates that the current operation is completed, and <code>Errored</code> indicates that the execution failed. <code>Deployed</code> may also be returned when a plan is completed. Refer to the deployment details to determine whether the resource changes have been applied.</p>
+         * <p>The execution status of the current stack. For example, <code>Waiting</code> indicates that the execution is pending, <code>Deploying</code> indicates that the execution is in progress, <code>Deployed</code> indicates that the current operation is complete, and <code>Errored</code> indicates that the execution failed. <code>Deployed</code> may also be returned when a plan is complete. Check the deployment details to determine whether the resource changes have been executed.</p>
          * 
          * <strong>example:</strong>
          * <p>Deployed</p>
@@ -183,7 +183,7 @@ public class GetStackTriggerResultResponseBody extends TeaModel {
         public String stackStatus;
 
         /**
-         * <p>The overall status of the trigger event. For example, <code>Running</code> indicates that the execution is in progress, <code>Success</code> indicates success, <code>Errored</code> indicates that the event failed, and <code>Canceled</code> indicates that the event is canceled. This field may not be returned in history records.</p>
+         * <p>The overall status of the trigger event. For example, <code>Running</code> indicates that the event continues to execute, <code>Success</code> indicates success, <code>Errored</code> indicates that the event failed, and <code>Canceled</code> indicates that the event was canceled. This field may not be returned for a historical record.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>

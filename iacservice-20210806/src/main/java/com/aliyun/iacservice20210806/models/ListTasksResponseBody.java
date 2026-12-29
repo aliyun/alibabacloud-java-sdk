@@ -14,7 +14,7 @@ public class ListTasksResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 100.</p>
+     * <p>The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -169,7 +169,7 @@ public class ListTasksResponseBody extends TeaModel {
 
     public static class ListTasksResponseBodyTasksTags extends TeaModel {
         /**
-         * <p>The task tag key.</p>
+         * <p>The tag key of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>name</p>
@@ -178,7 +178,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag key of the template.</p>
+         * <p>The tag key of the module.</p>
          * 
          * <strong>example:</strong>
          * <p>name</p>
@@ -196,7 +196,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String tagValue;
 
         /**
-         * <p>The task tag value.</p>
+         * <p>The tag value of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>iac-demo</p>
@@ -245,7 +245,7 @@ public class ListTasksResponseBody extends TeaModel {
 
     public static class ListTasksResponseBodyTasks extends TeaModel {
         /**
-         * <p>Indicates whether the task is automatically executed.</p>
+         * <p>Specifies whether to automatically execute the task.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -254,7 +254,7 @@ public class ListTasksResponseBody extends TeaModel {
         public Boolean autoApply;
 
         /**
-         * <p>The time when the task was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.</p>
+         * <p>The time when the task was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-07-11T15:09:53Z</p>
@@ -272,7 +272,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String currentJobId;
 
         /**
-         * <p>The status of the current job.</p>
+         * <p>The current job status.</p>
          * 
          * <strong>example:</strong>
          * <p>Pending</p>
@@ -281,7 +281,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String currentJobStatus;
 
         /**
-         * <p>Indicates whether deletion protection is enabled. Deletion protection is automatically enabled when managed resources exist.</p>
+         * <p>Specifies whether deletion protection is enabled. Deletion protection is automatically enabled when managed resources are involved.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -290,13 +290,22 @@ public class ListTasksResponseBody extends TeaModel {
         public Boolean deletionProtection;
 
         /**
-         * <p>The task group information.</p>
+         * <p>The execution engine used by the task. Valid values: Terraform and OpenTofu.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Terraform</p>
+         */
+        @NameInMap("engineType")
+        public String engineType;
+
+        /**
+         * <p>The group information of the task.</p>
          */
         @NameInMap("groupInfo")
         public ListTasksResponseBodyTasksGroupInfo groupInfo;
 
         /**
-         * <p>The latest version number of the template.</p>
+         * <p>The latest version number of the module.</p>
          * 
          * <strong>example:</strong>
          * <p>v3</p>
@@ -305,7 +314,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String latestModuleVersion;
 
         /**
-         * <p>The template ID.</p>
+         * <p>The module ID.</p>
          * 
          * <strong>example:</strong>
          * <p>mod-518855d9a058c331e9c60bc0ce</p>
@@ -314,7 +323,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String moduleId;
 
         /**
-         * <p>The template name.</p>
+         * <p>The module name.</p>
          * 
          * <strong>example:</strong>
          * <p>mod-name</p>
@@ -323,7 +332,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String moduleName;
 
         /**
-         * <p>The template version.</p>
+         * <p>The module version.</p>
          * 
          * <strong>example:</strong>
          * <p>v1</p>
@@ -343,8 +352,8 @@ public class ListTasksResponseBody extends TeaModel {
         /**
          * <p>The task status. Valid values:</p>
          * <ul>
-         * <li>Available: The task is in an available state with no job running.</li>
-         * <li>Running: The task is in a running state with a current job in progress.</li>
+         * <li>Available: The task is available and no jobs are running.</li>
+         * <li>Running: The task is running and a job is currently running.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -367,6 +376,15 @@ public class ListTasksResponseBody extends TeaModel {
          */
         @NameInMap("taskId")
         public String taskId;
+
+        /**
+         * <p>The execution engine version used by the task. You can use this parameter in combination with engineType to determine whether the version belongs to Terraform or OpenTofu.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1.5.7</p>
+         */
+        @NameInMap("terraformVersion")
+        public String terraformVersion;
 
         public static ListTasksResponseBodyTasks build(java.util.Map<String, ?> map) throws Exception {
             ListTasksResponseBodyTasks self = new ListTasksResponseBodyTasks();
@@ -411,6 +429,14 @@ public class ListTasksResponseBody extends TeaModel {
         }
         public Boolean getDeletionProtection() {
             return this.deletionProtection;
+        }
+
+        public ListTasksResponseBodyTasks setEngineType(String engineType) {
+            this.engineType = engineType;
+            return this;
+        }
+        public String getEngineType() {
+            return this.engineType;
         }
 
         public ListTasksResponseBodyTasks setGroupInfo(ListTasksResponseBodyTasksGroupInfo groupInfo) {
@@ -483,6 +509,14 @@ public class ListTasksResponseBody extends TeaModel {
         }
         public String getTaskId() {
             return this.taskId;
+        }
+
+        public ListTasksResponseBodyTasks setTerraformVersion(String terraformVersion) {
+            this.terraformVersion = terraformVersion;
+            return this;
+        }
+        public String getTerraformVersion() {
+            return this.terraformVersion;
         }
 
     }

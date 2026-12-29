@@ -23,7 +23,7 @@ public class ListTasksShrinkRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The key ID.</p>
+     * <p>The KMS key ID.</p>
      * 
      * <strong>example:</strong>
      * <p>21a90f5d-a469-4ac4-a8ea-f6e1e7470e6f</p>
@@ -32,7 +32,7 @@ public class ListTasksShrinkRequest extends TeaModel {
     public String kmsKeyId;
 
     /**
-     * <p>The template ID.</p>
+     * <p>The module ID.</p>
      * 
      * <strong>example:</strong>
      * <p>mod-1525e992f1b62139d1c437d64ae</p>
@@ -50,7 +50,7 @@ public class ListTasksShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 100.</p>
+     * <p>The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -70,12 +70,12 @@ public class ListTasksShrinkRequest extends TeaModel {
     /**
      * <p>The job status. Valid values:</p>
      * <ul>
-     * <li>Planning: The job is in the Plan execution phase.</li>
-     * <li>Planned: The job has completed the Plan execution.</li>
-     * <li>PlannedAndFinished: After the Plan execution is complete, no diff is found. The job is in a final state.</li>
-     * <li>Applying: The job is in the Apply execution phase.</li>
-     * <li>Applied: The job has completed the Apply execution.</li>
-     * <li>Errored: The job execution encountered an error and entered a final state.</li>
+     * <li>Planning: The job is in the plan execution phase.</li>
+     * <li>Planned: The job has completed the plan execution.</li>
+     * <li>PlannedAndFinished: The job is in the final state because no differences are found after the plan execution.</li>
+     * <li>Applying: The job is in the apply execution phase.</li>
+     * <li>Applied: The job has completed the apply execution.</li>
+     * <li>Errored: The job has encountered an error during execution and entered the final state.</li>
      * </ul>
      * 
      * <strong>example:</strong>

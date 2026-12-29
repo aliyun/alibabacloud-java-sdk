@@ -7,8 +7,8 @@ public class CreateTaskRequest extends TeaModel {
     /**
      * <p>Specifies whether to automatically execute the task. Default value: false.</p>
      * <ul>
-     * <li>true: After the preview is complete (terraform plan), the execution (terraform apply) is automatically performed without manual confirmation.</li>
-     * <li>false: After the preview is complete (terraform plan), manual confirmation is required before the execution (terraform apply) starts.</li>
+     * <li>true: Automatically executes the task (terraform apply) after the preview (terraform plan) is completed, without requiring manual confirmation.</li>
+     * <li>false: Requires manual confirmation to start the execution (terraform apply) after the preview (terraform plan) is completed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,10 +18,10 @@ public class CreateTaskRequest extends TeaModel {
     public Boolean autoApply;
 
     /**
-     * <p>Specifies whether to automatically destroy resources after creation. Default value: false.</p>
+     * <p>Specifies whether to delete the resources after creation. Default value: false.</p>
      * <ul>
-     * <li>true: After the execution is complete (terraform apply), the destroy operation (terraform destroy) is automatically performed without manual confirmation.</li>
-     * <li>false: After the execution is complete (terraform apply), no further action is taken.</li>
+     * <li>true: Automatically executes the destroy operation (terraform destroy) after the execution (terraform apply) is completed, without requiring manual confirmation.</li>
+     * <li>false: Performs no operation after the execution (terraform apply) is completed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class CreateTaskRequest extends TeaModel {
     public Boolean autoDestroy;
 
     /**
-     * <p>The idempotency token. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.</p>
+     * <p>The idempotency token. Format: [0-9a-zA-Z-]{1,64}. Use a UUID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -41,7 +41,7 @@ public class CreateTaskRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The task description.</p>
+     * <p>The description of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>this is description</p>
@@ -50,13 +50,22 @@ public class CreateTaskRequest extends TeaModel {
     public String description;
 
     /**
+     * <p>The task execution engine. Valid values: Terraform and OpenTofu. Default value: Terraform.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Terraform</p>
+     */
+    @NameInMap("engineType")
+    public String engineType;
+
+    /**
      * <p>The project group information.</p>
      */
     @NameInMap("groupInfo")
     public CreateTaskRequestGroupInfo groupInfo;
 
     /**
-     * <p>Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one task can use this parameter at a time.</p>
+     * <p>Specifies whether to use a state file. Default value: false. This parameter applies to templates sourced from resource exports. Only one task can use the state file.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -88,8 +97,8 @@ public class CreateTaskRequest extends TeaModel {
      * <p>The task name. The name must meet the following requirements:</p>
      * <ul>
      * <li>The name must be 2 to 128 characters in length.</li>
-     * <li>The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). The name cannot start or end with a hyphen, underscore, or period.</li>
-     * <li>The name must be unique among all tasks under the current account.</li>
+     * <li>The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). It cannot start or end with a hyphen, underscore, or period.</li>
+     * <li>The name must be unique among the task resources within the current account.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -100,13 +109,13 @@ public class CreateTaskRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The collection of associated parameter set IDs.</p>
+     * <p>The associated parameter sets.</p>
      */
     @NameInMap("parameterSetIds")
     public java.util.List<String> parameterSetIds;
 
     /**
-     * <p>The list of resource protection strategies.</p>
+     * <p>The list of resource protection policies.</p>
      */
     @NameInMap("protectionStrategy")
     public java.util.List<String> protectionStrategy;
@@ -121,7 +130,7 @@ public class CreateTaskRequest extends TeaModel {
     public String ramRole;
 
     /**
-     * <p>Specifies whether to skip enumeration value validation. Default value: false.</p>
+     * <p>Specifies whether to skip enum value validation. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -130,7 +139,11 @@ public class CreateTaskRequest extends TeaModel {
     public Boolean skipPropertyValidation;
 
     /**
-     * <p>Specifies whether to skip region validation. Valid values: true (skip) and false (do not skip).</p>
+     * <p>Specifies whether to skip region validation. Valid values:</p>
+     * <ul>
+     * <li>true: Skips the validation.</li>
+     * <li>false: Does not skip the validation.</li>
+     * </ul>
      */
     @NameInMap("skipRegionValidation")
     public Boolean skipRegionValidation;
@@ -142,13 +155,13 @@ public class CreateTaskRequest extends TeaModel {
     public java.util.List<CreateTaskRequestTags> tags;
 
     /**
-     * <p>The task configuration. After this parameter is configured, runtime log information is saved to the specified OSS bucket.</p>
+     * <p>The task backend configuration. After this parameter is configured, the runtime log information is saved to the specified Object Storage Service (OSS) bucket.</p>
      */
     @NameInMap("taskBackend")
     public CreateTaskRequestTaskBackend taskBackend;
 
     /**
-     * <p>The Terraform Provider version. You can call the <strong>ListTerraformProviderVersions</strong> operation to obtain the list of supported versions.</p>
+     * <p>The Terraform provider version. You can call the <strong>ListTerraformProviderVersions</strong> operation to query the supported versions.</p>
      * 
      * <strong>example:</strong>
      * <p>1.248.0</p>
@@ -157,7 +170,7 @@ public class CreateTaskRequest extends TeaModel {
     public String terraformProviderVersion;
 
     /**
-     * <p>The Terraform version. You can call the <strong>ListAvailableTerraformVersions</strong> operation to obtain the list of supported versions. Default value: 1.5.7.</p>
+     * <p>The Terraform version. You can call the <strong>ListAvailableTerraformVersions</strong> operation to query the supported versions. Default value: 1.5.7.</p>
      * 
      * <strong>example:</strong>
      * <p>1.5.7</p>
@@ -168,12 +181,12 @@ public class CreateTaskRequest extends TeaModel {
     /**
      * <p>The job trigger method. Valid values:</p>
      * <ul>
-     * <li>Manual: Manual trigger (default).</li>
-     * <li>NewVersion: Triggered when a new template version is published.</li>
-     * <li>ParameterSetUpdated: Triggered when the parameter set content changes or the parameter set binding relationship changes.</li>
-     * <li>Auto: Automatically triggered when the task&quot;s own properties change, such as task creation, execution version change, or job trigger strategy change (when changed from another value to Auto).</li>
+     * <li>Manual: Manual trigger. This is the default value.</li>
+     * <li>NewVersion: Triggered when a new version of the template is published.</li>
+     * <li>ParameterSetUpdated: Triggered when the parameter content of the parameter set or the association relationship of the parameter set changes.</li>
+     * <li>Auto: Automatically triggered when a property of the task itself changes, such as task creation, execution version, or job trigger policy (when changed from other values to Auto).</li>
      * </ul>
-     * <p>The <strong>ramRole</strong> parameter is required when the trigger method is not manual.</p>
+     * <p>The <strong>ramRole</strong> parameter is required when the trigger method is not Manual.</p>
      * 
      * <strong>example:</strong>
      * <p>Manual</p>
@@ -216,6 +229,14 @@ public class CreateTaskRequest extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public CreateTaskRequest setEngineType(String engineType) {
+        this.engineType = engineType;
+        return this;
+    }
+    public String getEngineType() {
+        return this.engineType;
     }
 
     public CreateTaskRequest setGroupInfo(CreateTaskRequestGroupInfo groupInfo) {
