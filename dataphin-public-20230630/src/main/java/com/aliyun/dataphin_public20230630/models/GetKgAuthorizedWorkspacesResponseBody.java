@@ -158,7 +158,7 @@ public class GetKgAuthorizedWorkspacesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The time when the graph workspace was created.</p>
+         * <p>The creation time of the graph workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-25 12:34:56</p>
@@ -167,7 +167,7 @@ public class GetKgAuthorizedWorkspacesResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The latest publish time of the graph workspace. This parameter is empty if the workspace has never been successfully published.</p>
+         * <p>The latest publish time of the graph workspace. This parameter is empty if the workspace has never been successfully published. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-25 12:34:56</p>

@@ -67,17 +67,13 @@ public class ListResourcePermissionOperationLogRequest extends TeaModel {
          * <p>The search keyword.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxTest</p>
+         * <p>xx test</p>
          */
         @NameInMap("SearchText")
         public String searchText;
 
         /**
-         * <p>The tab type. Valid values:</p>
-         * <ul>
-         * <li>TABLE: table.</li>
-         * <li>DATASOURCE: data source.</li>
-         * </ul>
+         * <p>The tab name. Valid values: TABLE: table. DATASOURCE: data source.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

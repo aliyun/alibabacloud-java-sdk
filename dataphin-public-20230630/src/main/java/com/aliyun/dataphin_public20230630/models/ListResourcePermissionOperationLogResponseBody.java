@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
     /**
-     * <p>The error code. A value of OK indicates that the request was successful.</p>
+     * <p>The error code. A value of OK indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -23,7 +23,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -32,7 +32,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The paged query result.</p>
+     * <p>The paging query result.</p>
      */
     @NameInMap("PageResult")
     public ListResourcePermissionOperationLogResponseBodyPageResult pageResult;
@@ -47,7 +47,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -110,7 +110,12 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
 
     public static class ListResourcePermissionOperationLogResponseBodyPageResultDataAccount extends TeaModel {
         /**
-         * <p>The account ID. For a personal account, this is the Dataphin-side userId. For a production account, this is the UserId obtained through the GetProjectProduceUser operation. For a user group, this is the user group ID obtained through the ListUserGroup operation.</p>
+         * <p>The account ID.</p>
+         * <ul>
+         * <li>Individual account: the userId in Dataphin.</li>
+         * <li>Production account: the UserId, which can be obtained by calling the GetProjectProduceUser operation.</li>
+         * <li>User group: the user group ID, which can be obtained by calling the ListUserGroup operation.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1212131</p>
@@ -122,17 +127,17 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
          * <p>The account name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>Wu Shiwu</p>
          */
         @NameInMap("Name")
         public String name;
 
         /**
-         * <p>The authorized account type. Valid values:</p>
+         * <p>The authorization account type. Valid values:</p>
          * <ul>
-         * <li>PERSONAL: personal account.</li>
-         * <li>PRODUCE: production account.</li>
-         * <li>USER_GROUP: user group.</li>
+         * <li>PERSONAL: individual account</li>
+         * <li>PRODUCE: production account</li>
+         * <li>USER_GROUP: user group</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -174,7 +179,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
 
     public static class ListResourcePermissionOperationLogResponseBodyPageResultDataPeriod extends TeaModel {
         /**
-         * <p>The expiration time.</p>
+         * <p>The expiration time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1712000000000</p>
@@ -185,11 +190,11 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
         /**
          * <p>The validity period type. Valid values:</p>
          * <ul>
-         * <li>CUSTOM: custom</li>
-         * <li>LONG_TERM: long-term validity</li>
-         * <li>DAYS_30: valid for 30 days</li>
-         * <li>DAYS_90: valid for 90 days</li>
-         * <li>DAYS_180: valid for 180 days</li>
+         * <li>CUSTOM: Custom.</li>
+         * <li>LONG_TERM: Long-term.</li>
+         * <li>DAYS_30: 30 days.</li>
+         * <li>DAYS_90: 90 days.</li>
+         * <li>DAYS_180: 180 days.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -226,16 +231,16 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
          * <p>The display name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>SampleDisplayName</p>
          */
         @NameInMap("DisplayName")
         public String displayName;
 
         /**
-         * <p>The environment identifier. Valid values:</p>
+         * <p>The environment identifier. Valid values: </p>
          * <ul>
-         * <li>DEV: development.</li>
-         * <li>PROD: production.</li>
+         * <li>DEV</li>
+         * <li>PROD</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -257,7 +262,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
          * <p>The name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>SampleName</p>
          */
         @NameInMap("Name")
         public String name;
@@ -306,16 +311,16 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
          * <p>The display name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>SampleDisplayName</p>
          */
         @NameInMap("DisplayName")
         public String displayName;
 
         /**
-         * <p>The environment identifier. Valid values:</p>
+         * <p>The environment identifier. Valid values: </p>
          * <ul>
-         * <li>DEV: development.</li>
-         * <li>PROD: production.</li>
+         * <li>DEV</li>
+         * <li>PROD</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -337,7 +342,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
          * <p>The name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>SampleName</p>
          */
         @NameInMap("Name")
         public String name;
@@ -400,8 +405,8 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
         /**
          * <p>The resource environment. Valid values:</p>
          * <ul>
-         * <li>DEV: development.</li>
-         * <li>PROD: production.</li>
+         * <li>DEV</li>
+         * <li>PROD</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -411,7 +416,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
         public String env;
 
         /**
-         * <p>The permission resource ID.</p>
+         * <p>The ID of the permission resource.</p>
          * 
          * <strong>example:</strong>
          * <p>a.tb1</p>
@@ -420,7 +425,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The permission resource name.</p>
+         * <p>The name of the permission resource.</p>
          * 
          * <strong>example:</strong>
          * <p>tb1</p>
@@ -437,13 +442,13 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
         /**
          * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li>PHYSICAL_TABLE: physical table.</li>
-         * <li>PHYSICAL_VIEW: physical view.</li>
-         * <li>LOGICAL_TABLE: fact logical table.</li>
-         * <li>LOGICAL_VIEW: fact logical view.</li>
-         * <li>REALTIME_LOGICAL_TABLE: real-time meta table.</li>
-         * <li>REALTIME_MIRROR_TABLE: real-time meta table.</li>
-         * <li>DATASOURCE: data source.</li>
+         * <li>PHYSICAL_TABLE: physical table</li>
+         * <li>PHYSICAL_VIEW: physical view</li>
+         * <li>LOGICAL_TABLE: logical fact table</li>
+         * <li>LOGICAL_VIEW: logical fact view</li>
+         * <li>REALTIME_LOGICAL_TABLE: real-time metadata table</li>
+         * <li>REALTIME_MIRROR_TABLE: real-time mirror table</li>
+         * <li>DATASOURCE: data source</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -517,7 +522,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
 
     public static class ListResourcePermissionOperationLogResponseBodyPageResultDataTargetAccount extends TeaModel {
         /**
-         * <p>The account ID. For a personal account, this is the Dataphin-side userId. For a production account, this is the UserId obtained through the GetProjectProduceUser operation. For a user group, this is the user group ID obtained through the ListUserGroup operation.</p>
+         * <p>The account ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1212131</p>
@@ -529,18 +534,13 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
          * <p>The account name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>tftrcxzau_rvrjq</p>
          */
         @NameInMap("Name")
         public String name;
 
         /**
-         * <p>The authorized account type. Valid values:</p>
-         * <ul>
-         * <li>PERSONAL: personal account.</li>
-         * <li>PRODUCE: production account.</li>
-         * <li>USER_GROUP: user group.</li>
-         * </ul>
+         * <p>The authorized account type.</p>
          * 
          * <strong>example:</strong>
          * <p>PERSONAL</p>
@@ -587,11 +587,11 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
         public ListResourcePermissionOperationLogResponseBodyPageResultDataAccount account;
 
         /**
-         * <p>The authorization scope of the table. Valid values:</p>
+         * <p>The authorization scope for tables. Valid values:</p>
          * <ul>
-         * <li>selectTable: specified table</li>
-         * <li>projectAllTable: all tables in the project</li>
-         * <li>bizUnitAllLogicTable: all logical tables in the business unit</li>
+         * <li>selectTable: Specified table.</li>
+         * <li>projectAllTable: All tables in the project.</li>
+         * <li>bizUnitAllLogicTable: All logical tables in the business unit.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -610,7 +610,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
         public Long operateId;
 
         /**
-         * <p>The operation time.</p>
+         * <p>The operation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710012121000</p>
@@ -621,8 +621,8 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
         /**
          * <p>The operation type. Valid values:</p>
          * <ul>
-         * <li>APPLY: apply.</li>
-         * <li>GRANT: grant.</li>
+         * <li>APPLY: application</li>
+         * <li>GRANT: authorization</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -641,7 +641,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
          * <p>The reason.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxTest</p>
+         * <p>xx test</p>
          */
         @NameInMap("Reason")
         public String reason;
@@ -653,7 +653,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
         public ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfo resourceInfo;
 
         /**
-         * <p>The authorized object.</p>
+         * <p>The authorization target.</p>
          */
         @NameInMap("TargetAccount")
         public ListResourcePermissionOperationLogResponseBodyPageResultDataTargetAccount targetAccount;
@@ -739,7 +739,7 @@ public class ListResourcePermissionOperationLogResponseBody extends TeaModel {
 
     public static class ListResourcePermissionOperationLogResponseBodyPageResult extends TeaModel {
         /**
-         * <p>The paged records.</p>
+         * <p>The paginated records.</p>
          */
         @NameInMap("Data")
         public java.util.List<ListResourcePermissionOperationLogResponseBodyPageResultData> data;

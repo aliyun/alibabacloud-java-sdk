@@ -1477,10 +1477,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>创建原生原子指标草稿。为已上线业务实体的每种所需时效提供一条计算逻辑。来源是事件事实表时可省略时间字段，流程事实表需提供事件时间字段，维度表和快照事实表还要提供时间格式。创建后用 Data.AtomicIndexId 调用 UpdateAtomicIndex 或 SubmitAtomicIndex。</p>
+     * <p>Creates a draft of a native atomic metric. Provide one computing logic for each required time granularity of an online business entity. The time field can be omitted when the source is an event fact table. An event time field is required for a process fact table. A time format is also required for dimension tables and snapshot fact tables. After creation, call UpdateAtomicIndex or SubmitAtomicIndex by using Data.AtomicIndexId.</p>
      * 
      * <b>summary</b> : 
-     * <p>创建原子指标草稿</p>
+     * <p>Creates a draft of an atomic metric. Released in version 6.5.0.</p>
      * 
      * @param tmpReq CreateAtomicIndexRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1532,10 +1532,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>创建原生原子指标草稿。为已上线业务实体的每种所需时效提供一条计算逻辑。来源是事件事实表时可省略时间字段，流程事实表需提供事件时间字段，维度表和快照事实表还要提供时间格式。创建后用 Data.AtomicIndexId 调用 UpdateAtomicIndex 或 SubmitAtomicIndex。</p>
+     * <p>Creates a draft of a native atomic metric. Provide one computing logic for each required time granularity of an online business entity. The time field can be omitted when the source is an event fact table. An event time field is required for a process fact table. A time format is also required for dimension tables and snapshot fact tables. After creation, call UpdateAtomicIndex or SubmitAtomicIndex by using Data.AtomicIndexId.</p>
      * 
      * <b>summary</b> : 
-     * <p>创建原子指标草稿</p>
+     * <p>Creates a draft of an atomic metric. Released in version 6.5.0.</p>
      * 
      * @param request CreateAtomicIndexRequest
      * @return CreateAtomicIndexResponse
@@ -9489,7 +9489,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the summary of API exception impacts.</p>
+     * <p>Retrieves the summary of API error impacts.</p>
      * 
      * @param request GetDataServiceApiErrorImpactRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9537,7 +9537,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the summary of API exception impacts.</p>
+     * <p>Retrieves the summary of API error impacts.</p>
      * 
      * @param request GetDataServiceApiErrorImpactRequest
      * @return GetDataServiceApiErrorImpactResponse
@@ -10783,10 +10783,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the statistical granularity of an aggregate logical table. Recursive objects are referenced by ID. Logical tree node IDs are valid only within the currently returned tree.</p>
+     * <p>Queries the statistical granularity of a summary logical table. Recursive objects are referenced by ID. Logical tree node IDs are valid only within the currently returned tree.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the statistical granularity information of an aggregate logical table. Available from version 6.4.0.</p>
+     * <p>Retrieves the statistical granularity information of a summary logical table. Available since version 6.4.0.</p>
      * 
      * @param request GetGranularityBySummaryIdRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10838,10 +10838,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the statistical granularity of an aggregate logical table. Recursive objects are referenced by ID. Logical tree node IDs are valid only within the currently returned tree.</p>
+     * <p>Queries the statistical granularity of a summary logical table. Recursive objects are referenced by ID. Logical tree node IDs are valid only within the currently returned tree.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the statistical granularity information of an aggregate logical table. Available from version 6.4.0.</p>
+     * <p>Retrieves the statistical granularity information of a summary logical table. Available since version 6.4.0.</p>
      * 
      * @param request GetGranularityBySummaryIdRequest
      * @return GetGranularityBySummaryIdResponse
@@ -11141,7 +11141,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of workspaces with authorized knowledge graphs. Release version: v6.3.0.</p>
+     * <p>Retrieves a list of workspaces with authorized knowledge graphs. Available since version v6.3.0.</p>
      * 
      * @param request GetKgAuthorizedWorkspacesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11177,7 +11177,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of workspaces with authorized knowledge graphs. Release version: v6.3.0.</p>
+     * <p>Retrieves a list of workspaces with authorized knowledge graphs. Available since version v6.3.0.</p>
      * 
      * @param request GetKgAuthorizedWorkspacesRequest
      * @return GetKgAuthorizedWorkspacesResponse
@@ -15127,7 +15127,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the fields of Dataphin tables in the asset inventory. Supported table types include logical dimension tables, logical fact tables, logical aggregate tables, logical tag tables, logical table views, physical tables, physical views, and materialized views. Released in version 5.4.2.</p>
+     * <p>Queries the fields of Dataphin tables in the asset inventory. Supported table types include logical dimension tables, logical fact tables, logical aggregate tables, logical tag tables, logical table views, physical tables, physical views, and materialized views. Released in v5.4.2.</p>
      * 
      * @param request GetTableColumnsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15138,6 +15138,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.catalog)) {
             query.put("Catalog", request.catalog);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeStandards)) {
+            query.put("IncludeStandards", request.includeStandards);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
@@ -15175,7 +15179,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the fields of Dataphin tables in the asset inventory. Supported table types include logical dimension tables, logical fact tables, logical aggregate tables, logical tag tables, logical table views, physical tables, physical views, and materialized views. Released in version 5.4.2.</p>
+     * <p>Queries the fields of Dataphin tables in the asset inventory. Supported table types include logical dimension tables, logical fact tables, logical aggregate tables, logical tag tables, logical table views, physical tables, physical views, and materialized views. Released in v5.4.2.</p>
      * 
      * @param request GetTableColumnsRequest
      * @return GetTableColumnsResponse
@@ -19271,7 +19275,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a paginated list of permission operation logs.</p>
+     * <p>Retrieves a paginated list of permission operations.</p>
      * 
      * @param tmpReq ListResourcePermissionOperationLogRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19315,7 +19319,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a paginated list of permission operation logs.</p>
+     * <p>Retrieves a paginated list of permission operations.</p>
      * 
      * @param request ListResourcePermissionOperationLogRequest
      * @return ListResourcePermissionOperationLogResponse
@@ -23693,10 +23697,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>提交事实表的当前草稿。适用于事实逻辑表。有调度的表请先保存有效依赖。若需审批，等待审批完成后再查询。提交成功后检查 PublishRequired，值为 true 时还需另行发布。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。</p>
+     * <p>Submits the current draft of a fact table. This operation applies to logical fact tables. For tables with scheduling, save valid dependencies first. If approval is required, wait for the approval to complete before querying. After a successful submission, check PublishRequired. If the value is true, you must publish the table separately. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operation user, and ProjectId. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.</p>
      * 
      * <b>summary</b> : 
-     * <p>提交事实表</p>
+     * <p>Submits a fact table. Available since version 6.5.0.</p>
      * 
      * @param request SubmitFactTableRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23744,10 +23748,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>提交事实表的当前草稿。适用于事实逻辑表。有调度的表请先保存有效依赖。若需审批，等待审批完成后再查询。提交成功后检查 PublishRequired，值为 true 时还需另行发布。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。</p>
+     * <p>Submits the current draft of a fact table. This operation applies to logical fact tables. For tables with scheduling, save valid dependencies first. If approval is required, wait for the approval to complete before querying. After a successful submission, check PublishRequired. If the value is true, you must publish the table separately. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operation user, and ProjectId. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.</p>
      * 
      * <b>summary</b> : 
-     * <p>提交事实表</p>
+     * <p>Submits a fact table. Available since version 6.5.0.</p>
      * 
      * @param request SubmitFactTableRequest
      * @return SubmitFactTableResponse
@@ -26039,10 +26043,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>保存事件、快照或流程事实表的工作版本。只改基本信息或调度时省略 Attributes 和 Sources。调整结构前先用 GetFactTable 查询草稿并保留原字段 ID。来源变更后可用 ParseLogicalTableDependency 重新解析并保存调度依赖。保存后调用 SubmitFactTable。不支持多事务事实表。</p>
+     * <p>Saves the working version of an event, snapshot, or process fact table. Omit Attributes and Sources when modifying only basic information or scheduling configurations. Before adjusting the structure, call GetFactTable to query the draft and retain the original field IDs. After changing sources, you can call ParseLogicalTableDependency to reparse and save scheduling dependencies. Call SubmitFactTable after saving. Multi-transaction fact tables are not supported.</p>
      * 
      * <b>summary</b> : 
-     * <p>更新事实表草稿</p>
+     * <p>Updates a fact table draft. Released in version 6.5.0.</p>
      * 
      * @param tmpReq UpdateFactTableRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26098,10 +26102,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>保存事件、快照或流程事实表的工作版本。只改基本信息或调度时省略 Attributes 和 Sources。调整结构前先用 GetFactTable 查询草稿并保留原字段 ID。来源变更后可用 ParseLogicalTableDependency 重新解析并保存调度依赖。保存后调用 SubmitFactTable。不支持多事务事实表。</p>
+     * <p>Saves the working version of an event, snapshot, or process fact table. Omit Attributes and Sources when modifying only basic information or scheduling configurations. Before adjusting the structure, call GetFactTable to query the draft and retain the original field IDs. After changing sources, you can call ParseLogicalTableDependency to reparse and save scheduling dependencies. Call SubmitFactTable after saving. Multi-transaction fact tables are not supported.</p>
      * 
      * <b>summary</b> : 
-     * <p>更新事实表草稿</p>
+     * <p>Updates a fact table draft. Released in version 6.5.0.</p>
      * 
      * @param request UpdateFactTableRequest
      * @return UpdateFactTableResponse

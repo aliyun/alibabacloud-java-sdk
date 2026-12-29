@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
     /**
-     * <p>The backend response code.</p>
+     * <p>The backend status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -14,7 +14,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The summary of API exception impacts.</p>
+     * <p>The summary of invocation error impacts.</p>
      */
     @NameInMap("Data")
     public GetDataServiceApiErrorImpactResponseBodyData data;
@@ -29,7 +29,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The backend exception details.</p>
+     * <p>The backend error details.</p>
      * 
      * <strong>example:</strong>
      * <p>internal error</p>
@@ -116,7 +116,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
         public String apiName;
 
         /**
-         * <p>The ID of the API.</p>
+         * <p>The code of the API.</p>
          * 
          * <strong>example:</strong>
          * <p>2012</p>
@@ -125,7 +125,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
         public Long appId;
 
         /**
-         * <p>The number of exceptions for the API.</p>
+         * <p>The number of errors for the API.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -193,7 +193,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
         public String appName;
 
         /**
-         * <p>The number of exceptions for the application.</p>
+         * <p>The number of errors for the application.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -242,13 +242,13 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
 
     public static class GetDataServiceApiErrorImpactResponseBodyData extends TeaModel {
         /**
-         * <p>The APIs affected by the exceptions.</p>
+         * <p>The APIs impacted by errors.</p>
          */
         @NameInMap("ErrorApiList")
         public java.util.List<GetDataServiceApiErrorImpactResponseBodyDataErrorApiList> errorApiList;
 
         /**
-         * <p>The applications affected by the exceptions.</p>
+         * <p>The applications impacted by errors.</p>
          */
         @NameInMap("ErrorAppList")
         public java.util.List<GetDataServiceApiErrorImpactResponseBodyDataErrorAppList> errorAppList;

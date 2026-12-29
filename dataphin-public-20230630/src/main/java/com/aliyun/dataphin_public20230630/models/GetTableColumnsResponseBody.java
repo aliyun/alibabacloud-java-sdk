@@ -14,7 +14,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The list of columns in the asset table.</p>
+     * <p>The list of asset table columns.</p>
      */
     @NameInMap("ColumnList")
     public java.util.List<GetTableColumnsResponseBodyColumnList> columnList;
@@ -29,7 +29,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The details of the backend response exception.</p>
+     * <p>The backend exception details.</p>
      * 
      * <strong>example:</strong>
      * <p>internal error</p>
@@ -47,7 +47,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Specifies whether the request is successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -105,9 +105,102 @@ public class GetTableColumnsResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class GetTableColumnsResponseBodyColumnListStandardRuleInfo extends TeaModel {
+        /**
+         * <p>The code of the standard.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PHONE</p>
+         */
+        @NameInMap("Code")
+        public String code;
+
+        /**
+         * <p>The stage of the standard. Valid values: PROD and DEV. This parameter corresponds to the StandardStage parameter in the GetStandard operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PROD</p>
+         */
+        @NameInMap("Env")
+        public String env;
+
+        /**
+         * <p>The ID of the standard. You can use this ID to query the standard details.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123</p>
+         */
+        @NameInMap("Id")
+        public Long id;
+
+        /**
+         * <p>The name of the standard.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Mobile Phone Number</p>
+         */
+        @NameInMap("Name")
+        public String name;
+
+        /**
+         * <p>The ID of the standard set.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>456</p>
+         */
+        @NameInMap("StandardSetId")
+        public Long standardSetId;
+
+        public static GetTableColumnsResponseBodyColumnListStandardRuleInfo build(java.util.Map<String, ?> map) throws Exception {
+            GetTableColumnsResponseBodyColumnListStandardRuleInfo self = new GetTableColumnsResponseBodyColumnListStandardRuleInfo();
+            return TeaModel.build(map, self);
+        }
+
+        public GetTableColumnsResponseBodyColumnListStandardRuleInfo setCode(String code) {
+            this.code = code;
+            return this;
+        }
+        public String getCode() {
+            return this.code;
+        }
+
+        public GetTableColumnsResponseBodyColumnListStandardRuleInfo setEnv(String env) {
+            this.env = env;
+            return this;
+        }
+        public String getEnv() {
+            return this.env;
+        }
+
+        public GetTableColumnsResponseBodyColumnListStandardRuleInfo setId(Long id) {
+            this.id = id;
+            return this;
+        }
+        public Long getId() {
+            return this.id;
+        }
+
+        public GetTableColumnsResponseBodyColumnListStandardRuleInfo setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public GetTableColumnsResponseBodyColumnListStandardRuleInfo setStandardSetId(Long standardSetId) {
+            this.standardSetId = standardSetId;
+            return this;
+        }
+        public Long getStandardSetId() {
+            return this.standardSetId;
+        }
+
+    }
+
     public static class GetTableColumnsResponseBodyColumnList extends TeaModel {
         /**
-         * <p>The data classification ID.</p>
+         * <p>The ID of the data classification.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>
@@ -116,7 +209,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
         public Long classifyId;
 
         /**
-         * <p>The data classification name.</p>
+         * <p>The name of the data classification.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -134,7 +227,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
         public String comment;
 
         /**
-         * <p>The creation time, in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-06-30 00:00:00</p>
@@ -152,7 +245,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
         public String creator;
 
         /**
-         * <p>The data source ID.</p>
+         * <p>The ID of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>3301</p>
@@ -161,7 +254,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
         public Long dataSourceId;
 
         /**
-         * <p>The data source type.</p>
+         * <p>The type of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>MAX_COMPUTE</p>
@@ -197,7 +290,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
         public String displayName;
 
         /**
-         * <p>The environment to which the table belongs. Valid values: dev and prod.</p>
+         * <p>The environment to which the column belongs. Valid values: dev and prod.</p>
          * 
          * <strong>example:</strong>
          * <p>dev</p>
@@ -215,25 +308,25 @@ public class GetTableColumnsResponseBody extends TeaModel {
         public String guid;
 
         /**
-         * <p>Specifies whether the column is a foreign key.</p>
+         * <p>Indicates whether the field is a foreign key.</p>
          */
         @NameInMap("IsForeignKey")
         public Boolean isForeignKey;
 
         /**
-         * <p>Specifies whether the column is a partition key.</p>
+         * <p>Indicates whether the field is a partition key.</p>
          */
         @NameInMap("IsPartitionColumn")
         public Boolean isPartitionColumn;
 
         /**
-         * <p>Specifies whether the column is a primary key.</p>
+         * <p>Indicates whether the field is a primary key.</p>
          */
         @NameInMap("IsPrimaryKey")
         public Boolean isPrimaryKey;
 
         /**
-         * <p>The last modifier.</p>
+         * <p>The user who last modified the field.</p>
          * 
          * <strong>example:</strong>
          * <p>30012011</p>
@@ -242,7 +335,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
         public String lastModifier;
 
         /**
-         * <p>The abbreviation of the data classification level.</p>
+         * <p>The abbreviation of the data level.</p>
          * 
          * <strong>example:</strong>
          * <p>L1</p>
@@ -251,7 +344,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
         public String levelAbbreviation;
 
         /**
-         * <p>The modification time, in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-06-30 00:00:00</p>
@@ -260,7 +353,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
         public String modifyTime;
 
         /**
-         * <p>The field name.</p>
+         * <p>The name of the field.</p>
          * 
          * <strong>example:</strong>
          * <p>age</p>
@@ -269,19 +362,25 @@ public class GetTableColumnsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Specifies whether the column can be null.</p>
+         * <p>Indicates whether the field is nullable.</p>
          */
         @NameInMap("Nullable")
         public Boolean nullable;
 
         /**
-         * <p>The ordinal number.</p>
+         * <p>The sequence number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
          */
         @NameInMap("SeqNumber")
         public Integer seqNumber;
+
+        /**
+         * <p>The summary of the standard associated with the field. If the query is not enabled, this parameter is empty. If the query is enabled but no standard is associated, an empty array is returned.</p>
+         */
+        @NameInMap("StandardRuleInfo")
+        public java.util.List<GetTableColumnsResponseBodyColumnListStandardRuleInfo> standardRuleInfo;
 
         /**
          * <p>The GUID of the table.</p>
@@ -481,6 +580,14 @@ public class GetTableColumnsResponseBody extends TeaModel {
         }
         public Integer getSeqNumber() {
             return this.seqNumber;
+        }
+
+        public GetTableColumnsResponseBodyColumnList setStandardRuleInfo(java.util.List<GetTableColumnsResponseBodyColumnListStandardRuleInfo> standardRuleInfo) {
+            this.standardRuleInfo = standardRuleInfo;
+            return this;
+        }
+        public java.util.List<GetTableColumnsResponseBodyColumnListStandardRuleInfo> getStandardRuleInfo() {
+            return this.standardRuleInfo;
         }
 
         public GetTableColumnsResponseBodyColumnList setTableGuid(String tableGuid) {

@@ -34,7 +34,7 @@ public class GetDataServiceApiErrorImpactRequest extends TeaModel {
     public String opUserId;
 
     /**
-     * <p>The ID of the data service project.</p>
+     * <p>The data service project ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
