@@ -15,7 +15,7 @@ public class ListCloudAccountRolesRequest extends TeaModel {
     public String cloudAccountId;
 
     /**
-     * <p>The health status of the cloud role. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.</p>
+     * <p>The health status of the cloud account role.</p>
      * 
      * <strong>example:</strong>
      * <p>healthy</p>
@@ -24,7 +24,7 @@ public class ListCloudAccountRolesRequest extends TeaModel {
     public String cloudAccountRoleHealth;
 
     /**
-     * <p>The prefix of the cloud role name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.</p>
+     * <p>The prefix of the cloud account role name.</p>
      * 
      * <strong>example:</strong>
      * <p>prod</p>
@@ -49,11 +49,11 @@ public class ListCloudAccountRolesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The maximum number of entries to return per page.</p>
+     * <p>The maximum number of entries per page.</p>
      * <ul>
-     * <li><p>If you do not specify this parameter, the default value is 20.</p>
+     * <li><p>Default value: 20.</p>
      * </li>
-     * <li><p>The maximum value is 100.</p>
+     * <li><p>Maximum value: 100.</p>
      * </li>
      * </ul>
      * 
@@ -64,7 +64,7 @@ public class ListCloudAccountRolesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that specifies the starting position of the next page.</p>
+     * <p>The token used to mark the starting position of the next page.</p>
      * <ul>
      * <li>If you do not specify this parameter, the query starts from the first page by default.</li>
      * </ul>
@@ -76,7 +76,7 @@ public class ListCloudAccountRolesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The status of the cloud role. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.</p>
+     * <p>The status of the cloud account role.</p>
      * 
      * <strong>example:</strong>
      * <p>enabled</p>
@@ -157,10 +157,10 @@ public class ListCloudAccountRolesRequest extends TeaModel {
         /**
          * <p>The name of the filter field. Valid values:</p>
          * <ul>
-         * <li>CloudAccountRoleId: the cloud role ID.</li>
-         * <li>CloudAccountRoleName: the cloud role name.</li>
-         * <li>CloudAccountRoleExternalId: the business identifier of the cloud role.</li>
-         * <li>CloudAccountRoleUsageType: the usage type of the cloud role.</li>
+         * <li>CloudAccountRoleId: the cloud account role ID.</li>
+         * <li>CloudAccountRoleName: the cloud account role name.</li>
+         * <li>CloudAccountRoleExternalId: the business identifier of the cloud account role.</li>
+         * <li>CloudAccountRoleUsageType: the usage type of the cloud account role.</li>
          * </ul>
          * 
          * <strong>example:</strong>

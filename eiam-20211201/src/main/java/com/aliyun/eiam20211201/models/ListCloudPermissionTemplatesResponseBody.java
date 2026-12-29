@@ -20,7 +20,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The pagination token returned by the current call for the next paged query.</p>
+     * <p>The pagination token returned by the current call. Use this token to retrieve the next page.</p>
      * 
      * <strong>example:</strong>
      * <p>NTxxxexample</p>
@@ -93,13 +93,13 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
 
     public static class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope extends TeaModel {
         /**
-         * <p>The list of specified group IDs. This parameter has a value when ScopeType is set to custom.</p>
+         * <p>The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.</p>
          */
         @NameInMap("GroupIds")
         public java.util.List<String> groupIds;
 
         /**
-         * <p>The list of specified organizational unit IDs. This parameter has a value when ScopeType is set to custom.</p>
+         * <p>The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.</p>
          */
         @NameInMap("OrganizationalUnitIds")
         public java.util.List<String> organizationalUnitIds;
@@ -114,7 +114,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String scopeType;
 
         /**
-         * <p>The list of specified user IDs. This parameter has a value when ScopeType is set to custom.</p>
+         * <p>The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.</p>
          */
         @NameInMap("UserIds")
         public java.util.List<String> userIds;
@@ -172,7 +172,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
          * <p>The name of the creator.</p>
          * 
          * <strong>example:</strong>
-         * <p>John Doe</p>
+         * <p>Zhang San</p>
          */
         @NameInMap("CreatorName")
         public String creatorName;
@@ -219,7 +219,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
 
     public static class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateInitResult extends TeaModel {
         /**
-         * <p>The error code returned when initialization fails.</p>
+         * <p>The error code returned when the initialization fails.</p>
          * 
          * <strong>example:</strong>
          * <p>CloudPermissionTemplate.AsyncInitError</p>
@@ -228,10 +228,10 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error message returned when initialization fails.</p>
+         * <p>The error message returned when the initialization fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>Failed to initialize the permission template. Try again later</p>
+         * <p>The permission template initialization failed. Try again later</p>
          */
         @NameInMap("ErrorMessage")
         public String errorMessage;
@@ -278,7 +278,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
 
     public static class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates extends TeaModel {
         /**
-         * <p>Specifies whether users are allowed to apply for the template.</p>
+         * <p>Specifies whether users are allowed to apply for the permission template.</p>
          */
         @NameInMap("AllowRequest")
         public Boolean allowRequest;
@@ -290,7 +290,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope applicableScope;
 
         /**
-         * <p>The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.</p>
+         * <p>Specifies whether the template is exempt from approval.</p>
          * 
          * <strong>example:</strong>
          * <p>disabled</p>
@@ -299,7 +299,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String approvalExemptStatus;
 
         /**
-         * <p>The ID of the associated cloud account.</p>
+         * <p>The ID of the cloud account to which the template belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>ca_01kmegjc11qa1txxxxx</p>
@@ -338,7 +338,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String cloudPermissionTemplateName;
 
         /**
-         * <p>The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.</p>
+         * <p>The ID of the application that owns the exclusive template. This parameter is empty for shared templates.</p>
          * 
          * <strong>example:</strong>
          * <p>user_01kexamplexxxx</p>
@@ -419,7 +419,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String permissionEntityId;
 
         /**
-         * <p>The type of the permission entity. Fixed value: cloud_account_role.</p>
+         * <p>The type of the permission entity. Valid value: cloud_account_role.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_account_role</p>
@@ -428,7 +428,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String permissionEntityType;
 
         /**
-         * <p>The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.</p>
+         * <p>The maximum session duration of the role.</p>
          * 
          * <strong>example:</strong>
          * <p>43200</p>
@@ -446,7 +446,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.</p>
+         * <p>The default validity duration of the Security Token Service (STS) token for applications.</p>
          * 
          * <strong>example:</strong>
          * <p>7200</p>

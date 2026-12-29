@@ -84,7 +84,7 @@ public class GetCloudAccountResponseBody extends TeaModel {
 
     public static class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult extends TeaModel {
         /**
-         * <p>The error cause. This field returns a value when the health check status is unhealthy.</p>
+         * <p>The error reason. This field returns a value when the health check status is unhealthy.</p>
          */
         @NameInMap("ErrorReason")
         public GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResultErrorReason errorReason;
@@ -101,8 +101,8 @@ public class GetCloudAccountResponseBody extends TeaModel {
         /**
          * <p>The health check result of the cloud account. Valid values:</p>
          * <ul>
-         * <li>success: Succeeded.</li>
-         * <li>failed: Failed.</li>
+         * <li>success: Success</li>
+         * <li>failed: Failed</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -282,6 +282,48 @@ public class GetCloudAccountResponseBody extends TeaModel {
 
     }
 
+    public static class GetCloudAccountResponseBodyCloudAccountUserSsoError extends TeaModel {
+        /**
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UserSso.PrepareFailed</p>
+         */
+        @NameInMap("Code")
+        public String code;
+
+        /**
+         * <p>The error cause.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Failed to prepare the user SSO application. Retry preparation.</p>
+         */
+        @NameInMap("Message")
+        public String message;
+
+        public static GetCloudAccountResponseBodyCloudAccountUserSsoError build(java.util.Map<String, ?> map) throws Exception {
+            GetCloudAccountResponseBodyCloudAccountUserSsoError self = new GetCloudAccountResponseBodyCloudAccountUserSsoError();
+            return TeaModel.build(map, self);
+        }
+
+        public GetCloudAccountResponseBodyCloudAccountUserSsoError setCode(String code) {
+            this.code = code;
+            return this;
+        }
+        public String getCode() {
+            return this.code;
+        }
+
+        public GetCloudAccountResponseBodyCloudAccountUserSsoError setMessage(String message) {
+            this.message = message;
+            return this;
+        }
+        public String getMessage() {
+            return this.message;
+        }
+
+    }
+
     public static class GetCloudAccountResponseBodyCloudAccount extends TeaModel {
         /**
          * <p>The external unique identifier of the cloud account.</p>
@@ -295,9 +337,9 @@ public class GetCloudAccountResponseBody extends TeaModel {
         /**
          * <p>The health status of the cloud account. Valid values:</p>
          * <ul>
-         * <li>healthy: Healthy.</li>
-         * <li>unhealthy: Unhealthy.</li>
-         * <li>unknown: Unknown.</li>
+         * <li>healthy: Healthy</li>
+         * <li>unhealthy: Unhealthy</li>
+         * <li>unknown: Unknown</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -354,8 +396,8 @@ public class GetCloudAccountResponseBody extends TeaModel {
         /**
          * <p>The cloud account site. Valid values:</p>
          * <ul>
-         * <li>china_mainland: The Chinese mainland.</li>
-         * <li>global: Global.</li>
+         * <li>china_mainland: The Chinese mainland</li>
+         * <li>global: Global</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -367,7 +409,7 @@ public class GetCloudAccountResponseBody extends TeaModel {
         /**
          * <p>The cloud account type. Valid values:</p>
          * <ul>
-         * <li>alibaba_cloud: Alibaba Cloud.</li>
+         * <li>alibaba_cloud: Alibaba Cloud</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -386,7 +428,7 @@ public class GetCloudAccountResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The description of the cloud account.</p>
+         * <p>The cloud account description.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_accout_description</p>
@@ -419,11 +461,11 @@ public class GetCloudAccountResponseBody extends TeaModel {
          * <p>The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:</p>
          * <ul>
          * <li>hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.</li>
-         * <li>hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before entering the final state.</li>
+         * <li>hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete to enter the final state.</li>
          * <li>hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.</li>
          * <li>hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.</li>
-         * <li>hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before entering the final state.</li>
-         * <li>hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.</li>
+         * <li>hosting_removing: Removing. The task to remove hosting is submitted and being executed asynchronously. Wait for the removal process to complete to enter the final state.</li>
+         * <li>hosting_remove_failed: Removal failed. The process to remove hosting encounters an exception. You can view the cause of the failure and initiate removal again.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -435,8 +477,8 @@ public class GetCloudAccountResponseBody extends TeaModel {
         /**
          * <p>The privilege switch status. Valid values:</p>
          * <ul>
-         * <li>enabled: Enabled. The resource is in the effective state and can be used normally.</li>
-         * <li>disabled: Disabled. The resource is in the disabled state and no longer takes effect. You can re-enable it to restore it.</li>
+         * <li>enabled: Enabled. The resource is in an active state and can be used normally.</li>
+         * <li>disabled: Disabled. The resource is in a stopped state and no longer takes effect. You can re-enable it to restore the resource.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -453,6 +495,21 @@ public class GetCloudAccountResponseBody extends TeaModel {
          */
         @NameInMap("UpdateTime")
         public Long updateTime;
+
+        /**
+         * <p>The user SSO operation error.</p>
+         */
+        @NameInMap("UserSsoError")
+        public GetCloudAccountResponseBodyCloudAccountUserSsoError userSsoError;
+
+        /**
+         * <p>The user SSO accessed state. Valid values: init (Not prepared), preparing (Preparing), prepared (Prepared), prepare_failed (Preparation failed), enabling (Enabling), enabled (Enabled), enable_failed (Enabling failed), disabled (Disabled), rolling_back (In backoff), and rollback_failed (Backoff failed). Call GetCloudAccount to query the asynchronous result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>prepare_failed</p>
+         */
+        @NameInMap("UserSsoStatus")
+        public String userSsoStatus;
 
         public static GetCloudAccountResponseBodyCloudAccount build(java.util.Map<String, ?> map) throws Exception {
             GetCloudAccountResponseBodyCloudAccount self = new GetCloudAccountResponseBodyCloudAccount();
@@ -601,6 +658,22 @@ public class GetCloudAccountResponseBody extends TeaModel {
         }
         public Long getUpdateTime() {
             return this.updateTime;
+        }
+
+        public GetCloudAccountResponseBodyCloudAccount setUserSsoError(GetCloudAccountResponseBodyCloudAccountUserSsoError userSsoError) {
+            this.userSsoError = userSsoError;
+            return this;
+        }
+        public GetCloudAccountResponseBodyCloudAccountUserSsoError getUserSsoError() {
+            return this.userSsoError;
+        }
+
+        public GetCloudAccountResponseBodyCloudAccount setUserSsoStatus(String userSsoStatus) {
+            this.userSsoStatus = userSsoStatus;
+            return this;
+        }
+        public String getUserSsoStatus() {
+            return this.userSsoStatus;
         }
 
     }

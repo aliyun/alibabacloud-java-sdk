@@ -1948,6 +1948,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("InstanceId", request.instanceId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.permissionEntityType)) {
+            query.put("PermissionEntityType", request.permissionEntityType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.roleMaxSessionDurationSeconds)) {
             query.put("RoleMaxSessionDurationSeconds", request.roleMaxSessionDurationSeconds);
         }
@@ -12542,7 +12546,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.</p>
+     * <p>Queries the cloud account resource list with paging.</p>
      * 
      * @param request ListCloudAccountResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12557,6 +12561,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.cloudAccountResourceEntityType)) {
             query.put("CloudAccountResourceEntityType", request.cloudAccountResourceEntityType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cloudAccountResourceIds)) {
+            query.put("CloudAccountResourceIds", request.cloudAccountResourceIds);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.cloudAccountResourceNameContains)) {
@@ -12598,7 +12606,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.</p>
+     * <p>Queries the cloud account resource list with paging.</p>
      * 
      * @param request ListCloudAccountResourcesRequest
      * @return ListCloudAccountResourcesResponse
@@ -12674,7 +12682,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of one or more cloud roles by using paging.</p>
+     * <p>Queries the information of one or more cloud account roles by using paging.</p>
      * 
      * @param request ListCloudAccountRolesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12734,7 +12742,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of one or more cloud roles by using paging.</p>
+     * <p>Queries the information of one or more cloud account roles by using paging.</p>
      * 
      * @param request ListCloudAccountRolesRequest
      * @return ListCloudAccountRolesResponse
@@ -12746,7 +12754,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about one or more cloud accounts by using paging.</p>
+     * <p>Queries the information of one or more cloud accounts by using paging.</p>
      * 
      * @param request ListCloudAccountsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12802,7 +12810,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about one or more cloud accounts by using paging.</p>
+     * <p>Queries the information of one or more cloud accounts by using paging.</p>
      * 
      * @param request ListCloudAccountsRequest
      * @return ListCloudAccountsResponse
@@ -12814,7 +12822,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of one or more permission templates by using a paged query. This operation supports paging.</p>
+     * <p>Queries the information of one or more permission templates by paging.</p>
      * 
      * @param request ListCloudPermissionTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12882,7 +12890,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of one or more permission templates by using a paged query. This operation supports paging.</p>
+     * <p>Queries the information of one or more permission templates by paging.</p>
      * 
      * @param request ListCloudPermissionTemplatesRequest
      * @return ListCloudPermissionTemplatesResponse

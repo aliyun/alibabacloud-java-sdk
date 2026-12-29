@@ -42,7 +42,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
 
     public static class GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccountResourceMeta extends TeaModel {
         /**
-         * <p>The Tencent Cloud CAM policy document in JSON format. This parameter is returned only for Tencent Cloud accounts.</p>
+         * <p>The JSON string of the Tencent Cloud CAM policy document. Returned only for Tencent Cloud accounts.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Version&quot;:&quot;1&quot;,&quot;Statement&quot;:[]}</p>
@@ -51,7 +51,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
         public String camPolicyDocument;
 
         /**
-         * <p>The Tencent Cloud CAM policy type. Valid values: qcs and local. This parameter is returned only for Tencent Cloud accounts.</p>
+         * <p>The Tencent Cloud CAM policy type. Valid values: qcs, local. Returned only for Tencent Cloud accounts.</p>
          * 
          * <strong>example:</strong>
          * <p>qcs</p>
@@ -60,7 +60,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
         public String camPolicyType;
 
         /**
-         * <p>The AWS IAM policy document in JSON format. This parameter is returned only for AWS cloud accounts.</p>
+         * <p>The JSON string of the AWS IAM policy document. Returned only for AWS cloud accounts.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[]}</p>
@@ -69,7 +69,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
         public String iamPolicyDocument;
 
         /**
-         * <p>The AWS IAM policy type. Valid values: aws and local. This parameter is returned only for AWS cloud accounts.</p>
+         * <p>The AWS IAM policy type. Valid values: aws, local. Returned only for AWS cloud accounts.</p>
          * 
          * <strong>example:</strong>
          * <p>aws</p>
@@ -78,7 +78,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
         public String iamPolicyType;
 
         /**
-         * <p>The RAM policy document in JSON format. This parameter is returned only by the Get operation.</p>
+         * <p>The JSON string of the RAM policy document. Returned only by the Get operation.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Version&quot;:&quot;1&quot;,&quot;Statement&quot;:[]}</p>
@@ -87,7 +87,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
         public String ramPolicyDocument;
 
         /**
-         * <p>The RAM policy type. Valid values: system and custom.</p>
+         * <p>The RAM policy type. Valid values: system, custom.</p>
          * 
          * <strong>example:</strong>
          * <p>custom</p>
@@ -152,6 +152,20 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
 
     public static class GetCloudAccountResourceResponseBodyCloudAccountResource extends TeaModel {
         /**
+         * <p>Returned only for RAM users. Valid values:</p>
+         * <ul>
+         * <li>active: At least one access key is enabled.</li>
+         * <li>inactive: No access keys are enabled, including the case where no access keys exist.</li>
+         * <li>unknown: The status cannot be confirmed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>active</p>
+         */
+        @NameInMap("AccessKeyStatus")
+        public String accessKeyStatus;
+
+        /**
          * <p>The cloud account ID.</p>
          * 
          * <strong>example:</strong>
@@ -161,7 +175,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
         public String cloudAccountId;
 
         /**
-         * <p>The unique remote identifier of the resource entity.</p>
+         * <p>The resource entity identifier, which is a unique identifier on the remote end.</p>
          * 
          * <strong>example:</strong>
          * <p>System:AliyunIntelligentcockpitReadOnlyAccess</p>
@@ -232,6 +246,14 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
         public static GetCloudAccountResourceResponseBodyCloudAccountResource build(java.util.Map<String, ?> map) throws Exception {
             GetCloudAccountResourceResponseBodyCloudAccountResource self = new GetCloudAccountResourceResponseBodyCloudAccountResource();
             return TeaModel.build(map, self);
+        }
+
+        public GetCloudAccountResourceResponseBodyCloudAccountResource setAccessKeyStatus(String accessKeyStatus) {
+            this.accessKeyStatus = accessKeyStatus;
+            return this;
+        }
+        public String getAccessKeyStatus() {
+            return this.accessKeyStatus;
         }
 
         public GetCloudAccountResourceResponseBodyCloudAccountResource setCloudAccountId(String cloudAccountId) {

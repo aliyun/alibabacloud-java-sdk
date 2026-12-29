@@ -127,11 +127,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String creatorName;
 
         /**
-         * <p>The type of the creator. Valid values:</p>
-         * <ul>
-         * <li>idaas_admin: Created by an administrator.</li>
-         * <li>idaas_user: Created by a user.</li>
-         * </ul>
+         * <p>The type of the creator. Valid values: idaas_admin and idaas_user.</p>
          * 
          * <strong>example:</strong>
          * <p>idaas_user</p>
@@ -172,7 +168,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
 
     public static class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissionTemplateInitResult extends TeaModel {
         /**
-         * <p>The error code returned when the initialization fails.</p>
+         * <p>The error code returned when initialization fails.</p>
          * 
          * <strong>example:</strong>
          * <p>CloudPermissionTemplate.AsyncInitError</p>
@@ -181,7 +177,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error message returned when the initialization fails.</p>
+         * <p>The error message returned when initialization fails.</p>
          * 
          * <strong>example:</strong>
          * <p>server error</p>
@@ -231,7 +227,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
 
     public static class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate extends TeaModel {
         /**
-         * <p>Specifies whether users are allowed to apply for the permission template.</p>
+         * <p>Specifies whether users are allowed to apply.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -246,7 +242,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope applicableScope;
 
         /**
-         * <p>The approval exemption status for the template. Valid values: enabled and disabled. Default value: disabled.</p>
+         * <p>The approval exemption status of the template. Valid values: enabled and disabled. Default value: disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>disabled</p>
@@ -255,7 +251,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String approvalExemptStatus;
 
         /**
-         * <p>The ID of the cloud account.</p>
+         * <p>The ID of the cloud account to which the template belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>ca_01kq1us6frlbo3rr8m216vj3bkak2</p>
@@ -397,7 +393,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String permissionEntityType;
 
         /**
-         * <p>The maximum session duration of the role, in seconds. For human users, it specifies the upper limit for the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit for the STS role session duration. This parameter may not be returned if it is not configured.</p>
+         * <p>The maximum session duration of the role, in seconds. For human users, it specifies the upper limit of the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit of the STS role session duration. This parameter may not be returned if it is not configured.</p>
          * 
          * <strong>example:</strong>
          * <p>43200</p>
@@ -415,7 +411,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.</p>
+         * <p>The default validity period of the STS token for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. This parameter may not be returned if it is not configured.</p>
          * 
          * <strong>example:</strong>
          * <p>7200</p>
