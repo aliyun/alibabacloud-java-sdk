@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitTranslationTaskRequest extends TeaModel {
     /**
-     * <p>The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.</p>
+     * <p>The API key that represents the identity of member accounts. You can obtain the API key from the Machine Translation console.</p>
      * 
      * <strong>example:</strong>
      * <p>sk-0123456789ab****0123456789abcdef</p>
@@ -14,9 +14,9 @@ public class SubmitTranslationTaskRequest extends TeaModel {
     public String APIKey;
 
     /**
-     * <p>The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.</p>
+     * <p>The ID of a previously submitted translation task. Pass this parameter when you resubmit a translation task.</p>
      * <ul>
-     * <li>Specify either this parameter or TaskId.</li>
+     * <li>You must specify either this parameter or TaskId.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,8 +55,8 @@ public class SubmitTranslationTaskRequest extends TeaModel {
     /**
      * <p>The translation task ID.</p>
      * <ul>
-     * <li>The task ID obtained from UploadTranslationFile.</li>
-     * <li>Specify either this parameter or BaseTaskId.</li>
+     * <li>The task ID obtained from the UploadTranslationFile operation.</li>
+     * <li>You must specify either this parameter or BaseTaskId.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -65,6 +65,9 @@ public class SubmitTranslationTaskRequest extends TeaModel {
     @NameInMap("TaskId")
     public String taskId;
 
+    /**
+     * <p>Specifies whether to use the new commercial billing. If you set this parameter to true, members without bound seats are allowed to submit translations, and billing occurs when the download link for the translated text is obtained for the first time. If you set this parameter to false or do not pass this parameter, the legacy billing method is used.</p>
+     */
     @NameInMap("UseNewCommercialFlow")
     public Boolean useNewCommercialFlow;
 
@@ -121,12 +124,144 @@ public class SubmitTranslationTaskRequest extends TeaModel {
         return this.useNewCommercialFlow;
     }
 
+    public static class SubmitTranslationTaskRequestConfigVideoOutput extends TeaModel {
+        /**
+         * <p>Specifies whether to use custom subtitles.</p>
+         */
+        @NameInMap("CustomSubtitleEnabled")
+        public Boolean customSubtitleEnabled;
+
+        /**
+         * <p>Specifies whether to generate dubbing for the translated text.</p>
+         */
+        @NameInMap("DubbingEnabled")
+        public Boolean dubbingEnabled;
+
+        /**
+         * <p>Specifies whether to enable lip sync.</p>
+         */
+        @NameInMap("LipSyncEnabled")
+        public Boolean lipSyncEnabled;
+
+        /**
+         * <p>Specifies whether to erase the subtitles in the original video.</p>
+         */
+        @NameInMap("SourceSubtitleErased")
+        public Boolean sourceSubtitleErased;
+
+        /**
+         * <p>Specifies whether to display only the translated text or bilingual subtitles.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TARGET</p>
+         */
+        @NameInMap("SubtitleContent")
+        public String subtitleContent;
+
+        /**
+         * <p>Specifies whether to display subtitles on the screen.</p>
+         */
+        @NameInMap("SubtitleEnabled")
+        public Boolean subtitleEnabled;
+
+        /**
+         * <p>Specifies whether to deliver additional SRT and ASS subtitle files.</p>
+         */
+        @NameInMap("SubtitleFileEnabled")
+        public Boolean subtitleFileEnabled;
+
+        /**
+         * <p>The position of the subtitles.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>BOTTOM</p>
+         */
+        @NameInMap("SubtitlePosition")
+        public String subtitlePosition;
+
+        public static SubmitTranslationTaskRequestConfigVideoOutput build(java.util.Map<String, ?> map) throws Exception {
+            SubmitTranslationTaskRequestConfigVideoOutput self = new SubmitTranslationTaskRequestConfigVideoOutput();
+            return TeaModel.build(map, self);
+        }
+
+        public SubmitTranslationTaskRequestConfigVideoOutput setCustomSubtitleEnabled(Boolean customSubtitleEnabled) {
+            this.customSubtitleEnabled = customSubtitleEnabled;
+            return this;
+        }
+        public Boolean getCustomSubtitleEnabled() {
+            return this.customSubtitleEnabled;
+        }
+
+        public SubmitTranslationTaskRequestConfigVideoOutput setDubbingEnabled(Boolean dubbingEnabled) {
+            this.dubbingEnabled = dubbingEnabled;
+            return this;
+        }
+        public Boolean getDubbingEnabled() {
+            return this.dubbingEnabled;
+        }
+
+        public SubmitTranslationTaskRequestConfigVideoOutput setLipSyncEnabled(Boolean lipSyncEnabled) {
+            this.lipSyncEnabled = lipSyncEnabled;
+            return this;
+        }
+        public Boolean getLipSyncEnabled() {
+            return this.lipSyncEnabled;
+        }
+
+        public SubmitTranslationTaskRequestConfigVideoOutput setSourceSubtitleErased(Boolean sourceSubtitleErased) {
+            this.sourceSubtitleErased = sourceSubtitleErased;
+            return this;
+        }
+        public Boolean getSourceSubtitleErased() {
+            return this.sourceSubtitleErased;
+        }
+
+        public SubmitTranslationTaskRequestConfigVideoOutput setSubtitleContent(String subtitleContent) {
+            this.subtitleContent = subtitleContent;
+            return this;
+        }
+        public String getSubtitleContent() {
+            return this.subtitleContent;
+        }
+
+        public SubmitTranslationTaskRequestConfigVideoOutput setSubtitleEnabled(Boolean subtitleEnabled) {
+            this.subtitleEnabled = subtitleEnabled;
+            return this;
+        }
+        public Boolean getSubtitleEnabled() {
+            return this.subtitleEnabled;
+        }
+
+        public SubmitTranslationTaskRequestConfigVideoOutput setSubtitleFileEnabled(Boolean subtitleFileEnabled) {
+            this.subtitleFileEnabled = subtitleFileEnabled;
+            return this;
+        }
+        public Boolean getSubtitleFileEnabled() {
+            return this.subtitleFileEnabled;
+        }
+
+        public SubmitTranslationTaskRequestConfigVideoOutput setSubtitlePosition(String subtitlePosition) {
+            this.subtitlePosition = subtitlePosition;
+            return this;
+        }
+        public String getSubtitlePosition() {
+            return this.subtitlePosition;
+        }
+
+    }
+
     public static class SubmitTranslationTaskRequestConfig extends TeaModel {
+        /**
+         * <p>The agent ID explicitly passed to the Agent Console platform.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>app-11111111</p>
+         */
         @NameInMap("Agent")
         public String agent;
 
         /**
-         * <p>The agent ID of the Agent Console platform.</p>
+         * <p>The agent ID explicitly passed to the Agent Console platform.</p>
          * 
          * <strong>example:</strong>
          * <p>app-11111111</p>
@@ -137,8 +272,8 @@ public class SubmitTranslationTaskRequest extends TeaModel {
         /**
          * <p>The font.</p>
          * <ul>
-         * <li>For a new task, obtain the font from UploadTranslationFile.</li>
-         * <li>For a resubmitted historical task, obtain the font from GetTranslationTask.</li>
+         * <li>For a new task, obtain the font from the UploadTranslationFile operation.</li>
+         * <li>For a historical task that is resubmitted for translation, obtain the font from the GetTranslationTask operation.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,6 +310,12 @@ public class SubmitTranslationTaskRequest extends TeaModel {
          */
         @NameInMap("TargetLanguage")
         public String targetLanguage;
+
+        /**
+         * <p>The video subtitle and dubbing options. This parameter takes effect only for video tasks.</p>
+         */
+        @NameInMap("VideoOutput")
+        public SubmitTranslationTaskRequestConfigVideoOutput videoOutput;
 
         public static SubmitTranslationTaskRequestConfig build(java.util.Map<String, ?> map) throws Exception {
             SubmitTranslationTaskRequestConfig self = new SubmitTranslationTaskRequestConfig();
@@ -227,6 +368,14 @@ public class SubmitTranslationTaskRequest extends TeaModel {
         }
         public String getTargetLanguage() {
             return this.targetLanguage;
+        }
+
+        public SubmitTranslationTaskRequestConfig setVideoOutput(SubmitTranslationTaskRequestConfigVideoOutput videoOutput) {
+            this.videoOutput = videoOutput;
+            return this;
+        }
+        public SubmitTranslationTaskRequestConfigVideoOutput getVideoOutput() {
+            return this.videoOutput;
         }
 
     }

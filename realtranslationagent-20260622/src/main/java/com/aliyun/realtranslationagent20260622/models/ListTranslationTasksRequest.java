@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTranslationTasksRequest extends TeaModel {
     /**
-     * <p>The API key that identifies the identity of member accounts. You can obtain it from the RuiYiBao console.</p>
+     * <p>The API key that serves as the identity for member accounts. You can obtain the API key from the Ruiyibao console.</p>
      * 
      * <strong>example:</strong>
      * <p>sk-1***s</p>
@@ -14,10 +14,7 @@ public class ListTranslationTasksRequest extends TeaModel {
     public String APIKey;
 
     /**
-     * <p>The end time of the task.</p>
-     * <ul>
-     * <li>Format: YYYY-MM-dd HH:mm:ss.</li>
-     * </ul>
+     * <p>The end time of the task. Format: YYYY-MM-dd HH:mm:ss.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-06-27 00:00:00</p>
@@ -26,7 +23,7 @@ public class ListTranslationTasksRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The maximum number of results to return per request when using the NextToken-based pagination.</p>
+     * <p>The maximum number of results to return per query when you use the NextToken parameter for pagination.</p>
      * <p>Valid values: 1 to 100.</p>
      * <p>Default value: 10.</p>
      * 
@@ -64,10 +61,7 @@ public class ListTranslationTasksRequest extends TeaModel {
     public String sourceLanguage;
 
     /**
-     * <p>The start time of the task.</p>
-     * <ul>
-     * <li>Format: YYYY-MM-dd HH:mm:ss.</li>
-     * </ul>
+     * <p>The start time of the task. Format: YYYY-MM-dd HH:mm:ss.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-06-26 00:00:00</p>
@@ -76,14 +70,14 @@ public class ListTranslationTasksRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The task status. Valid values:</p>
+     * <p>The status of the task. Valid values:</p>
      * <ul>
-     * <li>CANCELLED: Cancelled.</li>
-     * <li>COMPLETED: Completed.</li>
-     * <li>FAILED: Failed.</li>
-     * <li>PROCESSING: Processing.</li>
-     * <li>PENDING: Pending.</li>
-     * <li>ANALYZED: Analyzed.</li>
+     * <li>CANCELLED: The task is canceled.</li>
+     * <li>COMPLETED: The task is completed.</li>
+     * <li>FAILED: The task failed.</li>
+     * <li>PROCESSING: The task is being processed.</li>
+     * <li>PENDING: The task is pending.</li>
+     * <li>ANALYZED: The task is analyzed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,7 +96,7 @@ public class ListTranslationTasksRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>The translation task ID, which is the TaskId obtained from UploadTranslationFile.</p>
+     * <p>The ID of the translation task, which is obtained from the TaskId returned by UploadTranslationFile.</p>
      * 
      * <strong>example:</strong>
      * <p>f9c35b0453b</p>
@@ -110,6 +104,12 @@ public class ListTranslationTasksRequest extends TeaModel {
     @NameInMap("TaskId")
     public String taskId;
 
+    /**
+     * <p>Specifies whether to use the new commercial flow. If you set this parameter to true, the seat tier of the current member and the concurrent usage of each task type are returned. If you set this parameter to false or leave it empty, the original list query is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("UseNewCommercialFlow")
     public Boolean useNewCommercialFlow;
 

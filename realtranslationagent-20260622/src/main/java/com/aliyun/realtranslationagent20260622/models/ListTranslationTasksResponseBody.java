@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTranslationTasksResponseBody extends TeaModel {
     /**
-     * <p>The return code.</p>
+     * <p>The response code.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -20,7 +20,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
     public ListTranslationTasksResponseBodyData data;
 
     /**
-     * <p>The return message.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -38,7 +38,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -93,6 +93,8 @@ public class ListTranslationTasksResponseBody extends TeaModel {
 
     public static class ListTranslationTasksResponseBodyDataConcurrencyCategories extends TeaModel {
         /**
+         * <p>The concurrency limit for the current member in this category.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -100,6 +102,8 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public Integer limit;
 
         /**
+         * <p>The number of tasks being processed in this category. Each simultaneous interpretation session is counted as one task.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -107,6 +111,8 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public Long processingTaskCount;
 
         /**
+         * <p>The task category. Valid values: OFFICE, PDF_IMAGE, VIDEO, and REALTIME.</p>
+         * 
          * <strong>example:</strong>
          * <p>OFFICE</p>
          */
@@ -145,10 +151,18 @@ public class ListTranslationTasksResponseBody extends TeaModel {
     }
 
     public static class ListTranslationTasksResponseBodyDataConcurrency extends TeaModel {
+        /**
+         * <p>The concurrency limit and actual usage of translation tasks in each category for the current member.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;Type&quot;:&quot;OFFICE&quot;,&quot;Limit&quot;:1,&quot;ProcessingTaskCount&quot;:1},{&quot;Type&quot;:&quot;PDF_IMAGE&quot;,&quot;Limit&quot;:1,&quot;ProcessingTaskCount&quot;:0},{&quot;Type&quot;:&quot;VIDEO&quot;,&quot;Limit&quot;:1,&quot;ProcessingTaskCount&quot;:0},{&quot;Type&quot;:&quot;REALTIME&quot;,&quot;Limit&quot;:1,&quot;ProcessingTaskCount&quot;:0}]</p>
+         */
         @NameInMap("Categories")
         public java.util.List<ListTranslationTasksResponseBodyDataConcurrencyCategories> categories;
 
         /**
+         * <p>The seat tier. Valid values: FREE, PRO, and MAX.</p>
+         * 
          * <strong>example:</strong>
          * <p>FREE</p>
          */
@@ -180,7 +194,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
 
     public static class ListTranslationTasksResponseBodyDataList extends TeaModel {
         /**
-         * <p>The task completion time, in 13-digit timestamp format.</p>
+         * <p>The time when the task was completed. The value is a 13-digit timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1782459562000</p>
@@ -189,7 +203,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public String completeTime;
 
         /**
-         * <p>The credits consumed by this task.</p>
+         * <p>The number of credits consumed by the task.</p>
          * 
          * <strong>example:</strong>
          * <p>81.2992</p>
@@ -198,7 +212,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public Double costCredits;
 
         /**
-         * <p>The time consumed, in milliseconds.</p>
+         * <p>The time consumed by the task, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>196</p>
@@ -207,7 +221,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public Long costTime;
 
         /**
-         * <p>The creator ID.</p>
+         * <p>The ID of the creator.</p>
          * 
          * <strong>example:</strong>
          * <p>acc_93****c936</p>
@@ -216,7 +230,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public String creator;
 
         /**
-         * <p>The creator name.</p>
+         * <p>The name of the creator.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:tes_account@test.com">tes_account@test.com</a></p>
@@ -225,13 +239,22 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public String creatorName;
 
         /**
-         * <p>The error message when the task fails.</p>
+         * <p>The error message returned when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>device offline</p>
          */
         @NameInMap("ErrorMessage")
         public String errorMessage;
+
+        /**
+         * <p>The failure code. This parameter has a value only when the task is blocked because no human voice is detected. Valid value: VIDEO_NO_SPEECH.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>VIDEO_NO_SPEECH</p>
+         */
+        @NameInMap("FailureCode")
+        public String failureCode;
 
         /**
          * <p>The parsed file format.</p>
@@ -243,7 +266,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public String fileFormat;
 
         /**
-         * <p>The file name.</p>
+         * <p>The name of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>translated_a_file.pptx</p>
@@ -252,7 +275,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The task creation time, in 13-digit timestamp format.</p>
+         * <p>The time when the task was created. The value is a 13-digit timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1782459562000</p>
@@ -261,7 +284,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The organization ID.</p>
+         * <p>The ID of the organization.</p>
          * 
          * <strong>example:</strong>
          * <p>org_c6******cdc2ce7</p>
@@ -270,7 +293,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public String orgId;
 
         /**
-         * <p>The source file address.</p>
+         * <p>The address of the source file.</p>
          * 
          * <strong>example:</strong>
          * <p>translated_a_file.pptx</p>
@@ -288,7 +311,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public Long pageCount;
 
         /**
-         * <p>The task progress.</p>
+         * <p>The progress of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>61</p>
@@ -306,7 +329,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public String sourceLanguage;
 
         /**
-         * <p>The task start time, in 13-digit timestamp format.</p>
+         * <p>The start time of the task. The value is a 13-digit timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1782459562000</p>
@@ -315,14 +338,14 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The task status. Valid values:</p>
+         * <p>The status of the task. Valid values:</p>
          * <ul>
-         * <li>CANCELLED: Cancelled.</li>
-         * <li>COMPLETED: Completed.</li>
-         * <li>FAILED: Failed.</li>
-         * <li>PROCESSING: Processing.</li>
-         * <li>PENDING: Pending.</li>
-         * <li>ANALYZED: Analyzed.</li>
+         * <li>CANCELLED: The task is canceled.</li>
+         * <li>COMPLETED: The task is completed.</li>
+         * <li>FAILED: The task failed.</li>
+         * <li>PROCESSING: The task is being processed.</li>
+         * <li>PENDING: The task is pending.</li>
+         * <li>ANALYZED: The task is analyzed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -341,7 +364,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public String targetLanguage;
 
         /**
-         * <p>The translation task ID.</p>
+         * <p>The ID of the translation task.</p>
          * 
          * <strong>example:</strong>
          * <p>f9c35b0453b</p>
@@ -350,9 +373,9 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The task type. Valid values:</p>
+         * <p>The type of the task. Valid values:</p>
          * <ul>
-         * <li>DOCUMENT: document type.</li>
+         * <li>DOCUMENT: Document.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -383,7 +406,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public Long wordCount;
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>6458351*****0cc5</p>
@@ -442,6 +465,14 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         }
         public String getErrorMessage() {
             return this.errorMessage;
+        }
+
+        public ListTranslationTasksResponseBodyDataList setFailureCode(String failureCode) {
+            this.failureCode = failureCode;
+            return this;
+        }
+        public String getFailureCode() {
+            return this.failureCode;
         }
 
         public ListTranslationTasksResponseBodyDataList setFileFormat(String fileFormat) {
@@ -575,6 +606,12 @@ public class ListTranslationTasksResponseBody extends TeaModel {
     }
 
     public static class ListTranslationTasksResponseBodyData extends TeaModel {
+        /**
+         * <p>The concurrent usage of the current member. This parameter is returned only when UseNewCommercialFlow is set to true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;SeatTier&quot;:&quot;FREE&quot;,&quot;Categories&quot;:[{&quot;Type&quot;:&quot;OFFICE&quot;,&quot;Limit&quot;:1,&quot;ProcessingTaskCount&quot;:1}]}</p>
+         */
         @NameInMap("Concurrency")
         public ListTranslationTasksResponseBodyDataConcurrency concurrency;
 
@@ -585,7 +622,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public java.util.List<ListTranslationTasksResponseBodyDataList> list;
 
         /**
-         * <p>The maximum number of results returned per request when using the NextToken-based pagination.</p>
+         * <p>The maximum number of results to return per query when you use the NextToken parameter for pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -594,10 +631,10 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>Indicates whether a token exists for the next query. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next query exists.</li>
-         * <li>If <strong>NextToken</strong> has a value, the value is the token for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value is the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>

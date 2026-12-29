@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>realtranslationagent20260622</artifactId>
-  <version>1.0.5</version>
+  <version>1.0.6</version>
   <packaging>jar</packaging>
   <name>realtranslationagent20260622</name>
   <description>Alibaba Cloud RealTranslationAgent (20260622) SDK for Java
@@ -61,7 +61,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>tea-openapi</artifactId>
-      <version>0.3.22</version>
+      <version>0.3.23</version>
     </dependency>
     <dependency>
       <groupId>com.aliyun</groupId>

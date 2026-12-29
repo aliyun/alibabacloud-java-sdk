@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTranslatedFileUrlRequest extends TeaModel {
     /**
-     * <p>The API key that identifies a member accounts identity. You can obtain the key from the RuiYiBao console.</p>
+     * <p>The API key that represents the identity of member accounts. You can obtain it from the Ruiyibao console.</p>
      * 
      * <strong>example:</strong>
      * <p>sk-1***s</p>
@@ -16,7 +16,7 @@ public class GetTranslatedFileUrlRequest extends TeaModel {
     /**
      * <p>The task ID.</p>
      * <ul>
-     * <li>The TaskId is returned after a task is submitted by calling SubmitTranslationTask.</li>
+     * <li>The TaskId is returned after the SubmitTranslationTask task is submitted.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

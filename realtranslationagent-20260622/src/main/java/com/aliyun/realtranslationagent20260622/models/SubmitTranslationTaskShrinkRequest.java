@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitTranslationTaskShrinkRequest extends TeaModel {
     /**
-     * <p>The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.</p>
+     * <p>The API key that represents the identity of member accounts. You can obtain the API key from the Machine Translation console.</p>
      * 
      * <strong>example:</strong>
      * <p>sk-0123456789ab****0123456789abcdef</p>
@@ -14,9 +14,9 @@ public class SubmitTranslationTaskShrinkRequest extends TeaModel {
     public String APIKey;
 
     /**
-     * <p>The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.</p>
+     * <p>The ID of a previously submitted translation task. Pass this parameter when you resubmit a translation task.</p>
      * <ul>
-     * <li>Specify either this parameter or TaskId.</li>
+     * <li>You must specify either this parameter or TaskId.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,8 +55,8 @@ public class SubmitTranslationTaskShrinkRequest extends TeaModel {
     /**
      * <p>The translation task ID.</p>
      * <ul>
-     * <li>The task ID obtained from UploadTranslationFile.</li>
-     * <li>Specify either this parameter or BaseTaskId.</li>
+     * <li>The task ID obtained from the UploadTranslationFile operation.</li>
+     * <li>You must specify either this parameter or BaseTaskId.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -65,6 +65,9 @@ public class SubmitTranslationTaskShrinkRequest extends TeaModel {
     @NameInMap("TaskId")
     public String taskId;
 
+    /**
+     * <p>Specifies whether to use the new commercial billing. If you set this parameter to true, members without bound seats are allowed to submit translations, and billing occurs when the download link for the translated text is obtained for the first time. If you set this parameter to false or do not pass this parameter, the legacy billing method is used.</p>
+     */
     @NameInMap("UseNewCommercialFlow")
     public Boolean useNewCommercialFlow;
 
