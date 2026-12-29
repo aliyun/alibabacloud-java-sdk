@@ -93,7 +93,22 @@ public class ListKeywordLibsResponseBody extends TeaModel {
 
     public static class ListKeywordLibsResponseBodyData extends TeaModel {
         /**
-         * <p>The modification time.</p>
+         * <p>Specifies whether to enable the distance limit for combined words.</p>
+         */
+        @NameInMap("DistanceEnabled")
+        public Boolean distanceEnabled;
+
+        /**
+         * <p>The distance between combined words, which is the maximum number of characters allowed between keywords in a combined word (&amp;). Valid values: 1 to 20000. If the distance limit is enabled but not explicitly set, the default value is 20. If the distance limit is disabled, the value is null.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
+         */
+        @NameInMap("DistanceValue")
+        public Integer distanceValue;
+
+        /**
+         * <p>The update time.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-11-30 16:30:29</p>
@@ -111,7 +126,7 @@ public class ListKeywordLibsResponseBody extends TeaModel {
         public String keywordCount;
 
         /**
-         * <p>The ID of the library.</p>
+         * <p>The library ID.</p>
          * 
          * <strong>example:</strong>
          * <p>custom_xxxxx</p>
@@ -120,7 +135,7 @@ public class ListKeywordLibsResponseBody extends TeaModel {
         public String libId;
 
         /**
-         * <p>The name of the library.</p>
+         * <p>The library name.</p>
          * 
          * <strong>example:</strong>
          * <p>Test</p>
@@ -129,7 +144,16 @@ public class ListKeywordLibsResponseBody extends TeaModel {
         public String libName;
 
         /**
-         * <p>The preprocessing list of the library. If ServiceCode is not specified or not configured, an empty array is returned.</p>
+         * <p>The match mode. A value of sentence indicates an exact match, where a hit occurs only when the text exactly matches the keyword. A value of contain indicates a partial match, where a hit occurs when the text contains the keyword. Default value: contain.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>contain</p>
+         */
+        @NameInMap("MatchMode")
+        public String matchMode;
+
+        /**
+         * <p>The library preprocessing list. If ServiceCode is not specified or not configured, an empty array is returned.</p>
          */
         @NameInMap("PreprocessList")
         public java.util.List<String> preprocessList;
@@ -144,7 +168,7 @@ public class ListKeywordLibsResponseBody extends TeaModel {
         public String serviceCodes;
 
         /**
-         * <p>The UID.</p>
+         * <p>The Alibaba Cloud account UID.</p>
          * 
          * <strong>example:</strong>
          * <p>19964*****086772</p>
@@ -155,6 +179,22 @@ public class ListKeywordLibsResponseBody extends TeaModel {
         public static ListKeywordLibsResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             ListKeywordLibsResponseBodyData self = new ListKeywordLibsResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public ListKeywordLibsResponseBodyData setDistanceEnabled(Boolean distanceEnabled) {
+            this.distanceEnabled = distanceEnabled;
+            return this;
+        }
+        public Boolean getDistanceEnabled() {
+            return this.distanceEnabled;
+        }
+
+        public ListKeywordLibsResponseBodyData setDistanceValue(Integer distanceValue) {
+            this.distanceValue = distanceValue;
+            return this;
+        }
+        public Integer getDistanceValue() {
+            return this.distanceValue;
         }
 
         public ListKeywordLibsResponseBodyData setGmtModified(String gmtModified) {
@@ -187,6 +227,14 @@ public class ListKeywordLibsResponseBody extends TeaModel {
         }
         public String getLibName() {
             return this.libName;
+        }
+
+        public ListKeywordLibsResponseBodyData setMatchMode(String matchMode) {
+            this.matchMode = matchMode;
+            return this;
+        }
+        public String getMatchMode() {
+            return this.matchMode;
         }
 
         public ListKeywordLibsResponseBodyData setPreprocessList(java.util.List<String> preprocessList) {

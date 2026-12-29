@@ -5548,7 +5548,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of keyword libraries.</p>
+     * <p>Lists keyword libraries.</p>
      * 
      * @param request ListKeywordLibsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5588,7 +5588,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of keyword libraries.</p>
+     * <p>Lists keyword libraries.</p>
      * 
      * @param request ListKeywordLibsRequest
      * @return ListKeywordLibsResponse
@@ -7130,7 +7130,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Edits a keyword library.</p>
+     * <p>Updates a keyword library.</p>
      * 
      * @param request UpdateKeywordLibRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7139,6 +7139,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateKeywordLibResponse updateKeywordLibWithOptions(UpdateKeywordLibRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.distanceEnabled)) {
+            query.put("DistanceEnabled", request.distanceEnabled);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.distanceValue)) {
+            query.put("DistanceValue", request.distanceValue);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.matchMode)) {
+            query.put("MatchMode", request.matchMode);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
         }
@@ -7176,7 +7188,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Edits a keyword library.</p>
+     * <p>Updates a keyword library.</p>
      * 
      * @param request UpdateKeywordLibRequest
      * @return UpdateKeywordLibResponse

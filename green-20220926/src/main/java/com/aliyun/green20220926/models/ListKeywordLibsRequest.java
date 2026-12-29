@@ -25,7 +25,7 @@ public class ListKeywordLibsRequest extends TeaModel {
     /**
      * <p>The library code.</p>
      * <ul>
-     * <li>desensitize: Desensitization library</li>
+     * <li>desensitize: desensitization keyword library.</li>
      * </ul>
      * 
      * <strong>example:</strong>
