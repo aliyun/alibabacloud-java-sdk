@@ -23,7 +23,7 @@ public class JobSettings extends TeaModel {
     public Boolean allocateAllRDMADevices;
 
     /**
-     * <p>Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. If enabled, node status checks are skipped and corresponding bypass configurations are applied.</p>
+     * <p>Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. When enabled, node status checks are skipped and the corresponding bypass configurations are applied.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -32,7 +32,7 @@ public class JobSettings extends TeaModel {
     public Boolean allowUnschedulableNodes;
 
     /**
-     * <p>The ID of the user associated with the job.</p>
+     * <p>The ID of the business user associated with the job.</p>
      * 
      * <strong>example:</strong>
      * <p>16****</p>
@@ -58,7 +58,7 @@ public class JobSettings extends TeaModel {
      *     &quot;VpcId&quot;: &quot;vpc-xxx&quot;,
      *     &quot;SwitchId&quot;: &quot;vsw-xxx&quot;,
      *     &quot;SecurityGroupId&quot;: &quot;sg-xxx&quot;,
-     *     &quot;RoleChain&quot;: &quot;[{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::BailianResourceAccountUID:role/bailiantodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;BailianResourceAccountUID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::BailianServiceAccountUID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::EndUserUID:role/user-role&quot;,&quot;assumeRoleFor&quot;:&quot;EndUserUID&quot;}]&quot;,
+     *     &quot;RoleChain&quot;: &quot;[{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::Bailian resource account UID:role/bailiantodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;Bailian resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::Bailian service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::End user UID:role/user-role&quot;,&quot;assumeRoleFor&quot;:&quot;End user UID&quot;}]&quot;,
      *     &quot;ExtendedCIDRs&quot;: [
      *       &quot;192.168.0.0/24&quot;,
      *       &quot;192.168.1.0/24&quot;
@@ -116,7 +116,7 @@ public class JobSettings extends TeaModel {
     public Boolean enableCPUAffinity;
 
     /**
-     * <p>Specifies whether to enable the DSW development mode for the job. If enabled, a sidecar container is injected into the pod.</p>
+     * <p>Specifies whether to enable the DSW development mode for the job. When enabled, a sidecar container is injected into the pod.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -212,7 +212,7 @@ public class JobSettings extends TeaModel {
     public String errorMonitoringArgs;
 
     /**
-     * <p>The retention duration after the job ends, in minutes.</p>
+     * <p>The retention duration after the job is completed, in minutes.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -221,7 +221,7 @@ public class JobSettings extends TeaModel {
     public Integer jobReservedMinutes;
 
     /**
-     * <p>The retention policy after the job ends.</p>
+     * <p>The retention policy after the job is completed.</p>
      * 
      * <strong>example:</strong>
      * <p>Always</p>
@@ -236,13 +236,19 @@ public class JobSettings extends TeaModel {
     public ModelConfig modelConfig;
 
     /**
-     * <p>The oversold resource usage mode for the job, such as not accepted, accepted, or only accepted.</p>
+     * <p>The oversold resource usage mode for the job (not accepted, accepted, or only accepted).</p>
      * 
      * <strong>example:</strong>
      * <p>AcceptQuotaOverSold</p>
      */
     @NameInMap("OversoldType")
     public String oversoldType;
+
+    /**
+     * <p>The performance collection configuration for training jobs, which is used to control whether to enable PerfTracker and configure the collection step range and other collection parameters. Only PyTorchJob-type jobs are supported.</p>
+     */
+    @NameInMap("PerfTracker")
+    public JobSettingsPerfTracker perfTracker;
 
     /**
      * <p>The pipeline ID.</p>
@@ -263,7 +269,7 @@ public class JobSettings extends TeaModel {
     public String sanityCheckArgs;
 
     /**
-     * <p>The shell used to execute job commands. Valid values: /bin/sh and /bin/bash.</p>
+     * <p>The shell used to execute job commands, which can be /bin/sh or /bin/bash.</p>
      * 
      * <strong>example:</strong>
      * <p>/bin/bash</p>
@@ -478,6 +484,14 @@ public class JobSettings extends TeaModel {
         return this.oversoldType;
     }
 
+    public JobSettings setPerfTracker(JobSettingsPerfTracker perfTracker) {
+        this.perfTracker = perfTracker;
+        return this;
+    }
+    public JobSettingsPerfTracker getPerfTracker() {
+        return this.perfTracker;
+    }
+
     public JobSettings setPipelineId(String pipelineId) {
         this.pipelineId = pipelineId;
         return this;
@@ -516,6 +530,79 @@ public class JobSettings extends TeaModel {
     }
     public Long getTerminationGracePeriodSeconds() {
         return this.terminationGracePeriodSeconds;
+    }
+
+    public static class JobSettingsPerfTracker extends TeaModel {
+        /**
+         * <p>Specifies whether to enable PerfTracker performance collection. A value of true indicates that the collection is enabled, and a value of false indicates that the collection is disabled. Default value: false. If the collection is enabled but no collection policy is configured, you can manually trigger the collection during job execution.</p>
+         */
+        @NameInMap("Enabled")
+        public Boolean enabled;
+
+        /**
+         * <p>The training step at which performance collection ends, excluding this step. The value must be greater than the actual start step of the collection. This parameter is not required in continuous collection mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>13</p>
+         */
+        @NameInMap("EndStep")
+        public Long endStep;
+
+        /**
+         * <p>The additional startup parameters for PerfTracker. Separate multiple parameters with spaces. You can use this parameter to specify the rank for collection, continuous collection mode, and more. You cannot use this parameter to repeatedly specify the start and end steps for collection.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>--rank=0</p>
+         */
+        @NameInMap("Params")
+        public String params;
+
+        /**
+         * <p>The training step at which performance collection starts, including this step. The value must be an integer greater than or equal to 1. If this parameter is set to 1, the collection actually starts from step 2.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8</p>
+         */
+        @NameInMap("StartStep")
+        public Long startStep;
+
+        public static JobSettingsPerfTracker build(java.util.Map<String, ?> map) throws Exception {
+            JobSettingsPerfTracker self = new JobSettingsPerfTracker();
+            return TeaModel.build(map, self);
+        }
+
+        public JobSettingsPerfTracker setEnabled(Boolean enabled) {
+            this.enabled = enabled;
+            return this;
+        }
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        public JobSettingsPerfTracker setEndStep(Long endStep) {
+            this.endStep = endStep;
+            return this;
+        }
+        public Long getEndStep() {
+            return this.endStep;
+        }
+
+        public JobSettingsPerfTracker setParams(String params) {
+            this.params = params;
+            return this;
+        }
+        public String getParams() {
+            return this.params;
+        }
+
+        public JobSettingsPerfTracker setStartStep(Long startStep) {
+            this.startStep = startStep;
+            return this;
+        }
+        public Long getStartStep() {
+            return this.startStep;
+        }
+
     }
 
 }

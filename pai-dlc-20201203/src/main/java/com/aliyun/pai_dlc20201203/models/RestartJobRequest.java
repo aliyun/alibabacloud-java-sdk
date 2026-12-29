@@ -15,7 +15,7 @@ public class RestartJobRequest extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The restart reason.</p>
+     * <p>The reason for the restart.</p>
      * 
      * <strong>example:</strong>
      * <p>Suspected node failure, manual restart</p>
