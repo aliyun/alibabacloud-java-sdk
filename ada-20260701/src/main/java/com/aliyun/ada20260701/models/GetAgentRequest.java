@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAgentRequest extends TeaModel {
     /**
-     * <p>The name of the agent.</p>
+     * <p>The agent name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

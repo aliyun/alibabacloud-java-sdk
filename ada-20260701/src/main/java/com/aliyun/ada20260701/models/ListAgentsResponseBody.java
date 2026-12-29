@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListAgentsResponseBody extends TeaModel {
     /**
-     * <p>The list of agent summaries. For field details of each element, see the supplementary description of response parameters.</p>
+     * <p>The list of agent summaries. For element fields, refer to the supplementary description of response parameters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;name&quot;:&quot;agent-a&quot;,&quot;tags&quot;:[&quot;flink&quot;,&quot;sql&quot;]}]</p>
      */
     @NameInMap("Agents")
     public java.util.List<?> agents;
@@ -20,7 +23,7 @@ public class ListAgentsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The next token. An empty string is returned if there are no more pages.</p>
+     * <p>The next page token. An empty string is returned if no next page exists.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJwYWdlIjoyfQ.example</p>
@@ -56,7 +59,7 @@ public class ListAgentsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of agents that match the filter conditions.</p>
+     * <p>The total number of agents that meet the conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

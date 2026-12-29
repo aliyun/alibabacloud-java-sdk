@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentsRequest extends TeaModel {
     /**
-     * <p>Filters agents by the exact creator ID.</p>
+     * <p>Filters the results by the exact creator ID.</p>
      * 
      * <strong>example:</strong>
      * <p>example-user</p>
@@ -23,7 +23,7 @@ public class ListAgentsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The next token returned in the previous response.</p>
+     * <p>The next page token returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJwYWdlIjoyfQ.example</p>
@@ -59,7 +59,7 @@ public class ListAgentsRequest extends TeaModel {
     public String q;
 
     /**
-     * <p>Filters agents by the runtime tag.</p>
+     * <p>Filters the results by runtime tag.</p>
      * 
      * <strong>example:</strong>
      * <p>qwen</p>
@@ -68,7 +68,7 @@ public class ListAgentsRequest extends TeaModel {
     public String requiredRuntime;
 
     /**
-     * <p>The query scope. Valid values: SYSTEM and CUSTOM.</p>
+     * <p>The query scope. Valid values: <code>SYSTEM</code> and <code>CUSTOM</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>CUSTOM</p>
@@ -77,7 +77,16 @@ public class ListAgentsRequest extends TeaModel {
     public String scope;
 
     /**
-     * <p>Filters agents by visibility scope. Valid values: user and tenant.</p>
+     * <p>Optional. Specifies a single tag for exact match. Leading and trailing spaces are removed, and the match is case-sensitive, such as flink. A blank value causes a parameter error. This condition intersects with other existing filter conditions such as Q, CreatorId, Visibility, Scope, and RequiredRuntime. If this parameter is not specified, agents are not filtered by tag.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>flink</p>
+     */
+    @NameInMap("Tag")
+    public String tag;
+
+    /**
+     * <p>Filters the results by visibility scope. Valid values: <code>user</code> and <code>tenant</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>user</p>
@@ -152,6 +161,14 @@ public class ListAgentsRequest extends TeaModel {
     }
     public String getScope() {
         return this.scope;
+    }
+
+    public ListAgentsRequest setTag(String tag) {
+        this.tag = tag;
+        return this;
+    }
+    public String getTag() {
+        return this.tag;
     }
 
     public ListAgentsRequest setVisibility(String visibility) {

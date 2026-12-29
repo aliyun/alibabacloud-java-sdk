@@ -1406,7 +1406,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries agents visible to the current identity by name.</p>
+     * <p>Queries the agents visible to the current identity by name.</p>
      * 
      * @param request GetAgentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1443,7 +1443,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries agents visible to the current identity by name.</p>
+     * <p>Queries the agents visible to the current identity by name.</p>
      * 
      * @param request GetAgentRequest
      * @return GetAgentResponse
@@ -2165,13 +2165,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>By default, the API returns the official agents provided by the platform and the tenant agents visible to the current identity.</li>
-     * <li>If Scope is set to SYSTEM, only official agents are queried. If Scope is set to CUSTOM, only custom agents are queried.</li>
-     * <li>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the NextToken value exactly as returned in the next request, and keep the calling identity, filter conditions, and MaxResults unchanged.</li>
+     * <li>By default, returns official agents provided by the platform and tenant agents visible to the current identity.</li>
+     * <li>If <code>Scope=SYSTEM</code>, only official agents are queried. If <code>Scope=CUSTOM</code>, only custom agents are queried.</li>
+     * <li>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the <code>NextToken</code> value exactly as returned in the next request, and keep the calling identity, filter conditions, and <code>MaxResults</code> unchanged.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the agents visible to the current identity by using paging.</p>
+     * <p>Performs a paged query for agents visible to the current identity by using paging.</p>
      * 
      * @param request ListAgentsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2212,6 +2212,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Scope", request.scope);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.tag)) {
+            query.put("Tag", request.tag);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.visibility)) {
             query.put("Visibility", request.visibility);
         }
@@ -2236,13 +2240,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>By default, the API returns the official agents provided by the platform and the tenant agents visible to the current identity.</li>
-     * <li>If Scope is set to SYSTEM, only official agents are queried. If Scope is set to CUSTOM, only custom agents are queried.</li>
-     * <li>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the NextToken value exactly as returned in the next request, and keep the calling identity, filter conditions, and MaxResults unchanged.</li>
+     * <li>By default, returns official agents provided by the platform and tenant agents visible to the current identity.</li>
+     * <li>If <code>Scope=SYSTEM</code>, only official agents are queried. If <code>Scope=CUSTOM</code>, only custom agents are queried.</li>
+     * <li>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the <code>NextToken</code> value exactly as returned in the next request, and keep the calling identity, filter conditions, and <code>MaxResults</code> unchanged.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the agents visible to the current identity by using paging.</p>
+     * <p>Performs a paged query for agents visible to the current identity by using paging.</p>
      * 
      * @param request ListAgentsRequest
      * @return ListAgentsResponse
