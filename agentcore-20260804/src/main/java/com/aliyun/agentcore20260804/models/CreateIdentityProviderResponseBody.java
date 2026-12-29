@@ -125,6 +125,15 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String entityId;
 
         /**
+         * <p>上游实际状态，取值为 Enabled 或 Disabled。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Enabled</p>
+         */
+        @NameInMap("jitProvisionStatus")
+        public String jitProvisionStatus;
+
+        /**
          * <p>Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.</p>
          * 
          * <strong>example:</strong>
@@ -161,6 +170,14 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         }
         public String getEntityId() {
             return this.entityId;
+        }
+
+        public CreateIdentityProviderResponseBodyDataConfiguration setJitProvisionStatus(String jitProvisionStatus) {
+            this.jitProvisionStatus = jitProvisionStatus;
+            return this;
+        }
+        public String getJitProvisionStatus() {
+            return this.jitProvisionStatus;
         }
 
         public CreateIdentityProviderResponseBodyDataConfiguration setLoginUrl(String loginUrl) {
@@ -226,6 +243,12 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
          */
         @NameInMap("issuer")
         public String issuer;
+
+        /**
+         * <p>首次配置默认关闭，更新省略时保留已保存的值。</p>
+         */
+        @NameInMap("jitProvisionEnabled")
+        public Boolean jitProvisionEnabled;
 
         /**
          * <p>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</p>
@@ -326,6 +349,14 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
             return this.issuer;
         }
 
+        public CreateIdentityProviderResponseBodyDataOidc setJitProvisionEnabled(Boolean jitProvisionEnabled) {
+            this.jitProvisionEnabled = jitProvisionEnabled;
+            return this;
+        }
+        public Boolean getJitProvisionEnabled() {
+            return this.jitProvisionEnabled;
+        }
+
         public CreateIdentityProviderResponseBodyDataOidc setJwksUri(String jwksUri) {
             this.jwksUri = jwksUri;
             return this;
@@ -396,6 +427,12 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String entityId;
 
         /**
+         * <p>首次配置默认关闭，更新省略时保留已保存的值。</p>
+         */
+        @NameInMap("jitProvisionEnabled")
+        public Boolean jitProvisionEnabled;
+
+        /**
          * <p>Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.</p>
          * 
          * <strong>example:</strong>
@@ -432,6 +469,14 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         }
         public String getEntityId() {
             return this.entityId;
+        }
+
+        public CreateIdentityProviderResponseBodyDataSaml setJitProvisionEnabled(Boolean jitProvisionEnabled) {
+            this.jitProvisionEnabled = jitProvisionEnabled;
+            return this;
+        }
+        public Boolean getJitProvisionEnabled() {
+            return this.jitProvisionEnabled;
         }
 
         public CreateIdentityProviderResponseBodyDataSaml setLoginUrl(String loginUrl) {

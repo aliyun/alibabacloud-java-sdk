@@ -134,7 +134,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Integer figure;
 
         /**
-         * <p>The location type, where page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.</p>
+         * <p>The type of location. page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.</p>
          * 
          * <strong>example:</strong>
          * <p>page</p>
@@ -285,7 +285,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
 
     public static class SearchKnowledgeBaseResponseBodyDataChunksScores extends TeaModel {
         /**
-         * <p>The normalized score of the fusion stage. This score is not returned if the stage is not involved.</p>
+         * <p>The normalized score of the fusion stage. This score is not returned if the stage is not used.</p>
          * 
          * <strong>example:</strong>
          * <p>0.85</p>
@@ -294,7 +294,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Double fusion;
 
         /**
-         * <p>The normalized score of the keyword channel. This score is not returned if the channel is not involved.</p>
+         * <p>The normalized score of the keyword channel. This score is not returned if the channel is not used.</p>
          * 
          * <strong>example:</strong>
          * <p>0.8</p>
@@ -303,7 +303,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Double keyword;
 
         /**
-         * <p>The normalized score of the reranking stage. This score is not returned if the stage is not involved.</p>
+         * <p>The normalized score of the reranking stage. This score is not returned if the stage is not used.</p>
          * 
          * <strong>example:</strong>
          * <p>0.92</p>
@@ -312,7 +312,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Double rerank;
 
         /**
-         * <p>The normalized score of the vector channel. This field is not returned if the vector stage is not involved.</p>
+         * <p>The normalized score for the vector channel. This field is not returned if the vector channel is not involved.</p>
          * 
          * <strong>example:</strong>
          * <p>0.9</p>
@@ -405,7 +405,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public Integer chunkSeq;
 
         /**
-         * <p>The opaque token passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start-stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.</p>
+         * <p>The opaque token passed back as-is during updates. It is verified against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start/stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.</p>
          * 
          * <strong>example:</strong>
          * <p>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
@@ -423,7 +423,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String chunkType;
 
         /**
-         * <p>The chunk content that has passed the permission, enablement status, and published version validations.</p>
+         * <p>The chunk content that has passed the permission, enablement status, and published version verification.</p>
          * 
          * <strong>example:</strong>
          * <p>Welcome to the product</p>
@@ -432,7 +432,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>The source of the text. Valid values: OCR for recognized text, CAPTION for image captions, OCR_AND_CAPTION for a combination of both, ASR for transcribed text, SUBTITLE for subtitles, MIXED for multiple sources, and NONE for no text.</p>
+         * <p>The source of the text. OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.</p>
          * 
          * <strong>example:</strong>
          * <p>OCR</p>
@@ -459,7 +459,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String expiresAt;
 
         /**
-         * <p>The file name that matches the published original file, which is not affected by changes to the asset display name.</p>
+         * <p>The file name consistent with the published original file, which is not affected by changes to the asset display name.</p>
          * 
          * <strong>example:</strong>
          * <p>guide.pdf</p>
@@ -474,7 +474,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public SearchKnowledgeBaseResponseBodyDataChunksLocation location;
 
         /**
-         * <p>The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.</p>
+         * <p>The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.</p>
          * 
          * <strong>example:</strong>
          * <p>mt-example</p>
@@ -483,7 +483,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String mediaToken;
 
         /**
-         * <p>The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to the expiresAt field. Do not persist or log this URL.</p>
+         * <p>The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to expiresAt. Do not persist or log this URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/media/clip.mp4">https://example.com/media/clip.mp4</a></p>
@@ -675,7 +675,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public java.util.List<SearchKnowledgeBaseResponseBodyDataChunks> chunks;
 
         /**
-         * <p>The actual final ranking stage, which can be keyword, vector, rrf, weighted, or rerank. This does not replace the score details.</p>
+         * <p>The actual final ranking stage, such as keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.</p>
          * 
          * <strong>example:</strong>
          * <p>rrf</p>

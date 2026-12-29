@@ -38,7 +38,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request tracking ID.</p>
+     * <p>The request trace ID.</p>
      * 
      * <strong>example:</strong>
      * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -158,7 +158,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public Integer headingLevel;
 
         /**
-         * <p>The value ranges from 1 to 6000 characters. This follows the character length metric of EB, not the token count. If omitted, the server default value is used.</p>
+         * <p>The value ranges from 1 to 6000 characters. This parameter uses the character length metric of EB, not the token count. If omitted, the server default value is used.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -182,7 +182,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public GetKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules preprocessRules;
 
         /**
-         * <p>Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. It is ignored for other strategies.</p>
+         * <p>Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.</p>
          * 
          * <strong>example:</strong>
          * <p>\n\n</p>
@@ -266,7 +266,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String coverageVersion;
 
         /**
-         * <p>The key status returned by the current key probe. Valid values: AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, and DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, the value is PENDING_VERIFICATION.</p>
+         * <p>Based on the current key usage probe, the detailed status is returned as AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, or DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, the status is PENDING_VERIFICATION.</p>
          * 
          * <strong>example:</strong>
          * <p>AVAILABLE</p>
@@ -293,13 +293,13 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>Specifies whether protected processing is enabled for the resource. The key is still verified before processing.</p>
+         * <p>Indicates whether protected processing is enabled for the resource. The key is still verified before processing.</p>
          */
         @NameInMap("protectedProcessingEnabled")
         public Boolean protectedProcessingEnabled;
 
         /**
-         * <p>Specifies whether you can query published versions of the knowledge base through existing search endpoints. This is independent of the verification status of physical encryption for index replicas.</p>
+         * <p>Indicates whether the published version of the knowledge base can be queried through existing search endpoints. This is independent of the verification status of physical encryption for index replicas.</p>
          */
         @NameInMap("protectedSearchEnabled")
         public Boolean protectedSearchEnabled;
@@ -387,7 +387,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The desensitized error summary that can be displayed to users.</p>
+         * <p>The sanitized error summary that can be displayed to users.</p>
          * 
          * <strong>example:</strong>
          * <p>File parsing failed</p>
@@ -420,7 +420,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseResponseBodyDataMetadataSchema extends TeaModel {
         /**
-         * <p>The name of the metadata field for the knowledge base in the workspace. It must be unique within the same schema and cannot occupy system control fields.</p>
+         * <p>The metadata field name for the knowledge base within the workspace. It must be unique within the same schema and cannot use reserved system control fields.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -430,7 +430,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, and DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.</p>
+         * <p>The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -440,7 +440,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The fixed value or system variable name. The following system variables are supported: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. In this operation, DOCUMENT_* refers to the original asset, and the variable names are retained for EB compatibility.</p>
+         * <p>The fixed value or system variable name. Supported variables include DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this API operation. Variable names are retained for EB compatibility.</p>
          * 
          * <strong>example:</strong>
          * <p>engineering</p>
@@ -449,7 +449,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String value;
 
         /**
-         * <p>The value mode. Valid values: CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by the customer. The value mode cannot be modified after the schema is created.</p>
+         * <p>The value mode. CONSTANT indicates a constant: a fixed value is used when the value is not empty, and the value is assigned during upload if not configured. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by users. The schema cannot be modified after creation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -499,7 +499,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseResponseBodyDataMultimodalAudio extends TeaModel {
         /**
-         * <p>AUTO indicates automatic slicing based on voice content. FIXED_DURATION indicates slicing by fixed duration. Default value: AUTO.</p>
+         * <p>AUTO indicates automatic slicing based on speech content. FIXED_DURATION indicates slicing based on a fixed duration. Default value: AUTO.</p>
          * 
          * <strong>example:</strong>
          * <p>FIXED_DURATION</p>
@@ -508,7 +508,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String chunkStrategy;
 
         /**
-         * <p>The value is an integer from 1 to 600, in seconds. This parameter is required only when chunkStrategy is set to FIXED_DURATION. Do not specify this parameter for automatic segmentation.</p>
+         * <p>The value is an integer from 1 to 600, in seconds. This parameter is required only when chunkStrategy is set to FIXED_DURATION. You cannot specify this parameter when automatic segmentation is used.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -559,7 +559,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public Integer embeddingDimension;
 
         /**
-         * <p>The embedding model shared by embedded images in documents and independent images. If omitted, the model is selected based on the region where the knowledge base is located. Select a model available in the current region.</p>
+         * <p>The vector model shared by embedded images in documents and independent images. If omitted, the model is selected based on the region where the knowledge base is located. Select a model available in the current region.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3-vl-embedding</p>
@@ -651,7 +651,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public Integer headingLevel;
 
         /**
-         * <p>The maximum number of characters in a chunk ranges from 1 to 6000. Default value: 512.</p>
+         * <p>The maximum number of characters in a chunk. Valid values: 1 to 6000. Default value: 512.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -675,7 +675,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules preprocessRules;
 
         /**
-         * <p>Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. It is ignored for other strategies.</p>
+         * <p>Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.</p>
          * 
          * <strong>example:</strong>
          * <p>\n\n</p>
@@ -684,7 +684,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String separator;
 
         /**
-         * <p>If omitted, the default value is AUTO, which indicates automatic chunking based on content. BY_SEPARATOR indicates chunking by separator.</p>
+         * <p>If omitted, the default value is AUTO, which indicates automatic chunking based on content. BY_SEPARATOR indicates chunking based on separators.</p>
          * 
          * <strong>example:</strong>
          * <p>AUTO</p>
@@ -749,7 +749,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseResponseBodyDataMultimodalText extends TeaModel {
         /**
-         * <p>Automatic chunking is used by default. Modifications apply to newly uploaded or reprocessed documents.</p>
+         * <p>By default, automatic chunking is used. Modifications apply to newly uploaded or reprocessed documents.</p>
          */
         @NameInMap("chunkConfiguration")
         public GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration chunkConfiguration;
@@ -805,7 +805,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseResponseBodyDataMultimodalVideo extends TeaModel {
         /**
-         * <p>Default value: AUTO. Segments the video automatically based on its content. If explicitly set to FIXED_DURATION, the video is segmented by a fixed duration, and the last segment retains the remaining duration.</p>
+         * <p>The default value is AUTO, which automatically segments the video based on its content. If you explicitly specify FIXED_DURATION, the video is segmented by a fixed duration, and the last segment retains the remaining duration.</p>
          * 
          * <strong>example:</strong>
          * <p>AUTO</p>
@@ -832,7 +832,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String embeddingModel;
 
         /**
-         * <p>This parameter is required only when chunkStrategy is set to FIXED_DURATION. The value is an integer from 1 to 600, in seconds. Do not specify this parameter for automatic segmentation.</p>
+         * <p>This parameter is required only when chunkStrategy is set to FIXED_DURATION. The value is an integer from 1 to 600, in seconds. You cannot specify this parameter when automatic segmentation is used.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -881,7 +881,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseResponseBodyDataMultimodal extends TeaModel {
         /**
-         * <p>When multimodal is disabled, only DOCUMENT is allowed. When multimodal is enabled and this parameter is omitted or an empty array is passed, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass [&quot;DOCUMENT&quot;] to allow only documents, and [&quot;IMAGE&quot;] to allow only independent images. When multimodal is enabled and document upload is allowed, not selecting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actually allowed upload types.</p>
+         * <p>When multimodal features are disabled, only DOCUMENT is allowed. When enabled, if this parameter is omitted or an empty array is passed, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types are allowed for upload, and duplicates are not allowed. To allow only documents, pass [&quot;DOCUMENT&quot;]. To allow only independent images, pass [&quot;IMAGE&quot;]. When multimodal features are enabled and document upload is allowed, not selecting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actual allowed upload types.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;IMAGE&quot;,&quot;VIDEO&quot;]</p>
@@ -890,13 +890,13 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public java.util.List<String> assetTypes;
 
         /**
-         * <p>Settings can be configured only when AUDIO upload is allowed. The text embedding model is used after audio transcription. Omit the audio parameter when using the default configurations.</p>
+         * <p>Settings are available only when AUDIO upload is allowed. The text embedding model is used after audio transcription. Omit the audio parameter when using the default configurations.</p>
          */
         @NameInMap("audio")
         public GetKnowledgeBaseResponseBodyDataMultimodalAudio audio;
 
         /**
-         * <p>Default value: false. Only the document body is parsed, and images in the document are not extracted separately. If set to true, the processing and retrieval of document illustrations and independent media are supported. It cannot be modified after creation.</p>
+         * <p>Specifies whether to enable multimodal features. Default value: false. When set to false, only the document body is parsed, and images in the document are not extracted separately. When set to true, the processing and retrieval of document illustrations and independent media are supported. This parameter cannot be modified after creation.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -911,13 +911,13 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public GetKnowledgeBaseResponseBodyDataMultimodalImage image;
 
         /**
-         * <p>The text embedding model, dimension, and chunking configuration in custom mode. It can be omitted during creation. This field is not returned in intelligent mode.</p>
+         * <p>The text embedding model, dimension, and chunking configuration in custom mode. This parameter can be omitted during creation. This field is not returned in intelligent mode.</p>
          */
         @NameInMap("text")
         public GetKnowledgeBaseResponseBodyDataMultimodalText text;
 
         /**
-         * <p>Settings apply only when VIDEO uploads are allowed. Omit video to use the default configurations.</p>
+         * <p>You can specify these Settings only when VIDEO uploads are allowed. Omit video to use the default configurations.</p>
          */
         @NameInMap("video")
         public GetKnowledgeBaseResponseBodyDataMultimodalVideo video;
@@ -979,7 +979,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseResponseBodyDataSearchConfiguration extends TeaModel {
         /**
-         * <p>KEYWORD indicates keyword retrieve, VECTOR indicates AISearch retrieve, and HYBRID indicates hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
+         * <p>KEYWORD indicates keyword retrieve, VECTOR indicates AISearch, and HYBRID indicates hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
          * 
          * <strong>example:</strong>
          * <p>HYBRID</p>
@@ -997,7 +997,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String rankAlgorithm;
 
         /**
-         * <p>Applies to all three search modes. If explicitly specified in the request, this configuration is overridden. If neither is configured, the value is false.</p>
+         * <p>This parameter applies to all three search modes. If explicitly specified in the request, it overrides this configuration. If neither is configured, the value is false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1006,7 +1006,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public Boolean rerankEnabled;
 
         /**
-         * <p>Supports qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this configuration. If neither is configured, qwen3-rerank is used.</p>
+         * <p>Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this configuration. If neither is configured, qwen3-rerank is used.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3-rerank</p>
@@ -1024,7 +1024,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public Integer rrfK;
 
         /**
-         * <p>A maximum of 100 results are returned. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and published version filtering.</p>
+         * <p>A maximum of 100 results are returned. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and release version filtering.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -1033,7 +1033,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public Integer topK;
 
         /**
-         * <p>The vector branch weight for WEIGHTED. The system default is 0.7. The keyword branch weight is 1 minus this value.</p>
+         * <p>The vector path weight for WEIGHTED. The system default is 0.7. The keyword path weight is 1 minus this value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.7</p>
@@ -1106,16 +1106,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseResponseBodyData extends TeaModel {
         /**
-         * <p>Specifies whether asset tags can be set and filtered by using the tags parameter of SearchKnowledgeBase.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
-         */
-        @NameInMap("assetTagsEnabled")
-        public Boolean assetTagsEnabled;
-
-        /**
-         * <p>The valid configuration with default values resolved. This configuration affects only subsequently uploaded or explicitly reprocessed assets.</p>
+         * <p>The valid configuration with parsed default values. This configuration affects only subsequently uploaded or explicitly reprocessed assets.</p>
          */
         @NameInMap("chunkConfiguration")
         @Deprecated
@@ -1187,7 +1178,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The desensitized error summary when a lifecycle operation fails.</p>
+         * <p>The sanitized error summary when a lifecycle operation fails.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -1196,13 +1187,13 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public GetKnowledgeBaseResponseBodyDataLastError lastError;
 
         /**
-         * <p>The metadata field definition. It is determined during creation and cannot be modified afterward. It includes configurations for constants or system variables.</p>
+         * <p>The metadata schema. It is determined during creation and cannot be modified afterward. It includes configurations for constants or system variables.</p>
          */
         @NameInMap("metadataSchema")
         public java.util.List<GetKnowledgeBaseResponseBodyDataMetadataSchema> metadataSchema;
 
         /**
-         * <p>In intelligent mode, only the multimodal switch enabled and the actually allowed file types assetTypes are returned. In custom mode, text configuration is returned through multimodal.text, and the enabled image, audio, and video configurations are returned. When you create a knowledge base, if you pass any of embeddingModel, embeddingDimension, or chunkConfiguration at the top level, the response also returns these three items at the top level. Updates do not change the return location.</p>
+         * <p>In intelligent mode, only the multimodal switch enabled and the actually allowed file types assetTypes are returned. In custom mode, text configurations are returned through multimodal.text, and enabled image, audio, and video configurations are also returned. When creating a knowledge base, if any of embeddingModel, embeddingDimension, or chunkConfiguration is passed at the top level, the response also returns these three items at the top level. Updates do not change the return location.</p>
          */
         @NameInMap("multimodal")
         public GetKnowledgeBaseResponseBodyDataMultimodal multimodal;
@@ -1217,7 +1208,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The region where the knowledge base is located. This is consistent with the workspace to which it belongs and is maintained by the server.</p>
+         * <p>The region where the knowledge base is located. This is consistent with the region of the associated workspace and is maintained by the server.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -1226,13 +1217,13 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The valid search configuration with platform default values resolved. This configuration can be overridden by a single search request.</p>
+         * <p>The valid search configuration with parsed platform default values. This configuration can be overridden by a single search request.</p>
          */
         @NameInMap("searchConfiguration")
         public GetKnowledgeBaseResponseBodyDataSearchConfiguration searchConfiguration;
 
         /**
-         * <p>You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created. Active indicates that the knowledge base is created. CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase returns a resource not found error, ListKnowledgeBases no longer displays the resource, and the backend continues to clean up the resource. For the cause of a creation failure, see lastError.</p>
+         * <p>You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created. Active indicates that the creation is successful. CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase returns that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the system continues to clean up the resource in the background. For the cause of a creation failure, see lastError.</p>
          * 
          * <strong>example:</strong>
          * <p>Active</p>
@@ -1241,7 +1232,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which the resource belongs. Client-specified or modified values are not accepted.</p>
+         * <p>The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which it belongs. Client-specified or modified values are not accepted.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -1270,14 +1261,6 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public static GetKnowledgeBaseResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetKnowledgeBaseResponseBodyData self = new GetKnowledgeBaseResponseBodyData();
             return TeaModel.build(map, self);
-        }
-
-        public GetKnowledgeBaseResponseBodyData setAssetTagsEnabled(Boolean assetTagsEnabled) {
-            this.assetTagsEnabled = assetTagsEnabled;
-            return this;
-        }
-        public Boolean getAssetTagsEnabled() {
-            return this.assetTagsEnabled;
         }
 
         @Deprecated

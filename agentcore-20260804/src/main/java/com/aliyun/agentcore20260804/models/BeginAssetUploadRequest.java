@@ -317,15 +317,6 @@ public class BeginAssetUploadRequest extends TeaModel {
         @NameInMap("sourceUri")
         public String sourceUri;
 
-        /**
-         * <p>当前资产的标签，最多 64 个，每个为 1 至 128 个字符。重复标签会去重。覆盖上传时省略则保留已发布的标签。</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;设备维护&quot;]</p>
-         */
-        @NameInMap("tags")
-        public java.util.List<String> tags;
-
         public static BeginAssetUploadRequestBody build(java.util.Map<String, ?> map) throws Exception {
             BeginAssetUploadRequestBody self = new BeginAssetUploadRequestBody();
             return TeaModel.build(map, self);
@@ -401,14 +392,6 @@ public class BeginAssetUploadRequest extends TeaModel {
         }
         public String getSourceUri() {
             return this.sourceUri;
-        }
-
-        public BeginAssetUploadRequestBody setTags(java.util.List<String> tags) {
-            this.tags = tags;
-            return this;
-        }
-        public java.util.List<String> getTags() {
-            return this.tags;
         }
 
     }
