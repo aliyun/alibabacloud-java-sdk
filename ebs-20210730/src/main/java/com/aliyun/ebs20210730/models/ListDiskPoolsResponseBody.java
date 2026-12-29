@@ -14,7 +14,7 @@ public class ListDiskPoolsResponseBody extends TeaModel {
     public java.util.List<ListDiskPoolsResponseBodyDiskPools> diskPools;
 
     /**
-     * <p>The maximum number of results returned for the current request.</p>
+     * <p>The maximum number of results returned for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,7 +23,7 @@ public class ListDiskPoolsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The query token. The value is the NextToken value returned by the previous API call.</p>
+     * <p>The query token. The value is the NextToken value returned from the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>NextToken</p>
@@ -130,7 +130,7 @@ public class ListDiskPoolsResponseBody extends TeaModel {
 
     public static class ListDiskPoolsResponseBodyDiskPools extends TeaModel {
         /**
-         * <p>The Alibaba Cloud account ID.</p>
+         * <p>The user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1295858888******</p>
@@ -148,7 +148,7 @@ public class ListDiskPoolsResponseBody extends TeaModel {
         public String autoResizePolicy;
 
         /**
-         * <p>The performance density, which is the throughput provisioned per GiB.</p>
+         * <p>The performance density, which indicates the throughput provisioned per GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>0.1</p>
@@ -202,7 +202,7 @@ public class ListDiskPoolsResponseBody extends TeaModel {
         public Long deviceCreatedSizeGb;
 
         /**
-         * <p>Currently unused.</p>
+         * <p>The currently unused capacity.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

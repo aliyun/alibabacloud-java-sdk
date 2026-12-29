@@ -15,7 +15,7 @@ public class CreateDiskPoolRequest extends TeaModel {
     public Long capacityGb;
 
     /**
-     * <p>The client token used to identify the request.</p>
+     * <p>The client token that is used to identify the request.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -33,31 +33,34 @@ public class CreateDiskPoolRequest extends TeaModel {
     public String diskPoolName;
 
     /**
-     * <p>Specifies whether to enable automatic capacity expansion. Default value: true.</p>
+     * <p>Specifies whether to enable automatic capacity expansion. Default value: false.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("EnableAutoExpand")
     public Boolean enableAutoExpand;
 
     /**
-     * <p>The automatic scaling capacity equals the total capacity of the DiskPool multiplied by the scaling increment. The scaling increment ranges from 10% to 100% and must be an integer between 10 and 100. Default value: 10.</p>
+     * <p>The expansion step used to calculate the automatically expanded capacity. The expanded capacity equals the total capacity of the disk pool multiplied by the expansion step. Valid values: 0.1 to 1, which corresponds to 10% to 100%. Default value: 0.1.</p>
      * 
      * <strong>example:</strong>
-     * <p>10</p>
+     * <p>0.1</p>
      */
     @NameInMap("ExpandTargetThreshold")
     public Double expandTargetThreshold;
 
     /**
-     * <p>The percentage of remaining capacity in the disk pool that triggers expansion. When the percentage of remaining capacity in the disk pool is less than or equal to this threshold, automatic expansion of the disk pool is triggered. Valid values: 10 to 50. The value must be an integer. Default value: 20.</p>
+     * <p>The percentage of remaining capacity in the disk pool that triggers capacity expansion. When the percentage of remaining capacity in the disk pool is less than or equal to the trigger threshold, automatic capacity expansion is triggered. Valid values: 0.1 to 0.5, which corresponds to 10% to 50%. Default value: 0.4.</p>
      * 
      * <strong>example:</strong>
-     * <p>20</p>
+     * <p>0.2</p>
      */
     @NameInMap("ExpandTriggerFreeThreshold")
     public Double expandTriggerFreeThreshold;
 
     /**
-     * <p>The billing method. Currently, only the pay-as-you-go billing method is supported. Default value: POSTPAY.</p>
+     * <p>The billing method. Only pay-as-you-go is supported. Default value: POSTPAY.</p>
      * 
      * <strong>example:</strong>
      * <p>POSTPAY</p>

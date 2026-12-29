@@ -96,16 +96,16 @@ public class GetDiskPoolResponseBody extends TeaModel {
         public String aliUid;
 
         /**
-         * <p>The automatic scaling policy.</p>
+         * <p>The automatic expansion policy.</p>
          * 
          * <strong>example:</strong>
-         * <p>{}</p>
+         * <p>{&quot;enableAutoExpand&quot;:true,&quot;enableAutoShrink&quot;:false,&quot;expandTargetThreshold&quot;:0.1,&quot;expandTriggerFreeThreshold&quot;:0.2}</p>
          */
         @NameInMap("AutoResizePolicy")
         public String autoResizePolicy;
 
         /**
-         * <p>The performance density, which indicates the throughput delivered per GiB.</p>
+         * <p>The performance density, which is the throughput delivered per GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>0.1</p>
@@ -159,9 +159,9 @@ public class GetDiskPoolResponseBody extends TeaModel {
         public Long deviceCreatedSizeGb;
 
         /**
-         * <p>The cloud disk type. Valid values:</p>
+         * <p>The cloud disk category. Valid values:</p>
          * <ul>
-         * <li>cloud_agentic_disk: Agentic disk.</li>
+         * <li>cloud_agentic_disk: Agentic Disk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -189,7 +189,7 @@ public class GetDiskPoolResponseBody extends TeaModel {
         public String diskPoolName;
 
         /**
-         * <p>Specifies whether automatic capacity expansion is enabled. Default value: true.</p>
+         * <p>Specifies whether automatic capacity expansion is enabled. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -198,7 +198,7 @@ public class GetDiskPoolResponseBody extends TeaModel {
         public Boolean enableAutoExpand;
 
         /**
-         * <p>Specifies whether automatic capacity scale-in is enabled for the cluster. Default value: false. This value cannot be modified.</p>
+         * <p>Specifies whether automatic scale-in is enabled for the cluster. Default value: false. This parameter cannot be modified.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -207,7 +207,7 @@ public class GetDiskPoolResponseBody extends TeaModel {
         public Boolean enableAutoShrink;
 
         /**
-         * <p>The target capacity for automatic expansion, which is calculated by multiplying the total capacity of the disk pool by the expansion step. The expansion step ranges from 10% to 100%. The value is an integer from 10 to 100. Default value: 10.</p>
+         * <p>The automatic expansion capacity is calculated by multiplying the total capacity of the disk pool by the expansion step. Valid values for the expansion step range from 0.1 to 1, which corresponds to 10% to 100%. Default value: 0.1. This field is currently returned in the AutoResizePolicy field and is not returned separately.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -216,7 +216,7 @@ public class GetDiskPoolResponseBody extends TeaModel {
         public Double expandTargetThreshold;
 
         /**
-         * <p>The remaining capacity percentage of the disk pool that triggers expansion. When the remaining capacity percentage of the disk pool is less than or equal to this threshold, automatic expansion is triggered. The threshold ranges from 10% to 50%. The value is an integer from 10 to 50. Default value: 20.</p>
+         * <p>The percentage of remaining capacity in the disk pool that triggers expansion. Automatic expansion is triggered when the percentage of remaining capacity in the disk pool is less than or equal to this threshold. Valid values range from 0.1 to 0.5, which corresponds to 10% to 50%. Default value: 0.4. This field is currently returned in the AutoResizePolicy field and is not returned separately.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -243,7 +243,7 @@ public class GetDiskPoolResponseBody extends TeaModel {
         public Long modifyAt;
 
         /**
-         * <p>The billing method. Only pay-as-you-go is supported. Default value: POSTPAY.</p>
+         * <p>The billing method. Only pay-as-you-go is currently supported. Default value: POSTPAY. This field is currently not returned.</p>
          * 
          * <strong>example:</strong>
          * <p>POSTPAY</p>
@@ -252,7 +252,7 @@ public class GetDiskPoolResponseBody extends TeaModel {
         public String paymentType;
 
         /**
-         * <p>The region.</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -301,7 +301,7 @@ public class GetDiskPoolResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The timestamp of the last type change.</p>
+         * <p>The timestamp of the type change.</p>
          * 
          * <strong>example:</strong>
          * <p>1797584227</p>
@@ -310,7 +310,7 @@ public class GetDiskPoolResponseBody extends TeaModel {
         public Long typeChangedAt;
 
         /**
-         * <p>The zone.</p>
+         * <p>The zone ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-k</p>

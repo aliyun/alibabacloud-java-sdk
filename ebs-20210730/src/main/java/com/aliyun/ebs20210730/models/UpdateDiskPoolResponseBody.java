@@ -14,7 +14,7 @@ public class UpdateDiskPoolResponseBody extends TeaModel {
     public Long orderId;
 
     /**
-     * <p>The request ID. This ID is returned regardless of whether the API call is successful.</p>
+     * <p>The request ID. A request ID is returned regardless of whether the API call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>C123F94F-4E38-19AE-942A-A8D6F44F****</p>

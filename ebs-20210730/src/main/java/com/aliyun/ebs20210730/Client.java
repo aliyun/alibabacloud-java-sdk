@@ -2970,7 +2970,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a disk pool.</p>
+     * <p>Retrieves the information of a disk pool.</p>
      * 
      * @param request GetDiskPoolRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3012,7 +3012,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a disk pool.</p>
+     * <p>Retrieves the information of a disk pool.</p>
      * 
      * @param request GetDiskPoolRequest
      * @return GetDiskPoolResponse
@@ -3082,7 +3082,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of DiskPool instances.</p>
+     * <p>Queries a list of DiskPool instances.</p>
      * 
      * @param request ListDiskPoolsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3152,7 +3152,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of DiskPool instances.</p>
+     * <p>Queries a list of DiskPool instances.</p>
      * 
      * @param request ListDiskPoolsRequest
      * @return ListDiskPoolsResponse
@@ -3510,6 +3510,76 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyDedicatedBlockStorageClusterAttributeResponse modifyDedicatedBlockStorageClusterAttribute(ModifyDedicatedBlockStorageClusterAttributeRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.modifyDedicatedBlockStorageClusterAttributeWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the configuration of a disk pool.</p>
+     * 
+     * @param request ModifyDiskPoolAttributeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyDiskPoolAttributeResponse
+     */
+    public ModifyDiskPoolAttributeResponse modifyDiskPoolAttributeWithOptions(ModifyDiskPoolAttributeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.diskPoolId)) {
+            body.put("DiskPoolId", request.diskPoolId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.diskPoolName)) {
+            body.put("DiskPoolName", request.diskPoolName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enableAutoExpand)) {
+            body.put("EnableAutoExpand", request.enableAutoExpand);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expandTargetThreshold)) {
+            body.put("ExpandTargetThreshold", request.expandTargetThreshold);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expandTriggerFreeThreshold)) {
+            body.put("ExpandTriggerFreeThreshold", request.expandTriggerFreeThreshold);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyDiskPoolAttribute"),
+            new TeaPair("version", "2021-07-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyDiskPoolAttributeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the configuration of a disk pool.</p>
+     * 
+     * @param request ModifyDiskPoolAttributeRequest
+     * @return ModifyDiskPoolAttributeResponse
+     */
+    public ModifyDiskPoolAttributeResponse modifyDiskPoolAttribute(ModifyDiskPoolAttributeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyDiskPoolAttributeWithOptions(request, runtime);
     }
 
     /**
