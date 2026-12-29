@@ -727,7 +727,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Collects lowest-price flight information.</p>
+     * <p>The data collection for low-cost flight information.</p>
      * 
      * <b>summary</b> : 
      * <p>Collects lowest-price flight information.</p>
@@ -783,7 +783,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Collects lowest-price flight information.</p>
+     * <p>The data collection for low-cost flight information.</p>
      * 
      * <b>summary</b> : 
      * <p>Collects lowest-price flight information.</p>
@@ -1066,7 +1066,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.</p>
+     * <p>Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries luggage through-check information for an itinerary.</p>
@@ -1122,7 +1122,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.</p>
+     * <p>Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries luggage through-check information for an itinerary.</p>
@@ -1998,7 +1998,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries ticket products by paging.</p>
+     * <p>Performs a paging query of ticket products.</p>
      * 
      * @param request TicketPageQueryProductRequest
      * @param headers map
@@ -2044,7 +2044,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries ticket products by paging.</p>
+     * <p>Performs a paging query of ticket products.</p>
      * 
      * @param request TicketPageQueryProductRequest
      * @return TicketPageQueryProductResponse
@@ -4376,6 +4376,743 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.searchHotelListWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>创建预订·验价预占</p>
+     * 
+     * @param tmpReq TravelokaBookRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TravelokaBookResponse
+     */
+    public TravelokaBookResponse travelokaBookWithOptions(TravelokaBookRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        TravelokaBookShrinkRequest request = new TravelokaBookShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.childrenAges)) {
+            request.childrenAgesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.childrenAges, "childrenAges", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.contact)) {
+            request.contactShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.contact, "contact", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.guests)) {
+            request.guestsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.guests, "guests", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.roomSpecs)) {
+            request.roomSpecsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.roomSpecs, "roomSpecs", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.checkInDate)) {
+            body.put("checkInDate", request.checkInDate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.checkOutDate)) {
+            body.put("checkOutDate", request.checkOutDate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.childrenAgesShrink)) {
+            body.put("childrenAges", request.childrenAgesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.contactShrink)) {
+            body.put("contact", request.contactShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.guestsShrink)) {
+            body.put("guests", request.guestsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.numAdults)) {
+            body.put("numAdults", request.numAdults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.numChildren)) {
+            body.put("numChildren", request.numChildren);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.numRooms)) {
+            body.put("numRooms", request.numRooms);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.providerHotelId)) {
+            body.put("providerHotelId", request.providerHotelId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roomSpecsShrink)) {
+            body.put("roomSpecs", request.roomSpecsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.specialRequest)) {
+            body.put("specialRequest", request.specialRequest);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.uniqueId)) {
+            body.put("uniqueId", request.uniqueId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "travelokaBook"),
+            new TeaPair("version", "2023-01-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/traveloka/book"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TravelokaBookResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>创建预订·验价预占</p>
+     * 
+     * @param request TravelokaBookRequest
+     * @return TravelokaBookResponse
+     */
+    public TravelokaBookResponse travelokaBook(TravelokaBookRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.travelokaBookWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>预订摘要</p>
+     * 
+     * @param request TravelokaBookingSummaryRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TravelokaBookingSummaryResponse
+     */
+    public TravelokaBookingSummaryResponse travelokaBookingSummaryWithOptions(TravelokaBookingSummaryRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.availabilityToken)) {
+            body.put("availabilityToken", request.availabilityToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.bookingToken)) {
+            body.put("bookingToken", request.bookingToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.issuanceId)) {
+            body.put("issuanceId", request.issuanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.uniqueId)) {
+            body.put("uniqueId", request.uniqueId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "travelokaBookingSummary"),
+            new TeaPair("version", "2023-01-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/traveloka/booking-summary"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TravelokaBookingSummaryResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>预订摘要</p>
+     * 
+     * @param request TravelokaBookingSummaryRequest
+     * @return TravelokaBookingSummaryResponse
+     */
+    public TravelokaBookingSummaryResponse travelokaBookingSummary(TravelokaBookingSummaryRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.travelokaBookingSummaryWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>批量房型搜索</p>
+     * 
+     * @param tmpReq TravelokaBulkRoomListRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TravelokaBulkRoomListResponse
+     */
+    public TravelokaBulkRoomListResponse travelokaBulkRoomListWithOptions(TravelokaBulkRoomListRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        TravelokaBulkRoomListShrinkRequest request = new TravelokaBulkRoomListShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.childrenAges)) {
+            request.childrenAgesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.childrenAges, "childrenAges", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.providerHotelIds)) {
+            request.providerHotelIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.providerHotelIds, "providerHotelIds", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.rateTypes)) {
+            request.rateTypesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.rateTypes, "rateTypes", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cache)) {
+            body.put("cache", request.cache);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cheapestOnly)) {
+            body.put("cheapestOnly", request.cheapestOnly);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.checkInDate)) {
+            body.put("checkInDate", request.checkInDate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.checkOutDate)) {
+            body.put("checkOutDate", request.checkOutDate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.childrenAgesShrink)) {
+            body.put("childrenAges", request.childrenAgesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.currency)) {
+            body.put("currency", request.currency);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.hotelRatePlanType)) {
+            body.put("hotelRatePlanType", request.hotelRatePlanType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.locale)) {
+            body.put("locale", request.locale);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.numAdults)) {
+            body.put("numAdults", request.numAdults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.numChildren)) {
+            body.put("numChildren", request.numChildren);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.numRooms)) {
+            body.put("numRooms", request.numRooms);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.providerHotelIdsShrink)) {
+            body.put("providerHotelIds", request.providerHotelIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.rateTypesShrink)) {
+            body.put("rateTypes", request.rateTypesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceMarket)) {
+            body.put("sourceMarket", request.sourceMarket);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "travelokaBulkRoomList"),
+            new TeaPair("version", "2023-01-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/traveloka/bulk-room-list"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TravelokaBulkRoomListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>批量房型搜索</p>
+     * 
+     * @param request TravelokaBulkRoomListRequest
+     * @return TravelokaBulkRoomListResponse
+     */
+    public TravelokaBulkRoomListResponse travelokaBulkRoomList(TravelokaBulkRoomListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.travelokaBulkRoomListWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>取消预订</p>
+     * 
+     * @param tmpReq TravelokaCancelRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TravelokaCancelResponse
+     */
+    public TravelokaCancelResponse travelokaCancelWithOptions(TravelokaCancelRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        TravelokaCancelShrinkRequest request = new TravelokaCancelShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.hotelBooking)) {
+            request.hotelBookingShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.hotelBooking, "hotelBooking", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.hotelBookingShrink)) {
+            body.put("hotelBooking", request.hotelBookingShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "travelokaCancel"),
+            new TeaPair("version", "2023-01-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/traveloka/cancel"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TravelokaCancelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>取消预订</p>
+     * 
+     * @param request TravelokaCancelRequest
+     * @return TravelokaCancelResponse
+     */
+    public TravelokaCancelResponse travelokaCancel(TravelokaCancelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.travelokaCancelWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>酒店列表搜索</p>
+     * 
+     * @param tmpReq TravelokaHotelListRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TravelokaHotelListResponse
+     */
+    public TravelokaHotelListResponse travelokaHotelListWithOptions(TravelokaHotelListRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        TravelokaHotelListShrinkRequest request = new TravelokaHotelListShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.childrenAges)) {
+            request.childrenAgesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.childrenAges, "childrenAges", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.providerHotelIds)) {
+            request.providerHotelIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.providerHotelIds, "providerHotelIds", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.rateTypes)) {
+            request.rateTypesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.rateTypes, "rateTypes", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cache)) {
+            body.put("cache", request.cache);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.checkInDate)) {
+            body.put("checkInDate", request.checkInDate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.checkOutDate)) {
+            body.put("checkOutDate", request.checkOutDate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.childrenAgesShrink)) {
+            body.put("childrenAges", request.childrenAgesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.currency)) {
+            body.put("currency", request.currency);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.hotelRatePlanType)) {
+            body.put("hotelRatePlanType", request.hotelRatePlanType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.locale)) {
+            body.put("locale", request.locale);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.numAdults)) {
+            body.put("numAdults", request.numAdults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.numChildren)) {
+            body.put("numChildren", request.numChildren);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.numRooms)) {
+            body.put("numRooms", request.numRooms);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.providerHotelIdsShrink)) {
+            body.put("providerHotelIds", request.providerHotelIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.rateTypesShrink)) {
+            body.put("rateTypes", request.rateTypesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceMarket)) {
+            body.put("sourceMarket", request.sourceMarket);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "travelokaHotelList"),
+            new TeaPair("version", "2023-01-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/traveloka/hotel-list"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TravelokaHotelListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>酒店列表搜索</p>
+     * 
+     * @param request TravelokaHotelListRequest
+     * @return TravelokaHotelListResponse
+     */
+    public TravelokaHotelListResponse travelokaHotelList(TravelokaHotelListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.travelokaHotelListWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>静态数据导入V2</p>
+     * 
+     * @param tmpReq TravelokaHotelOperationV2Request
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TravelokaHotelOperationV2Response
+     */
+    public TravelokaHotelOperationV2Response travelokaHotelOperationV2WithOptions(TravelokaHotelOperationV2Request tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        TravelokaHotelOperationV2ShrinkRequest request = new TravelokaHotelOperationV2ShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.countryISOs)) {
+            request.countryISOsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.countryISOs, "countryISOs", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.fields)) {
+            request.fieldsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.fields, "fields", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.providerHotelIds)) {
+            request.providerHotelIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.providerHotelIds, "providerHotelIds", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.countryISOsShrink)) {
+            body.put("countryISOs", request.countryISOsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.fieldsShrink)) {
+            body.put("fields", request.fieldsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.from)) {
+            body.put("from", request.from);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lastUpdateTime)) {
+            body.put("lastUpdateTime", request.lastUpdateTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.locale)) {
+            body.put("locale", request.locale);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.providerHotelIdsShrink)) {
+            body.put("providerHotelIds", request.providerHotelIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.to)) {
+            body.put("to", request.to);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "travelokaHotelOperationV2"),
+            new TeaPair("version", "2023-01-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/traveloka/hotel-operation-v2"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TravelokaHotelOperationV2Response());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>静态数据导入V2</p>
+     * 
+     * @param request TravelokaHotelOperationV2Request
+     * @return TravelokaHotelOperationV2Response
+     */
+    public TravelokaHotelOperationV2Response travelokaHotelOperationV2(TravelokaHotelOperationV2Request request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.travelokaHotelOperationV2WithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>出票确认·正式创单</p>
+     * 
+     * @param tmpReq TravelokaIssueRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TravelokaIssueResponse
+     */
+    public TravelokaIssueResponse travelokaIssueWithOptions(TravelokaIssueRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        TravelokaIssueShrinkRequest request = new TravelokaIssueShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.hotelBooking)) {
+            request.hotelBookingShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.hotelBooking, "hotelBooking", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.hotelBookingShrink)) {
+            body.put("hotelBooking", request.hotelBookingShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "travelokaIssue"),
+            new TeaPair("version", "2023-01-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/traveloka/issue"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TravelokaIssueResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>出票确认·正式创单</p>
+     * 
+     * @param request TravelokaIssueRequest
+     * @return TravelokaIssueResponse
+     */
+    public TravelokaIssueResponse travelokaIssue(TravelokaIssueRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.travelokaIssueWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>出票状态检查</p>
+     * 
+     * @param request TravelokaIssueCheckRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TravelokaIssueCheckResponse
+     */
+    public TravelokaIssueCheckResponse travelokaIssueCheckWithOptions(TravelokaIssueCheckRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.uniqueId)) {
+            body.put("uniqueId", request.uniqueId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "travelokaIssueCheck"),
+            new TeaPair("version", "2023-01-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/traveloka/issue-check"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TravelokaIssueCheckResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>出票状态检查</p>
+     * 
+     * @param request TravelokaIssueCheckRequest
+     * @return TravelokaIssueCheckResponse
+     */
+    public TravelokaIssueCheckResponse travelokaIssueCheck(TravelokaIssueCheckRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.travelokaIssueCheckWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>房型列表搜索</p>
+     * 
+     * @param tmpReq TravelokaRoomListRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TravelokaRoomListResponse
+     */
+    public TravelokaRoomListResponse travelokaRoomListWithOptions(TravelokaRoomListRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        TravelokaRoomListShrinkRequest request = new TravelokaRoomListShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.childrenAges)) {
+            request.childrenAgesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.childrenAges, "childrenAges", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.rateTypes)) {
+            request.rateTypesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.rateTypes, "rateTypes", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accountNo)) {
+            body.put("AccountNo", request.accountNo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.availabilityToken)) {
+            body.put("availabilityToken", request.availabilityToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cache)) {
+            body.put("cache", request.cache);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.checkInDate)) {
+            body.put("checkInDate", request.checkInDate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.checkOutDate)) {
+            body.put("checkOutDate", request.checkOutDate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.childrenAgesShrink)) {
+            body.put("childrenAges", request.childrenAgesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.currency)) {
+            body.put("currency", request.currency);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.locale)) {
+            body.put("locale", request.locale);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.numAdults)) {
+            body.put("numAdults", request.numAdults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.numChildren)) {
+            body.put("numChildren", request.numChildren);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.numRooms)) {
+            body.put("numRooms", request.numRooms);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.providerHotelId)) {
+            body.put("providerHotelId", request.providerHotelId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.providerHotelRoomId)) {
+            body.put("providerHotelRoomId", request.providerHotelRoomId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.rateTypesShrink)) {
+            body.put("rateTypes", request.rateTypesShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "travelokaRoomList"),
+            new TeaPair("version", "2023-01-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/traveloka/room-list"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TravelokaRoomListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>房型列表搜索</p>
+     * 
+     * @param request TravelokaRoomListRequest
+     * @return TravelokaRoomListResponse
+     */
+    public TravelokaRoomListResponse travelokaRoomList(TravelokaRoomListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.travelokaRoomListWithOptions(request, headers, runtime);
     }
 
     /**

@@ -135,6 +135,9 @@ public class ChangeDetailResponseBody extends TeaModel {
         @NameInMap("service_fee")
         public Double serviceFee;
 
+        /**
+         * <p>The Suez rescheduling service fee.</p>
+         */
         @NameInMap("suez_service_fee")
         public Double suezServiceFee;
 

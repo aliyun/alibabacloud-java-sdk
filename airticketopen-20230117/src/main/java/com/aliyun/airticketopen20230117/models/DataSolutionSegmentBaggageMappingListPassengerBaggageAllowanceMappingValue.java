@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappingValue extends TeaModel {
     /**
-     * <p>The number of checked baggage pieces.</p>
+     * <p>The number of pieces of checked baggage</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Integer baggageAmount;
 
     /**
-     * <p>The weight of checked baggage.</p>
+     * <p>The weight of checked baggage</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,7 +23,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Integer baggageWeight;
 
     /**
-     * <p>The unit of the weight of checked baggage.</p>
+     * <p>The unit of weight for checked baggage.</p>
      * 
      * <strong>example:</strong>
      * <p>KG</p>
@@ -32,7 +32,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public String baggageWeightUnit;
 
     /**
-     * <p>Indicates whether the weight applies to all checked baggage.</p>
+     * <p>Indicates whether this is the weight of all checked baggage</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -41,7 +41,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Boolean isAllWeight;
 
     /**
-     * <p>The number of carry-on baggage pieces.</p>
+     * <p>The number of pieces of carry-on baggage</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Integer carryOnAmount;
 
     /**
-     * <p>The weight of carry-on baggage.</p>
+     * <p>The weight of carry-on baggage</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -59,7 +59,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Integer carryOnWeight;
 
     /**
-     * <p>The unit of the weight of carry-on baggage.</p>
+     * <p>The unit of weight for carry-on baggage.</p>
      * 
      * <strong>example:</strong>
      * <p>KG</p>
@@ -68,7 +68,7 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public String carryOnWeightUnit;
 
     /**
-     * <p>Indicates whether the weight applies to all carry-on baggage.</p>
+     * <p>Indicates whether this is the weight of all carry-on baggage</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -77,6 +77,8 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Boolean isAllCarryOnWeight;
 
     /**
+     * <p>The length limit for carry-on baggage in centimeters.</p>
+     * 
      * <strong>example:</strong>
      * <p>55</p>
      */
@@ -84,6 +86,8 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Integer carryLength;
 
     /**
+     * <p>The width limit for carry-on baggage in centimeters.</p>
+     * 
      * <strong>example:</strong>
      * <p>40</p>
      */
@@ -91,6 +95,8 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Integer carryWidth;
 
     /**
+     * <p>The height limit for carry-on baggage in centimeters.</p>
+     * 
      * <strong>example:</strong>
      * <p>20</p>
      */
@@ -98,6 +104,8 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Integer carryHeight;
 
     /**
+     * <p>The sum of the length, width, and height limits for carry-on baggage in centimeters.</p>
+     * 
      * <strong>example:</strong>
      * <p>115</p>
      */
@@ -105,6 +113,8 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Integer carrySumOfLengthWidthHeight;
 
     /**
+     * <p>The length limit for checked baggage in centimeters.</p>
+     * 
      * <strong>example:</strong>
      * <p>60</p>
      */
@@ -112,6 +122,8 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Integer length;
 
     /**
+     * <p>The width limit for checked baggage in centimeters.</p>
+     * 
      * <strong>example:</strong>
      * <p>40</p>
      */
@@ -119,6 +131,8 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Integer width;
 
     /**
+     * <p>The height limit for checked baggage in centimeters.</p>
+     * 
      * <strong>example:</strong>
      * <p>60</p>
      */
@@ -126,6 +140,8 @@ public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappi
     public Integer height;
 
     /**
+     * <p>The sum of the length, width, and height limits for checked baggage in centimeters.</p>
+     * 
      * <strong>example:</strong>
      * <p>200</p>
      */

@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class ChangeDetailListOfOrderNumResponseBody extends TeaModel {
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
      */
@@ -133,6 +135,9 @@ public class ChangeDetailListOfOrderNumResponseBody extends TeaModel {
         @NameInMap("service_fee")
         public Double serviceFee;
 
+        /**
+         * <p>The Suez change service fee.</p>
+         */
         @NameInMap("suez_service_fee")
         public Double suezServiceFee;
 

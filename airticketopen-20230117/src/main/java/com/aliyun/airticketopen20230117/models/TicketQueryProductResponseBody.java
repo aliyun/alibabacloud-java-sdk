@@ -93,7 +93,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductBuyRuleAheadBuyTimePointRule extends TeaModel {
         /**
-         * <p>The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.</p>
+         * <p>The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -120,7 +120,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public String offsetDayOfTime;
 
         /**
-         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.</p>
+         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -186,7 +186,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductBuyRuleContactRuleContactFieldRule extends TeaModel {
         /**
-         * <p>Specifies whether the ID document is required.</p>
+         * <p>Specifies whether the certificate is required.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -195,7 +195,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Boolean certificate;
 
         /**
-         * <p>The supported ID document types. Valid values: 1: ID card, 2: passport, 3: student ID, 4: military ID, 5: Home Return Permit, 6: Mainland Travel Permit for Taiwan Residents, 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao, 8: International Seafarer Certificate, 9: Foreign Permanent Resident ID Card, 10: police officer ID, 11: soldier ID, 12: Exit-Entry Permit for Travelling to Taiwan, 13: Exit-Entry Permit for Taiwan, 14: household register, 15: birth certificate, 16: driver&quot;s license, 17: Residence Permit for Hong Kong and Macao Residents, 18: Residence Permit for Taiwan Residents, 1000: other.</p>
+         * <p>The supported certificate types. Valid values: 1: ID card. 2: passport. 3: student ID card. 4: military ID card. 5: Home Return Permit. 6: Mainland Travel Permit for Taiwan Residents. 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 8: international seafarer certificate. 9: foreign permanent resident ID card. 10: police officer certificate. 11: soldier certificate. 12: travel permit to Taiwan. 13: entry permit to Taiwan. 14: household register. 15: birth certificate. 16: driver&quot;s license. 17: residence permit for Hong Kong and Macao residents. 18: residence permit for Taiwan residents. 1000: other.</p>
          * 
          * <strong>example:</strong>
          * <p>[1, 2]</p>
@@ -222,7 +222,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Boolean email;
 
         /**
-         * <p>Specifies whether the first name in English is required.</p>
+         * <p>Specifies whether the last name in English is required.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -231,7 +231,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Boolean firstName;
 
         /**
-         * <p>Specifies whether the last name in English is required.</p>
+         * <p>Specifies whether the first name in English is required.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -240,7 +240,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Boolean lastName;
 
         /**
-         * <p>Specifies whether the mobile number is required.</p>
+         * <p>Specifies whether the mobile phone number is required.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -504,7 +504,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdLimitRules extends TeaModel {
         /**
-         * <p>The base time type for age calculation. Valid values: 1: order date, 2: travel date.</p>
+         * <p>The base time type for age calculation. Valid values: 1: order placement date. 2: travel date.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -513,7 +513,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Integer ageBaseTimeType;
 
         /**
-         * <p>The age calculation method. Valid values: 1: by birthday, 2: by year.</p>
+         * <p>The age calculation method. Valid values: 1: by birthday. 2: by year.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -522,7 +522,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Integer ageCalculateType;
 
         /**
-         * <p>The maximum age for the limit range. A value of null indicates no limit.</p>
+         * <p>The maximum age in the limit range. A null value indicates no limit.</p>
          * 
          * <strong>example:</strong>
          * <p>65</p>
@@ -531,7 +531,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Integer ageMax;
 
         /**
-         * <p>The minimum age for the limit range. A value of null indicates no limit.</p>
+         * <p>The minimum age in the limit range. A null value indicates no limit.</p>
          * 
          * <strong>example:</strong>
          * <p>18</p>
@@ -540,7 +540,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Integer ageMin;
 
         /**
-         * <p>The crowd name.</p>
+         * <p>The name of the crowd.</p>
          * 
          * <strong>example:</strong>
          * <p>Adult ticket</p>
@@ -597,7 +597,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdQuantityLimits extends TeaModel {
         /**
-         * <p>The crowd name.</p>
+         * <p>The name of the crowd.</p>
          * 
          * <strong>example:</strong>
          * <p>Adult ticket</p>
@@ -648,7 +648,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Boolean birthday;
 
         /**
-         * <p>Specifies whether the ID document is required.</p>
+         * <p>Specifies whether the certificate is required.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -657,7 +657,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Boolean certificate;
 
         /**
-         * <p>The supported ID document types. Valid values: 1: ID card, 2: passport, 3: student ID, 4: military ID, 5: Home Return Permit, 6: Mainland Travel Permit for Taiwan Residents, 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao, 8: International Seafarer Certificate, 9: Foreign Permanent Resident ID Card, 10: police officer ID, 11: soldier ID, 12: Exit-Entry Permit for Travelling to Taiwan, 13: Exit-Entry Permit for Taiwan, 14: household register, 15: birth certificate, 16: driver&quot;s license, 17: Residence Permit for Hong Kong and Macao Residents, 18: Residence Permit for Taiwan Residents, 1000: other.</p>
+         * <p>The supported certificate types. Valid values: 1: ID card. 2: passport. 3: student ID card. 4: military ID card. 5: Home Return Permit. 6: Mainland Travel Permit for Taiwan Residents. 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 8: international seafarer certificate. 9: foreign permanent resident ID card. 10: police officer certificate. 11: soldier certificate. 12: travel permit to Taiwan. 13: entry permit to Taiwan. 14: household register. 15: birth certificate. 16: driver&quot;s license. 17: residence permit for Hong Kong and Macao residents. 18: residence permit for Taiwan residents. 1000: other.</p>
          * 
          * <strong>example:</strong>
          * <p>[1, 2]</p>
@@ -684,7 +684,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Boolean email;
 
         /**
-         * <p>Specifies whether the traveler first name in English is required.</p>
+         * <p>Specifies whether the traveler last name in English is required.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -702,7 +702,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Boolean gender;
 
         /**
-         * <p>Specifies whether the traveler last name in English is required.</p>
+         * <p>Specifies whether the traveler first name in English is required.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -711,7 +711,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Boolean lastName;
 
         /**
-         * <p>Specifies whether the traveler mobile number is required.</p>
+         * <p>Specifies whether the traveler mobile phone number is required.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -861,7 +861,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravelerFieldRule travelerFieldRule;
 
         /**
-         * <p>The dimension for filling in traveler information. Valid values: 1: order dimension, 2: copy dimension.</p>
+         * <p>The dimension for filling in traveler information. Valid values: 1: order dimension. 2: item dimension.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -935,7 +935,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductBuyRule extends TeaModel {
         /**
-         * <p>The advance purchase time rule.</p>
+         * <p>The advance purchase time point rule.</p>
          */
         @NameInMap("AheadBuyTimePointRule")
         public TicketQueryProductResponseBodyDataProductBuyRuleAheadBuyTimePointRule aheadBuyTimePointRule;
@@ -953,7 +953,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public java.util.List<TicketQueryProductResponseBodyDataProductBuyRuleCrossOrderBuyQuantityLimitRules> crossOrderBuyQuantityLimitRules;
 
         /**
-         * <p>The per-order purchase quantity limit rule.</p>
+         * <p>The purchase quantity limit rule per order.</p>
          */
         @NameInMap("PerOrderBuyQuantityLimitRule")
         public TicketQueryProductResponseBodyDataProductBuyRulePerOrderBuyQuantityLimitRule perOrderBuyQuantityLimitRule;
@@ -1013,7 +1013,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesFrom extends TeaModel {
         /**
-         * <p>The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.</p>
+         * <p>The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1040,7 +1040,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public String offsetDayOfTime;
 
         /**
-         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.</p>
+         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1106,7 +1106,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesTo extends TeaModel {
         /**
-         * <p>The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.</p>
+         * <p>The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1133,7 +1133,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public String offsetDayOfTime;
 
         /**
-         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.</p>
+         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1199,7 +1199,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules extends TeaModel {
         /**
-         * <p>The fee value. The semantics are determined by FeeType.</p>
+         * <p>The fee value. The meaning is determined by feeType.</p>
          * 
          * <strong>example:</strong>
          * <p>0.2056</p>
@@ -1208,7 +1208,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Double fee;
 
         /**
-         * <p>The fee base. Valid values: 1: Single ticket. 2: Order.</p>
+         * <p>The fee base. Valid values: 1: Single ticket, 2: Order.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1217,7 +1217,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Integer feeBase;
 
         /**
-         * <p>The refund fee type. Valid values: 1: Percentage. 2: Fixed amount.</p>
+         * <p>The refund fee type. Valid values: 1: Percentage, 2: Fixed amount.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1226,13 +1226,13 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Integer feeType;
 
         /**
-         * <p>The start time of the stage. A value of null indicates no limit.</p>
+         * <p>The tier start time. A value of null indicates no limit.</p>
          */
         @NameInMap("From")
         public TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesFrom from;
 
         /**
-         * <p>The end time of the stage. A value of null indicates no limit.</p>
+         * <p>The tier end time. A value of null indicates no limit.</p>
          */
         @NameInMap("To")
         public TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesTo to;
@@ -1292,7 +1292,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public java.util.List<TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules> refundStageRules;
 
         /**
-         * <p>The refund type. Valid values: 1: Refundable at any time. 2: Conditionally refundable. 3: Non-refundable.</p>
+         * <p>The refund type. Valid values: 1: Anytime, 2: Conditional, 3: Non-refundable.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -1359,7 +1359,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public String agentName;
 
         /**
-         * <p>The store type. Valid values: 1: Self-operated. 2: Official flagship. 3: Third-party. A value of null indicates empty.</p>
+         * <p>The store type. Valid values: 1: Self-operated, 2: Official flagship, 3: Third-party. A value of null indicates empty.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1454,7 +1454,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
          * <p>The primary type name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Admission ticket</p>
+         * <p>Ticket</p>
          */
         @NameInMap("PrimaryTypeName")
         public String primaryTypeName;
@@ -1463,7 +1463,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
          * <p>The reservation details.</p>
          * 
          * <strong>example:</strong>
-         * <p>Ticket tier calendar details</p>
+         * <p>Ticket level calendar details</p>
          */
         @NameInMap("ReserveDetail")
         public String reserveDetail;
@@ -1472,7 +1472,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
          * <p>The reservation title.</p>
          * 
          * <strong>example:</strong>
-         * <p>Ticket tier calendar description</p>
+         * <p>Ticket level calendar description</p>
          */
         @NameInMap("ReserveTitle")
         public String reserveTitle;
@@ -1481,7 +1481,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
          * <p>The secondary type name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Main admission ticket</p>
+         * <p>First-entry ticket</p>
          */
         @NameInMap("SecondaryTypeName")
         public String secondaryTypeName;
@@ -1499,7 +1499,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
          * <p>The charge item name.</p>
          * 
          * <strong>example:</strong>
-         * <p>1-Day Ticket</p>
+         * <p>1-day ticket</p>
          */
         @NameInMap("SpuName")
         public String spuName;
@@ -1564,7 +1564,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Applicable to visitors aged 18 to 59, inclusive</p>
+         * <p>Applicable to visitors aged 18 (inclusive) to 59 (inclusive)</p>
          */
         @NameInMap("Description")
         public String description;
@@ -1620,7 +1620,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductUseRuleEffectTimePointRule extends TeaModel {
         /**
-         * <p>The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.</p>
+         * <p>The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1647,7 +1647,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public String offsetDayOfTime;
 
         /**
-         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.</p>
+         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1797,10 +1797,10 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductUseRulePickupsRule extends TeaModel {
         /**
-         * <p>The list of ticket pickup addresses.</p>
+         * <p>The list of ticket collection addresses.</p>
          * 
          * <strong>example:</strong>
-         * <p>Visitor center of the scenic area</p>
+         * <p>Scenic area visitor center</p>
          */
         @NameInMap("PickupsAddress")
         public String pickupsAddress;
@@ -1809,7 +1809,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
          * <p>The supplementary information for the voucher.</p>
          * 
          * <strong>example:</strong>
-         * <p>Pick up tickets with an SMS message</p>
+         * <p>Collect tickets with SMS</p>
          */
         @NameInMap("VoucherRemark")
         public String voucherRemark;
@@ -1856,7 +1856,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleFrom extends TeaModel {
         /**
-         * <p>The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.</p>
+         * <p>The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1883,7 +1883,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public String offsetDayOfTime;
 
         /**
-         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.</p>
+         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1949,7 +1949,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleTo extends TeaModel {
         /**
-         * <p>The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.</p>
+         * <p>The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1976,7 +1976,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public String offsetDayOfTime;
 
         /**
-         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.</p>
+         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2042,7 +2042,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
 
     public static class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRule extends TeaModel {
         /**
-         * <p>The available days of the week. Valid values: 1 to 7, where 1 represents Monday and 7 represents Sunday.</p>
+         * <p>The available days of the week. Valid values: 1: Monday ... 7: Sunday.</p>
          * 
          * <strong>example:</strong>
          * <p>[1, 2, 3, 4, 5, 6, 7]</p>
@@ -2142,7 +2142,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public java.util.List<TicketQueryProductResponseBodyDataProductUseRuleEntryTimePeriods> entryTimePeriods;
 
         /**
-         * <p>The entry method. Valid values: 1: Ticket pickup. 2: Voucher.</p>
+         * <p>The entry method. Valid values: 1: Ticket collection. 2: Voucher.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2151,7 +2151,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Integer entryType;
 
         /**
-         * <p>The entry rules for using a voucher.</p>
+         * <p>The rules for entering with a voucher.</p>
          */
         @NameInMap("EntryWithVoucherRule")
         public TicketQueryProductResponseBodyDataProductUseRuleEntryWithVoucherRule entryWithVoucherRule;
@@ -2178,13 +2178,13 @@ public class TicketQueryProductResponseBody extends TeaModel {
          * <p>The other precautions.</p>
          * 
          * <strong>example:</strong>
-         * <p>Bring a valid identity document</p>
+         * <p>Bring a valid ID card</p>
          */
         @NameInMap("OtherNote")
         public String otherNote;
 
         /**
-         * <p>The ticket pickup rules.</p>
+         * <p>The ticket collection rules.</p>
          */
         @NameInMap("PickupsRule")
         public TicketQueryProductResponseBodyDataProductUseRulePickupsRule pickupsRule;
@@ -2307,16 +2307,16 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public TicketQueryProductResponseBodyDataProductBuyRule buyRule;
 
         /**
-         * <p>The supplementary description of cost inclusions.</p>
+         * <p>The supplementary description of included fees.</p>
          * 
          * <strong>example:</strong>
-         * <p>Includes one main admission ticket for the scenic spot</p>
+         * <p>Includes one general admission ticket to the scenic spot</p>
          */
         @NameInMap("CostIncludeRemark")
         public String costIncludeRemark;
 
         /**
-         * <p>The ticket issuance guarantee period in minutes.</p>
+         * <p>The ticket issuance guarantee time in minutes.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -2325,8 +2325,10 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public Integer deliverGuaranteeMinutes;
 
         /**
+         * <p>The product description.</p>
+         * 
          * <strong>example:</strong>
-         * <p>西湖游船成人票，含茶点</p>
+         * <p>West Lake cruise adult ticket, including refreshments</p>
          */
         @NameInMap("Description")
         public String description;
@@ -2341,7 +2343,7 @@ public class TicketQueryProductResponseBody extends TeaModel {
         public java.util.List<String> images;
 
         /**
-         * <p>The invoice issuer type. Valid values: 1: Ali Travel. 2: Merchant.</p>
+         * <p>The invoice issuer type. Valid values: 1: Alitrip. 2: Merchant.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>

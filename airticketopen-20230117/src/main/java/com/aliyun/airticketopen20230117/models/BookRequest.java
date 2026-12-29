@@ -244,27 +244,7 @@ public class BookRequest extends TeaModel {
         public String credentialNum;
 
         /**
-         * <p>The credential type. Valid values:</p>
-         * <ul>
-         * <li>0: ID card</li>
-         * <li>1: Passport</li>
-         * <li>2: Student ID card</li>
-         * <li>3: Military ID card</li>
-         * <li>4: Home Return Permit</li>
-         * <li>5: Mainland Travel Permit for Taiwan Residents</li>
-         * <li>6: Exit-Entry Permit for Hong Kong and Macao</li>
-         * <li>7: International seafarer</li>
-         * <li>8: Foreign permanent resident ID card</li>
-         * <li>10: Police officer ID card</li>
-         * <li>11: Soldier ID card</li>
-         * <li>12: Travel permit to Taiwan</li>
-         * <li>13: Entry permit for Taiwan</li>
-         * <li>14: Household register</li>
-         * <li>15: Birth certificate</li>
-         * <li>16: Driver&quot;s license</li>
-         * <li>17: Residence permit for Hong Kong and Macao residents</li>
-         * <li>18: Residence permit for Taiwan residents</li>
-         * </ul>
+         * <p>The credential type. Valid values: 1: Passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Mainland Travel Permit for Taiwan Residents; 19: No credential; 20: Local ID card.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -539,7 +519,7 @@ public class BookRequest extends TeaModel {
         public String credentialNum;
 
         /**
-         * <p>The credential type. Valid values: 0: ID card; 1: passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Exit-Entry Permit for Travelling to and from Taiwan; 19: no document.</p>
+         * <p>The credential type. Valid values: 1: Passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Mainland Travel Permit for Taiwan Residents; 19: No credential; 20: Local ID card.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
