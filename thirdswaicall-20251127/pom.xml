@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>thirdswaicall20251127</artifactId>
-  <version>1.2.6</version>
+  <version>1.2.7</version>
   <packaging>jar</packaging>
   <name>thirdswaicall20251127</name>
   <description>Alibaba Cloud ThirdswAicall (20251127) SDK for Java
@@ -46,7 +46,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>tea-openapi</artifactId>
-      <version>0.3.22</version>
+      <version>0.3.23</version>
     </dependency>
     <dependency>
       <groupId>com.aliyun</groupId>

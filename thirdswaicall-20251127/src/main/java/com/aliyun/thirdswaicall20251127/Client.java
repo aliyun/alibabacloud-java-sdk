@@ -201,6 +201,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             request.structuredLabelTagsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.structuredLabelTags, "StructuredLabelTags", "json");
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.unconnectedReasonList)) {
+            request.unconnectedReasonListShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.unconnectedReasonList, "UnconnectedReasonList", "json");
+        }
+
         java.util.Map<String, Object> body = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.callEndTimeBegin)) {
             body.put("CallEndTimeBegin", request.callEndTimeBegin);
@@ -208,6 +212,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.callEndTimeEnd)) {
             body.put("CallEndTimeEnd", request.callEndTimeEnd);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.callId)) {
+            body.put("CallId", request.callId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.callStartTimeBegin)) {
@@ -268,6 +276,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
             body.put("TaskId", request.taskId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.unconnectedReasonListShrink)) {
+            body.put("UnconnectedReasonList", request.unconnectedReasonListShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.userId)) {

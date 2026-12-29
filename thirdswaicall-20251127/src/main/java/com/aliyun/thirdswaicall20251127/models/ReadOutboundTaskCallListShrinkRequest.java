@@ -20,6 +20,13 @@ public class ReadOutboundTaskCallListShrinkRequest extends TeaModel {
 
     /**
      * <strong>example:</strong>
+     * <p>call_123456</p>
+     */
+    @NameInMap("CallId")
+    public String callId;
+
+    /**
+     * <strong>example:</strong>
      * <p>1735689600000</p>
      */
     @NameInMap("CallStartTimeBegin")
@@ -121,6 +128,13 @@ public class ReadOutboundTaskCallListShrinkRequest extends TeaModel {
 
     /**
      * <strong>example:</strong>
+     * <p>[&quot;INVALID_NUMBER&quot;,&quot;USER_REJECTED&quot;]</p>
+     */
+    @NameInMap("UnconnectedReasonList")
+    public String unconnectedReasonListShrink;
+
+    /**
+     * <strong>example:</strong>
      * <p>123456789</p>
      */
     @NameInMap("UserId")
@@ -145,6 +159,14 @@ public class ReadOutboundTaskCallListShrinkRequest extends TeaModel {
     }
     public Long getCallEndTimeEnd() {
         return this.callEndTimeEnd;
+    }
+
+    public ReadOutboundTaskCallListShrinkRequest setCallId(String callId) {
+        this.callId = callId;
+        return this;
+    }
+    public String getCallId() {
+        return this.callId;
     }
 
     public ReadOutboundTaskCallListShrinkRequest setCallStartTimeBegin(Long callStartTimeBegin) {
@@ -265,6 +287,14 @@ public class ReadOutboundTaskCallListShrinkRequest extends TeaModel {
     }
     public String getTaskId() {
         return this.taskId;
+    }
+
+    public ReadOutboundTaskCallListShrinkRequest setUnconnectedReasonListShrink(String unconnectedReasonListShrink) {
+        this.unconnectedReasonListShrink = unconnectedReasonListShrink;
+        return this;
+    }
+    public String getUnconnectedReasonListShrink() {
+        return this.unconnectedReasonListShrink;
     }
 
     public ReadOutboundTaskCallListShrinkRequest setUserId(String userId) {

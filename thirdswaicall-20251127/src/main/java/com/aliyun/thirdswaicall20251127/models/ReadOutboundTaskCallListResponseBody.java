@@ -372,6 +372,13 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
 
         /**
          * <strong>example:</strong>
+         * <p>user</p>
+         */
+        @NameInMap("HangupDirectionCode")
+        public String hangupDirectionCode;
+
+        /**
+         * <strong>example:</strong>
          * <p>1</p>
          */
         @NameInMap("Id")
@@ -477,6 +484,13 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
          */
         @NameInMap("TtsVoiceDesc")
         public String ttsVoiceDesc;
+
+        /**
+         * <strong>example:</strong>
+         * <p>USER_REJECTED</p>
+         */
+        @NameInMap("UnconnectedReason")
+        public String unconnectedReason;
 
         /**
          * <strong>example:</strong>
@@ -618,6 +632,14 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
             return this.hangupDirection;
         }
 
+        public ReadOutboundTaskCallListResponseBodyRecords setHangupDirectionCode(String hangupDirectionCode) {
+            this.hangupDirectionCode = hangupDirectionCode;
+            return this;
+        }
+        public String getHangupDirectionCode() {
+            return this.hangupDirectionCode;
+        }
+
         public ReadOutboundTaskCallListResponseBodyRecords setId(Long id) {
             this.id = id;
             return this;
@@ -744,6 +766,14 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
         }
         public String getTtsVoiceDesc() {
             return this.ttsVoiceDesc;
+        }
+
+        public ReadOutboundTaskCallListResponseBodyRecords setUnconnectedReason(String unconnectedReason) {
+            this.unconnectedReason = unconnectedReason;
+            return this;
+        }
+        public String getUnconnectedReason() {
+            return this.unconnectedReason;
         }
 
         public ReadOutboundTaskCallListResponseBodyRecords setUserId(String userId) {
