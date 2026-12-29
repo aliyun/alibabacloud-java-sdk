@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PostCustomizeRuleResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The status code of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -23,7 +23,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
     public PostCustomizeRuleResponseBodyData data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,7 +32,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>
@@ -41,12 +41,10 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,7 +100,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
 
     public static class PostCustomizeRuleResponseBodyData extends TeaModel {
         /**
-         * <p>The threat type.</p>
+         * <p>The type of the threat.</p>
          * 
          * <strong>example:</strong>
          * <p>WEBSHELL</p>
@@ -111,7 +109,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public String alertType;
 
         /**
-         * <p>The Medusa code of the threat type.</p>
+         * <p>The Medusa code for the threat type.</p>
          * 
          * <strong>example:</strong>
          * <p>${siem_rule_type_process_abnormal_command}</p>
@@ -120,7 +118,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public String alertTypeMds;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that is used to purchase Threat Analysis.</p>
+         * <p>The Alibaba Cloud account ID that purchased the threat analysis product.</p>
          * 
          * <strong>example:</strong>
          * <p>127608589417****</p>
@@ -129,7 +127,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public Long aliuid;
 
         /**
-         * <p>The ATT\&amp;CK attack technique.</p>
+         * <p>The ATT&amp;CK additional field for the alert.</p>
          * 
          * <strong>example:</strong>
          * <p>T1595.002 Vulnerability Scanning</p>
@@ -138,16 +136,16 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public String attCk;
 
         /**
-         * <p>The data type of the condition field in the automated response rule.</p>
+         * <p>The data type of the condition field for the automated response rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>varchar</p>
+         * <p>0</p>
          */
         @NameInMap("DataType")
         public Integer dataType;
 
         /**
-         * <p>The extended information for event generation. This parameter is returned only when EventTransferType is set to allToSingle. The value indicates the length and unit of the alert aggregation window. You must unescape the HTML escape characters.</p>
+         * <p>The extended information for event generation. This field has a value only when EventTransferType is set to allToSingle. It specifies the period length and unit of the alert aggregation window. HTML escape characters must be unescaped.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;time&quot;:&quot;1&quot;,&quot;unit&quot;:&quot;MINUTE&quot;}</p>
@@ -156,12 +154,10 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public String eventTransferExt;
 
         /**
-         * <p>Indicates whether alerts are converted into events. Valid values:</p>
+         * <p>Specifies whether to convert alerts into events. Valid values:</p>
          * <ul>
-         * <li><p>0: no</p>
-         * </li>
-         * <li><p>1: yes</p>
-         * </li>
+         * <li>0: Do not convert.</li>
+         * <li>1: Convert.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -171,14 +167,11 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public Integer eventTransferSwitch;
 
         /**
-         * <p>The event generation method. Valid values:</p>
+         * <p>The method used to generate events. Valid values:</p>
          * <ul>
-         * <li><p>default: the default method</p>
-         * </li>
-         * <li><p>singleToSingle: An event is generated for each alert.</p>
-         * </li>
-         * <li><p>allToSingle: An event is generated for all alerts in a period.</p>
-         * </li>
+         * <li>default: Default built-in method.</li>
+         * <li>singleToSingle: Generate one event for each alert.</li>
+         * <li>allToSingle: Generate one event for all alerts within a cycle.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -215,7 +208,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The log source of the rule.</p>
+         * <p>The log source corresponding to the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_siem_aegis_sas_alert</p>
@@ -224,7 +217,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public String logSource;
 
         /**
-         * <p>The Medusa code of the log source.</p>
+         * <p>The Medusa code of the log source associated with the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>${sas.cloudsiem.prod.cloud_siem_aegis_sas_alert}</p>
@@ -233,7 +226,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public String logSourceMds;
 
         /**
-         * <p>The log type of the rule.</p>
+         * <p>The log type corresponding to the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>ALERT_ACTIVITY</p>
@@ -242,7 +235,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public String logType;
 
         /**
-         * <p>The Medusa code of the log type.</p>
+         * <p>The Medusa code for the log type corresponding to the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>${security_event_config.event_name.webshellName_clientav}</p>
@@ -251,7 +244,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public String logTypeMds;
 
         /**
-         * <p>The length of the rule window. You must unescape the HTML escape characters.</p>
+         * <p>The length of the rule window. HTML escape characters must be unescaped.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;time&quot;:&quot;1&quot;,&quot;unit&quot;:&quot;HOUR&quot;}</p>
@@ -260,7 +253,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public String queryCycle;
 
         /**
-         * <p>The query condition of the rule in the JSON format. You must unescape the HTML escape characters.</p>
+         * <p>The JSON-formatted rule query conditions. HTML escape characters must be unescaped.</p>
          * 
          * <strong>example:</strong>
          * <p>[[{&quot;not&quot;:false,&quot;left&quot;:&quot;alert_name&quot;,&quot;operator&quot;:&quot;=&quot;,&quot;right&quot;:&quot;WEBSHELL&quot;}]]</p>
@@ -278,7 +271,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public String ruleDesc;
 
         /**
-         * <p>The fields that are used to group logs. The value is a JSON array. You must unescape the HTML escape characters.</p>
+         * <p>The JSON array of log aggregation fields. HTML escape characters must be unescaped.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;asset_id&quot;]</p>
@@ -296,7 +289,7 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The threshold configuration of the rule in the JSON format. You must unescape the HTML escape characters.</p>
+         * <p>The JSON-formatted rule threshold configuration. HTML escape characters must be unescaped.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;aggregateFunction&quot;:&quot;count&quot;,&quot;aggregateFunctionName&quot;:&quot;count&quot;,&quot;field&quot;:&quot;activity_name&quot;,&quot;operator&quot;:&quot;&lt;=&quot;,&quot;value&quot;:1}</p>
@@ -307,10 +300,8 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         /**
          * <p>The rule type. Valid values:</p>
          * <ul>
-         * <li><p>predefine: predefined</p>
-         * </li>
-         * <li><p>customize: custom</p>
-         * </li>
+         * <li>predefine: Predefined.</li>
+         * <li>customize: Custom.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -320,18 +311,13 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         public String ruleType;
 
         /**
-         * <p>The status of the rule. Valid values:</p>
+         * <p>The rule status. Valid values:</p>
          * <ul>
-         * <li><p>0: initial</p>
-         * </li>
-         * <li><p>10: testing with simulated data</p>
-         * </li>
-         * <li><p>15: testing with business data</p>
-         * </li>
-         * <li><p>20: test with business data ends</p>
-         * </li>
-         * <li><p>100: published</p>
-         * </li>
+         * <li>0: Initial status.</li>
+         * <li>10: Simulated data testing.</li>
+         * <li>15: Analog data testing in progress.</li>
+         * <li>20: Analog data testing completed.</li>
+         * <li>100: Rule online.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -343,12 +329,9 @@ public class PostCustomizeRuleResponseBody extends TeaModel {
         /**
          * <p>The threat level. Valid values:</p>
          * <ul>
-         * <li><p>serious: high</p>
-         * </li>
-         * <li><p>suspicious: medium</p>
-         * </li>
-         * <li><p>remind: low</p>
-         * </li>
+         * <li>serious: High-risk.</li>
+         * <li>suspicious: Medium-risk.</li>
+         * <li>remind: Low-risk.</li>
          * </ul>
          * 
          * <strong>example:</strong>

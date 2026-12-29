@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAccountsByLogRequest extends TeaModel {
     /**
-     * <p>The code of the multicloud environment.</p>
+     * <p>The code of the cloud provider.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,11 +15,11 @@ public class ListAccountsByLogRequest extends TeaModel {
     public String cloudCode;
 
     /**
-     * <p>The list of log codes. The value must be a JSON array.</p>
+     * <p>The list of log codes. This parameter is a repeatList array parameter that must be passed in dot-separated expanded form, for example, LogCodes.1=cloud_siem_hcloud_waf_alert_log. Passing a JSON array string directly is not supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[&quot;cloud_siem_hcloud_waf_alert_log&quot;]</p>
+     * <p>LogCodes.1=cloud_siem_hcloud_waf_alert_log</p>
      */
     @NameInMap("LogCodes")
     public java.util.List<String> logCodes;
@@ -35,12 +35,10 @@ public class ListAccountsByLogRequest extends TeaModel {
     public String prodCode;
 
     /**
-     * <p>The region where the Data Management center of Threat Analysis is located. Select the region based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the CTDR data management center is located. Select the management center based on the region of your assets. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).</p>
-     * </li>
-     * <li><p>ap-southeast-1: Your assets are outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: the assets belong to the Chinese mainland or Hong Kong (China).</li>
+     * <li>ap-southeast-1: the assets belong to regions outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -50,7 +48,7 @@ public class ListAccountsByLogRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member. This parameter allows an administrator to switch to the perspective of a member account.</p>
+     * <p>The ID of the member to which the administrator switches the view.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -61,10 +59,8 @@ public class ListAccountsByLogRequest extends TeaModel {
     /**
      * <p>The view type.</p>
      * <ul>
-     * <li><p>0: The view of the current Alibaba Cloud account.</p>
-     * </li>
-     * <li><p>1: The view of all accounts that belong to the enterprise.</p>
-     * </li>
+     * <li>0: the view of the current Alibaba Cloud account.</li>
+     * <li>1: the view of all accounts in the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

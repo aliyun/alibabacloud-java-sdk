@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetDataStorageResponseBody extends TeaModel {
     /**
-     * <p>The returned details.</p>
+     * <p>The detailed response data.</p>
      */
     @NameInMap("Data")
     public GetDataStorageResponseBodyData data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>81FB0DEA-52C1-55A0-8631-8E1B9A9D****</p>
@@ -84,7 +84,7 @@ public class GetDataStorageResponseBody extends TeaModel {
 
     public static class GetDataStorageResponseBodyDataNormalizationLogViews extends TeaModel {
         /**
-         * <p>The log type of the normalized log.</p>
+         * <p>The log type of normalized logs.</p>
          * 
          * <strong>example:</strong>
          * <p>API security risk log</p>
@@ -93,7 +93,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String activityName;
 
         /**
-         * <p>The category of the normalized log.</p>
+         * <p>The category of normalized logs.</p>
          * 
          * <strong>example:</strong>
          * <p>Security Category</p>
@@ -102,7 +102,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String categoryName;
 
         /**
-         * <p>The number of times the normalized dataset is referenced in the threat analysis access center.</p>
+         * <p>The number of times the normalized dataset is referenced in the Threat Analysis integration center.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -111,7 +111,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Integer detectionRuleReferenceCount;
 
         /**
-         * <p>The product IDs in the threat analysis access center.</p>
+         * <p>The product IDs in the Threat Analysis integration center.</p>
          */
         @NameInMap("DetectionRuleReferenceProductIds")
         public java.util.List<String> detectionRuleReferenceProductIds;
@@ -120,13 +120,13 @@ public class GetDataStorageResponseBody extends TeaModel {
          * <p>JSON Array [&quot;key&quot;:&quot;product_code&quot;, &quot;value&quot;:&quot;ctdr&quot;]</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;SCHEMA\&quot;:\&quot;AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY\&quot;}]</p>
+         * <p>[{&quot;SCHEMA&quot;:&quot;AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY&quot;}]</p>
          */
         @NameInMap("LogSearchConditions")
         public String logSearchConditions;
 
         /**
-         * <p>The Logstore where threat analysis stores normalized logs.</p>
+         * <p>The Logstore where Threat Analysis stores normalized logs.</p>
          * 
          * <strong>example:</strong>
          * <p>risk-activity</p>
@@ -251,7 +251,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String logDeliveryGroup;
 
         /**
-         * <p>Indicates whether log delivery can be toggled. Log delivery cannot be enabled if the service is not purchased. Valid values:</p>
+         * <p>Indicates whether log delivery can be enabled or disabled. Log delivery is unavailable if the service has not been purchased. Valid values:</p>
          * <ul>
          * <li>allow: Allowed.</li>
          * <li>deny: Not allowed.</li>
@@ -277,7 +277,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String logDeliveryStatus;
 
         /**
-         * <p>The time when the log delivery was last modified. The time is in the YYYY-MM-DDTHH:mm:ss format.</p>
+         * <p>The time of the last log delivery operation. The time is in the YYYY-MM-DDTHH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-07-16T15:10:29</p>
@@ -298,13 +298,13 @@ public class GetDataStorageResponseBody extends TeaModel {
          * <p>JSON Array [&quot;key&quot;:&quot;product_code&quot;, &quot;value&quot;:&quot;ctdr&quot;]</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;<strong>topic</strong>\&quot;:\&quot;sas-net-block\&quot;}]</p>
+         * <p>[{&quot;<strong>topic</strong>&quot;:&quot;sas-net-block&quot;}]</p>
          */
         @NameInMap("LogSearchConditions")
         public String logSearchConditions;
 
         /**
-         * <p>Indicates whether the Logstore where the log resides exists. Valid values:</p>
+         * <p>Indicates whether the Logstore where the log is stored exists. Valid values:</p>
          * <ul>
          * <li>true: The Logstore exists.</li>
          * <li>false: The Logstore does not exist.</li>
@@ -317,7 +317,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Boolean logStoreExisted;
 
         /**
-         * <p>The name of the Logstore where the log resides.</p>
+         * <p>The name of the Logstore where the log is stored.</p>
          * 
          * <strong>example:</strong>
          * <p>sas-security-log</p>
@@ -326,7 +326,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String logStoreName;
 
         /**
-         * <p>The storage duration of the Logstore where the log resides. Logs are stored for at least 30 days.</p>
+         * <p>The storage duration of the Logstore where the log is stored. The minimum storage duration is 30 days.</p>
          * 
          * <strong>example:</strong>
          * <p>180</p>
@@ -441,7 +441,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String dataStorageRegionId;
 
         /**
-         * <p>Indicates whether the storage region can be modified. By default, the storage region cannot be modified. Contact the product manager to reset the region. The region can be reset only once. Valid values:</p>
+         * <p>Specifies whether the storage region can be modified. By default, the storage region cannot be modified. To reset the region, contact the product manager. The region can be reset only once. Valid values:</p>
          * <ul>
          * <li>allow: The storage region can be modified.</li>
          * <li>deny: The storage region cannot be modified.</li>
@@ -454,7 +454,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String dataStorageRegionPermission;
 
         /**
-         * <p>The storage capacity purchased in the prepaid scenario.</p>
+         * <p>The purchased storage capacity for subscription instances.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -472,16 +472,16 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Double dataStorageUsedCapacity;
 
         /**
-         * <p>The storage usage details for log management users.</p>
+         * <p>The details of storage used by the user for log management.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;purchasedHotStorageCapacity\&quot;:1000,\&quot;usedHotStorageCapacity\&quot;:4.2,\&quot;usedHotStorageCapacityDetail\&quot;:{\&quot;ap-southeast-1\&quot;:4.2,\&quot;cn-shenzhen\&quot;:0.0,\&quot;cn-shanghai\&quot;:0.0}}</p>
+         * <p>{&quot;purchasedHotStorageCapacity&quot;:1000,&quot;usedHotStorageCapacity&quot;:4.2,&quot;usedHotStorageCapacityDetail&quot;:{&quot;ap-southeast-1&quot;:4.2,&quot;cn-shenzhen&quot;:0.0,&quot;cn-shanghai&quot;:0.0}}</p>
          */
         @NameInMap("DataStorageUsedCapacityDetail")
         public String dataStorageUsedCapacityDetail;
 
         /**
-         * <p>The name of the Simple Log Service (SLS) project that stores user logs.</p>
+         * <p>The name of the Simple Log Service project that stores user logs.</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun-cloudsiem-data-171835723111****-cn-shanghai</p>
@@ -490,7 +490,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String logProject;
 
         /**
-         * <p>The details of Logstores for normalized data.</p>
+         * <p>The Logstore details of normalized data.</p>
          */
         @NameInMap("NormalizationLogStores")
         public java.util.List<GetDataStorageResponseBodyDataNormalizationLogStores> normalizationLogStores;
@@ -502,7 +502,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public java.util.List<GetDataStorageResponseBodyDataNormalizationLogViews> normalizationLogViews;
 
         /**
-         * <p>The details of raw log storage for Security Center.</p>
+         * <p>The storage details of raw logs in Security Center.</p>
          */
         @NameInMap("SasLogStores")
         public java.util.List<GetDataStorageResponseBodyDataSasLogStores> sasLogStores;

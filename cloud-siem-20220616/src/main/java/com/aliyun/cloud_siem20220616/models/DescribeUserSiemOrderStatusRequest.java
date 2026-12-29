@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeUserSiemOrderStatusRequest extends TeaModel {
     /**
-     * <p>The region of the data management center for threat detection and response. Select the data management center based on the region where your assets reside. Valid values:</p>
+     * <p>The region of the data management center for threat analysis. Select the region of the management center based on the region of your assets. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: assets in the Chinese mainland or Hong Kong (China).</li>
-     * <li>ap-southeast-1: assets in regions outside China.</li>
+     * <li>cn-hangzhou: Assets are in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are in regions outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class DescribeUserSiemOrderStatusRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID that the administrator uses to switch to another member\&quot;s perspective.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890***</p>
@@ -29,8 +29,8 @@ public class DescribeUserSiemOrderStatusRequest extends TeaModel {
     /**
      * <p>The view type. Valid values:</p>
      * <ul>
-     * <li>0: the current Alibaba Cloud account view.</li>
-     * <li>1: the view of all accounts in the enterprise.</li>
+     * <li>0: Current Alibaba Cloud account view.</li>
+     * <li>1: View of all accounts in the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

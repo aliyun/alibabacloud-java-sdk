@@ -14,12 +14,10 @@ public class PostFinishCustomizeRuleTestRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The region of the Data Management center for threat analysis. Select the region based on the location of your assets. Valid values:</p>
+     * <p>The region of the data management center for Threat Analysis. You must select the region of the management center based on the region where your assets are deployed. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: The assets are in the Chinese mainland or China (Hong Kong).</p>
-     * </li>
-     * <li><p>ap-southeast-1: The assets are outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located in regions outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,7 +27,7 @@ public class PostFinishCustomizeRuleTestRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member. This parameter is used when an administrator switches to a member\&quot;s view.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -38,12 +36,10 @@ public class PostFinishCustomizeRuleTestRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The type of the view.</p>
+     * <p>The view type. Valid values:</p>
      * <ul>
-     * <li><p>0: The view of the current Alibaba Cloud account.</p>
-     * </li>
-     * <li><p>1: The view of all accounts within the enterprise.</p>
-     * </li>
+     * <li>0: The view of the current Alibaba Cloud account.</li>
+     * <li>1: The view of all accounts in the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

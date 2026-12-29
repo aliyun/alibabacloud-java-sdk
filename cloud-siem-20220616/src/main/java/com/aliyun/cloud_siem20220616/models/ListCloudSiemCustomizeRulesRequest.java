@@ -97,7 +97,7 @@ public class ListCloudSiemCustomizeRulesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID that is used to switch the administrator\&quot;s view to the view of a member.</p>
+     * <p>The user ID that is used to switch the administrator&quot;s view to the view of a member.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>

@@ -114,7 +114,7 @@ public class DescribeLogFieldsResponseBody extends TeaModel {
          * <p>The Medusa code for the field description.</p>
          * 
          * <strong>example:</strong>
-         * <p>sas.cloudsiem.prod.activity_name</p>
+         * <p>${sas.cloudsiem.prod.alert_desc}</p>
          */
         @NameInMap("FieldDesc")
         public String fieldDesc;

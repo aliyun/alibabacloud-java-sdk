@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAlertSourceRequest extends TeaModel {
     /**
-     * <p>The end of the query time range. The value is a UNIX timestamp in milliseconds.</p>
+     * <p>The end time of the query. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1577808000000</p>
@@ -14,14 +14,11 @@ public class DescribeAlertSourceRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The threat levels. Valid values:</p>
+     * <p>The threat level. The value is a JSON array. Valid values:</p>
      * <ul>
-     * <li><p><code>serious</code>: High</p>
-     * </li>
-     * <li><p><code>suspicious</code>: Medium</p>
-     * </li>
-     * <li><p><code>remind</code>: Low</p>
-     * </li>
+     * <li>serious: High.</li>
+     * <li>suspicious: Medium.</li>
+     * <li>remind: Low.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,12 +28,10 @@ public class DescribeAlertSourceRequest extends TeaModel {
     public java.util.List<String> level;
 
     /**
-     * <p>The region of the data management center for threat analysis. Select the data management center that corresponds to the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li><p><code>cn-hangzhou</code>: for assets in the Chinese mainland and Hong Kong (China).</p>
-     * </li>
-     * <li><p><code>ap-southeast-1</code>: for assets in regions outside the Chinese mainland.</p>
-     * </li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located in regions outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -46,7 +41,7 @@ public class DescribeAlertSourceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member whose data you want to view. An administrator uses this parameter to view data from the perspective of a specific member.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -55,12 +50,10 @@ public class DescribeAlertSourceRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The type of view. Valid values:</p>
+     * <p>The view type. Valid values:</p>
      * <ul>
-     * <li><p><code>0</code>: View data for the current Alibaba Cloud account.</p>
-     * </li>
-     * <li><p><code>1</code>: View data for all accounts in the enterprise.</p>
-     * </li>
+     * <li>0: The view of the current Alibaba Cloud account.</li>
+     * <li>1: The view of all accounts in the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -70,7 +63,7 @@ public class DescribeAlertSourceRequest extends TeaModel {
     public Integer roleType;
 
     /**
-     * <p>The start of the query time range. The value is a UNIX timestamp in milliseconds.</p>
+     * <p>The start time of the query. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1577808000000</p>

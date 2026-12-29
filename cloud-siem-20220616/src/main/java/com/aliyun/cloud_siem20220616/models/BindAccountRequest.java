@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BindAccountRequest extends TeaModel {
     /**
-     * <p>The AccessKey ID of the Alibaba Cloud account.</p>
+     * <p>The AccessKey ID of the cloud account. The AccessKey ID must belong to a third-party cloud vendor whose multi-cloud asset authorization is configured in Security Center. To configure the authorization, call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey ID. Set the Vendor parameter to HUAWEICLOUD or Tencent, and set the SecretId parameter to the value of this parameter. Then, call this operation to associate the corresponding multi-cloud account with threat analysis.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class BindAccountRequest extends TeaModel {
     public String accessId;
 
     /**
-     * <p>The ID of the Alibaba Cloud account.</p>
+     * <p>The ID of the cloud account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,21 +25,20 @@ public class BindAccountRequest extends TeaModel {
     public String accountId;
 
     /**
-     * <p>The name of the multicloud account.</p>
+     * <p>The name of the multi-cloud account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxx</p>
+     * <p>Sample multi-cloud account</p>
      */
     @NameInMap("AccountName")
     public String accountName;
 
     /**
-     * <p>The code of the cloud service provider. Valid values:</p>
+     * <p>The code of the multi-cloud provider. Valid values:</p>
      * <ul>
-     * <li>aliyun: Alibaba Cloud</li>
-     * <li>hcloud: Huawei Cloud</li>
-     * <li>qcloud: Tencent Cloud</li>
+     * <li>hcloud: Huawei Cloud.</li>
+     * <li>qcloud: Tencent Cloud.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -50,10 +49,10 @@ public class BindAccountRequest extends TeaModel {
     public String cloudCode;
 
     /**
-     * <p>The region where the data management center of Threat Analysis is located. You must select a region for the data management center based on the region where your assets reside. Valid values:</p>
+     * <p>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Your assets are deployed in the Chinese mainland or Hong Kong (China).</li>
-     * <li>ap-southeast-1: Your assets are deployed in regions outside China.</li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,7 +62,7 @@ public class BindAccountRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member to whose view the administrator switches.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -72,10 +71,10 @@ public class BindAccountRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The type of the view.</p>
+     * <p>The view type. Valid values:</p>
      * <ul>
-     * <li>0: the view of the current Alibaba Cloud account.</li>
-     * <li>1: the view of all accounts that belong to the enterprise.</li>
+     * <li>0: The view of the current Alibaba Cloud account.</li>
+     * <li>1: The view of all accounts in the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

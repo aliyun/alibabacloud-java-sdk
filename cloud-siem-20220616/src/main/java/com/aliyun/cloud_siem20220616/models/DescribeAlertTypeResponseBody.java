@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAlertTypeResponseBody extends TeaModel {
     /**
-     * <p>The request status code.</p>
+     * <p>The status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class DescribeAlertTypeResponseBody extends TeaModel {
     public java.util.List<DescribeAlertTypeResponseBodyData> data;
 
     /**
-     * <p>The response message.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -43,8 +43,8 @@ public class DescribeAlertTypeResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li>true: successful.</li>
-     * <li>false: failed.</li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -118,10 +118,10 @@ public class DescribeAlertTypeResponseBody extends TeaModel {
         public String alertTypeCategory;
 
         /**
-         * <p>The threat type category name in the language of the current request. Empty if no translation is available.</p>
+         * <p>The name of the threat type category in the requested language. This parameter is empty if the translation is missing.</p>
          * 
          * <strong>example:</strong>
-         * <p>Identity and Access</p>
+         * <p>Identity and access</p>
          */
         @NameInMap("AlertTypeCategoryMds")
         public String alertTypeCategoryMds;
@@ -145,7 +145,7 @@ public class DescribeAlertTypeResponseBody extends TeaModel {
         public String alertTypeMds;
 
         /**
-         * <p>The English name of the threat type. Empty if no translation is available.</p>
+         * <p>The English name of the threat type. This parameter is empty if the translation is missing.</p>
          * 
          * <strong>example:</strong>
          * <p>Unusual Logon</p>
@@ -154,10 +154,10 @@ public class DescribeAlertTypeResponseBody extends TeaModel {
         public String alertTypeNameEn;
 
         /**
-         * <p>The Chinese name of the threat type. Empty if no translation is available.</p>
+         * <p>The Chinese name of the threat type. This parameter is empty if the translation is missing.</p>
          * 
          * <strong>example:</strong>
-         * <p>异常登录</p>
+         * <p>Unusual logon</p>
          */
         @NameInMap("AlertTypeNameZh")
         public String alertTypeNameZh;

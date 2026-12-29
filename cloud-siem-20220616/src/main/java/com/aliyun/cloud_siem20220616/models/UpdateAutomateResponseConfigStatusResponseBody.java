@@ -14,7 +14,7 @@ public class UpdateAutomateResponseConfigStatusResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The return value of the request.</p>
+     * <p>The response data.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -23,7 +23,7 @@ public class UpdateAutomateResponseConfigStatusResponseBody extends TeaModel {
     public String data;
 
     /**
-     * <p>The message returned for the request.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,7 +32,7 @@ public class UpdateAutomateResponseConfigStatusResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>
@@ -43,10 +43,8 @@ public class UpdateAutomateResponseConfigStatusResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

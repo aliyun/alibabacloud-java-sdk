@@ -7,10 +7,8 @@ public class EnableServiceForCloudSiemResponseBody extends TeaModel {
     /**
      * <p>The return value. Valid values:</p>
      * <ul>
-     * <li><p>true: The service is enabled.</p>
-     * </li>
-     * <li><p>false: The service failed to be enabled.</p>
-     * </li>
+     * <li>true: The authorization is granted.</li>
+     * <li>false: The authorization fails to be granted.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class EnableServiceForCloudSiemResponseBody extends TeaModel {
     public Boolean data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6276D891-*****-55B2-87B9-74D413F7****</p>

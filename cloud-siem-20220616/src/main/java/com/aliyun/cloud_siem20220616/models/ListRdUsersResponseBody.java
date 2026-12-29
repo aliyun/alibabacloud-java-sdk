@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListRdUsersResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public java.util.List<ListRdUsersResponseBodyData> data;
@@ -42,7 +42,7 @@ public class ListRdUsersResponseBody extends TeaModel {
 
     public static class ListRdUsersResponseBodyData extends TeaModel {
         /**
-         * <p>Indicates whether the account is delegated to view its own resources.</p>
+         * <p>Specifies whether the account is delegated to view its own resources.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -51,12 +51,10 @@ public class ListRdUsersResponseBody extends TeaModel {
         public Boolean delegatedOrNot;
 
         /**
-         * <p>Indicates whether the account is managed by the multi-account control feature of Threat Analysis. Valid values:</p>
+         * <p>Specifies whether the account is managed by the multi-account management feature of Threat Analysis. Valid values:</p>
          * <ul>
-         * <li><p>true: The account is managed.</p>
-         * </li>
-         * <li><p>false: The account is not managed.</p>
-         * </li>
+         * <li>true: The account is managed.</li>
+         * <li>false: The account is not managed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -66,7 +64,7 @@ public class ListRdUsersResponseBody extends TeaModel {
         public Boolean joined;
 
         /**
-         * <p>The time when the account was added.</p>
+         * <p>The time when the account was added to management.</p>
          * 
          * <strong>example:</strong>
          * <p>2013-10-01 00:00:00</p>
@@ -75,7 +73,7 @@ public class ListRdUsersResponseBody extends TeaModel {
         public String joinedTime;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that purchased Threat Analysis.</p>
+         * <p>The Alibaba Cloud account ID that purchased Threat Analysis.</p>
          * 
          * <strong>example:</strong>
          * <p>123XXXXXXXXX</p>
@@ -84,7 +82,7 @@ public class ListRdUsersResponseBody extends TeaModel {
         public Long mainUserId;
 
         /**
-         * <p>The ID of the member Alibaba Cloud account.</p>
+         * <p>The Alibaba Cloud account ID for Threat Analysis.</p>
          * 
          * <strong>example:</strong>
          * <p>123XXXXXXXX</p>
@@ -93,7 +91,7 @@ public class ListRdUsersResponseBody extends TeaModel {
         public Long subUserId;
 
         /**
-         * <p>The name of the member Alibaba Cloud account.</p>
+         * <p>The name of the Alibaba Cloud account managed by Threat Analysis.</p>
          * 
          * <strong>example:</strong>
          * <p>sas_account_xxx</p>

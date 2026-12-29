@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataSourceTypesRequest extends TeaModel {
     /**
-     * <p>The code of the multicloud service.</p>
+     * <p>The code of the multi-cloud provider.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,12 +15,10 @@ public class ListDataSourceTypesRequest extends TeaModel {
     public String cloudCode;
 
     /**
-     * <p>The region where the Data Management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the threat analysis data management center resides. Specify the management center based on the region of your assets. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).</p>
-     * </li>
-     * <li><p>ap-southeast-1: Your assets are in a region outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: The assets belong to the Chinese mainland or Hong Kong (China).</li>
+     * <li>ap-southeast-1: The assets belong to regions outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>

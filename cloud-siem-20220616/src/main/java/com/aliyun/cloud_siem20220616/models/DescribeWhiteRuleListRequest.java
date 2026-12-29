@@ -14,7 +14,7 @@ public class DescribeWhiteRuleListRequest extends TeaModel {
     public String alertName;
 
     /**
-     * <p>The alert type.</p>
+     * <p>The alerting Alarm Metric.</p>
      * 
      * <strong>example:</strong>
      * <p>scan</p>
@@ -23,7 +23,7 @@ public class DescribeWhiteRuleListRequest extends TeaModel {
     public String alertType;
 
     /**
-     * <p>The page number. The value must be greater than or equal to 1.</p>
+     * <p>The current page number. The value must be greater than or equal to 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class DescribeWhiteRuleListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The universally unique identifier (UUID) of the event.</p>
+     * <p>The globally unique UUID of the incident.</p>
      * 
      * <strong>example:</strong>
      * <p>85ea4241-798f-4684-a876-65d4f0c3****</p>
@@ -52,12 +52,10 @@ public class DescribeWhiteRuleListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region where the data management center of Threat Analysis is deployed. You must select the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Your assets are deployed in the Chinese mainland or in the China (Hong Kong) region.</p>
-     * </li>
-     * <li><p>ap-southeast-1: Your assets are deployed in regions outside the Chinese mainland.</p>
-     * </li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located in regions outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -67,7 +65,7 @@ public class DescribeWhiteRuleListRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the member. This parameter is used in a multi-account management scenario. An administrator can specify this parameter to query the data of a member.</p>
+     * <p>The ID of the user whose view the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -76,12 +74,10 @@ public class DescribeWhiteRuleListRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The view type.</p>
+     * <p>The view type. Valid values:</p>
      * <ul>
-     * <li><p>0: the view of the current Alibaba Cloud account.</p>
-     * </li>
-     * <li><p>1: the view of all accounts that are managed by the administrator account.</p>
-     * </li>
+     * <li>0: The view of the current Alibaba Cloud account.</li>
+     * <li>1: The view of all accounts in the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

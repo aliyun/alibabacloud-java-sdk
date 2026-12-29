@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PostAutomateResponseConfigRequest extends TeaModel {
     /**
-     * <p>The configuration of the action that is specified in the automated response rule. The value is a JSON array.</p>
+     * <p>The action configuration of the automated response rule, in JSON array format.</p>
      * 
      * <strong>example:</strong>
      * <p>[
@@ -22,12 +22,9 @@ public class PostAutomateResponseConfigRequest extends TeaModel {
     /**
      * <p>The type of the action. Separate multiple values with commas. Valid values:</p>
      * <ul>
-     * <li><p><strong>doPlaybook</strong>: runs a playbook</p>
-     * </li>
-     * <li><p><strong>changeEventStatus</strong>: changes the status of the event</p>
-     * </li>
-     * <li><p><strong>changeThreatLevel</strong>: changes the threat level of the event</p>
-     * </li>
+     * <li><strong>doPlaybook</strong>: execute playbook</li>
+     * <li><strong>changeEventStatus</strong>: change event status</li>
+     * <li><strong>changeThreatLevel</strong>: change event threat level</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,10 +36,8 @@ public class PostAutomateResponseConfigRequest extends TeaModel {
     /**
      * <p>The type of the automated response. Valid values:</p>
      * <ul>
-     * <li><p><strong>event</strong>: event</p>
-     * </li>
-     * <li><p><strong>alert</strong>: alert</p>
-     * </li>
+     * <li><strong>event</strong>: event</li>
+     * <li><strong>alert</strong>: alert</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -52,7 +47,7 @@ public class PostAutomateResponseConfigRequest extends TeaModel {
     public String autoResponseType;
 
     /**
-     * <p>The trigger condition of the automated response rule. The value is in the JSON format.</p>
+     * <p>The trigger condition of the automated response rule, in JSON format.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;left&quot;:{&quot;value&quot;:&quot;alert_name&quot;},&quot;operator&quot;:&quot;containsString&quot;,&quot;right&quot;:{&quot;value&quot;:&quot;webshell_online&quot;}}]</p>
@@ -70,12 +65,10 @@ public class PostAutomateResponseConfigRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The region where the Data Management center of Threat Analysis is located. Select a region based on the location of your assets. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li><p><strong>cn-hangzhou</strong>: your assets are in the Chinese mainland or China (Hong Kong).</p>
-     * </li>
-     * <li><p><strong>ap-southeast-1</strong>: your assets are outside China.</p>
-     * </li>
+     * <li><strong>cn-hangzhou</strong>: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li><strong>ap-southeast-1</strong>: Assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -85,7 +78,7 @@ public class PostAutomateResponseConfigRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the user that the administrator uses to switch the view. This parameter is used when an administrator switches to the perspective of a member.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -94,12 +87,10 @@ public class PostAutomateResponseConfigRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The view type.</p>
+     * <p>The view type. Valid values:</p>
      * <ul>
-     * <li><p>0: the view of the current Alibaba Cloud account.</p>
-     * </li>
-     * <li><p>1: the view of all accounts that are managed by the administrator.</p>
-     * </li>
+     * <li>0: The view of the current Alibaba Cloud account.</li>
+     * <li>1: The view of all accounts in the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListEntitiesRequest extends TeaModel {
     /**
-     * <p>The current page number, which must be greater than or equal to 1.</p>
+     * <p>The number of the current page. The value must be greater than or equal to 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,6 +25,17 @@ public class ListEntitiesRequest extends TeaModel {
 
     /**
      * <p>The entity type. Valid values:</p>
+     * <ul>
+     * <li>ip: IP address</li>
+     * <li>domain: Domain name</li>
+     * <li>url: URL</li>
+     * <li>process: Process</li>
+     * <li>file: File</li>
+     * <li>host: Host</li>
+     * <li>cloud_account: Cloud account</li>
+     * <li>container: Container</li>
+     * <li>bucket: OSS bucket</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>ip</p>
@@ -62,6 +73,10 @@ public class ListEntitiesRequest extends TeaModel {
 
     /**
      * <p>Specifies whether the entity is malicious. Valid values:</p>
+     * <ul>
+     * <li>0: No.</li>
+     * <li>1: Yes.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -79,7 +94,7 @@ public class ListEntitiesRequest extends TeaModel {
     public String malwareType;
 
     /**
-     * <p>The number of entries per page, up to a maximum of 100.</p>
+     * <p>The number of entries per page. Maximum value: 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -89,10 +104,10 @@ public class ListEntitiesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region where the data management center of threat analysis is located. Select the management center based on the region of your assets. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Your assets reside in the Chinese mainland or Hong Kong (China).</li>
-     * <li>ap-southeast-1: Your assets reside in regions outside the Chinese mainland.</li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,7 +117,7 @@ public class ListEntitiesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member to which the administrator switches the view.</p>
+     * <p>The ID of the user whose view the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -111,7 +126,11 @@ public class ListEntitiesRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The view type.</p>
+     * <p>The view type. Valid values:</p>
+     * <ul>
+     * <li>0: The view of the current Alibaba Cloud account.</li>
+     * <li>1: The view of all accounts in the enterprise.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -120,7 +139,7 @@ public class ListEntitiesRequest extends TeaModel {
     public Integer roleType;
 
     /**
-     * <p>The entity tags. The value is a JSON array string:</p>
+     * <p>The entity tags. The format is a JSON array string:</p>
      * <p><code>&quot;[{&quot;tagKey1&quot;:&quot;tagValue1&quot;},{&quot;tagKey2&quot;:&quot;tagValue2&quot;}]&quot;</code></p>
      * 
      * <strong>example:</strong>

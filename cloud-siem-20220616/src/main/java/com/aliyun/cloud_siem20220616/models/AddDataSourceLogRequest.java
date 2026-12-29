@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddDataSourceLogRequest extends TeaModel {
     /**
-     * <p>The ID of the Alibaba Cloud account.</p>
+     * <p>The ID of the cloud account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,14 +15,11 @@ public class AddDataSourceLogRequest extends TeaModel {
     public String accountId;
 
     /**
-     * <p>The code for the multicloud environment. Valid values:</p>
+     * <p>The code of the multi-cloud provider. Valid values:</p>
      * <ul>
-     * <li><p>qcloud: Tencent Cloud.</p>
-     * </li>
-     * <li><p>aliyun: Alibaba Cloud.</p>
-     * </li>
-     * <li><p>hcloud: Huawei Cloud.</p>
-     * </li>
+     * <li>qcloud: Tencent Cloud.</li>
+     * <li>hcloud: Huawei Cloud.</li>
+     * <li>aliyun: Alibaba Cloud. This value is only used for Alibaba Cloud data source scenarios. When you query available multi-cloud data source types, the ListDataSourceTypes operation only supports qcloud and hcloud.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -33,7 +30,7 @@ public class AddDataSourceLogRequest extends TeaModel {
     public String cloudCode;
 
     /**
-     * <p>The ID of the data source. Threat Analysis calculates this ID as an MD5 hash value based on specific parameters. To obtain the data source ID, call the <a href="https://api.aliyun-inc.com/#/publishment/document/cloud-siem/863fdf54478f4cc5877e27c2a5fe9e44?tenantUuid=f382fccd88b94c5c8c864def6815b854%5C&activeTabKey=api%7CListDataSourceLogs">ListDataSourceLogs</a> operation.</p>
+     * <p>The ID of the data source instance. You can call the ListBindDataSources operation to query the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,17 +40,17 @@ public class AddDataSourceLogRequest extends TeaModel {
     public String dataSourceInstanceId;
 
     /**
-     * <p>The details of the data source parameters. The value must be a JSON array.</p>
+     * <p>The details of the data source parameters. The value is a JSON array.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{&quot;LogCode&quot;:&quot;cloud_siem_qcloud_waf_alert_log&quot;,&quot;LogParas&quot;:&quot;[{\&quot;ParaCode\&quot;:\&quot;api_name\&quot;,\&quot;ParaValue\&quot;:\&quot;GetAttackDownloadRecords\&quot;}]&quot;}]</p>
+     * <p>[{&quot;LogCode&quot;:&quot;cloud_siem_qcloud_waf_alert_log&quot;,&quot;LogParas&quot;:&quot;[{&quot;ParaCode&quot;:&quot;api_name&quot;,&quot;ParaValue&quot;:&quot;GetAttackDownloadRecords&quot;}]&quot;}]</p>
      */
     @NameInMap("DataSourceInstanceLogs")
     public String dataSourceInstanceLogs;
 
     /**
-     * <p>The code of the log.</p>
+     * <p>The log code.</p>
      * 
      * <strong>example:</strong>
      * <p>cloud_siem_waf_xxxxx</p>
@@ -62,12 +59,10 @@ public class AddDataSourceLogRequest extends TeaModel {
     public String logCode;
 
     /**
-     * <p>The region where the Data Management Center of Threat Analysis is deployed. Select the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Assets are in the Chinese mainland and Hong Kong (China).</p>
-     * </li>
-     * <li><p>ap-southeast-1: Assets are outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: Your assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Your assets are located outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>

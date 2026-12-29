@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetEntitiyStatRequest extends TeaModel {
     /**
-     * <p>The asset ID associated with the incident.</p>
+     * <p>The ID of the asset associated with the incident.</p>
      * 
      * <strong>example:</strong>
      * <p>6c740667-80b2-476d-8924-2e706feb****</p>
@@ -14,7 +14,7 @@ public class GetEntitiyStatRequest extends TeaModel {
     public String assetName;
 
     /**
-     * <p>The asset ID associated with the incident.</p>
+     * <p>The ID of the asset associated with the incident.</p>
      * 
      * <strong>example:</strong>
      * <p>6c740667-80b2-476d-8924-2e706feb****</p>
@@ -23,7 +23,7 @@ public class GetEntitiyStatRequest extends TeaModel {
     public String assetUuid;
 
     /**
-     * <p>The asset ID associated with the incident.</p>
+     * <p>The ID of the asset associated with the incident.</p>
      * 
      * <strong>example:</strong>
      * <p>6c740667-80b2-476d-8924-2e706feb****</p>
@@ -32,7 +32,7 @@ public class GetEntitiyStatRequest extends TeaModel {
     public String entityName;
 
     /**
-     * <p>The asset ID associated with the incident.</p>
+     * <p>The ID of the asset associated with the incident.</p>
      * 
      * <strong>example:</strong>
      * <p>6c740667-80b2-476d-8924-2e706feb****</p>
@@ -41,7 +41,7 @@ public class GetEntitiyStatRequest extends TeaModel {
     public String entityType;
 
     /**
-     * <p>The asset ID associated with the incident.</p>
+     * <p>The ID of the asset associated with the incident.</p>
      * 
      * <strong>example:</strong>
      * <p>6c740667-80b2-476d-8924-2e706feb****</p>
@@ -49,11 +49,17 @@ public class GetEntitiyStatRequest extends TeaModel {
     @NameInMap("EntityUuid")
     public String entityUuid;
 
+    /**
+     * <p>The list of entity UUIDs. Separate multiple UUIDs with commas.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>6c740667-80b2-476d-8924-2e706feb****,6c740667-80b2-476d-8924-2e706feb****</p>
+     */
     @NameInMap("EntityUuids")
     public String entityUuids;
 
     /**
-     * <p>The incident ID.</p>
+     * <p>The ID of the incident.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,7 +69,7 @@ public class GetEntitiyStatRequest extends TeaModel {
     public String incidentUuid;
 
     /**
-     * <p>The asset ID associated with the incident.</p>
+     * <p>The ID of the asset associated with the incident.</p>
      * 
      * <strong>example:</strong>
      * <p>6c740667-80b2-476d-8924-2e706feb****</p>
@@ -72,10 +78,10 @@ public class GetEntitiyStatRequest extends TeaModel {
     public String isAsset;
 
     /**
-     * <p>The sort order of the incident list. Valid values:</p>
+     * <p>The sort order of the event list. Valid values:</p>
      * <ul>
-     * <li>desc: descending order.</li>
-     * <li>asc: ascending order.</li>
+     * <li>desc: descending order</li>
+     * <li>asc: ascending order</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -85,10 +91,10 @@ public class GetEntitiyStatRequest extends TeaModel {
     public String isMalwareEntity;
 
     /**
-     * <p>The region where the threat detection and response data management center resides. Select the management center based on the region of your assets. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is deployed. Select the region of the management center based on the region where your assets reside. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: The assets belong to the Chinese mainland or Hong Kong (China).</li>
-     * <li>ap-southeast-1: The assets belong to regions outside China.</li>
+     * <li>cn-hangzhou: Assets reside in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets reside outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -98,7 +104,7 @@ public class GetEntitiyStatRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member to which the administrator switches the view.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>1637941677243702</p>
@@ -107,12 +113,12 @@ public class GetEntitiyStatRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The view type. Valid values:</p>
+     * <p>The role type. Valid values:</p>
      * <ul>
-     * <li>0: single-account logon.</li>
-     * <li>1: global view.</li>
-     * <li>2: switched view.</li>
-     * <li>3: partial view.</li>
+     * <li>0: single-account logon</li>
+     * <li>1: global view</li>
+     * <li>2: switched view</li>
+     * <li>3: local view</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -122,7 +128,7 @@ public class GetEntitiyStatRequest extends TeaModel {
     public Integer roleType;
 
     /**
-     * <p>The entity tags. The value is a JSON array string in the following format: \&quot;[{\&quot;tagKey1\&quot;:\&quot;tagValue1\&quot;},{\&quot;tagKey2\&quot;:\&quot;tagValue2\&quot;}]\&quot;</p>
+     * <p>The tags of the entity. The value must be a JSON array string in the following format: &quot;[{&quot;tagKey1&quot;:&quot;tagValue1&quot;},{&quot;tagKey2&quot;:&quot;tagValue2&quot;}]&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>sys:agent:dispose</p>

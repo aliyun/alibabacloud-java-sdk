@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAlertsWithEntityResponseBody extends TeaModel {
     /**
-     * <p>The status code of the request.</p>
+     * <p>The request status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The data returned.</p>
+     * <p>The data returned in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -32,7 +32,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>
@@ -41,12 +41,10 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: Success.</li>
+     * <li>false: Failure.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,7 +100,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
 
     public static class DescribeAlertsWithEntityResponseBodyDataPageInfo extends TeaModel {
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -170,7 +168,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>The name of the detailed alert data.</p>
+         * <p>The name of the alert property.</p>
          * 
          * <strong>example:</strong>
          * <p>Trojan Path</p>
@@ -179,7 +177,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String keyName;
 
         /**
-         * <p>The value of the detailed alert data.</p>
+         * <p>The value of the alert property.</p>
          * 
          * <strong>example:</strong>
          * <p>/root/test33.php</p>
@@ -256,7 +254,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String alertDetail;
 
         /**
-         * <p>The detailed information about the alert.</p>
+         * <p>The alert details.</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun</p>
@@ -267,12 +265,9 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         /**
          * <p>The threat level. Valid values:</p>
          * <ul>
-         * <li><p>serious: high</p>
-         * </li>
-         * <li><p>suspicious: medium</p>
-         * </li>
-         * <li><p>remind: low</p>
-         * </li>
+         * <li>serious: High.</li>
+         * <li>suspicious: Medium.</li>
+         * <li>remind: Low.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -309,7 +304,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String alertNameEn;
 
         /**
-         * <p>The source product of the alert.</p>
+         * <p>The source product of the alert associated with the incident.</p>
          * 
          * <strong>example:</strong>
          * <p>sas</p>
@@ -318,7 +313,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String alertSrcProd;
 
         /**
-         * <p>The submodule of the alert source.</p>
+         * <p>The source product module of the alert associated with the incident.</p>
          * 
          * <strong>example:</strong>
          * <p>waf</p>
@@ -345,7 +340,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String alertTitleEn;
 
         /**
-         * <p>The type of the alert.</p>
+         * <p>The Alarm Metric.</p>
          * 
          * <strong>example:</strong>
          * <p>Scan</p>
@@ -354,7 +349,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String alertType;
 
         /**
-         * <p>The Medusa code of the alert type.</p>
+         * <p>The Medusa code of the Alarm Metric.</p>
          * 
          * <strong>example:</strong>
          * <p>security_event_config.event_name.webshellName</p>
@@ -363,7 +358,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String alertTypeCode;
 
         /**
-         * <p>The English type of the alert.</p>
+         * <p>The English Alarm Metric.</p>
          * 
          * <strong>example:</strong>
          * <p>Scan</p>
@@ -401,7 +396,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String assetList;
 
         /**
-         * <p>The ATT\&amp;CK tag.</p>
+         * <p>The ATT&amp;CK attack technique tags.</p>
          * 
          * <strong>example:</strong>
          * <p>T1595.002 Vulnerability Scanning</p>
@@ -410,14 +405,11 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String attCk;
 
         /**
-         * <p>The cloud service provider. Valid values:</p>
+         * <p>The cloud provider code. Valid values:</p>
          * <ul>
-         * <li><p>aliyun: Alibaba Cloud</p>
-         * </li>
-         * <li><p>qcloud: Tencent Cloud</p>
-         * </li>
-         * <li><p>hcloud: Huawei Cloud</p>
-         * </li>
+         * <li>aliyun: Alibaba Cloud.</li>
+         * <li>qcloud: Tencent Cloud.</li>
+         * <li>hcloud: Huawei Cloud.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -436,7 +428,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String detectionRuleId;
 
         /**
-         * <p>The time when the alert ended.</p>
+         * <p>The time when the alert ended. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-06 16:37:29</p>
@@ -445,7 +437,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String endTime;
 
         /**
-         * <p>The details of the entity. The entity is standardized and indexed.</p>
+         * <p>The details of the entities (standardized or indexed).</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;entity_uuid&quot;:&quot;55f0c0654d7e79b035a5168fcb4****&quot;,&quot;entity_type&quot;:&quot;cloud_account&quot;,&quot;account_id&quot;:&quot;15176874502****&quot;,&quot;main_user_id&quot;:&quot;15176874502****&quot;,&quot;cloud_code&quot;:&quot;alibaba_cloud&quot;,&quot;is_asset&quot;:1,&quot;entity_id&quot;:&quot;151768745029****&quot;}]</p>
@@ -454,7 +446,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String entityList;
 
         /**
-         * <p>The time when the alert was created.</p>
+         * <p>The time when the alert was recorded.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-06 16:37:29</p>
@@ -463,7 +455,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The time when the alert was last updated.</p>
+         * <p>The last time the alert was updated.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-06 16:37:29</p>
@@ -481,7 +473,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The globally unique UUID of the event.</p>
+         * <p>The globally unique UUID of the incident.</p>
          * 
          * <strong>example:</strong>
          * <p>85ea4241-798f-4684-a876-65d4f0c3****</p>
@@ -490,12 +482,10 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String incidentUuid;
 
         /**
-         * <p>Indicates whether the threat is defended. Valid values:</p>
+         * <p>Indicates whether the threat is blocked. Valid values:</p>
          * <ul>
-         * <li><p>0: detected</p>
-         * </li>
-         * <li><p>1: blocked</p>
-         * </li>
+         * <li>0: Detected.</li>
+         * <li>1: Blocked.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -505,7 +495,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String isDefend;
 
         /**
-         * <p>The time when the alert was recorded.</p>
+         * <p>The time when the alert was recorded. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-06 16:37:29</p>
@@ -523,7 +513,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String logUuid;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that is used for threat analysis.</p>
+         * <p>The ID of the main account associated with the SIEM alert.</p>
          * 
          * <strong>example:</strong>
          * <p>127608589417****</p>
@@ -532,7 +522,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public Long mainUserId;
 
         /**
-         * <p>The time when the alert occurred.</p>
+         * <p>The time when the alert occurred. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-06 16:37:29</p>
@@ -550,7 +540,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String productId;
 
         /**
-         * <p>The time when the alert first occurred.</p>
+         * <p>The time when the alert first occurred. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-06 16:37:29</p>
@@ -559,7 +549,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that generated the alert.</p>
+         * <p>The ID of the Alibaba Cloud account that triggered the alert.</p>
          * 
          * <strong>example:</strong>
          * <p>176555323***</p>
@@ -568,7 +558,7 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public Long subUserId;
 
         /**
-         * <p>The name of the Alibaba Cloud account that generated the alert.</p>
+         * <p>The ID of the Alibaba Cloud account that triggered the alert.</p>
          * 
          * <strong>example:</strong>
          * <p>176555323***</p>
@@ -577,14 +567,11 @@ public class DescribeAlertsWithEntityResponseBody extends TeaModel {
         public String subUserName;
 
         /**
-         * <p>The cloud service provider. Valid values:</p>
+         * <p>The cloud provider code. Valid values:</p>
          * <ul>
-         * <li><p>aliyun: Alibaba Cloud</p>
-         * </li>
-         * <li><p>qcloud: Tencent Cloud</p>
-         * </li>
-         * <li><p>hcloud: Huawei Cloud</p>
-         * </li>
+         * <li>aliyun: Alibaba Cloud.</li>
+         * <li>qcloud: Tencent Cloud.</li>
+         * <li>hcloud: Huawei Cloud.</li>
          * </ul>
          * 
          * <strong>example:</strong>

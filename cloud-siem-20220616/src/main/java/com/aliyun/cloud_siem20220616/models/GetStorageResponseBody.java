@@ -73,7 +73,7 @@ public class GetStorageResponseBody extends TeaModel {
 
         /**
          * <p>The storage region.</p>
-         * <p>If the Data Management hub is in the <strong>cn-hangzhou</strong> region, the default value of <strong>Region</strong> is \<code>cn-shanghai\\</code>. If the Data Management hub is in the <strong>ap-southeast-1</strong> region, the default value of <strong>Region</strong> is \<code>ap-southeast-1\\</code>.</p>
+         * <p>If the Data Management hub is in the <strong>cn-hangzhou</strong> region, the default value of <strong>Region</strong> is `cn-shanghai`. If the Data Management hub is in the <strong>ap-southeast-1</strong> region, the default value of <strong>Region</strong> is `ap-southeast-1`.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>

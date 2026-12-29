@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListImportedLogsByProdResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public java.util.List<ListImportedLogsByProdResponseBodyData> data;
@@ -42,29 +42,24 @@ public class ListImportedLogsByProdResponseBody extends TeaModel {
 
     public static class ListImportedLogsByProdResponseBodyData extends TeaModel {
         /**
-         * <p>Indicates whether logs are automatically ingested for new accounts. Valid values:</p>
+         * <p>Indicates whether new accounts are automatically onboarded. Valid values:</p>
          * <ul>
-         * <li><p>1: Logs are automatically ingested.</p>
-         * </li>
-         * <li><p>0: Logs are not automatically ingested.</p>
-         * </li>
+         * <li>1: Automatically onboarded. </li>
+         * <li>0: Not automatically onboarded.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>2023-11-23 12:30:00</p>
+         * <p>1</p>
          */
         @NameInMap("AutoImported")
         public Integer autoImported;
 
         /**
-         * <p>The multicloud code. Valid values:</p>
+         * <p>The multi-cloud code. Valid values:</p>
          * <ul>
-         * <li><p>qcloud: Tencent Cloud.</p>
-         * </li>
-         * <li><p>aliyun: Alibaba Cloud.</p>
-         * </li>
-         * <li><p>hcloud: Huawei Cloud.</p>
-         * </li>
+         * <li>hcloud: Huawei Cloud.</li>
+         * <li>qcloud: Tencent Cloud.</li>
+         * <li>aliyun: Alibaba Cloud.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -74,22 +69,20 @@ public class ListImportedLogsByProdResponseBody extends TeaModel {
         public String cloudCode;
 
         /**
-         * <p>Indicates whether the log is ingested. Valid values:</p>
+         * <p>Indicates whether the log is onboarded. Valid values:</p>
          * <ul>
-         * <li><p>1: The log is ingested.</p>
-         * </li>
-         * <li><p>0: The log is not ingested.</p>
-         * </li>
+         * <li>1: Onboarded. </li>
+         * <li>0: Not onboarded.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>2023-11-23 12:30:00</p>
+         * <p>1</p>
          */
         @NameInMap("Imported")
         public Integer imported;
 
         /**
-         * <p>The number of users who have ingested the log.</p>
+         * <p>The number of users that have onboarded the log.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -98,7 +91,7 @@ public class ListImportedLogsByProdResponseBody extends TeaModel {
         public Integer importedUserCount;
 
         /**
-         * <p>The code of the log.</p>
+         * <p>The log code.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_siem_waf_xxxxx</p>
@@ -107,7 +100,7 @@ public class ListImportedLogsByProdResponseBody extends TeaModel {
         public String logCode;
 
         /**
-         * <p>The display code of the log.</p>
+         * <p>The log display code.</p>
          * 
          * <strong>example:</strong>
          * <p>${siem.prod. cloud_siem_waf_xxxxx}</p>
@@ -118,20 +111,19 @@ public class ListImportedLogsByProdResponseBody extends TeaModel {
         /**
          * <p>The log type. Valid values:</p>
          * <ul>
-         * <li><p>1: Ingested on the threat analysis side.</p>
-         * </li>
-         * <li><p>2: Predefined Simple Log Service log. -3: Custom Simple Log Service log.</p>
-         * </li>
+         * <li>1: Centralized onboarding. </li>
+         * <li>2: Predefined Log Service. </li>
+         * <li>3: Custom Log Service.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>2023-11-23 12:30:00</p>
+         * <p>1</p>
          */
         @NameInMap("LogType")
         public Integer logType;
 
         /**
-         * <p>The time when the log was last ingested.</p>
+         * <p>The last onboarding time of the log. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-11-23 12:30:00</p>
@@ -140,7 +132,7 @@ public class ListImportedLogsByProdResponseBody extends TeaModel {
         public String modifyTime;
 
         /**
-         * <p>The code of the product to which the log belongs.</p>
+         * <p>The product code corresponding to the log.</p>
          * 
          * <strong>example:</strong>
          * <p>qcloud_waf</p>
@@ -158,7 +150,7 @@ public class ListImportedLogsByProdResponseBody extends TeaModel {
         public Integer totalUserCount;
 
         /**
-         * <p>The number of users who have not ingested the log.</p>
+         * <p>The number of users that have not onboarded the log.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ModifyBindAccountResponseBody extends TeaModel {
     /**
-     * <p>The return value of the request.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public ModifyBindAccountResponseBodyData data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -42,7 +42,7 @@ public class ModifyBindAccountResponseBody extends TeaModel {
 
     public static class ModifyBindAccountResponseBodyData extends TeaModel {
         /**
-         * <p>The number of account bindings that are modified. A value of 1 indicates that the operation is successful. A value of 0 or less indicates that the operation failed.</p>
+         * <p>The number of modified account bindings. A value of 1 indicates success. A value less than or equal to 0 indicates failure.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

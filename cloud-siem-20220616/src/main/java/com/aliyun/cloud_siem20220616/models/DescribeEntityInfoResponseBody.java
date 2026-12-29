@@ -14,10 +14,10 @@ public class DescribeEntityInfoResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      * 
      * <strong>example:</strong>
-     * <p>123456</p>
+     * <p>{&quot;EntityType&quot;:&quot;ip&quot;}</p>
      */
     @NameInMap("Data")
     public DescribeEntityInfoResponseBodyData data;
@@ -32,7 +32,7 @@ public class DescribeEntityInfoResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>
@@ -43,10 +43,8 @@ public class DescribeEntityInfoResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -114,7 +112,7 @@ public class DescribeEntityInfoResponseBody extends TeaModel {
          * <p>The information about the entity.</p>
          * 
          * <strong>example:</strong>
-         * <p>{ location: &quot;xian&quot;, net_connect_dir: &quot;in&quot;, malware_type: &quot;${aliyun.siem.sas.alert_tag.login_unusual_account}&quot; }</p>
+         * <p>{&quot;location&quot;: &quot;xian&quot;, &quot;net_connect_dir&quot;: &quot;in&quot;, &quot;malware_type&quot;: &quot;${aliyun.siem.sas.alert_tag.login_unusual_account}&quot;}</p>
          */
         @NameInMap("EntityInfo")
         public java.util.Map<String, ?> entityInfo;
@@ -122,18 +120,12 @@ public class DescribeEntityInfoResponseBody extends TeaModel {
         /**
          * <p>The type of the entity. Valid values:</p>
          * <ul>
-         * <li><p>ip: IP address</p>
-         * </li>
-         * <li><p>domain: domain name</p>
-         * </li>
-         * <li><p>url: URL</p>
-         * </li>
-         * <li><p>process: process</p>
-         * </li>
-         * <li><p>file: file</p>
-         * </li>
-         * <li><p>host: host</p>
-         * </li>
+         * <li>ip: IP address</li>
+         * <li>domain: domain name</li>
+         * <li>url: URL</li>
+         * <li>process: process</li>
+         * <li>file: file</li>
+         * <li>host: host</li>
          * </ul>
          * 
          * <strong>example:</strong>

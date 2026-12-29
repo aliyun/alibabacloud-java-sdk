@@ -50,7 +50,7 @@ public class DescribeAlertsWithEventRequest extends TeaModel {
     public String assetName;
 
     /**
-     * <p>The current page number. The value must be greater than or equal to 1.</p>
+     * <p>The page number of the current page. The value must be greater than or equal to 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -87,6 +87,24 @@ public class DescribeAlertsWithEventRequest extends TeaModel {
     public String entityName;
 
     /**
+     * <p>The aggregation drill-down dimension. Valid values: ALERT_NAME and ALERT_TYPE. This parameter is used together with GroupByValue.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ALERT_NAME</p>
+     */
+    @NameInMap("GroupBy")
+    public String groupBy;
+
+    /**
+     * <p>The original grouping key returned by DescribeAlertsGroup. The name can contain up to 300 characters, and the type can contain up to 100 characters. Exact match is performed based on the original field.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>network_web_security_rule_10005239</p>
+     */
+    @NameInMap("GroupByValue")
+    public String groupByValue;
+
+    /**
      * <p>The incident ID.</p>
      * 
      * <strong>example:</strong>
@@ -96,10 +114,10 @@ public class DescribeAlertsWithEventRequest extends TeaModel {
     public String incidentUuid;
 
     /**
-     * <p>Specifies whether the alert has been defended. Valid values:</p>
+     * <p>Specifies whether the threat is blocked. Valid values:</p>
      * <ul>
-     * <li>0: detected</li>
-     * <li>1: blocked</li>
+     * <li>0: Detected.</li>
+     * <li>1: Blocked.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -109,11 +127,11 @@ public class DescribeAlertsWithEventRequest extends TeaModel {
     public String isDefend;
 
     /**
-     * <p>The threat level in JSON array format. Valid values:</p>
+     * <p>The threat level. The value is formatted as a JSON array. Valid values:</p>
      * <ul>
-     * <li>serious: High.</li>
-     * <li>suspicious: Medium.</li>
-     * <li>remind: Low.</li>
+     * <li>serious: High risk.</li>
+     * <li>suspicious: Medium risk.</li>
+     * <li>remind: Low risk.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -133,10 +151,10 @@ public class DescribeAlertsWithEventRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region where the threat analysis data management center resides. Specify the management center based on the region of your assets. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Your assets reside in Chinese mainland or China (Hong Kong).</li>
-     * <li>ap-southeast-1: Your assets reside in regions outside China.</li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -146,7 +164,7 @@ public class DescribeAlertsWithEventRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The member account ID of the resource directory.</p>
+     * <p>The ID of the member accounts in the resource folder.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -157,8 +175,8 @@ public class DescribeAlertsWithEventRequest extends TeaModel {
     /**
      * <p>The view type. Valid values:</p>
      * <ul>
-     * <li>0: the view of the current Alibaba Cloud account.</li>
-     * <li>1: the view of all accounts in the enterprise.</li>
+     * <li>0: The view of the current Alibaba Cloud account.</li>
+     * <li>1: The view of all accounts in the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -168,7 +186,7 @@ public class DescribeAlertsWithEventRequest extends TeaModel {
     public Integer roleType;
 
     /**
-     * <p>The alert data source.</p>
+     * <p>The data source of the alert.</p>
      * 
      * <strong>example:</strong>
      * <p>sas</p>
@@ -186,7 +204,7 @@ public class DescribeAlertsWithEventRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The ID of the account associated with the alert.</p>
+     * <p>The ID of the linked account associated with the alert.</p>
      * 
      * <strong>example:</strong>
      * <p>176555323***</p>
@@ -269,6 +287,22 @@ public class DescribeAlertsWithEventRequest extends TeaModel {
     }
     public String getEntityName() {
         return this.entityName;
+    }
+
+    public DescribeAlertsWithEventRequest setGroupBy(String groupBy) {
+        this.groupBy = groupBy;
+        return this;
+    }
+    public String getGroupBy() {
+        return this.groupBy;
+    }
+
+    public DescribeAlertsWithEventRequest setGroupByValue(String groupByValue) {
+        this.groupByValue = groupByValue;
+        return this;
+    }
+    public String getGroupByValue() {
+        return this.groupByValue;
     }
 
     public DescribeAlertsWithEventRequest setIncidentUuid(String incidentUuid) {

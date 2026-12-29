@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class BindAccountResponseBody extends TeaModel {
     /**
-     * <p>The detailed information returned by the Threat Analysis service.</p>
+     * <p>The specific content returned by the threat analysis service.</p>
      */
     @NameInMap("Data")
     public BindAccountResponseBodyData data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -42,7 +42,7 @@ public class BindAccountResponseBody extends TeaModel {
 
     public static class BindAccountResponseBodyData extends TeaModel {
         /**
-         * <p>The number of account bindings that are added.</p>
+         * <p>The number of account bindings added.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

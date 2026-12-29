@@ -15,12 +15,10 @@ public class DeleteWhiteRuleListRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The region of the data management center for threat analysis. Select a region based on the location of your assets. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: The assets are in the Chinese mainland or China (Hong Kong).</p>
-     * </li>
-     * <li><p>ap-southeast-1: The assets are in a region outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located in regions outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,7 +28,7 @@ public class DeleteWhiteRuleListRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of a member. An administrator can switch to the perspective of the member.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -39,12 +37,10 @@ public class DeleteWhiteRuleListRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The view type.</p>
+     * <p>The view type. Valid values:</p>
      * <ul>
-     * <li><p>0: The view for the current Alibaba Cloud account.</p>
-     * </li>
-     * <li><p>1: The view for all accounts in the enterprise.</p>
-     * </li>
+     * <li>0: The view of the current Alibaba Cloud account.</li>
+     * <li>1: The view of all accounts in the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

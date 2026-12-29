@@ -30,7 +30,7 @@ public class DescribeCloudSiemAssetsCounterRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The UID of the member. An administrator can use this parameter to switch to the member\&quot;s view.</p>
+     * <p>The UID of the member. An administrator can use this parameter to switch to the member&quot;s view.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>

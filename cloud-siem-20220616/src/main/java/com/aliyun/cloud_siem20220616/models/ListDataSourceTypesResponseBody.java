@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListDataSourceTypesResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public java.util.List<ListDataSourceTypesResponseBodyData> data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -42,7 +42,7 @@ public class ListDataSourceTypesResponseBody extends TeaModel {
 
     public static class ListDataSourceTypesResponseBodyData extends TeaModel {
         /**
-         * <p>The code of the multicloud service.</p>
+         * <p>The code of the multi-cloud provider.</p>
          * 
          * <strong>example:</strong>
          * <p>hcloud</p>
@@ -51,14 +51,11 @@ public class ListDataSourceTypesResponseBody extends TeaModel {
         public String cloudCode;
 
         /**
-         * <p>The type of the data source. Valid values:</p>
+         * <p>The data source type. Valid values:</p>
          * <ul>
-         * <li><p>obs: Huawei Cloud OBS.</p>
-         * </li>
-         * <li><p>wafApi: Tencent Cloud WAF download API.</p>
-         * </li>
-         * <li><p>ckafka: Tencent Cloud CKafka.</p>
-         * </li>
+         * <li>obs: Huawei Cloud OBS.</li>
+         * <li>wafApi: Tencent Cloud WAF download API. </li>
+         * <li>ckafka: Tencent Cloud CKafka.</li>
          * </ul>
          * 
          * <strong>example:</strong>

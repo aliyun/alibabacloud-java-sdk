@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class EnableServiceForCloudSiemRequest extends TeaModel {
     /**
-     * <p>The region of the Data Management center for threat analysis. Select a region based on where your assets are located. Valid values:</p>
+     * <p>The region of the data management center for Threat Detection and Response. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).</p>
-     * </li>
-     * <li><p>ap-southeast-1: Your assets are in a region outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>

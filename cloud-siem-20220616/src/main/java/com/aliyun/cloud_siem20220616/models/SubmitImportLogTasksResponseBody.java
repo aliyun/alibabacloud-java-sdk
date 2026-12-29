@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitImportLogTasksResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public SubmitImportLogTasksResponseBodyData data;
@@ -42,7 +42,7 @@ public class SubmitImportLogTasksResponseBody extends TeaModel {
 
     public static class SubmitImportLogTasksResponseBodyData extends TeaModel {
         /**
-         * <p>The number of log ingestion tasks that are successfully submitted.</p>
+         * <p>The number of log onboarding tasks that are successfully submitted.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

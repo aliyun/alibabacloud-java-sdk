@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The status code of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The data returned.</p>
+     * <p>The data returned in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -23,7 +23,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
     public DescribeCloudSiemAssetsResponseBodyData data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The message returned for the request.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,7 +32,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>
@@ -41,12 +41,10 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: successful</li>
+     * <li>false: failed</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,7 +100,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
 
     public static class DescribeCloudSiemAssetsResponseBodyDataPageInfo extends TeaModel {
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The number of the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -161,7 +159,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
 
     public static class DescribeCloudSiemAssetsResponseBodyDataResponseDataAssetInfo extends TeaModel {
         /**
-         * <p>The key of the alert property.</p>
+         * <p>The key of the detailed alert property.</p>
          * 
          * <strong>example:</strong>
          * <p>suspicious.wbd.wb.trojanpath</p>
@@ -170,7 +168,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>The name of the alert property.</p>
+         * <p>The name of the detailed alert data.</p>
          * 
          * <strong>example:</strong>
          * <p>Trojan Path</p>
@@ -179,7 +177,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
         public String keyName;
 
         /**
-         * <p>The value of the alert property.</p>
+         * <p>The value of the detailed alert data.</p>
          * 
          * <strong>example:</strong>
          * <p>/root/test33.php</p>
@@ -220,7 +218,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
 
     public static class DescribeCloudSiemAssetsResponseBodyDataResponseData extends TeaModel {
         /**
-         * <p>The UUID of the alert that is associated with the event.</p>
+         * <p>The UUID of the alert associated with the incident.</p>
          * 
          * <strong>example:</strong>
          * <p>sas_71e24437d2797ce8fc59692905a4****</p>
@@ -229,7 +227,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
         public String alertUuid;
 
         /**
-         * <p>The ID of the Alibaba Cloud account.</p>
+         * <p>The ID of the primary Alibaba Cloud account for SIEM.</p>
          * 
          * <strong>example:</strong>
          * <p>1276085894174392</p>
@@ -247,7 +245,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
         public String assetId;
 
         /**
-         * <p>The asset information, in a JSON array.</p>
+         * <p>The display information of the asset, in JSON array format.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;KeyName&quot;: &quot;${aliyun.siem.asset.asset_name}&quot;,&quot;Values&quot;: &quot;zsw-agentless-ubuntu20&quot;,&quot;Key&quot;: &quot;asset_name&quot;}]</p>
@@ -256,7 +254,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
         public java.util.List<DescribeCloudSiemAssetsResponseBodyDataResponseDataAssetInfo> assetInfo;
 
         /**
-         * <p>The asset name.</p>
+         * <p>The name of the asset.</p>
          * 
          * <strong>example:</strong>
          * <p>zsw-agentless-centos****</p>
@@ -267,18 +265,12 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
         /**
          * <p>The asset type. Valid values:</p>
          * <ul>
-         * <li><p>ip: IP address</p>
-         * </li>
-         * <li><p>domain: domain name</p>
-         * </li>
-         * <li><p>url: URL</p>
-         * </li>
-         * <li><p>process: process</p>
-         * </li>
-         * <li><p>file: file</p>
-         * </li>
-         * <li><p>host: host</p>
-         * </li>
+         * <li>ip: IP address</li>
+         * <li>domain: domain name</li>
+         * <li>url: URL</li>
+         * <li>process: process</li>
+         * <li>file: file</li>
+         * <li>host: host</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -288,14 +280,11 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
         public String assetType;
 
         /**
-         * <p>The cloud service provider of the entity. Valid values:</p>
+         * <p>The code of the cloud provider from which the entity originates. Valid values:</p>
          * <ul>
-         * <li><p>aliyun: Alibaba Cloud</p>
-         * </li>
-         * <li><p>qcloud: Tencent Cloud</p>
-         * </li>
-         * <li><p>hcloud: Huawei Cloud</p>
-         * </li>
+         * <li>aliyun: Alibaba Cloud</li>
+         * <li>qcloud: Tencent Cloud</li>
+         * <li>hcloud: Huawei Cloud</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -323,7 +312,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The asset ID.</p>
+         * <p>The ID of the asset.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -332,7 +321,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The UUID of the event.</p>
+         * <p>The UUID of the incident.</p>
          * 
          * <strong>example:</strong>
          * <p>85ea4241-798f-4684-a876-65d4f0c3****</p>
@@ -341,7 +330,7 @@ public class DescribeCloudSiemAssetsResponseBody extends TeaModel {
         public String incidentUuid;
 
         /**
-         * <p>The ID of the linked account.</p>
+         * <p>The ID of the account associated with the asset.</p>
          * 
          * <strong>example:</strong>
          * <p>176555323***</p>

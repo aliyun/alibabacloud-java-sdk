@@ -5,14 +5,11 @@ import com.aliyun.tea.*;
 
 public class ListImportedLogsByProdRequest extends TeaModel {
     /**
-     * <p>The multicloud code. Valid values:</p>
+     * <p>The multi-cloud code. Valid values:</p>
      * <ul>
-     * <li><p>qcloud: Tencent Cloud.</p>
-     * </li>
-     * <li><p>aliyun: Alibaba Cloud.</p>
-     * </li>
-     * <li><p>hcloud: Huawei Cloud.</p>
-     * </li>
+     * <li>hcloud: Huawei Cloud.</li>
+     * <li>qcloud: Tencent Cloud.</li>
+     * <li>aliyun: Alibaba Cloud.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -23,7 +20,7 @@ public class ListImportedLogsByProdRequest extends TeaModel {
     public String cloudCode;
 
     /**
-     * <p>The code of the product.</p>
+     * <p>The product code.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,12 +30,10 @@ public class ListImportedLogsByProdRequest extends TeaModel {
     public String prodCode;
 
     /**
-     * <p>The region where the Data Management hub of threat analysis is deployed. Select the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region of your assets. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).</p>
-     * </li>
-     * <li><p>ap-southeast-1: Your assets are outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located in regions outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,7 +43,7 @@ public class ListImportedLogsByProdRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID that the administrator uses to switch to the perspective of a member.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -57,12 +52,10 @@ public class ListImportedLogsByProdRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The view type.</p>
+     * <p>The view type. Valid values:</p>
      * <ul>
-     * <li><p>0: The view of the current Alibaba Cloud account.</p>
-     * </li>
-     * <li><p>1: The view of all accounts within the enterprise.</p>
-     * </li>
+     * <li>0: The view of the current Alibaba Cloud account.</li>
+     * <li>1: The view of all accounts in the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

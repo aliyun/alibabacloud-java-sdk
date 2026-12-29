@@ -14,7 +14,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -23,7 +23,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
     public java.util.List<DescribeAlertSceneResponseBodyData> data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The response message of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -41,12 +41,10 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,7 +100,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
 
     public static class DescribeAlertSceneResponseBodyDataTargets extends TeaModel {
         /**
-         * <p>The display name of the field of the entity that can be added to the whitelist.</p>
+         * <p>The display name of the entity attribute field that can be added to the allowlist.</p>
          * 
          * <strong>example:</strong>
          * <p>HOST UUID</p>
@@ -111,7 +109,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The field of the entity that can be added to the whitelist.</p>
+         * <p>The entity attribute field that can be added to the allowlist.</p>
          * 
          * <strong>example:</strong>
          * <p>host_uuid</p>
@@ -120,7 +118,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The default right operand that is displayed for the whitelist rule.</p>
+         * <p>The default right value displayed for the allowlist rule.</p>
          * 
          * <strong>example:</strong>
          * <p>441862da-a539-4cc0-a00d-47395582****</p>
@@ -129,7 +127,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
         public String value;
 
         /**
-         * <p>The available right operands for the whitelist rule.</p>
+         * <p>The optional right values for the allowlist rule.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;441862da-a539-4cc0-a00d-473955826881&quot;]</p>
@@ -178,7 +176,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
 
     public static class DescribeAlertSceneResponseBodyData extends TeaModel {
         /**
-         * <p>The display name of the alert. The value varies based on the language of the environment.</p>
+         * <p>The display value of the alert name, which varies based on the language environment.</p>
          * 
          * <strong>example:</strong>
          * <p>login_common_ip</p>
@@ -187,7 +185,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
         public String alertName;
 
         /**
-         * <p>The ID of the alert name.</p>
+         * <p>The identifier of the alert name.</p>
          * 
          * <strong>example:</strong>
          * <p>login_common_ip</p>
@@ -196,7 +194,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
         public String alertNameId;
 
         /**
-         * <p>The display title of the alert. The value varies based on the language of the environment.</p>
+         * <p>The display value of the alert title, which varies based on the language environment.</p>
          * 
          * <strong>example:</strong>
          * <p>unusual login-login_common_ip</p>
@@ -205,7 +203,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
         public String alertTile;
 
         /**
-         * <p>The ID of the alert title.</p>
+         * <p>The identifier of the alert title.</p>
          * 
          * <strong>example:</strong>
          * <p>unusual login-login_common_ip</p>
@@ -214,7 +212,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
         public String alertTileId;
 
         /**
-         * <p>The display name of the alert type. The value varies based on the language of the environment.</p>
+         * <p>The display value of the alert type, which varies based on the language environment.</p>
          * 
          * <strong>example:</strong>
          * <p>unusual login</p>
@@ -223,7 +221,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
         public String alertType;
 
         /**
-         * <p>The ID of the alert type.</p>
+         * <p>The identifier of the alert type.</p>
          * 
          * <strong>example:</strong>
          * <p>unusual login</p>
@@ -232,7 +230,7 @@ public class DescribeAlertSceneResponseBody extends TeaModel {
         public String alertTypeId;
 
         /**
-         * <p>The objects that can be added to the whitelist.</p>
+         * <p>The allowlist targets.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;Type&quot;: &quot;host_uuid&quot;,&quot;Value&quot;: &quot;441862da-a539-4cc0-a00d-473955826881&quot;,&quot;Values&quot;: [&quot;441862da-a539-4cc0-a00d-473955826881&quot;],&quot;Name&quot;: &quot;${aliyun.siem.entity.host_uuid}&quot;}]</p>

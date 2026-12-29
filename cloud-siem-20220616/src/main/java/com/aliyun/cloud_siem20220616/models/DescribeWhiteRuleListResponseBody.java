@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWhiteRuleListResponseBody extends TeaModel {
     /**
-     * <p>The status code of the request.</p>
+     * <p>The request status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,16 +14,16 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The return value.</p>
+     * <p>The response data.</p>
      * 
      * <strong>example:</strong>
-     * <p>123456</p>
+     * <p>{&quot;PageInfo&quot;:{&quot;CurrentPage&quot;:1,&quot;PageSize&quot;:10,&quot;TotalCount&quot;:0},&quot;ResponseData&quot;:[]}</p>
      */
     @NameInMap("Data")
     public DescribeWhiteRuleListResponseBodyData data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -41,12 +41,10 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: successful</li>
+     * <li>false: failed</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -111,7 +109,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The number of records per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -120,7 +118,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -161,12 +159,10 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
 
     public static class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditionsLeft extends TeaModel {
         /**
-         * <p>Indicates whether the left operand is a variable. Valid values:</p>
+         * <p>Specifies whether the left value is a variable. Valid values:</p>
          * <ul>
-         * <li><p>true: variable</p>
-         * </li>
-         * <li><p>false: constant</p>
-         * </li>
+         * <li>true: variable</li>
+         * <li>false: constant</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -185,18 +181,19 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String modifier;
 
         /**
-         * <p>The key-value pair for the remarks.</p>
+         * <p>The key-value pairs of the remarks.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;{&quot;tage&quot;:&quot;description&quot;}&quot;}</p>
          */
         @NameInMap("ModifierParam")
         public java.util.Map<String, ?> modifierParam;
 
         /**
-         * <p>Specifies whether the value is a constant. Valid values:</p>
+         * <p>Specifies whether the left value is a constant. Valid values:</p>
          * <ul>
-         * <li><p>true: The value is a constant.</p>
-         * </li>
-         * <li><p>false: The value is not a constant.</p>
-         * </li>
+         * <li>true: yes</li>
+         * <li>false: no</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -206,7 +203,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The variable of the left operand.</p>
+         * <p>The variable name of the left value.</p>
          * 
          * <strong>example:</strong>
          * <p>ip</p>
@@ -263,12 +260,10 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
 
     public static class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditionsRight extends TeaModel {
         /**
-         * <p>Specifies whether the right operand is a constant or a runtime variable. A runtime variable obtains a value from the runtime context. Valid values:</p>
+         * <p>Specifies whether the right value is a constant or a runtime variable that obtains its value from the runtime context. Valid values:</p>
          * <ul>
-         * <li><p>true: runtime variable</p>
-         * </li>
-         * <li><p>false: constant</p>
-         * </li>
+         * <li>true: runtime variable</li>
+         * <li>false: constant</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -287,7 +282,10 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String modifier;
 
         /**
-         * <p>The key-value pair for the remarks.</p>
+         * <p>The key-value pairs of the remarks.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;{&quot;tage&quot;:&quot;description&quot;}&quot;}</p>
          */
         @NameInMap("ModifierParam")
         public java.util.Map<String, ?> modifierParam;
@@ -302,7 +300,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The value of the right operand.</p>
+         * <p>The right value.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>
@@ -359,12 +357,10 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
 
     public static class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditions extends TeaModel {
         /**
-         * <p>Indicates whether to negate the result. Valid values:</p>
+         * <p>Specifies whether to negate the result. Valid values:</p>
          * <ul>
-         * <li><p>true: The result is negated.</p>
-         * </li>
-         * <li><p>false: The result is not negated.</p>
-         * </li>
+         * <li>true: negated</li>
+         * <li>false: not negated</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -383,26 +379,20 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public Integer itemId;
 
         /**
-         * <p>The left operand of the condition.</p>
+         * <p>The left value of the condition.</p>
          */
         @NameInMap("Left")
         public DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditionsLeft left;
 
         /**
-         * <p>The operator. Valid values:</p>
+         * <p>The operator for the dispatch rule conditions. Valid values:</p>
          * <ul>
-         * <li><p><code>=</code>: equals</p>
-         * </li>
-         * <li><p><code>&lt;&gt;</code>: does not equal</p>
-         * </li>
-         * <li><p><code>in</code>: includes</p>
-         * </li>
-         * <li><p><code>not in</code>: does not include</p>
-         * </li>
-         * <li><p><code>REGEXP</code>: matches a regular expression</p>
-         * </li>
-         * <li><p><code>NOT REGEXP</code>: does not match a regular expression</p>
-         * </li>
+         * <li><code>=</code>: equal to</li>
+         * <li><code>&lt;&gt;</code>: not equal to</li>
+         * <li><code>in</code>: contains</li>
+         * <li><code>not in</code>: does not contain</li>
+         * <li><code>REGEXP</code>: matches the regular expression</li>
+         * <li><code>NOT REGEXP</code>: does not match the regular expression</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -412,7 +402,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String operator;
 
         /**
-         * <p>The right operand.</p>
+         * <p>The right value object.</p>
          */
         @NameInMap("Right")
         public DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditionsRight right;
@@ -466,13 +456,13 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
 
     public static class DescribeWhiteRuleListResponseBodyDataResponseDataExpression extends TeaModel {
         /**
-         * <p>The array of rule conditions.</p>
+         * <p>The array of rule expressions.</p>
          */
         @NameInMap("Conditions")
         public java.util.List<DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditions> conditions;
 
         /**
-         * <p>The logical relation for the conditions.</p>
+         * <p>The logical relationship of the conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>(1&amp;2)|(3&amp;4)</p>
@@ -514,7 +504,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String alertName;
 
         /**
-         * <p>The ID of the alert name.</p>
+         * <p>The alert name identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>Try SNMP weak password</p>
@@ -523,7 +513,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String alertNameId;
 
         /**
-         * <p>The alert type.</p>
+         * <p>The alerting type.</p>
          * 
          * <strong>example:</strong>
          * <p>scan</p>
@@ -532,7 +522,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String alertType;
 
         /**
-         * <p>The ID of the alert type.</p>
+         * <p>The alerting type identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>scan</p>
@@ -541,7 +531,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String alertTypeId;
 
         /**
-         * <p>The UUID of the alert.</p>
+         * <p>The alert UUID.</p>
          * 
          * <strong>example:</strong>
          * <p>sas_71e24437d2797ce8fc59692905a4****</p>
@@ -550,7 +540,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String alertUuid;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that is used to purchase Threat Analysis.</p>
+         * <p>The Alibaba Cloud account ID that activated Cloud Threat Detection and Response (CTDR).</p>
          * 
          * <strong>example:</strong>
          * <p>127608589417****</p>
@@ -559,16 +549,16 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public Long aliuid;
 
         /**
-         * <p>The rule conditions, which are in the JSON array format.</p>
+         * <p>The rule set in JSON array format.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;conditions&quot;:[{&quot;isNot&quot;:false,&quot;itemId&quot;:0,&quot;left&quot;:{&quot;value&quot;:&quot;host_uuid.host_name&quot;},&quot;operator&quot;:&quot;containsString&quot;,&quot;right&quot;:{&quot;value&quot;:&quot;Cloud-MCH&quot;}}]}]</p>
+         * <p>{&quot;Logic&quot;:&quot;1&quot;,&quot;Conditions&quot;:[{&quot;ItemId&quot;:1,&quot;Operator&quot;:&quot;=&quot;,&quot;IsNot&quot;:false,&quot;Left&quot;:{&quot;Value&quot;:&quot;ip&quot;,&quot;IsVar&quot;:true},&quot;Right&quot;:{&quot;Value&quot;:&quot;192.0.2.1&quot;,&quot;IsVar&quot;:false,&quot;Type&quot;:&quot;String&quot;}}]}</p>
          */
         @NameInMap("Expression")
         public DescribeWhiteRuleListResponseBodyDataResponseDataExpression expression;
 
         /**
-         * <p>The time when the rule was created.</p>
+         * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-06 16:37:29</p>
@@ -577,7 +567,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The time when the rule was last modified.</p>
+         * <p>The update time.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-06 16:37:29</p>
@@ -586,7 +576,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The unique ID of the whitelist rule.</p>
+         * <p>The unique ID of the allowlist rule.</p>
          * 
          * <strong>example:</strong>
          * <p>123456789</p>
@@ -595,7 +585,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The UUID of the event.</p>
+         * <p>The globally unique UUID of the incident.</p>
          * 
          * <strong>example:</strong>
          * <p>85ea4241-798f-4684-a876-65d4f0c3****</p>
@@ -604,12 +594,10 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public String incidentUuid;
 
         /**
-         * <p>The status of the rule. Valid values:</p>
+         * <p>The enabled status of the rule. Valid values:</p>
          * <ul>
-         * <li><p>1: enabled</p>
-         * </li>
-         * <li><p>0: disabled</p>
-         * </li>
+         * <li>1: enabled</li>
+         * <li>0: disabled</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -619,7 +607,7 @@ public class DescribeWhiteRuleListResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that is used to create the rule.</p>
+         * <p>The Alibaba Cloud account ID that created the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>176555323***</p>

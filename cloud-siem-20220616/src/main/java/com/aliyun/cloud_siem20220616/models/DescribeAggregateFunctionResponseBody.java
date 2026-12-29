@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAggregateFunctionResponseBody extends TeaModel {
     /**
-     * <p>The status code of the request.</p>
+     * <p>The status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class DescribeAggregateFunctionResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -23,7 +23,7 @@ public class DescribeAggregateFunctionResponseBody extends TeaModel {
     public java.util.List<DescribeAggregateFunctionResponseBodyData> data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,7 +32,7 @@ public class DescribeAggregateFunctionResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>
@@ -41,12 +41,10 @@ public class DescribeAggregateFunctionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,7 +100,7 @@ public class DescribeAggregateFunctionResponseBody extends TeaModel {
 
     public static class DescribeAggregateFunctionResponseBodyData extends TeaModel {
         /**
-         * <p>The aggregate function.</p>
+         * <p>The aggregation function.</p>
          * 
          * <strong>example:</strong>
          * <p>count</p>
@@ -111,7 +109,7 @@ public class DescribeAggregateFunctionResponseBody extends TeaModel {
         public String function;
 
         /**
-         * <p>The display name of the aggregate function.</p>
+         * <p>The display name of the aggregation function.</p>
          * 
          * <strong>example:</strong>
          * <p>Count</p>

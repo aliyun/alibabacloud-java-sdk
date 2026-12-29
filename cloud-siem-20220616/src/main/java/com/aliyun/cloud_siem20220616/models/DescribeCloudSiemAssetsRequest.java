@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCloudSiemAssetsRequest extends TeaModel {
     /**
-     * <p>The asset name.</p>
+     * <p>The name of the asset.</p>
      * 
      * <strong>example:</strong>
      * <p>test123</p>
@@ -16,18 +16,12 @@ public class DescribeCloudSiemAssetsRequest extends TeaModel {
     /**
      * <p>The asset type. Valid values:</p>
      * <ul>
-     * <li><p>ip: IP address</p>
-     * </li>
-     * <li><p>domain: domain name</p>
-     * </li>
-     * <li><p>url: URL</p>
-     * </li>
-     * <li><p>process: process</p>
-     * </li>
-     * <li><p>file: file</p>
-     * </li>
-     * <li><p>host: host</p>
-     * </li>
+     * <li>ip: IP address</li>
+     * <li>domain: domain name</li>
+     * <li>url: URL</li>
+     * <li>process: process</li>
+     * <li>file: file</li>
+     * <li>host: host</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -46,7 +40,7 @@ public class DescribeCloudSiemAssetsRequest extends TeaModel {
     public String assetUuid;
 
     /**
-     * <p>The page number. The value must be greater than or equal to 1.</p>
+     * <p>The number of the current page. The value must be greater than or equal to 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -56,7 +50,7 @@ public class DescribeCloudSiemAssetsRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The UUID of the event.</p>
+     * <p>The UUID of the incident.</p>
      * 
      * <strong>example:</strong>
      * <p>85ea4241-798f-4684-a876-65d4f0c3****</p>
@@ -65,7 +59,7 @@ public class DescribeCloudSiemAssetsRequest extends TeaModel {
     public String incidentUuid;
 
     /**
-     * <p>The number of entries to return on each page. The maximum value is 100.</p>
+     * <p>The number of entries per page. Maximum value: 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -75,12 +69,10 @@ public class DescribeCloudSiemAssetsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region where the Data Management center of Threat Analysis is deployed. Select a region based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where the assets reside. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: assets in the Chinese mainland or China (Hong Kong)</p>
-     * </li>
-     * <li><p>ap-southeast-1: assets outside China</p>
-     * </li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located in regions outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -90,7 +82,7 @@ public class DescribeCloudSiemAssetsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member whose data you want to view. This parameter is available only when an administrator wants to switch to the perspective of a member.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -99,12 +91,10 @@ public class DescribeCloudSiemAssetsRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The view type.</p>
+     * <p>The type of the view. Valid values:</p>
      * <ul>
-     * <li><p>0: The view of the current Alibaba Cloud account.</p>
-     * </li>
-     * <li><p>1: The view of all accounts that belong to the enterprise.</p>
-     * </li>
+     * <li>0: the view of the current Alibaba Cloud account</li>
+     * <li>1: the view of all accounts in the enterprise</li>
      * </ul>
      * 
      * <strong>example:</strong>

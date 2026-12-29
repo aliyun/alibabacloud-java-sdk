@@ -4,6 +4,18 @@ package com.aliyun.cloud_siem20220616.models;
 import com.aliyun.tea.*;
 
 public class DescribeDisposeAndPlaybookRequest extends TeaModel {
+    /**
+     * <p>The alert ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sas_71e24437d2797ce8fc59692905a4****</p>
+     */
+    @NameInMap("AlertUuid")
+    public String alertUuid;
+
+    /**
+     * <p>Specifies whether to return only available remediation playbooks.</p>
+     */
     @NameInMap("AvailableOnly")
     public Boolean availableOnly;
 
@@ -18,6 +30,11 @@ public class DescribeDisposeAndPlaybookRequest extends TeaModel {
 
     /**
      * <p>The entity type. Valid values:</p>
+     * <ul>
+     * <li>ip: IP address.</li>
+     * <li>process: Process.</li>
+     * <li>file: File.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>ip</p>
@@ -34,6 +51,12 @@ public class DescribeDisposeAndPlaybookRequest extends TeaModel {
     @NameInMap("EntityUuid")
     public String entityUuid;
 
+    /**
+     * <p>The list of entity UUIDs. Separate multiple UUIDs with commas.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>6c740667-80b2-476d-8924-2e706feb****,6c740667-80b2-476d-8924-2e706feb****</p>
+     */
     @NameInMap("EntityUuidList")
     public String entityUuidList;
 
@@ -56,10 +79,10 @@ public class DescribeDisposeAndPlaybookRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region where the threat analysis data management center is located. Specify the management center region based on the region of your assets. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. You must select the region based on the location of your assets. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Your assets are located in the Chinese mainland or Hong Kong (China).</li>
-     * <li>ap-southeast-1: Your assets are located outside China.</li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -69,7 +92,7 @@ public class DescribeDisposeAndPlaybookRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member to which the administrator switches the view.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -78,7 +101,11 @@ public class DescribeDisposeAndPlaybookRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The view type.</p>
+     * <p>The view type. Valid values:</p>
+     * <ul>
+     * <li>0: The view of the current Alibaba Cloud account.</li>
+     * <li>1: The view of all accounts in the enterprise.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -89,6 +116,14 @@ public class DescribeDisposeAndPlaybookRequest extends TeaModel {
     public static DescribeDisposeAndPlaybookRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeDisposeAndPlaybookRequest self = new DescribeDisposeAndPlaybookRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeDisposeAndPlaybookRequest setAlertUuid(String alertUuid) {
+        this.alertUuid = alertUuid;
+        return this;
+    }
+    public String getAlertUuid() {
+        return this.alertUuid;
     }
 
     public DescribeDisposeAndPlaybookRequest setAvailableOnly(Boolean availableOnly) {

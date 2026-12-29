@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DeleteBindAccountResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public DeleteBindAccountResponseBodyData data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -42,7 +42,7 @@ public class DeleteBindAccountResponseBody extends TeaModel {
 
     public static class DeleteBindAccountResponseBodyData extends TeaModel {
         /**
-         * <p>The number of account bindings that are deleted. A value of 1 indicates that the operation was successful. A value of 0 or less indicates that the operation failed.</p>
+         * <p>The number of deleted account bindings. A value of 1 indicates success, and a value of 0 or less indicates failure.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

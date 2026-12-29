@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteDataSourceResponseBody extends TeaModel {
     /**
-     * <p>The return value of the request.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public DeleteDataSourceResponseBodyData data;
@@ -42,7 +42,7 @@ public class DeleteDataSourceResponseBody extends TeaModel {
 
     public static class DeleteDataSourceResponseBodyData extends TeaModel {
         /**
-         * <p>The number of data sources that are deleted. A value of 1 indicates success. A value of 0 or less indicates failure.</p>
+         * <p>The number of deleted data sources. A value of 1 indicates success, and a value of 0 or less indicates failure.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

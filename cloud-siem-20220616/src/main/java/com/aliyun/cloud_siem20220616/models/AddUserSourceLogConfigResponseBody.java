@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class AddUserSourceLogConfigResponseBody extends TeaModel {
     /**
-     * <p>The return value of the request.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public AddUserSourceLogConfigResponseBodyData data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -42,7 +42,7 @@ public class AddUserSourceLogConfigResponseBody extends TeaModel {
 
     public static class AddUserSourceLogConfigResponseBodyData extends TeaModel {
         /**
-         * <p>The detailed information about the SLS log.</p>
+         * <p>The detailed Simple Log Service (SLS) information for log ingestion.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai.siem-project.siem-logstore</p>
@@ -51,25 +51,33 @@ public class AddUserSourceLogConfigResponseBody extends TeaModel {
         public String diplayLine;
 
         /**
-         * <p>Indicates whether the details of the log collection task are returned. Valid values:</p>
+         * <p>Indicates whether the ingestion details are returned. Valid values:</p>
+         * <ul>
+         * <li>true: The ingestion details are returned.</li>
+         * <li>false: The ingestion details are not returned.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>true</p>
          */
         @NameInMap("Displayed")
         public Boolean displayed;
 
         /**
-         * <p>Indicates whether the log is collected. Valid values:</p>
+         * <p>Indicates whether the logs are ingested. Valid values:</p>
+         * <ul>
+         * <li>true: The logs are ingested.</li>
+         * <li>false: The logs are not ingested.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>true</p>
          */
         @NameInMap("Imported")
         public Boolean imported;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that is used to purchase Threat Analysis.</p>
+         * <p>The Alibaba Cloud account ID that purchased Threat Analysis.</p>
          * 
          * <strong>example:</strong>
          * <p>123XXXXXXXXX</p>
@@ -78,7 +86,7 @@ public class AddUserSourceLogConfigResponseBody extends TeaModel {
         public Long mainUserId;
 
         /**
-         * <p>The code of the log.</p>
+         * <p>The log code.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_siem_aegis_proc</p>
@@ -87,7 +95,7 @@ public class AddUserSourceLogConfigResponseBody extends TeaModel {
         public String sourceLogCode;
 
         /**
-         * <p>The code of the product.</p>
+         * <p>The product code.</p>
          * 
          * <strong>example:</strong>
          * <p>sas</p>
@@ -96,7 +104,7 @@ public class AddUserSourceLogConfigResponseBody extends TeaModel {
         public String sourceProdCode;
 
         /**
-         * <p>The ID of the Alibaba Cloud account for which the logs are collected.</p>
+         * <p>The Alibaba Cloud account ID for Threat Analysis.</p>
          * 
          * <strong>example:</strong>
          * <p>123XXXXXXXX</p>
@@ -105,7 +113,7 @@ public class AddUserSourceLogConfigResponseBody extends TeaModel {
         public Long subUserId;
 
         /**
-         * <p>The name of the Alibaba Cloud account for which the logs are collected.</p>
+         * <p>The name of the Alibaba Cloud account for Threat Analysis.</p>
          * 
          * <strong>example:</strong>
          * <p>sas_account_xxx</p>

@@ -7,10 +7,8 @@ public class OpenDeliveryResponseBody extends TeaModel {
     /**
      * <p>Indicates whether log delivery is enabled. Valid values:</p>
      * <ul>
-     * <li><p>true: Enabled</p>
-     * </li>
-     * <li><p>false: Failed</p>
-     * </li>
+     * <li>true: Log delivery is enabled.</li>
+     * <li>false: Log delivery failed to be enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class OpenDeliveryResponseBody extends TeaModel {
     public Boolean data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>15FD134E-D69B-51E8-B052-73F97BD8****</p>

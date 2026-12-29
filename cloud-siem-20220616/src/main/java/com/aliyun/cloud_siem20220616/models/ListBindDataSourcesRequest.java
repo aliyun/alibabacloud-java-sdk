@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListBindDataSourcesRequest extends TeaModel {
     /**
-     * <p>The ID of the Alibaba Cloud account.</p>
+     * <p>The cloud account ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListBindDataSourcesRequest extends TeaModel {
     public String accountId;
 
     /**
-     * <p>The code of the multicloud environment.</p>
+     * <p>The code of the multi-cloud provider.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,12 +25,10 @@ public class ListBindDataSourcesRequest extends TeaModel {
     public String cloudCode;
 
     /**
-     * <p>The region where the Data Management center of Threat Analysis is located. Select a region based on the location of your assets. Valid values:</p>
+     * <p>The region where the threat analysis data management center resides. Select the management center region based on the region of your assets. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).</p>
-     * </li>
-     * <li><p>ap-southeast-1: Your assets are in a region outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: Your assets reside in the Chinese mainland or Hong Kong (China).</li>
+     * <li>ap-southeast-1: Your assets reside in regions outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>

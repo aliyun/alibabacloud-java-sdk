@@ -14,7 +14,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The data returned.</p>
+     * <p>The data returned in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -32,7 +32,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>
@@ -41,12 +41,10 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -187,7 +185,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         public String alertDesc;
 
         /**
-         * <p>The details of the alert, in JSON format.</p>
+         * <p>The details of the alert in JSON format.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;main_user_id&quot;: &quot;165295629792****&quot;;&quot;log_uuid_count&quot;: &quot;99&quot;;&quot;attack_ip&quot;: &quot;218.92.XX.XX&quot;}</p>
@@ -196,7 +194,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         public String alertDetail;
 
         /**
-         * <p>The source product of the alert that is associated with the event.</p>
+         * <p>The product from which the alert associated with the event originates.</p>
          * 
          * <strong>example:</strong>
          * <p>sas</p>
@@ -205,7 +203,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         public String alertSrcProd;
 
         /**
-         * <p>The sub-module of the source product of the alert that is associated with the event.</p>
+         * <p>The submodule of the product from which the alert associated with the event originates.</p>
          * 
          * <strong>example:</strong>
          * <p>waf</p>
@@ -214,7 +212,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         public String alertSrcProdModule;
 
         /**
-         * <p>The ATT\&amp;CK attack technique tag.</p>
+         * <p>The ATT&amp;CK technique tag.</p>
          * 
          * <strong>example:</strong>
          * <p>T1595.002 Vulnerability Scanning</p>
@@ -223,7 +221,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         public String attCk;
 
         /**
-         * <p>The name of the alert. This value corresponds to the name of the custom rule.</p>
+         * <p>The name of the alert, which corresponds to the name of the custom rule.</p>
          * 
          * <strong>example:</strong>
          * <p>waf_scan</p>
@@ -232,7 +230,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         public String eventName;
 
         /**
-         * <p>The threat type. This parameter is equivalent to the alert type.</p>
+         * <p>The threat type, which is the alerting type.</p>
          * 
          * <strong>example:</strong>
          * <p>WEBSHELL</p>
@@ -243,12 +241,9 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         /**
          * <p>The threat level. Valid values:</p>
          * <ul>
-         * <li><p>serious: high</p>
-         * </li>
-         * <li><p>suspicious: medium</p>
-         * </li>
-         * <li><p>remind: low</p>
-         * </li>
+         * <li>serious: high</li>
+         * <li>suspicious: medium</li>
+         * <li>remind: low</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -258,7 +253,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         public String level;
 
         /**
-         * <p>The log source that corresponds to the rule.</p>
+         * <p>The log source corresponding to the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_siem_aegis_sas_alert</p>
@@ -267,7 +262,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         public String logSource;
 
         /**
-         * <p>The time when the alert was recorded.</p>
+         * <p>The time when the alert is recorded. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-01-06 16:37:29</p>
@@ -276,7 +271,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         public String logTime;
 
         /**
-         * <p>The log type that corresponds to the rule.</p>
+         * <p>The log type corresponding to the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>ALERT_ACTIVITY</p>
@@ -285,7 +280,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         public String logType;
 
         /**
-         * <p>The ID of the main Alibaba Cloud account for Security Information and Event Management (SIEM) that is associated with the alert.</p>
+         * <p>The ID of the primary account associated with the alert in SIEM.</p>
          * 
          * <strong>example:</strong>
          * <p>127608589417****</p>
@@ -296,10 +291,8 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         /**
          * <p>The status of the alert data. Valid values:</p>
          * <ul>
-         * <li><p>test: business test</p>
-         * </li>
-         * <li><p>online: published</p>
-         * </li>
+         * <li>test: business testing</li>
+         * <li>online: online</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -309,7 +302,7 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         public String onlineStatus;
 
         /**
-         * <p>The ID of the member account that is associated with the alert.</p>
+         * <p>The ID of the Alibaba Cloud account associated with the alert.</p>
          * 
          * <strong>example:</strong>
          * <p>176555323***</p>
@@ -327,12 +320,10 @@ public class ListCustomizeRuleTestResultResponseBody extends TeaModel {
         public String uuid;
 
         /**
-         * <p>The result of verifying the alert based on the alert template.</p>
+         * <p>The verification result of the alert based on the alert template. Valid values:</p>
          * <ul>
-         * <li><p>true: The verification is passed.</p>
-         * </li>
-         * <li><p>false: The verification failed.</p>
-         * </li>
+         * <li>true: passed</li>
+         * <li>false: failed</li>
          * </ul>
          * 
          * <strong>example:</strong>

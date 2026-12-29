@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeAuthResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the permissions are granted.</p>
+     * <p>The return value of the request. Valid values:</p>
      * <ul>
-     * <li><p>true: The permissions are granted.</p>
-     * </li>
-     * <li><p>false: The permissions are not granted.</p>
-     * </li>
+     * <li>true: Permissions are enabled.</li>
+     * <li>false: Permissions are not enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class DescribeAuthResponseBody extends TeaModel {
     public Boolean data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>4F539347-7D9A-51EA-8ABF-5D5507045C5C</p>

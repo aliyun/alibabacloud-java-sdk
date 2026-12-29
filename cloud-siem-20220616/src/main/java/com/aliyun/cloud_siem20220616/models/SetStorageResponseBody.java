@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class SetStorageResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the settings were saved. Valid values:</p>
+     * <p>Indicates whether the save operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The settings were saved.</p>
-     * </li>
-     * <li><p>false: The settings failed to be saved.</p>
-     * </li>
+     * <li>true: The save operation is successful.</li>
+     * <li>false: The save operation failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

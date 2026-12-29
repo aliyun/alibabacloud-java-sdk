@@ -4,11 +4,17 @@ package com.aliyun.cloud_siem20220616.models;
 import com.aliyun.tea.*;
 
 public class ListDisposeStrategyRequest extends TeaModel {
+    /**
+     * <p>The UUID of the alert.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sas_71e24437d2797ce8fc59692905a4****</p>
+     */
     @NameInMap("AlertUuid")
     public String alertUuid;
 
     /**
-     * <p>The current page number, which must be greater than or equal to 1.</p>
+     * <p>The page number of the current page. The value must be greater than or equal to 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -19,6 +25,10 @@ public class ListDisposeStrategyRequest extends TeaModel {
 
     /**
      * <p>The policy status. Valid values:</p>
+     * <ul>
+     * <li>0: Invalid.</li>
+     * <li>1: Valid.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -27,7 +37,7 @@ public class ListDisposeStrategyRequest extends TeaModel {
     public Integer effectiveStatus;
 
     /**
-     * <p>The query end time, in milliseconds.</p>
+     * <p>The end time of the query. Unit: milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -37,7 +47,7 @@ public class ListDisposeStrategyRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The entity characteristic value, which can be used for fuzzy match on response entities.</p>
+     * <p>The identity value of the entity. You can perform a fuzzy search for the entity to be handled.</p>
      * 
      * <strong>example:</strong>
      * <p>test22.php</p>
@@ -47,6 +57,11 @@ public class ListDisposeStrategyRequest extends TeaModel {
 
     /**
      * <p>The entity type. Valid values:</p>
+     * <ul>
+     * <li>ip: IP address.</li>
+     * <li>process: Process.</li>
+     * <li>file: File.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>ip</p>
@@ -54,17 +69,32 @@ public class ListDisposeStrategyRequest extends TeaModel {
     @NameInMap("EntityType")
     public String entityType;
 
+    /**
+     * <p>The list of entity UUIDs.</p>
+     */
     @NameInMap("EntityUuidList")
     public java.util.List<String> entityUuidList;
 
+    /**
+     * <p>The grouping dimension.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Incident</p>
+     */
     @NameInMap("GroupBy")
     public String groupBy;
 
+    /**
+     * <p>The grouping key.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0123456789abcdef0123456789abcdef</p>
+     */
     @NameInMap("GroupKey")
     public String groupKey;
 
     /**
-     * <p>The event ID.</p>
+     * <p>The ID of the incident.</p>
      * 
      * <strong>example:</strong>
      * <p>49670d3bbf7aa9556a2fff3dbaa9****</p>
@@ -72,14 +102,30 @@ public class ListDisposeStrategyRequest extends TeaModel {
     @NameInMap("IncidentUuid")
     public String incidentUuid;
 
+    /**
+     * <p>The maximum number of records to return in a single query.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("MaxResults")
     public Integer maxResults;
 
+    /**
+     * <p>The pagination token for the next page.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>AAAAAGrq****</p>
+     */
     @NameInMap("NextToken")
     public String nextToken;
 
     /**
-     * <p>The sort direction. Valid values:</p>
+     * <p>The sort order. Valid values:</p>
+     * <ul>
+     * <li>desc: Descending order.</li>
+     * <li>asc: Ascending order.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>desc</p>
@@ -88,11 +134,11 @@ public class ListDisposeStrategyRequest extends TeaModel {
     public String order;
 
     /**
-     * <p>The field used to sort results. Valid values:</p>
+     * <p>The sort field. Valid values:</p>
      * <ul>
-     * <li>GmtModified: sorts results by update time.</li>
-     * <li>GmtCreate: sorts results by creation time.</li>
-     * <li>FinishTime: sorts results by policy end time.</li>
+     * <li>GmtModified: Sort by update time.</li>
+     * <li>GmtCreate: Sort by creation time.</li>
+     * <li>FinishTime: Sort by policy end time.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,7 +148,7 @@ public class ListDisposeStrategyRequest extends TeaModel {
     public String orderField;
 
     /**
-     * <p>The number of entries per page, with a maximum of 100.</p>
+     * <p>The number of entries per page. Maximum value: 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -112,7 +158,7 @@ public class ListDisposeStrategyRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique identifier name of the playbook.</p>
+     * <p>The unique name of the playbook.</p>
      * 
      * <strong>example:</strong>
      * <p>WafBlockIP</p>
@@ -123,11 +169,11 @@ public class ListDisposeStrategyRequest extends TeaModel {
     /**
      * <p>The playbook type. Valid values:</p>
      * <ul>
-     * <li>system: manual handling</li>
-     * <li>custom: event-triggered playbook</li>
-     * <li>custom_alert: alert-triggered playbook</li>
-     * <li>soar-manual: manually run playbook</li>
-     * <li>soar-mdr: MDR-run playbook</li>
+     * <li>system: Manual response.</li>
+     * <li>custom: Event-triggered playbook.</li>
+     * <li>custom_alert: Alert-triggered playbook.</li>
+     * <li>soar-manual: Manually run playbook.</li>
+     * <li>soar-mdr: MDR-run playbook.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -137,7 +183,7 @@ public class ListDisposeStrategyRequest extends TeaModel {
     public String playbookTypes;
 
     /**
-     * <p>The playbook UUID.</p>
+     * <p>The UUID of the playbook.</p>
      * 
      * <strong>example:</strong>
      * <p>system_aliyun_clb_process_book</p>
@@ -145,11 +191,21 @@ public class ListDisposeStrategyRequest extends TeaModel {
     @NameInMap("PlaybookUuid")
     public String playbookUuid;
 
+    /**
+     * <p>The query mode.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Group</p>
+     */
     @NameInMap("QueryMode")
     public String queryMode;
 
     /**
-     * <p>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Specify the management center based on the region of your assets. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis and Response is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <ul>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -157,11 +213,17 @@ public class ListDisposeStrategyRequest extends TeaModel {
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The ID of the response rule.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>709276</p>
+     */
     @NameInMap("ResponseRuleId")
     public String responseRuleId;
 
     /**
-     * <p>The Alibaba Cloud account ID of the member to which the administrator switches the view.</p>
+     * <p>The Alibaba Cloud account ID of the member whose view the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -170,7 +232,11 @@ public class ListDisposeStrategyRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The view type.</p>
+     * <p>The view type. Valid values:</p>
+     * <ul>
+     * <li>0: Current Alibaba Cloud account view.</li>
+     * <li>1: View of all accounts in the enterprise.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -179,7 +245,7 @@ public class ListDisposeStrategyRequest extends TeaModel {
     public Integer roleType;
 
     /**
-     * <p>The SOAR response policy ID.</p>
+     * <p>The ID of the Security Orchestration, Automation, and Response (SOAR) response policy.</p>
      * 
      * <strong>example:</strong>
      * <p>a50a49b7-6044-4593-ab15-2b46567c****</p>
@@ -188,7 +254,7 @@ public class ListDisposeStrategyRequest extends TeaModel {
     public String sophonTaskId;
 
     /**
-     * <p>The query start time, in milliseconds.</p>
+     * <p>The start time of the query. Unit: milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -198,7 +264,7 @@ public class ListDisposeStrategyRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The response policy status.</p>
+     * <p>The status of the response policy.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -206,6 +272,12 @@ public class ListDisposeStrategyRequest extends TeaModel {
     @NameInMap("Status")
     public Integer status;
 
+    /**
+     * <p>The ID of the response policy.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>577bbf90-a770-44a7-8154-586aa2d3****</p>
+     */
     @NameInMap("StrategyId")
     public String strategyId;
 

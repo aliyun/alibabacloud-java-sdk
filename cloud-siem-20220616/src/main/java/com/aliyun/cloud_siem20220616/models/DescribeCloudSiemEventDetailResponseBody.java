@@ -23,7 +23,7 @@ public class DescribeCloudSiemEventDetailResponseBody extends TeaModel {
     public DescribeCloudSiemEventDetailResponseBodyData data;
 
     /**
-     * <p>The response message.</p>
+     * <p>The message returned in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,7 +32,7 @@ public class DescribeCloudSiemEventDetailResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>
@@ -41,10 +41,10 @@ public class DescribeCloudSiemEventDetailResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: successful.</li>
-     * <li>false: failed.</li>
+     * <li>true: successful</li>
+     * <li>false: failed</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -109,7 +109,7 @@ public class DescribeCloudSiemEventDetailResponseBody extends TeaModel {
         public Integer alertNum;
 
         /**
-         * <p>The ATT&amp;CK attack stage ID.</p>
+         * <p>The ID of the ATT&amp;CK attack stage.</p>
          * 
          * <strong>example:</strong>
          * <p>TA0008</p>
@@ -186,7 +186,7 @@ public class DescribeCloudSiemEventDetailResponseBody extends TeaModel {
         public Integer assetNum;
 
         /**
-         * <p>The collection of ATT&amp;CK attack technique labels.</p>
+         * <p>The collection of ATT&amp;CK attack technique tags.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;T1595.002 Vulnerability Scanning&quot;]</p>
@@ -275,10 +275,10 @@ public class DescribeCloudSiemEventDetailResponseBody extends TeaModel {
         /**
          * <p>The event type. Valid values:</p>
          * <ul>
-         * <li>net-attack: expert rule.</li>
-         * <li>graph: graph computing.</li>
-         * <li>singleToSingle: alert pass-through.</li>
-         * <li>allToSingle: alert aggregation.</li>
+         * <li>net-attack: expert rule</li>
+         * <li>graph: graph computing</li>
+         * <li>singleToSingle: alert pass-through</li>
+         * <li>allToSingle: alert aggregation</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -303,7 +303,7 @@ public class DescribeCloudSiemEventDetailResponseBody extends TeaModel {
         public String referAccount;
 
         /**
-         * <p>The remarks of the event.</p>
+         * <p>The remark for the event.</p>
          * 
          * <strong>example:</strong>
          * <p>dealed</p>
@@ -321,12 +321,12 @@ public class DescribeCloudSiemEventDetailResponseBody extends TeaModel {
         public String ruleId;
 
         /**
-         * <p>The event status. Valid values:</p>
+         * <p>The status of the event. Valid values:</p>
          * <ul>
-         * <li>0: unhandled.  </li>
-         * <li>1: handling. </li>
-         * <li>5: handling failed. </li>
-         * <li>10: handled.</li>
+         * <li>0: unhandled  </li>
+         * <li>1: processing </li>
+         * <li>5: processing failed </li>
+         * <li>10: handled</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -338,9 +338,9 @@ public class DescribeCloudSiemEventDetailResponseBody extends TeaModel {
         /**
          * <p>The threat level. Valid values:</p>
          * <ul>
-         * <li>serious: high.</li>
-         * <li>suspicious: medium.</li>
-         * <li>remind: low.</li>
+         * <li>serious: high</li>
+         * <li>suspicious: medium</li>
+         * <li>remind: low</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -350,7 +350,7 @@ public class DescribeCloudSiemEventDetailResponseBody extends TeaModel {
         public String threatLevel;
 
         /**
-         * <p>The threat score of the event, ranging from 0 to 100. A higher score indicates a higher risk level.</p>
+         * <p>The threat score of the event. Valid values: 0 to 100. A higher score indicates a higher risk level.</p>
          * 
          * <strong>example:</strong>
          * <p>90.2</p>

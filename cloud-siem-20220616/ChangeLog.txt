@@ -1,3 +1,10 @@
+2026-12-29 Version: 6.3.1
+- Update API DescribeAlertsWithEvent: add request parameters GroupBy.
+- Update API DescribeAlertsWithEvent: add request parameters GroupByValue.
+- Update API DescribeDisposeAndPlaybook: add request parameters AlertUuid.
+- Update API DescribeUserSiemOrderStatus: add response parameters Body.Data.CreditsPostpaidInfo.
+
+
 2026-09-14 Version: 6.3.0
 - Support API DescribeUserSiemOrderStatus.
 

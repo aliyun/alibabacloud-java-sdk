@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class AddUserSourceLogConfigRequest extends TeaModel {
     /**
-     * <p>Specifies whether to add or delete the log collection task. Valid values:</p>
+     * <p>Specifies the ingestion action. Valid values:</p>
      * <ul>
-     * <li><p>-1: Deletes the task.</p>
-     * </li>
-     * <li><p>0: Adds the task.</p>
-     * </li>
+     * <li>-1: Deletes the ingestion.</li>
+     * <li>0: Adds the ingestion.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class AddUserSourceLogConfigRequest extends TeaModel {
     public Integer deleted;
 
     /**
-     * <p>The detailed information about the SLS log to be collected.</p>
+     * <p>The detailed Simple Log Service (SLS) information for log ingestion.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai.siem-project.siem-logstore</p>
@@ -29,12 +27,10 @@ public class AddUserSourceLogConfigRequest extends TeaModel {
     public String disPlayLine;
 
     /**
-     * <p>The region where the Data Management center of Threat Analysis is located. Select a region based on the region where your assets reside. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region of your assets. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Your assets are in the Chinese mainland or Hong Kong (China).</p>
-     * </li>
-     * <li><p>ap-southeast-1: Your assets are in regions outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: The assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: The assets are located outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,7 +40,7 @@ public class AddUserSourceLogConfigRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The code of the log.</p>
+     * <p>The log code.</p>
      * 
      * <strong>example:</strong>
      * <p>cloud_siem_aegis_proc</p>
@@ -53,7 +49,7 @@ public class AddUserSourceLogConfigRequest extends TeaModel {
     public String sourceLogCode;
 
     /**
-     * <p>The detailed information about the Simple Log Service (SLS) log to be collected. The value is a JSON string.</p>
+     * <p>The detailed Simple Log Service (SLS) information for log ingestion in JSON format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,7 +59,7 @@ public class AddUserSourceLogConfigRequest extends TeaModel {
     public String sourceLogInfo;
 
     /**
-     * <p>The code of the product.</p>
+     * <p>The product code.</p>
      * 
      * <strong>example:</strong>
      * <p>sas</p>
@@ -72,7 +68,7 @@ public class AddUserSourceLogConfigRequest extends TeaModel {
     public String sourceProdCode;
 
     /**
-     * <p>The ID of the Alibaba Cloud account for which you want to collect logs.</p>
+     * <p>The Alibaba Cloud account ID for log ingestion.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

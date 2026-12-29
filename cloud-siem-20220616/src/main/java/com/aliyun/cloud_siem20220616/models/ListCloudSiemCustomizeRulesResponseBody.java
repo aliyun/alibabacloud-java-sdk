@@ -188,7 +188,7 @@ public class ListCloudSiemCustomizeRulesResponseBody extends TeaModel {
         public Long aliuid;
 
         /**
-         * <p>The ATT\&amp;CK attack technique.</p>
+         * <p>The ATT&amp;CK attack technique.</p>
          * 
          * <strong>example:</strong>
          * <p>T1595.002 Vulnerability Scanning</p>

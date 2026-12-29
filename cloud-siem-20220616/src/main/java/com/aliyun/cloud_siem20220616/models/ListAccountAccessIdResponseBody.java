@@ -14,7 +14,7 @@ public class ListAccountAccessIdResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public java.util.List<ListAccountAccessIdResponseBodyData> data;
@@ -29,7 +29,7 @@ public class ListAccountAccessIdResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -38,12 +38,10 @@ public class ListAccountAccessIdResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -99,7 +97,7 @@ public class ListAccountAccessIdResponseBody extends TeaModel {
 
     public static class ListAccountAccessIdResponseBodyData extends TeaModel {
         /**
-         * <p>The attached AccessKey ID.</p>
+         * <p>The bound AccessKey ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ABCXXXXXXXX</p>
@@ -108,7 +106,7 @@ public class ListAccountAccessIdResponseBody extends TeaModel {
         public String accessId;
 
         /**
-         * <p>The MD5 value of the multicloud AccessKey ID.</p>
+         * <p>The MD5 hash value of the multi-cloud AccessKey ID.</p>
          * 
          * <strong>example:</strong>
          * <p>abcXXXXXXXX</p>
@@ -117,7 +115,7 @@ public class ListAccountAccessIdResponseBody extends TeaModel {
         public String accessIdMd5;
 
         /**
-         * <p>The ID of the Alibaba Cloud account.</p>
+         * <p>The cloud account ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123xxxxxxx</p>
@@ -126,7 +124,7 @@ public class ListAccountAccessIdResponseBody extends TeaModel {
         public String accountId;
 
         /**
-         * <p>The information of the account to which the multicloud AccessKey ID belongs. The format is: Alibaba Cloud account ID|Alibaba Cloud account name|Multicloud AccessKey ID.</p>
+         * <p>The account information to which the multi-cloud AccessKey ID belongs. The format is Alibaba Cloud account ID|Alibaba Cloud account name|multi-cloud AccessKey ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123xxxxxx|xxxx|ABCXXXXX</p>
@@ -135,12 +133,10 @@ public class ListAccountAccessIdResponseBody extends TeaModel {
         public String accountStr;
 
         /**
-         * <p>Indicates whether the AccessKey ID is attached to threat analysis. Valid values:</p>
+         * <p>Indicates whether the AccessKey ID is bound to CTDR. Valid values:</p>
          * <ul>
-         * <li><p>0: Not attached.</p>
-         * </li>
-         * <li><p>1: Attached.</p>
-         * </li>
+         * <li>0: Not bound.</li>
+         * <li>1: Bound.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -150,7 +146,7 @@ public class ListAccountAccessIdResponseBody extends TeaModel {
         public Integer bound;
 
         /**
-         * <p>The code for the multicloud environment.</p>
+         * <p>The multi-cloud code.</p>
          * 
          * <strong>example:</strong>
          * <p>hcloud</p>
@@ -159,10 +155,10 @@ public class ListAccountAccessIdResponseBody extends TeaModel {
         public String cloudCode;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that corresponds to the multicloud AccessKey ID.</p>
+         * <p>The Alibaba Cloud account ID corresponding to the multi-cloud AccessKey ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>ABCXXXXXXXX</p>
+         * <p>123456</p>
          */
         @NameInMap("SubUserId")
         public Long subUserId;

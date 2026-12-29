@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListAllProdsRequest extends TeaModel {
     /**
-     * <p>The region of the Data Management hub for Threat Analysis. Select the region that corresponds to the location of your assets. Valid values:</p>
+     * <p>The region where the data management center of threat detection and response is located. Specify the management center based on the region of your assets. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).</p>
-     * </li>
-     * <li><p>ap-southeast-1: Your assets are in a region outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: Your assets belong to the Chinese mainland or Hong Kong (China).</li>
+     * <li>ap-southeast-1: Your assets belong to regions outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class ListAllProdsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of a member. An administrator can specify this parameter to switch to the member\&quot;s view.</p>
+     * <p>The ID of the user to which the administrator switches the view.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -31,10 +29,8 @@ public class ListAllProdsRequest extends TeaModel {
     /**
      * <p>The view type.</p>
      * <ul>
-     * <li><p>0: The view of the current Alibaba Cloud account.</p>
-     * </li>
-     * <li><p>1: The view of all accounts that belong to the enterprise.</p>
-     * </li>
+     * <li>0: the view of the current Alibaba Cloud account.</li>
+     * <li>1: the view of all accounts in the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

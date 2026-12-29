@@ -14,16 +14,72 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The request return value.</p>
+     * <p>The data returned in the response.</p>
      * 
      * <strong>example:</strong>
-     * <p>123456</p>
+     * <p>{
+     *   &quot;PageInfo&quot;: {
+     *     &quot;CurrentPage&quot;: 1,
+     *     &quot;PageSize&quot;: 10,
+     *     &quot;TotalCount&quot;: 100
+     *   },
+     *   &quot;ResponseData&quot;: [
+     *     {
+     *       &quot;Id&quot;: 123,
+     *       &quot;GmtCreate&quot;: &quot;2021-01-06 16:37:29&quot;,
+     *       &quot;GmtModified&quot;: &quot;2021-01-06 16:37:29&quot;,
+     *       &quot;Aliuid&quot;: 0,
+     *       &quot;SubAliuid&quot;: 0,
+     *       &quot;IncidentName&quot;: &quot;Multiple type of alerts, including Miner Network, Command line download and run malicious files, Backdoor Process, etc&quot;,
+     *       &quot;Scope&quot;: [
+     *         &quot;[{ aliUid: 176618589410**** }]&quot;
+     *       ],
+     *       &quot;IncidentUuid&quot;: &quot;85ea4241-798f-4684-a876-65d4f0c3****&quot;,
+     *       &quot;AlertUuid&quot;: &quot;sas_71e24437d2797ce8fc59692905a4****&quot;,
+     *       &quot;SophonTaskId&quot;: &quot;577bbf90-a770-44a7-8154-586aa2d3****&quot;,
+     *       &quot;PlaybookName&quot;: &quot;WafBlockIP&quot;,
+     *       &quot;PlaybookUuid&quot;: &quot;system_aliyun_clb_process_book&quot;,
+     *       &quot;PlaybookType&quot;: &quot;system&quot;,
+     *       &quot;TaskUrl&quot;: &quot;{&quot;playbookUuid&quot;:&quot;system_aliyun_aegis_stop_container_book&quot;,&quot;requestUuid&quot;:&quot;e8924356-448b-4301-aee9-<em><strong><strong><strong>&quot;}&quot;,
+     *       &quot;EntityId&quot;: 123456789,
+     *       &quot;Entity&quot;: [
+     *         &quot;[{&quot;ip&quot;:&quot;1.1.XX.XX&quot;}]&quot;
+     *       ],
+     *       &quot;EntityType&quot;: &quot;ip&quot;,
+     *       &quot;TaskParam&quot;: &quot;{\n      &quot;file&quot;: {\n            &quot;op_code&quot;: &quot;2&quot;,\n            &quot;file_path&quot;: &quot;/root/alert0913/a886.jsp&quot;,\n            &quot;entity_type&quot;: &quot;file&quot;,\n            &quot;entity_name&quot;: &quot;a886.jsp&quot;,\n            &quot;file_name&quot;: &quot;a886.jsp&quot;,\n            &quot;file_owner&quot;: &quot;USER:,GROUP:&quot;,\n            &quot;hash_value&quot;: &quot;5def10c9a4287d0920d86b42420b20b0&quot;,\n            &quot;op_level&quot;: &quot;2&quot;,\n            &quot;entity_id&quot;: &quot;/root/alert0913/a886.jsp&quot;,\n            &quot;host_uuid&quot;: {\n                  &quot;entity_type&quot;: &quot;host&quot;,\n                  &quot;entity_name&quot;: &quot;N/A&quot;,\n                  &quot;is_comprised&quot;: &quot;1&quot;,\n                  &quot;os_type&quot;: &quot;linux&quot;,\n                  &quot;entity_id&quot;: &quot;5f58ef67-8803-4314-8d67-c87dc92b</strong></strong>&quot;,\n                  &quot;host_uuid&quot;: &quot;5f58ef67-8803-4314-8d67-c87dc92b</strong></em><em>&quot;,\n                  &quot;host_name&quot;: &quot;N/A&quot;\n            },\n            &quot;malware_type&quot;: &quot;${aliyun.siem.sas.alert_tag.webshell}&quot;\n      },\n      &quot;_sys_siem&quot;: {\n            &quot;cloudCode&quot;: &quot;aliyun&quot;,\n            &quot;alertId&quot;: &quot;89416745494</em><em><strong>&quot;\n      },\n      &quot;scope&quot;: [\n            {\n                  &quot;aliUid&quot;: 1766185894104</strong></em>*\n            }\n      ]\n}&quot;,
+     *       &quot;ErrorMessage&quot;: &quot;DisposalEntity failed which description is Aegis Quarantine File , return_info failed which description is Check Aegis Process Result , [ERROR DETAIL] *******.php:file not found&quot;,
+     *       &quot;FinishTime&quot;: &quot;2021-08-10 21:34:07&quot;,
+     *       &quot;EffectiveStatus&quot;: 0,
+     *       &quot;Status&quot;: 10,
+     *       &quot;AlertName&quot;: &quot;Try SNMP weak password&quot;,
+     *       &quot;ErrorCode&quot;: &quot;python.Internal.Params&quot;
+     *     }
+     *   ],
+     *   &quot;Groups&quot;: [
+     *     {
+     *       &quot;GroupBy&quot;: &quot;Strategy&quot;,
+     *       &quot;GroupKey&quot;: &quot;fedcba9876543210fedcba9876543210&quot;,
+     *       &quot;GroupName&quot;: &quot;Automatic response rule&quot;,
+     *       &quot;TotalCount&quot;: 10,
+     *       &quot;SuccessCount&quot;: 6,
+     *       &quot;RunningCount&quot;: 2,
+     *       &quot;FailedCount&quot;: 2,
+     *       &quot;FirstOccurrenceTime&quot;: 0,
+     *       &quot;LastOccurrenceTime&quot;: 0,
+     *       &quot;LatestModifiedTime&quot;: 0,
+     *       &quot;GroupTitle&quot;: &quot;Automatic response rule&quot;,
+     *       &quot;GroupMeta&quot;: {
+     *         &quot;GroupInfo&quot;: &quot;{&quot;entityType&quot;:&quot;process&quot;}&quot;
+     *       }
+     *     }
+     *   ]
+     * }</p>
      */
     @NameInMap("Data")
     public ListDisposeStrategyResponseBodyData data;
 
     /**
-     * <p>The request return message.</p>
+     * <p>The message returned for the request.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -41,7 +97,11 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -95,6 +155,12 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
     }
 
     public static class ListDisposeStrategyResponseBodyDataGroupsGroupMeta extends TeaModel {
+        /**
+         * <p>The information about the group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;entityType&quot;:&quot;process&quot;}</p>
+         */
         @NameInMap("GroupInfo")
         public Object groupInfo;
 
@@ -114,39 +180,108 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
     }
 
     public static class ListDisposeStrategyResponseBodyDataGroups extends TeaModel {
+        /**
+         * <p>The number of failed handling records in the group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
         @NameInMap("FailedCount")
         public Long failedCount;
 
+        /**
+         * <p>The first occurrence time of the handling records in the group. The value is a UNIX timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("FirstOccurrenceTime")
         public Long firstOccurrenceTime;
 
+        /**
+         * <p>The grouping dimension.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Strategy</p>
+         */
         @NameInMap("GroupBy")
         public String groupBy;
 
+        /**
+         * <p>The grouping key.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>fedcba9876543210fedcba9876543210</p>
+         */
         @NameInMap("GroupKey")
         public String groupKey;
 
+        /**
+         * <p>The metadata of the group.</p>
+         */
         @NameInMap("GroupMeta")
         public ListDisposeStrategyResponseBodyDataGroupsGroupMeta groupMeta;
 
+        /**
+         * <p>The name of the response record group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Automatic response rule</p>
+         */
         @NameInMap("GroupName")
         public String groupName;
 
+        /**
+         * <p>The title of the group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Automatic response rule</p>
+         */
         @NameInMap("GroupTitle")
         public String groupTitle;
 
+        /**
+         * <p>The last occurrence time of the handling records in the group. The value is a UNIX timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("LastOccurrenceTime")
         public Long lastOccurrenceTime;
 
+        /**
+         * <p>The latest modification time of the handling records in the group. The value is a UNIX timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("LatestModifiedTime")
         public Long latestModifiedTime;
 
+        /**
+         * <p>The number of running response records in the group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
         @NameInMap("RunningCount")
         public Long runningCount;
 
+        /**
+         * <p>The number of successful response records in the group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6</p>
+         */
         @NameInMap("SuccessCount")
         public Long successCount;
 
+        /**
+         * <p>The total number of response records in the group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
+         */
         @NameInMap("TotalCount")
         public Long totalCount;
 
@@ -255,7 +390,7 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
 
     public static class ListDisposeStrategyResponseBodyDataPageInfo extends TeaModel {
         /**
-         * <p>The current page number of the list.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -264,7 +399,7 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The number of records returned per page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -273,7 +408,7 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of records.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -313,11 +448,17 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
     }
 
     public static class ListDisposeStrategyResponseBodyDataResponseData extends TeaModel {
+        /**
+         * <p>The name of the associated alert.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Try SNMP weak password</p>
+         */
         @NameInMap("AlertName")
         public String alertName;
 
         /**
-         * <p>The alert UUID.</p>
+         * <p>The UUID of the alert.</p>
          * 
          * <strong>example:</strong>
          * <p>sas_71e24437d2797ce8fc59692905a4****</p>
@@ -326,7 +467,7 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
         public String alertUuid;
 
         /**
-         * <p>The SIEM primary account ID associated with the policy.</p>
+         * <p>The ID of the primary account associated with the policy in Security Information and Event Management (SIEM).</p>
          * 
          * <strong>example:</strong>
          * <p>127608589417****</p>
@@ -336,6 +477,10 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
 
         /**
          * <p>The policy status. Valid values:</p>
+         * <ul>
+         * <li>0: Invalid.</li>
+         * <li>1: Valid.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -363,6 +508,11 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
 
         /**
          * <p>The entity type. Valid values:</p>
+         * <ul>
+         * <li>ip: IP address.</li>
+         * <li>process: Process.</li>
+         * <li>file: File.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>ip</p>
@@ -370,6 +520,12 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
         @NameInMap("EntityType")
         public String entityType;
 
+        /**
+         * <p>The error code of the response task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>python.Internal.Params</p>
+         */
         @NameInMap("ErrorCode")
         public String errorCode;
 
@@ -383,7 +539,7 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The finish time of the task.</p>
+         * <p>The end time of the task. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-08-10 21:34:07</p>
@@ -428,7 +584,7 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
         public String incidentName;
 
         /**
-         * <p>The globally unique UUID of the incident.</p>
+         * <p>The globally unique identifier (UUID) of the incident.</p>
          * 
          * <strong>example:</strong>
          * <p>85ea4241-798f-4684-a876-65d4f0c3****</p>
@@ -437,7 +593,7 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
         public String incidentUuid;
 
         /**
-         * <p>The unique identifier name of the playbook.</p>
+         * <p>The unique name of the playbook.</p>
          * 
          * <strong>example:</strong>
          * <p>WafBlockIP</p>
@@ -448,11 +604,11 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
         /**
          * <p>The playbook type. Valid values:</p>
          * <ul>
-         * <li>system: manual handling</li>
-         * <li>custom: event-triggered playbook</li>
-         * <li>custom_alert: alert-triggered playbook</li>
-         * <li>soar-manual: manually run playbook</li>
-         * <li>soar-mdr: MDR-run playbook</li>
+         * <li>system: Manual response.</li>
+         * <li>custom: Event-triggered playbook.</li>
+         * <li>custom_alert: Alert-triggered playbook.</li>
+         * <li>soar-manual: Manually run playbook.</li>
+         * <li>soar-mdr: MDR-run playbook.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -462,7 +618,7 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
         public String playbookType;
 
         /**
-         * <p>The playbook UUID.</p>
+         * <p>The UUID of the playbook.</p>
          * 
          * <strong>example:</strong>
          * <p>system_aliyun_clb_process_book</p>
@@ -471,16 +627,16 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
         public String playbookUuid;
 
         /**
-         * <p>The disposition scope.</p>
+         * <p>The response scope.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{ aliUid: 1766185894104675 }]</p>
+         * <p>[&quot;[{ aliUid: 176618589410**** }]&quot;]</p>
          */
         @NameInMap("Scope")
         public java.util.List<?> scope;
 
         /**
-         * <p>The SOAR response policy ID.</p>
+         * <p>The ID of the Security Orchestration, Automation, and Response (SOAR) response policy.</p>
          * 
          * <strong>example:</strong>
          * <p>577bbf90-a770-44a7-8154-586aa2d3****</p>
@@ -490,6 +646,12 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
 
         /**
          * <p>The playbook invocation status. Valid values:</p>
+         * <ul>
+         * <li>200: Successful.</li>
+         * <li>10: Deleted.</li>
+         * <li>5: Failed.</li>
+         * <li>0: Initial status.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -498,7 +660,7 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The Alibaba Cloud account ID that configured the policy.</p>
+         * <p>The ID of the Alibaba Cloud account that configured the policy.</p>
          * 
          * <strong>example:</strong>
          * <p>176555323***</p>
@@ -507,7 +669,7 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
         public Long subAliuid;
 
         /**
-         * <p>The playbook trigger parameters in JSON format.</p>
+         * <p>The parameters used to trigger the playbook in JSON format.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -755,6 +917,9 @@ public class ListDisposeStrategyResponseBody extends TeaModel {
     }
 
     public static class ListDisposeStrategyResponseBodyData extends TeaModel {
+        /**
+         * <p>The list of response record groups.</p>
+         */
         @NameInMap("Groups")
         public java.util.List<ListDisposeStrategyResponseBodyDataGroups> groups;
 

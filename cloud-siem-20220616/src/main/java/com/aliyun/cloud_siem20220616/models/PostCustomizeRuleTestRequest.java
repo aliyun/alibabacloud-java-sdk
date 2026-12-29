@@ -14,12 +14,10 @@ public class PostCustomizeRuleTestRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The region where the Data Management center of threat analysis is located. Select the region based on the region where your assets are located. Valid values:</p>
+     * <p>The region of the data management center for Threat Analysis. Select the region based on the region of your assets. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).</p>
-     * </li>
-     * <li><p>ap-southeast-1: Your assets are in regions outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: Assets are in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,7 +27,7 @@ public class PostCustomizeRuleTestRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member that the administrator wants to impersonate to view data.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -38,12 +36,10 @@ public class PostCustomizeRuleTestRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The view type.</p>
+     * <p>The view type. Valid values:</p>
      * <ul>
-     * <li><p>0: the view of the current Alibaba Cloud account.</p>
-     * </li>
-     * <li><p>1: the view of all accounts in the enterprise.</p>
-     * </li>
+     * <li>0: Current Alibaba Cloud account view.</li>
+     * <li>1: All accounts in the enterprise view.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -53,7 +49,7 @@ public class PostCustomizeRuleTestRequest extends TeaModel {
     public Integer roleType;
 
     /**
-     * <p>The simulated data for the test. This parameter is required only when TestType is set to simulate.</p>
+     * <p>The simulated test data. Specify this parameter only when the test type is simulate.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;,&quot;key3&quot;:&quot;value3&quot;,&quot;key4&quot;:&quot;value4&quot;,&quot;key5&quot;:&quot;value5&quot;}]</p>
@@ -64,10 +60,8 @@ public class PostCustomizeRuleTestRequest extends TeaModel {
     /**
      * <p>The test type. Valid values:</p>
      * <ul>
-     * <li><p>simulate: tests the rule with simulated data</p>
-     * </li>
-     * <li><p>business: tests the rule with business data</p>
-     * </li>
+     * <li>simulate: Impersonation data test.</li>
+     * <li>business: Business data test.</li>
      * </ul>
      * 
      * <strong>example:</strong>

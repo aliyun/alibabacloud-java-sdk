@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAutomateResponseConfigsResponseBody extends TeaModel {
     /**
-     * <p>The request status code.</p>
+     * <p>The status code of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,16 +14,16 @@ public class ListAutomateResponseConfigsResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The data returned.</p>
+     * <p>The data returned in the response.</p>
      * 
      * <strong>example:</strong>
-     * <p>123456</p>
+     * <p>{&quot;PageInfo&quot;:{&quot;CurrentPage&quot;:1,&quot;PageSize&quot;:10,&quot;TotalCount&quot;:0},&quot;ResponseData&quot;:[]}</p>
      */
     @NameInMap("Data")
     public ListAutomateResponseConfigsResponseBodyData data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The message returned in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,7 +32,7 @@ public class ListAutomateResponseConfigsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>
@@ -41,12 +41,10 @@ public class ListAutomateResponseConfigsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The request was successful.</p>
-     * </li>
-     * <li><p><strong>false</strong>: The request failed.</p>
-     * </li>
+     * <li><strong>true</strong>: Successful.</li>
+     * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,7 +100,7 @@ public class ListAutomateResponseConfigsResponseBody extends TeaModel {
 
     public static class ListAutomateResponseConfigsResponseBodyDataPageInfo extends TeaModel {
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The number of the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -161,7 +159,7 @@ public class ListAutomateResponseConfigsResponseBody extends TeaModel {
 
     public static class ListAutomateResponseConfigsResponseBodyDataResponseData extends TeaModel {
         /**
-         * <p>The action configuration of the automated response rule. The value is a JSON array.</p>
+         * <p>The action configuration of the automated response rule in JSON array format.</p>
          * 
          * <strong>example:</strong>
          * <p>[
@@ -176,14 +174,11 @@ public class ListAutomateResponseConfigsResponseBody extends TeaModel {
         public String actionConfig;
 
         /**
-         * <p>The handling action. Multiple values are separated by commas. Valid values:</p>
+         * <p>The type of the action. Multiple values are separated by commas. Valid values:</p>
          * <ul>
-         * <li><p><strong>doPlaybook</strong>: executes a playbook.</p>
-         * </li>
-         * <li><p><strong>changeEventStatus</strong>: changes the status of an event.</p>
-         * </li>
-         * <li><p><strong>changeThreatLevel</strong>: changes the threat level of an event.</p>
-         * </li>
+         * <li><strong>doPlaybook</strong>: Execute a playbook.</li>
+         * <li><strong>changeEventStatus</strong>: Change the event status.</li>
+         * <li><strong>changeThreatLevel</strong>: Change the threat level of the event.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -193,7 +188,7 @@ public class ListAutomateResponseConfigsResponseBody extends TeaModel {
         public String actionType;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that is associated with the rule.</p>
+         * <p>The ID of the primary account associated with the SIEM rule.</p>
          * 
          * <strong>example:</strong>
          * <p>127608589417****</p>
@@ -204,10 +199,8 @@ public class ListAutomateResponseConfigsResponseBody extends TeaModel {
         /**
          * <p>The type of the automated response. Valid values:</p>
          * <ul>
-         * <li><p><strong>event</strong></p>
-         * </li>
-         * <li><p><strong>alert</strong></p>
-         * </li>
+         * <li><strong>event</strong>: Event.</li>
+         * <li><strong>alert</strong>: Alert.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -220,13 +213,13 @@ public class ListAutomateResponseConfigsResponseBody extends TeaModel {
          * <p>The data type of the condition field in the automated response rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>varchar</p>
+         * <p>1</p>
          */
         @NameInMap("DataType")
         public Integer dataType;
 
         /**
-         * <p>The trigger condition of the automated response rule. The value is in the JSON format.</p>
+         * <p>The trigger condition of the automated response rule, in JSON format.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;left&quot;:{&quot;value&quot;:&quot;alert_name&quot;},&quot;operator&quot;:&quot;containsString&quot;,&quot;right&quot;:{&quot;value&quot;:&quot;webshell_online&quot;}}]</p>
@@ -244,7 +237,7 @@ public class ListAutomateResponseConfigsResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The time when the rule was last modified.</p>
+         * <p>The time when the rule was modified.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-06 16:37:29</p>
@@ -262,12 +255,10 @@ public class ListAutomateResponseConfigsResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The type of the response rule.</p>
+         * <p>The type of the response rule. Valid values:</p>
          * <ul>
-         * <li><p>preset: predefined</p>
-         * </li>
-         * <li><p>custom: custom</p>
-         * </li>
+         * <li>preset: Predefined.</li>
+         * <li>custom: Custom.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -288,10 +279,8 @@ public class ListAutomateResponseConfigsResponseBody extends TeaModel {
         /**
          * <p>The status of the rule. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: disabled</p>
-         * </li>
-         * <li><p><strong>100</strong>: enabled</p>
-         * </li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>100</strong>: Enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class CloseDeliveryResponseBody extends TeaModel {
     /**
-     * <p>The result of the request. Valid values:</p>
+     * <p>The result of disabling the service in Threat Analysis. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: The delivery is disabled.</li>
+     * <li>false: The delivery fails to be disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class CloseDeliveryResponseBody extends TeaModel {
     public Boolean data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>F375A043-4F5B-55F2-A564-CC47FFC6****</p>

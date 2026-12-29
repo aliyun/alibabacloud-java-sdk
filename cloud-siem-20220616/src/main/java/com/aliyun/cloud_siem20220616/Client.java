@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "cloud-siem";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("cloud-siem", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -27,8 +30,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you call this operation to add a data source, complete the following prerequisites in sequence:</p>
+     * <ol>
+     * <li>Call the AddCloudVendorAccountAK operation of Security Center to add the AccessKey pair configuration of the multi-cloud account.</li>
+     * <li>Call the BindAccount operation to bind the multi-cloud account.</li>
+     * <li>Call this operation (AddDataSource) to add a data source under the bound multi-cloud account.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Adds a data source to an attached multicloud account.</p>
+     * <p>Adds a data source under the bound multi-cloud account.</p>
      * 
      * @param request AddDataSourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -83,8 +94,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you call this operation to add a data source, complete the following prerequisites in sequence:</p>
+     * <ol>
+     * <li>Call the AddCloudVendorAccountAK operation of Security Center to add the AccessKey pair configuration of the multi-cloud account.</li>
+     * <li>Call the BindAccount operation to bind the multi-cloud account.</li>
+     * <li>Call this operation (AddDataSource) to add a data source under the bound multi-cloud account.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Adds a data source to an attached multicloud account.</p>
+     * <p>Adds a data source under the bound multi-cloud account.</p>
      * 
      * @param request AddDataSourceRequest
      * @return AddDataSourceResponse
@@ -95,8 +114,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation to add logs for a data source, complete the following prerequisites in sequence:</p>
+     * <ol>
+     * <li>Call the EnableAccessForCloudSiem operation to enable the SIEM service role.</li>
+     * <li>Call the BindAccount operation to bind a multi-cloud account. You must provide the AccessKey of the third-party cloud provider.</li>
+     * <li>Call the AddDataSource operation to create a data source instance and obtain the DataSourceInstanceId.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Adds a log for a data source.</p>
+     * <p>Adds logs.</p>
      * 
      * @param request AddDataSourceLogRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -147,8 +174,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation to add logs for a data source, complete the following prerequisites in sequence:</p>
+     * <ol>
+     * <li>Call the EnableAccessForCloudSiem operation to enable the SIEM service role.</li>
+     * <li>Call the BindAccount operation to bind a multi-cloud account. You must provide the AccessKey of the third-party cloud provider.</li>
+     * <li>Call the AddDataSource operation to create a data source instance and obtain the DataSourceInstanceId.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Adds a log for a data source.</p>
+     * <p>Adds logs.</p>
      * 
      * @param request AddDataSourceLogRequest
      * @return AddDataSourceLogResponse
@@ -160,7 +195,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a log collection task to import log data into Threat Analysis for alerting and event analysis.</p>
+     * <p>Adds a log ingestion task to ingest the corresponding log data into Threat Analysis for subsequent alerting and event analysis.</p>
      * 
      * @param request AddUserSourceLogConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -216,7 +251,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a log collection task to import log data into Threat Analysis for alerting and event analysis.</p>
+     * <p>Adds a log ingestion task to ingest the corresponding log data into Threat Analysis for subsequent alerting and event analysis.</p>
      * 
      * @param request AddUserSourceLogConfigRequest
      * @return AddUserSourceLogConfigResponse
@@ -228,7 +263,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Binds a multicloud account from Multicloud Assets of Security Center to Threat Analysis.</p>
+     * <p>Associates the multi-cloud accounts configured in the multi-cloud assets of Security Center with threat analysis.</p>
      * 
      * @param request BindAccountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -284,7 +319,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Binds a multicloud account from Multicloud Assets of Security Center to Threat Analysis.</p>
+     * <p>Associates the multi-cloud accounts configured in the multi-cloud assets of Security Center with threat analysis.</p>
      * 
      * @param request BindAccountRequest
      * @return BindAccountResponse
@@ -296,7 +331,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops log delivery from a connected cloud service. Once stopped, no new logs are added to your Logstore.</p>
+     * <p>Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs are written to the corresponding Logstore.</p>
      * 
      * @param request CloseDeliveryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -344,7 +379,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops log delivery from a connected cloud service. Once stopped, no new logs are added to your Logstore.</p>
+     * <p>Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs are written to the corresponding Logstore.</p>
      * 
      * @param request CloseDeliveryRequest
      * @return CloseDeliveryResponse
@@ -356,7 +391,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an automated response rule by its ID.</p>
+     * <p>Deletes the automated response rule with the specified ID.</p>
      * 
      * @param request DeleteAutomateResponseConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -400,7 +435,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an automated response rule by its ID.</p>
+     * <p>Deletes the automated response rule with the specified ID.</p>
      * 
      * @param request DeleteAutomateResponseConfigRequest
      * @return DeleteAutomateResponseConfigResponse
@@ -412,7 +447,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Detaches the AccessKey of a multicloud account, such as a Tencent Cloud or Huawei Cloud account, from a threat analysis data source. You can then attach a new account.</p>
+     * <p>Dissociates the AccessKey of a multi-cloud sub-account from the threat analysis data source module. After the dissociation, you can bind a different account.</p>
      * 
      * @param request DeleteBindAccountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -468,7 +503,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Detaches the AccessKey of a multicloud account, such as a Tencent Cloud or Huawei Cloud account, from a threat analysis data source. You can then attach a new account.</p>
+     * <p>Dissociates the AccessKey of a multi-cloud sub-account from the threat analysis data source module. After the dissociation, you can bind a different account.</p>
      * 
      * @param request DeleteBindAccountRequest
      * @return DeleteBindAccountResponse
@@ -480,7 +515,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can customize rules for a specific ID.</p>
+     * <p>Deletes a custom rule by the specified ID.</p>
      * 
      * @param request DeleteCustomizeRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -524,7 +559,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can customize rules for a specific ID.</p>
+     * <p>Deletes a custom rule by the specified ID.</p>
      * 
      * @param request DeleteCustomizeRuleRequest
      * @return DeleteCustomizeRuleResponse
@@ -536,7 +571,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call this operation to delete a data source that is no longer required.</p>
+     * <p>Deletes a data source that is no longer in use.</p>
      * 
      * @param request DeleteDataSourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -580,7 +615,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call this operation to delete a data source that is no longer required.</p>
+     * <p>Deletes a data source that is no longer in use.</p>
      * 
      * @param request DeleteDataSourceRequest
      * @return DeleteDataSourceResponse
@@ -592,7 +627,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes a log.</p>
+     * <p>Deletes a log.</p>
      * 
      * @param request DeleteDataSourceLogRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -640,7 +675,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes a log.</p>
+     * <p>Deletes a log.</p>
      * 
      * @param request DeleteDataSourceLogRequest
      * @return DeleteDataSourceLogResponse
@@ -652,7 +687,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an alert whitelist rule with the specified ID.</p>
+     * <p>Deletes the alert whitelist rule with the specified ID.</p>
      * 
      * @param request DeleteWhiteRuleListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -696,7 +731,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an alert whitelist rule with the specified ID.</p>
+     * <p>Deletes the alert whitelist rule with the specified ID.</p>
      * 
      * @param request DeleteWhiteRuleListRequest
      * @return DeleteWhiteRuleListResponse
@@ -708,7 +743,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the aggregate functions that are supported by custom rules.</p>
+     * <p>Retrieves the list of aggregate functions supported by custom rules.</p>
      * 
      * @param request DescribeAggregateFunctionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -748,7 +783,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the aggregate functions that are supported by custom rules.</p>
+     * <p>Retrieves the list of aggregate functions supported by custom rules.</p>
      * 
      * @param request DescribeAggregateFunctionRequest
      * @return DescribeAggregateFunctionResponse
@@ -760,7 +795,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the scenarios in which alerts can be whitelisted.</p>
+     * <p>Retrieves alert allowlist scenarios.</p>
      * 
      * @param request DescribeAlertSceneRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -800,7 +835,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the scenarios in which alerts can be whitelisted.</p>
+     * <p>Retrieves alert allowlist scenarios.</p>
      * 
      * @param request DescribeAlertSceneRequest
      * @return DescribeAlertSceneResponse
@@ -812,7 +847,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of alert whitelisting scenarios and objects.</p>
+     * <p>Retrieves the alert whitelist scenarios and whitelist targets.</p>
      * 
      * @param request DescribeAlertSceneByEventRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -856,7 +891,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of alert whitelisting scenarios and objects.</p>
+     * <p>Retrieves the alert whitelist scenarios and whitelist targets.</p>
      * 
      * @param request DescribeAlertSceneByEventRequest
      * @return DescribeAlertSceneByEventResponse
@@ -868,7 +903,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of alert sources.</p>
+     * <p>Retrieves a list of alert data sources.</p>
      * 
      * @param request DescribeAlertSourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -920,7 +955,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of alert sources.</p>
+     * <p>Retrieves a list of alert data sources.</p>
      * 
      * @param request DescribeAlertSourceRequest
      * @return DescribeAlertSourceResponse
@@ -932,7 +967,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the alert data sources associated with an event.</p>
+     * <p>Retrieves the list of alert data sources associated with an incident.</p>
      * 
      * @param request DescribeAlertSourceWithEventRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -976,7 +1011,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the alert data sources associated with an event.</p>
+     * <p>Retrieves the list of alert data sources associated with an incident.</p>
      * 
      * @param request DescribeAlertSourceWithEventRequest
      * @return DescribeAlertSourceWithEventResponse
@@ -1044,7 +1079,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets the list of alerts for a user.</p>
+     * <p>Retrieves the list of alerts for the user.</p>
      * 
      * @param request DescribeAlertsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1156,7 +1191,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets the list of alerts for a user.</p>
+     * <p>Retrieves the list of alerts for the user.</p>
      * 
      * @param request DescribeAlertsRequest
      * @return DescribeAlertsResponse
@@ -1168,7 +1203,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the count of alerts for different severity levels.</p>
+     * <p>Retrieves the counts of alerts at different severity levels.</p>
      * 
      * @param request DescribeAlertsCountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1220,7 +1255,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the count of alerts for different severity levels.</p>
+     * <p>Retrieves the counts of alerts at different severity levels.</p>
      * 
      * @param request DescribeAlertsCountRequest
      * @return DescribeAlertsCountResponse
@@ -1232,7 +1267,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries for alerts that are associated with an entity.</p>
+     * <p>Retrieves the list of alerts associated with an entity.</p>
      * 
      * @param request DescribeAlertsWithEntityRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1304,7 +1339,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries for alerts that are associated with an entity.</p>
+     * <p>Retrieves the list of alerts associated with an entity.</p>
      * 
      * @param request DescribeAlertsWithEntityRequest
      * @return DescribeAlertsWithEntityResponse
@@ -1359,6 +1394,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.entityName)) {
             body.put("EntityName", request.entityName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.groupBy)) {
+            body.put("GroupBy", request.groupBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.groupByValue)) {
+            body.put("GroupByValue", request.groupByValue);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.incidentUuid)) {
@@ -1432,7 +1475,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether an Alibaba Cloud account has granted permissions to Cloud SIEM and the AliyunServiceRoleForSasCloudSiem role has been created.</p>
+     * <p>Checks whether the Alibaba Cloud account has authorized SIEM and created the AliyunServiceRoleForSasCloudSiem role.</p>
      * 
      * @param request DescribeAuthRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1464,7 +1507,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether an Alibaba Cloud account has granted permissions to Cloud SIEM and the AliyunServiceRoleForSasCloudSiem role has been created.</p>
+     * <p>Checks whether the Alibaba Cloud account has authorized SIEM and created the AliyunServiceRoleForSasCloudSiem role.</p>
      * 
      * @param request DescribeAuthRequest
      * @return DescribeAuthResponse
@@ -1476,7 +1519,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Returns the number of automated response rules.</p>
+     * <p>Queries the number of automated response rules.</p>
      * 
      * @param request DescribeAutomateResponseConfigCounterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1516,7 +1559,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Returns the number of automated response rules.</p>
+     * <p>Queries the number of automated response rules.</p>
      * 
      * @param request DescribeAutomateResponseConfigCounterRequest
      * @return DescribeAutomateResponseConfigCounterResponse
@@ -1528,7 +1571,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the configurable fields and operators for automated response rules.</p>
+     * <p>Retrieves the configurable fields and operators for automated rule policies.</p>
      * 
      * @param request DescribeAutomateResponseConfigFeatureRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1572,7 +1615,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the configurable fields and operators for automated response rules.</p>
+     * <p>Retrieves the configurable fields and operators for automated rule policies.</p>
      * 
      * @param request DescribeAutomateResponseConfigFeatureRequest
      * @return DescribeAutomateResponseConfigFeatureResponse
@@ -1584,7 +1627,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of assets that are associated with an event.</p>
+     * <p>Retrieves the list of assets associated with an incident.</p>
      * 
      * @param request DescribeCloudSiemAssetsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1648,7 +1691,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of assets that are associated with an event.</p>
+     * <p>Retrieves the list of assets associated with an incident.</p>
      * 
      * @param request DescribeCloudSiemAssetsRequest
      * @return DescribeCloudSiemAssetsResponse
@@ -1772,7 +1815,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of threat analysis events.</p>
+     * <p>Retrieves a list of Cloud Threat Detection and Response (CTDR) events.</p>
      * 
      * @param request DescribeCloudSiemEventsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1860,7 +1903,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of threat analysis events.</p>
+     * <p>Retrieves a list of Cloud Threat Detection and Response (CTDR) events.</p>
      * 
      * @param request DescribeCloudSiemEventsRequest
      * @return DescribeCloudSiemEventsResponse
@@ -1924,7 +1967,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves historical simulated data from a test scenario.</p>
+     * <p>Retrieves historical simulated data for impersonation test scenarios.</p>
      * 
      * @param request DescribeCustomizeRuleTestRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1968,7 +2011,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves historical simulated data from a test scenario.</p>
+     * <p>Retrieves historical simulated data for impersonation test scenarios.</p>
      * 
      * @param request DescribeCustomizeRuleTestRequest
      * @return DescribeCustomizeRuleTestResponse
@@ -2092,7 +2135,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the parameters for a data source.</p>
+     * <p>Retrieves the details of data source parameters.</p>
      * 
      * @param request DescribeDataSourceParametersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2132,7 +2175,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the parameters for a data source.</p>
+     * <p>Retrieves the details of data source parameters.</p>
      * 
      * @param request DescribeDataSourceParametersRequest
      * @return DescribeDataSourceParametersResponse
@@ -2144,7 +2187,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of entities that require disposition and the list of playbooks.</p>
+     * <p>Retrieves the list of entities and playbooks that require remediation.</p>
      * 
      * @param request DescribeDisposeAndPlaybookRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2162,6 +2205,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         }
 
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.alertUuid)) {
+            body.put("AlertUuid", request.alertUuid);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.currentPage)) {
             body.put("CurrentPage", request.currentPage);
         }
@@ -2214,7 +2261,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of entities that require disposition and the list of playbooks.</p>
+     * <p>Retrieves the list of entities and playbooks that require remediation.</p>
      * 
      * @param request DescribeDisposeAndPlaybookRequest
      * @return DescribeDisposeAndPlaybookResponse
@@ -3002,7 +3049,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the purchase status of a user\&quot;s SIEM.</p>
+     * <p>Queries the purchase status of the user\&quot;s SIEM.</p>
      * 
      * @param request DescribeUserSiemOrderStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3042,7 +3089,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the purchase status of a user\&quot;s SIEM.</p>
+     * <p>Queries the purchase status of the user\&quot;s SIEM.</p>
      * 
      * @param request DescribeUserSiemOrderStatusRequest
      * @return DescribeUserSiemOrderStatusResponse
@@ -3110,7 +3157,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the rules in the alert whitelist.</p>
+     * <p>Retrieves alert whitelist rules.</p>
      * 
      * @param request DescribeWhiteRuleListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3170,7 +3217,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the rules in the alert whitelist.</p>
+     * <p>Retrieves alert whitelist rules.</p>
      * 
      * @param request DescribeWhiteRuleListRequest
      * @return DescribeWhiteRuleListResponse
@@ -3241,8 +3288,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Call this operation to grant Resource Directory authorization to Threat Detection and Response. The management account of the Resource Directory must complete the following preparations:</p>
+     * <ol>
+     * <li>Log on to the Resource Management console with the management account, activate Resource Directory, and create members or invite Alibaba Cloud accounts to join the Resource Directory.</li>
+     * <li>Confirm that the account used to manage Threat Detection and Response has purchased the Cloud Threat Detection and Response (CTDR) service.</li>
+     * <li>On the <strong>Trusted Services</strong> page of the Resource Directory, add the account as a delegated administrator for <strong>Security Center - Threat Analysis</strong>.
+     * After the preparations are complete, the Resource Directory management account can call this operation to grant the authorization. You can call DescribeServiceStatus to query whether the Resource Directory has granted authorization to Threat Detection and Response. If the current account is a member of the Resource Directory but has not been added as a delegated administrator, the call returns the error code Forbidden.UserDenied.RdAccount.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Enables resource directory authorization for threat analysis. This operation can be called only by a resource directory administrator.</p>
+     * <p>Grants Resource Directory authorization to Threat Detection and Response. This operation must be called by the Resource Directory management account.</p>
      * 
      * @param request EnableServiceForCloudSiemRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3273,8 +3329,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Call this operation to grant Resource Directory authorization to Threat Detection and Response. The management account of the Resource Directory must complete the following preparations:</p>
+     * <ol>
+     * <li>Log on to the Resource Management console with the management account, activate Resource Directory, and create members or invite Alibaba Cloud accounts to join the Resource Directory.</li>
+     * <li>Confirm that the account used to manage Threat Detection and Response has purchased the Cloud Threat Detection and Response (CTDR) service.</li>
+     * <li>On the <strong>Trusted Services</strong> page of the Resource Directory, add the account as a delegated administrator for <strong>Security Center - Threat Analysis</strong>.
+     * After the preparations are complete, the Resource Directory management account can call this operation to grant the authorization. You can call DescribeServiceStatus to query whether the Resource Directory has granted authorization to Threat Detection and Response. If the current account is a member of the Resource Directory but has not been added as a delegated administrator, the call returns the error code Forbidden.UserDenied.RdAccount.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Enables resource directory authorization for threat analysis. This operation can be called only by a resource directory administrator.</p>
+     * <p>Grants Resource Directory authorization to Threat Detection and Response. This operation must be called by the Resource Directory management account.</p>
      * 
      * @param request EnableServiceForCloudSiemRequest
      * @return EnableServiceForCloudSiemResponse
@@ -3338,7 +3403,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The input parameter JsonConfig is a complex JSON configuration. A utility class is provided to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter represents highly complex JSON configurations. To simplify this, we provide a supporting utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the details of user data storage on the Log Management page.</p>
@@ -3381,7 +3446,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The input parameter JsonConfig is a complex JSON configuration. A utility class is provided to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter represents highly complex JSON configurations. To simplify this, we provide a supporting utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the details of user data storage on the Log Management page.</p>
@@ -3396,10 +3461,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The input parameter JsonConfig is a complex JSON configuration. A utility class is provided to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries entity counts.</p>
+     * <p>Queries the entity count.</p>
      * 
      * @param request GetEntitiyStatRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3479,10 +3544,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The input parameter JsonConfig is a complex JSON configuration. A utility class is provided to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries entity counts.</p>
+     * <p>Queries the entity count.</p>
      * 
      * @param request GetEntitiyStatRequest
      * @return GetEntitiyStatResponse
@@ -3493,6 +3558,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>调用本接口前，需要已购买威胁分析与响应日志存储容量并开通服务。购买后威胁分析与响应会在您的日志服务中自动创建专属 Project（aliyun-cloudsiem-data-&lt;阿里云账号ID&gt;-<RegionID>）和专属 Logstore（cloud_siem），本接口用于获取该存储的存储天数（Ttl）和存储地域（Region）等设置。可调用 DescribeUserBuyStatus 查询当前账号的购买情况。</p>
+     * 
      * <b>summary</b> : 
      * <p>Retrieves the storage settings created by the Threat Analysis and Response product in your Simple Log Service (SLS). These settings include the storage duration and storage region.</p>
      * 
@@ -3533,6 +3601,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>调用本接口前，需要已购买威胁分析与响应日志存储容量并开通服务。购买后威胁分析与响应会在您的日志服务中自动创建专属 Project（aliyun-cloudsiem-data-&lt;阿里云账号ID&gt;-<RegionID>）和专属 Logstore（cloud_siem），本接口用于获取该存储的存储天数（Ttl）和存储地域（Region）等设置。可调用 DescribeUserBuyStatus 查询当前账号的购买情况。</p>
+     * 
      * <b>summary</b> : 
      * <p>Retrieves the storage settings created by the Threat Analysis and Response product in your Simple Log Service (SLS). These settings include the storage duration and storage region.</p>
      * 
@@ -3545,8 +3616,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you call this operation to query the list of bound multi-cloud AccessKeys, complete the following prerequisites:</p>
+     * <ol>
+     * <li>Cloud Threat Detection and Response (CTDR) is activated.</li>
+     * <li>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</li>
+     * <li>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of third-party cloud providers such as Huawei Cloud and Tencent Cloud.</li>
+     * <li>Call the BindAccount operation to bind the multi-cloud accounts corresponding to the preceding AccessKeys to CTDR. You can call the ListBindAccount operation to query the BindId of the binding record.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Lists the AccessKey IDs for attached multicloud accounts.</p>
+     * <p>Queries the list of bound multi-cloud AccessKey IDs.</p>
      * 
      * @param request ListAccountAccessIdRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3589,8 +3669,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you call this operation to query the list of bound multi-cloud AccessKeys, complete the following prerequisites:</p>
+     * <ol>
+     * <li>Cloud Threat Detection and Response (CTDR) is activated.</li>
+     * <li>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</li>
+     * <li>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of third-party cloud providers such as Huawei Cloud and Tencent Cloud.</li>
+     * <li>Call the BindAccount operation to bind the multi-cloud accounts corresponding to the preceding AccessKeys to CTDR. You can call the ListBindAccount operation to query the BindId of the binding record.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Lists the AccessKey IDs for attached multicloud accounts.</p>
+     * <p>Queries the list of bound multi-cloud AccessKey IDs.</p>
      * 
      * @param request ListAccountAccessIdRequest
      * @return ListAccountAccessIdResponse
@@ -3601,8 +3690,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation to query the list of accounts by log, you must activate the Cloud Threat Detection and Response (CTDR) service. You can activate the service by calling the EnableServiceForCloudSiem operation or through the threat analysis console in Security Center. This operation is unavailable if the service is not activated.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the accounts associated with a log.</p>
+     * <p>Queries the list of accounts by log.</p>
      * 
      * @param request ListAccountsByLogRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3653,8 +3745,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation to query the list of accounts by log, you must activate the Cloud Threat Detection and Response (CTDR) service. You can activate the service by calling the EnableServiceForCloudSiem operation or through the threat analysis console in Security Center. This operation is unavailable if the service is not activated.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the accounts associated with a log.</p>
+     * <p>Queries the list of accounts by log.</p>
      * 
      * @param request ListAccountsByLogRequest
      * @return ListAccountsByLogResponse
@@ -3666,7 +3761,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the cloud products supported by Threat Analysis for data ingestion.</p>
+     * <p>Queries the list of cloud services that are supported for data ingestion by threat detection and response.</p>
      * 
      * @param request ListAllProdsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3706,7 +3801,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the cloud products supported by Threat Analysis for data ingestion.</p>
+     * <p>Queries the list of cloud services that are supported for data ingestion by threat detection and response.</p>
      * 
      * @param request ListAllProdsRequest
      * @return ListAllProdsResponse
@@ -3718,7 +3813,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of automated response rules.</p>
+     * <p>Queries the list of automated response rules.</p>
      * 
      * @param request ListAutomateResponseConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3798,7 +3893,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of automated response rules.</p>
+     * <p>Queries the list of automated response rules.</p>
      * 
      * @param request ListAutomateResponseConfigsRequest
      * @return ListAutomateResponseConfigsResponse
@@ -3810,7 +3905,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists multicloud accounts bound to Threat Analysis.</p>
+     * <p>Lists the multi-cloud accounts that are bound to threat detection and response.</p>
      * 
      * @param request ListBindAccountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3854,7 +3949,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists multicloud accounts bound to Threat Analysis.</p>
+     * <p>Lists the multi-cloud accounts that are bound to threat detection and response.</p>
      * 
      * @param request ListBindAccountRequest
      * @return ListBindAccountResponse
@@ -3866,7 +3961,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all bound data sources.</p>
+     * <p>Enumerates all data sources.</p>
      * 
      * @param request ListBindDataSourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3906,7 +4001,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all bound data sources.</p>
+     * <p>Enumerates all data sources.</p>
      * 
      * @param request ListBindDataSourcesRequest
      * @return ListBindDataSourcesResponse
@@ -4130,7 +4225,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of test results for a custom rule.</p>
+     * <p>Queries the list of test results for custom rules.</p>
      * 
      * @param request ListCustomizeRuleTestResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4198,7 +4293,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of test results for a custom rule.</p>
+     * <p>Queries the list of test results for custom rules.</p>
      * 
      * @param request ListCustomizeRuleTestResultRequest
      * @return ListCustomizeRuleTestResultResponse
@@ -4210,7 +4305,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the logs for a data source.</p>
+     * <p>Queries the logs of a data source.</p>
      * 
      * @param request ListDataSourceLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4254,7 +4349,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the logs for a data source.</p>
+     * <p>Queries the logs of a data source.</p>
      * 
      * @param request ListDataSourceLogsRequest
      * @return ListDataSourceLogsResponse
@@ -4266,7 +4361,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the types of multicloud data sources that Threat Analysis supports.</p>
+     * <p>Enumerates the multi-cloud data source types that are supported by threat analysis.</p>
      * 
      * @param request ListDataSourceTypesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4302,7 +4397,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the types of multicloud data sources that Threat Analysis supports.</p>
+     * <p>Enumerates the multi-cloud data source types that are supported by threat analysis.</p>
      * 
      * @param request ListDataSourceTypesRequest
      * @return ListDataSourceTypesResponse
@@ -4314,7 +4409,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the products and logs that are connected to threat analysis for an enterprise or a member, and the data shipping status of these logs.</p>
+     * <p>Queries the products and logs connected to Threat Analysis for the entire enterprise or regular members, as well as the data delivery status of these logs.</p>
      * 
      * @param request ListDeliveryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4354,7 +4449,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the products and logs that are connected to threat analysis for an enterprise or a member, and the data shipping status of these logs.</p>
+     * <p>Queries the products and logs connected to Threat Analysis for the entire enterprise or regular members, as well as the data delivery status of these logs.</p>
      * 
      * @param request ListDeliveryRequest
      * @return ListDeliveryResponse
@@ -4614,7 +4709,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the log ingestion details for a specific product.</p>
+     * <p>Queries the log onboarding details for the product.</p>
      * 
      * @param request ListImportedLogsByProdRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4662,7 +4757,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the log ingestion details for a specific product.</p>
+     * <p>Queries the log onboarding details for the product.</p>
      * 
      * @param request ListImportedLogsByProdRequest
      * @return ListImportedLogsByProdResponse
@@ -4730,7 +4825,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the Alibaba Cloud accounts that are managed by the multi-account control feature of Threat Analysis. An account must be managed to use features such as log collection and event handling.</p>
+     * <p>Lists the Alibaba Cloud accounts that are managed by the multi-account management feature of Threat Analysis. Only managed accounts can use features such as log ingestion and event handling in Threat Analysis.</p>
      * 
      * @param request ListRdUsersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4762,7 +4857,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the Alibaba Cloud accounts that are managed by the multi-account control feature of Threat Analysis. An account must be managed to use features such as log collection and event handling.</p>
+     * <p>Lists the Alibaba Cloud accounts that are managed by the multi-account management feature of Threat Analysis. Only managed accounts can use features such as log ingestion and event handling in Threat Analysis.</p>
      * 
      * @param request ListRdUsersRequest
      * @return ListRdUsersResponse
@@ -4773,8 +4868,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation to modify a bound cloud account, complete the following steps in order:</p>
+     * <ol>
+     * <li>Configure the AccessKey credentials of a third-party cloud provider (Tencent Cloud or Huawei Cloud) in Security Center (SAS).</li>
+     * <li>Call the BindAccount operation to create a binding record and obtain the BindId.</li>
+     * <li>Call this operation (ModifyBindAccount) with the BindId to modify the bound account.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Modifies a bound Alibaba Cloud account.</p>
+     * <p>Modifies a bound cloud account.</p>
      * 
      * @param request ModifyBindAccountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4833,8 +4936,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation to modify a bound cloud account, complete the following steps in order:</p>
+     * <ol>
+     * <li>Configure the AccessKey credentials of a third-party cloud provider (Tencent Cloud or Huawei Cloud) in Security Center (SAS).</li>
+     * <li>Call the BindAccount operation to create a binding record and obtain the BindId.</li>
+     * <li>Call this operation (ModifyBindAccount) with the BindId to modify the bound account.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Modifies a bound Alibaba Cloud account.</p>
+     * <p>Modifies a bound cloud account.</p>
      * 
      * @param request ModifyBindAccountRequest
      * @return ModifyBindAccountResponse
@@ -4845,6 +4956,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation to update a data source, complete the following prerequisites in sequence:</p>
+     * <ol>
+     * <li>Purchase and activate Cloud Threat Detection and Response (CTDR).</li>
+     * <li>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</li>
+     * <li>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of the third-party cloud provider.</li>
+     * <li>Call the BindAccount operation to bind the third-party cloud account.</li>
+     * <li>Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId), and then call this operation to update the data source.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
      * <p>Modifies the description of an existing data source.</p>
      * 
@@ -4905,6 +5026,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation to update a data source, complete the following prerequisites in sequence:</p>
+     * <ol>
+     * <li>Purchase and activate Cloud Threat Detection and Response (CTDR).</li>
+     * <li>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</li>
+     * <li>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of the third-party cloud provider.</li>
+     * <li>Call the BindAccount operation to bind the third-party cloud account.</li>
+     * <li>Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId), and then call this operation to update the data source.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
      * <p>Modifies the description of an existing data source.</p>
      * 
@@ -4918,7 +5049,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the description of a data source log.</p>
+     * <p>Modifies the description of logs added to a data source.</p>
      * 
      * @param request ModifyDataSourceLogRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4978,7 +5109,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the description of a data source log.</p>
+     * <p>Modifies the description of logs added to a data source.</p>
      * 
      * @param request ModifyDataSourceLogRequest
      * @return ModifyDataSourceLogResponse
@@ -4990,7 +5121,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables log delivery for integrated cloud services.</p>
+     * <p>Enables log delivery for onboarded cloud services.</p>
      * 
      * @param request OpenDeliveryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5038,7 +5169,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables log delivery for integrated cloud services.</p>
+     * <p>Enables log delivery for onboarded cloud services.</p>
      * 
      * @param request OpenDeliveryRequest
      * @return OpenDeliveryResponse
@@ -5254,7 +5385,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submits a custom rule for testing.</p>
+     * <p>Submits a custom rule test.</p>
      * 
      * @param request PostCustomizeRuleTestRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5306,7 +5437,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submits a custom rule for testing.</p>
+     * <p>Submits a custom rule test.</p>
      * 
      * @param request PostCustomizeRuleTestRequest
      * @return PostCustomizeRuleTestResponse
@@ -5474,7 +5605,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Finishes the test for a custom rule.</p>
+     * <p>Ends the custom rule test.</p>
      * 
      * @param request PostFinishCustomizeRuleTestRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5518,7 +5649,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Finishes the test for a custom rule.</p>
+     * <p>Ends the custom rule test.</p>
      * 
      * @param request PostFinishCustomizeRuleTestRequest
      * @return PostFinishCustomizeRuleTestResponse
@@ -5530,7 +5661,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the statuses of custom rules.</p>
+     * <p>Updates the status of a custom rule.</p>
      * 
      * @param request PostRuleStatusChangeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5582,7 +5713,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the statuses of custom rules.</p>
+     * <p>Updates the status of a custom rule.</p>
      * 
      * @param request PostRuleStatusChangeRequest
      * @return PostRuleStatusChangeResponse
@@ -5646,7 +5777,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets user settings, such as the storage duration and storage region.</p>
+     * <p>Saves user-configured storage information such as the retention period and storage region.</p>
      * 
      * @param request SetStorageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5694,7 +5825,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets user settings, such as the storage duration and storage region.</p>
+     * <p>Saves user-configured storage information such as the retention period and storage region.</p>
      * 
      * @param request SetStorageRequest
      * @return SetStorageResponse
@@ -5706,7 +5837,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submits a batch of log ingestion tasks.</p>
+     * <p>Submits multiple onboarding tasks.</p>
      * 
      * @param request SubmitImportLogTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5766,7 +5897,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submits a batch of log ingestion tasks.</p>
+     * <p>Submits multiple onboarding tasks.</p>
      * 
      * @param request SubmitImportLogTasksRequest
      * @return SubmitImportLogTasksResponse
@@ -5778,7 +5909,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the status of an automated response rule.</p>
+     * <p>Updates the status of automated response rules.</p>
      * 
      * @param request UpdateAutomateResponseConfigStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5826,7 +5957,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the status of an automated response rule.</p>
+     * <p>Updates the status of automated response rules.</p>
      * 
      * @param request UpdateAutomateResponseConfigStatusRequest
      * @return UpdateAutomateResponseConfigStatusResponse
@@ -5838,7 +5969,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds or updates alert whitelist rules.</p>
+     * <p>Adds or updates an alert whitelist rule.</p>
      * 
      * @param request UpdateWhiteRuleListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5890,7 +6021,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds or updates alert whitelist rules.</p>
+     * <p>Adds or updates an alert whitelist rule.</p>
      * 
      * @param request UpdateWhiteRuleListRequest
      * @return UpdateWhiteRuleListResponse
