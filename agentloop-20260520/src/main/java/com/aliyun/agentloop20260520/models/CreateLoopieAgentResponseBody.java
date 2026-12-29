@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreateLoopieAgentResponseBody extends TeaModel {
     /**
+     * <p>The time when the agent was created. This field may be omitted in the creation response. You can call GetLoopieAgent to query it.</p>
+     * 
      * <strong>example:</strong>
      * <p>2026-12-01T08:00:00Z</p>
      */
@@ -12,13 +14,17 @@ public class CreateLoopieAgentResponseBody extends TeaModel {
     public String createdAt;
 
     /**
+     * <p>The description submitted in the current request. After a repeated creation, you can call GetLoopieAgent to query the saved description.</p>
+     * 
      * <strong>example:</strong>
-     * <p>AgentLoop 全局助手</p>
+     * <p>AgentLoop global assistant</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
+     * <p>The business name of the Loopie assistant. This name is used when creating a session.</p>
+     * 
      * <strong>example:</strong>
      * <p>agentloop_bot</p>
      */
@@ -26,6 +32,8 @@ public class CreateLoopieAgentResponseBody extends TeaModel {
     public String name;
 
     /**
+     * <p>The unique identifier of the request, which is used for troubleshooting.</p>
+     * 
      * <strong>example:</strong>
      * <p>7B6B5D4C-3F28-4AE2-9BCF-98B4A7A3C211</p>
      */
@@ -33,6 +41,8 @@ public class CreateLoopieAgentResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The time when the agent was last updated. This field may be omitted in the creation response. You can call GetLoopieAgent to query it.</p>
+     * 
      * <strong>example:</strong>
      * <p>2026-12-01T09:00:00Z</p>
      */
@@ -40,6 +50,8 @@ public class CreateLoopieAgentResponseBody extends TeaModel {
     public String updatedAt;
 
     /**
+     * <p>The ID of the Alibaba Cloud account to which the agent belongs.</p>
+     * 
      * <strong>example:</strong>
      * <p>1234567890123456</p>
      */

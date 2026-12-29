@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class CreateChatResponseBody extends TeaModel {
     /**
-     * <p>The messages contained in the current event. The text may be partial, so you must continue to read subsequent events.</p>
+     * <p>The messages contained in the current event. It may contain only partial text, so you must continue to read subsequent events.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{&quot;role&quot;:&quot;assistant&quot;,&quot;version&quot;:&quot;v0.1.0&quot;,&quot;contents&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;value&quot;:&quot;There is a dataset in the current workspace.&quot;}]}]</p>
+     * <p>[{&quot;role&quot;:&quot;assistant&quot;,&quot;version&quot;:&quot;v0.1.0&quot;,&quot;contents&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;value&quot;:&quot;There is one dataset in the current workspace.&quot;}]}]</p>
      */
     @NameInMap("messages")
     public java.util.List<CreateChatResponseBodyMessages> messages;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>7B6B5D4C-3F28-4AE2-9BCF-98B4A7A3C211</p>
@@ -80,7 +80,7 @@ public class CreateChatResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> artifacts;
 
         /**
-         * <p>The current call ID.</p>
+         * <p>The ID of the current call.</p>
          * 
          * <strong>example:</strong>
          * <p>call-abc123</p>
@@ -89,16 +89,16 @@ public class CreateChatResponseBody extends TeaModel {
         public String callId;
 
         /**
-         * <p>The list of message contents. Read the value field in segments where the type is text to obtain the text.</p>
+         * <p>The list of message contents. Read the value field in the fragment where type is text to obtain the text.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;type&quot;:&quot;text&quot;,&quot;value&quot;:&quot;There is a dataset in the current workspace.&quot;}]</p>
+         * <p>[{&quot;type&quot;:&quot;text&quot;,&quot;value&quot;:&quot;There is one dataset in the current workspace.&quot;}]</p>
          */
         @NameInMap("contents")
         public java.util.List<java.util.Map<String, ?>> contents;
 
         /**
-         * <p>The supplementary description of the message. This field may not be returned.</p>
+         * <p>The supplementary description of the message, which may not be returned.</p>
          * 
          * <strong>example:</strong>
          * <p>Query completed</p>
@@ -116,7 +116,7 @@ public class CreateChatResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> events;
 
         /**
-         * <p>The parent call ID.</p>
+         * <p>The ID of the parent call.</p>
          * 
          * <strong>example:</strong>
          * <p>call-parent-01</p>
@@ -134,7 +134,7 @@ public class CreateChatResponseBody extends TeaModel {
         public String role;
 
         /**
-         * <p>The legacy message sequence number. This field may not be returned. Process messages in the order they arrive.</p>
+         * <p>The legacy message sequence number, which may not be returned. Process messages in the order they arrive.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -143,7 +143,7 @@ public class CreateChatResponseBody extends TeaModel {
         public Integer seq;
 
         /**
-         * <p>The message timestamp as a string in nanoseconds.</p>
+         * <p>The message timestamp, represented as a string in nanoseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1796112000000000000</p>
@@ -161,7 +161,7 @@ public class CreateChatResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> tools;
 
         /**
-         * <p>The message type. This field may not be returned. Determine the content type based on the type field in contents.</p>
+         * <p>The message type, which may not be returned. Determine the content type based on the type field in contents.</p>
          * 
          * <strong>example:</strong>
          * <p>message</p>

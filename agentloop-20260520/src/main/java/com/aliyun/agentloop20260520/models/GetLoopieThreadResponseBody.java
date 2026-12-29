@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetLoopieThreadResponseBody extends TeaModel {
     /**
-     * <p>The session attributes. For a global assistant session, the entry_type is global_assistant. The agentspace and business_region represent the business space and region, respectively.</p>
+     * <p>The thread attributes. For a global assistant thread, the entry_type is global_assistant. The agentspace and business_region fields represent the business workspace and region, respectively.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;agentspace&quot;:&quot;demo-space&quot;,&quot;entry_type&quot;:&quot;global_assistant&quot;,&quot;business_region&quot;:&quot;cn-beijing&quot;}</p>
@@ -14,7 +14,7 @@ public class GetLoopieThreadResponseBody extends TeaModel {
     public java.util.Map<String, String> attributes;
 
     /**
-     * <p>The time when the session was created.</p>
+     * <p>The time when the thread was created.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-12-01T08:00:00Z</p>
@@ -32,7 +32,7 @@ public class GetLoopieThreadResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The session status, such as active or archived. The status of a completed session may be archived. This field can be empty if it is not set.</p>
+     * <p>The thread status, such as active or archived. The status of a thread with completed conversations may be archived. If the status is not set, this field may be empty.</p>
      * 
      * <strong>example:</strong>
      * <p>active</p>
@@ -41,7 +41,7 @@ public class GetLoopieThreadResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The session ID.</p>
+     * <p>The thread ID.</p>
      * 
      * <strong>example:</strong>
      * <p>thread-abc123</p>
@@ -50,7 +50,7 @@ public class GetLoopieThreadResponseBody extends TeaModel {
     public String threadId;
 
     /**
-     * <p>The session title.</p>
+     * <p>The thread title.</p>
      * 
      * <strong>example:</strong>
      * <p>Query dataset</p>
@@ -59,7 +59,7 @@ public class GetLoopieThreadResponseBody extends TeaModel {
     public String title;
 
     /**
-     * <p>The time when the session was last updated.</p>
+     * <p>The time when the thread was last updated.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-12-01T08:05:00Z</p>
@@ -68,7 +68,7 @@ public class GetLoopieThreadResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The project and workspace information associated with the session.</p>
+     * <p>The project and workspace information associated with the thread.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;project&quot;:&quot;demo-project&quot;,&quot;workspace&quot;:&quot;demo-workspace&quot;}</p>
@@ -77,7 +77,7 @@ public class GetLoopieThreadResponseBody extends TeaModel {
     public GetLoopieThreadResponseBodyVariables variables;
 
     /**
-     * <p>The session version number. The server generates this value when a session is created or updated. It may be a 19-digit integer. Read this value as a 64-bit signed integer.</p>
+     * <p>The thread version number. The server generates this value when a thread is created or updated. The value may be a 19-digit integer. Read this value as a 64-bit signed integer.</p>
      * 
      * <strong>example:</strong>
      * <p>1796112300000000000</p>

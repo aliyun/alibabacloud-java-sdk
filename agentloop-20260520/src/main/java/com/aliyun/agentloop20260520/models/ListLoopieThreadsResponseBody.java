@@ -155,7 +155,7 @@ public class ListLoopieThreadsResponseBody extends TeaModel {
 
     public static class ListLoopieThreadsResponseBodyThreads extends TeaModel {
         /**
-         * <p>The session attributes. For global assistant sessions, the entry_type is global_assistant. The agentspace and business_region attributes represent the business workspace and region, respectively.</p>
+         * <p>The session attributes. For global assistant sessions, the entry_type attribute is global_assistant. The agentspace and business_region attributes indicate the business workspace and region, respectively.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;agentspace&quot;:&quot;demo-space&quot;,&quot;entry_type&quot;:&quot;global_assistant&quot;,&quot;business_region&quot;:&quot;cn-beijing&quot;}</p>
@@ -209,7 +209,7 @@ public class ListLoopieThreadsResponseBody extends TeaModel {
         public String updateTime;
 
         /**
-         * <p>The project and workspace information associated with the session.</p>
+         * <p>The information about the project and workspace associated with the session.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;project&quot;:&quot;demo-project&quot;,&quot;workspace&quot;:&quot;demo-workspace&quot;}</p>
@@ -218,7 +218,7 @@ public class ListLoopieThreadsResponseBody extends TeaModel {
         public ListLoopieThreadsResponseBodyThreadsVariables variables;
 
         /**
-         * <p>The session version number. The server generates this value when creating or updating a session. It may be a 19-digit integer. Read it as a 64-bit signed integer.</p>
+         * <p>The session version number. The server generates this value when creating or updating a session. The value may be a 19-digit integer. Read this value as a 64-bit signed integer.</p>
          * 
          * <strong>example:</strong>
          * <p>1796112300000000000</p>

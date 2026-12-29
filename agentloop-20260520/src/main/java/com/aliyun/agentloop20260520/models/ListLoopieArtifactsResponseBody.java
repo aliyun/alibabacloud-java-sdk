@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListLoopieArtifactsResponseBody extends TeaModel {
     /**
-     * <p>The list of files and subdirectories in the current folder.</p>
+     * <p>The list of files and subdirectories in the current directory.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;path&quot;:&quot;threads/thread-abc123/report.md&quot;,&quot;size&quot;:2048,&quot;lastModified&quot;:&quot;2026-12-01T08:05:00Z&quot;,&quot;isDirectory&quot;:false}]</p>
@@ -14,7 +14,7 @@ public class ListLoopieArtifactsResponseBody extends TeaModel {
     public java.util.List<ListLoopieArtifactsResponseBodyArtifacts> artifacts;
 
     /**
-     * <p>The maximum number of files and folders to return per page.</p>
+     * <p>The maximum number of files and directories to return per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class ListLoopieArtifactsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next page. If this parameter is not returned or is empty, the last page is reached.</p>
+     * <p>The pagination token for the next page. If this parameter is not returned or is empty, it indicates that the last page is reached.</p>
      * 
      * <strong>example:</strong>
      * <p>token-example-002</p>
@@ -79,7 +79,7 @@ public class ListLoopieArtifactsResponseBody extends TeaModel {
 
     public static class ListLoopieArtifactsResponseBodyArtifacts extends TeaModel {
         /**
-         * <p>Indicates whether the item is a folder. A value of true indicates a folder, and a value of false indicates a file.</p>
+         * <p>Indicates whether the item is a directory. A value of true indicates a directory, and a value of false indicates a file.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -88,7 +88,7 @@ public class ListLoopieArtifactsResponseBody extends TeaModel {
         public Boolean isDirectory;
 
         /**
-         * <p>The last modified time of the file. An empty string may be returned for a folder.</p>
+         * <p>The last modified time of the file. An empty string may be returned for a directory.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T08:05:00Z</p>
@@ -97,7 +97,7 @@ public class ListLoopieArtifactsResponseBody extends TeaModel {
         public String lastModified;
 
         /**
-         * <p>The relative path of the file or folder. When downloading a file, pass the file path as artifactPath.</p>
+         * <p>The relative path of the file or directory. When downloading a file, pass the file path as the artifactPath parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>threads/thread-abc123/report.md</p>

@@ -32,7 +32,7 @@ public class ListLoopieThreadsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Omit this parameter in the first query. In subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.</p>
+     * <p>The pagination token. Omit this parameter in the first query. For subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.</p>
      * 
      * <strong>example:</strong>
      * <p>token-example-001</p>

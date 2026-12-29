@@ -75,6 +75,15 @@ public class GetAgentSpaceResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The ID of the resource group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-acfmzmhzoaad5oq</p>
+     */
+    @NameInMap("resourceGroupId")
+    public String resourceGroupId;
+
+    /**
      * <p>The name of the Simple Log Service project.</p>
      * 
      * <strong>example:</strong>
@@ -171,6 +180,14 @@ public class GetAgentSpaceResponseBody extends TeaModel {
         return this.requestId;
     }
 
+    public GetAgentSpaceResponseBody setResourceGroupId(String resourceGroupId) {
+        this.resourceGroupId = resourceGroupId;
+        return this;
+    }
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
+    }
+
     public GetAgentSpaceResponseBody setSlsProject(String slsProject) {
         this.slsProject = slsProject;
         return this;
@@ -197,7 +214,7 @@ public class GetAgentSpaceResponseBody extends TeaModel {
 
     public static class GetAgentSpaceResponseBodyMseNamespace extends TeaModel {
         /**
-         * <p>The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that you select and attach an existing namespace when creating the AgentSpace.</p>
+         * <p>The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.</p>
          * 
          * <strong>example:</strong>
          * <p>AutoCreated</p>

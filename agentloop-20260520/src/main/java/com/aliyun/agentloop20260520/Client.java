@@ -221,6 +221,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("mseNamespaceId", request.mseNamespaceId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
+            body.put("resourceGroupId", request.resourceGroupId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.trajectoryEmbeddingEnabled)) {
             body.put("trajectoryEmbeddingEnabled", request.trajectoryEmbeddingEnabled);
         }
@@ -263,11 +267,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, initialize <code>agentloop_bot</code> by using <code>CreateLoopieAgent</code> and call <code>CreateLoopieThread</code> to obtain the <code>threadId</code>. Use <code>action=create</code> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <code>data</code>, and concatenate the text fragments in <code>messages[].contents[]</code> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <code>error</code> events.
-     * Sending <code>create</code> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <code>reconnect</code>. To stop the generation, set the action to <code>stop</code>.</p>
+     * <p>Before calling this operation, initialize <code>agentloop_bot</code> by using <code>CreateLoopieAgent</code> and call <code>CreateLoopieThread</code> to obtain the <code>threadId</code>. Use <code>action=create</code> for both the first question and follow-up questions. Read SSE events one by one, parse the JSON in <code>data</code>, and concatenate the text fragments in <code>messages[].contents[]</code> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <code>error</code> events.
+     * Sending concurrent <code>create</code> requests in the same session aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <code>reconnect</code>. To stop, set the action to <code>stop</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).</p>
+     * <p>Sends a message to a Loopie session and receives responses through Server-Sent Events (SSE).</p>
      * 
      * @param request CreateChatRequest
      * @param headers map
@@ -321,11 +325,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, initialize <code>agentloop_bot</code> by using <code>CreateLoopieAgent</code> and call <code>CreateLoopieThread</code> to obtain the <code>threadId</code>. Use <code>action=create</code> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <code>data</code>, and concatenate the text fragments in <code>messages[].contents[]</code> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <code>error</code> events.
-     * Sending <code>create</code> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <code>reconnect</code>. To stop the generation, set the action to <code>stop</code>.</p>
+     * <p>Before calling this operation, initialize <code>agentloop_bot</code> by using <code>CreateLoopieAgent</code> and call <code>CreateLoopieThread</code> to obtain the <code>threadId</code>. Use <code>action=create</code> for both the first question and follow-up questions. Read SSE events one by one, parse the JSON in <code>data</code>, and concatenate the text fragments in <code>messages[].contents[]</code> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <code>error</code> events.
+     * Sending concurrent <code>create</code> requests in the same session aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <code>reconnect</code>. To stop, set the action to <code>stop</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).</p>
+     * <p>Sends a message to a Loopie session and receives responses through Server-Sent Events (SSE).</p>
      * 
      * @param request CreateChatRequest
      * @return CreateChatResponse
@@ -1106,10 +1110,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>首次使用全局助手前调用一次，将 <code>name</code> 设为 <code>agentloop_bot</code>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <code>GetLoopieAgent</code> 查询，或调用 <code>CreateLoopieThread</code> 创建会话。</p>
+     * <p>Call this operation once before using the global assistant for the first time, and set name to agentloop_bot. Repeatedly creating an agent with the same name under the same Alibaba Cloud account returns a success response and retains the existing configurations. After creation, you can call GetLoopieAgent to query the agent or call CreateLoopieThread to create a session.</p>
      * 
      * <b>summary</b> : 
-     * <p>为当前主账号创建 Loopie 智能体。</p>
+     * <p>Creates a Loopie agent for the current Alibaba Cloud account.</p>
      * 
      * @param request CreateLoopieAgentRequest
      * @param headers map
@@ -1147,10 +1151,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>首次使用全局助手前调用一次，将 <code>name</code> 设为 <code>agentloop_bot</code>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <code>GetLoopieAgent</code> 查询，或调用 <code>CreateLoopieThread</code> 创建会话。</p>
+     * <p>Call this operation once before using the global assistant for the first time, and set name to agentloop_bot. Repeatedly creating an agent with the same name under the same Alibaba Cloud account returns a success response and retains the existing configurations. After creation, you can call GetLoopieAgent to query the agent or call CreateLoopieThread to create a session.</p>
      * 
      * <b>summary</b> : 
-     * <p>为当前主账号创建 Loopie 智能体。</p>
+     * <p>Creates a Loopie agent for the current Alibaba Cloud account.</p>
      * 
      * @param request CreateLoopieAgentRequest
      * @return CreateLoopieAgentResponse
@@ -1163,10 +1167,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</p>
+     * <p>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format, and ensure that the file field is placed at the end. The form key is the dir concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.</p>
+     * <p>Requests temporary upload credentials to directly upload files to the Loopie artifact directory.</p>
      * 
      * @param request CreateLoopieArtifactUploadTokenRequest
      * @param headers map
@@ -1204,10 +1208,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</p>
+     * <p>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format, and ensure that the file field is placed at the end. The form key is the dir concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.</p>
+     * <p>Requests temporary upload credentials to directly upload files to the Loopie artifact directory.</p>
      * 
      * @param request CreateLoopieArtifactUploadTokenRequest
      * @return CreateLoopieArtifactUploadTokenResponse
@@ -1220,10 +1224,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</p>
+     * <p>Before using this operation for the first time, call <code>CreateLoopieAgent</code> to initialize <code>agentloop_bot</code>. In <code>attributes</code>, <code>agentspace</code>, <code>entry_type</code> (fixed to <code>global_assistant</code>), and <code>business_region</code> are required. Save the returned <code>threadId</code> and reuse it in subsequent conversations. Repeated calls create multiple sessions.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a Loopie session and returns the session ID for sending messages and querying history.</p>
+     * <p>Creates a Loopie session and returns the session ID used to send messages and query history.</p>
      * 
      * @param request CreateLoopieThreadRequest
      * @param headers map
@@ -1269,10 +1273,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</p>
+     * <p>Before using this operation for the first time, call <code>CreateLoopieAgent</code> to initialize <code>agentloop_bot</code>. In <code>attributes</code>, <code>agentspace</code>, <code>entry_type</code> (fixed to <code>global_assistant</code>), and <code>business_region</code> are required. Save the returned <code>threadId</code> and reuse it in subsequent conversations. Repeated calls create multiple sessions.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a Loopie session and returns the session ID for sending messages and querying history.</p>
+     * <p>Creates a Loopie session and returns the session ID used to send messages and query history.</p>
      * 
      * @param request CreateLoopieThreadRequest
      * @return CreateLoopieThreadResponse
@@ -2542,7 +2546,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the AgentSpace.</p>
+     * <p>Queries an AgentSpace.</p>
      * 
      * @param request GetAgentSpaceRequest
      * @param headers map
@@ -2570,7 +2574,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the AgentSpace.</p>
+     * <p>Queries an AgentSpace.</p>
      * 
      * @param request GetAgentSpaceRequest
      * @return GetAgentSpaceResponse
@@ -2726,7 +2730,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</p>
+     * <p>If no version is specified, this operation queries the current dataset. If a created version number is provided, it queries the corresponding historical version. You can obtain the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the description, field structure, labels, and favorite status of a dataset.</p>
@@ -2763,7 +2767,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</p>
+     * <p>If no version is specified, this operation queries the current dataset. If a created version number is provided, it queries the corresponding historical version. You can obtain the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the description, field structure, labels, and favorite status of a dataset.</p>
@@ -3208,10 +3212,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Obtain the <code>threadId</code> through <code>CreateLoopieThread</code> or <code>ListLoopieThreads</code>. To read historical messages, call <code>GetLoopieThreadData</code>.</p>
+     * <p>Obtain the threadId from CreateLoopieThread or ListLoopieThreads. To read historical messages, call GetLoopieThreadData.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the title, status, and context of a Loopie session by session ID.</p>
+     * <p>Queries the title, status, and context of a Loopie thread based on the thread ID.</p>
      * 
      * @param request GetLoopieThreadRequest
      * @param headers map
@@ -3239,10 +3243,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Obtain the <code>threadId</code> through <code>CreateLoopieThread</code> or <code>ListLoopieThreads</code>. To read historical messages, call <code>GetLoopieThreadData</code>.</p>
+     * <p>Obtain the threadId from CreateLoopieThread or ListLoopieThreads. To read historical messages, call GetLoopieThreadData.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the title, status, and context of a Loopie session by session ID.</p>
+     * <p>Queries the title, status, and context of a Loopie thread based on the thread ID.</p>
      * 
      * @param request GetLoopieThreadRequest
      * @return GetLoopieThreadResponse
@@ -3255,7 +3259,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <code>&lt;entry_context&gt;...&lt;/entry_context&gt;</code> system context tag, which can be stripped during display as needed.</p>
+     * <p>Use the <code>threadId</code> returned by <code>CreateLoopieThread</code> or <code>ListLoopieThreads</code>. Omit <code>nextToken</code> in the first request. If a non-empty <code>nextToken</code> is returned, use it to query the next page of the same session. The structure of a single message is consistent with the <code>CreateChat</code> response. The text of a user\&quot;s historical message may start with the <code>&lt;entry_context&gt;...&lt;/entry_context&gt;</code> system context tag, which can be stripped during display as needed.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the historical messages of a Loopie session by session ID by using paging.</p>
@@ -3296,7 +3300,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <code>&lt;entry_context&gt;...&lt;/entry_context&gt;</code> system context tag, which can be stripped during display as needed.</p>
+     * <p>Use the <code>threadId</code> returned by <code>CreateLoopieThread</code> or <code>ListLoopieThreads</code>. Omit <code>nextToken</code> in the first request. If a non-empty <code>nextToken</code> is returned, use it to query the next page of the same session. The structure of a single message is consistent with the <code>CreateChat</code> response. The text of a user\&quot;s historical message may start with the <code>&lt;entry_context&gt;...&lt;/entry_context&gt;</code> system context tag, which can be stripped during display as needed.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the historical messages of a Loopie session by session ID by using paging.</p>
@@ -3733,6 +3737,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("regionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
+            query.put("resourceGroupId", request.resourceGroupId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.tagShrink)) {
@@ -4492,10 +4500,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The session artifact folder uses <code>threads/{threadId}/</code>, and the upload folder uses <code>upload/</code> (replace the placeholder with the actual session ID). The path must not contain <code>..</code>, backslashes, or control characters. When downloading a file, pass the returned file <code>path</code> to <code>GetLoopieArtifactDownloadUrl</code>.</p>
+     * <p>The session artifact directory uses <code>threads/{threadId}/</code>, and the upload directory uses <code>upload/</code> (replace the placeholder with the actual session ID). The path must not contain <code>..</code>, backslashes, or control characters. When downloading a file, pass the returned file <code>path</code> to <code>GetLoopieArtifactDownloadUrl</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.</p>
+     * <p>Queries the Loopie artifact files and subdirectory in a specified folder by using paging.</p>
      * 
      * @param request ListLoopieArtifactsRequest
      * @param headers map
@@ -4537,10 +4545,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The session artifact folder uses <code>threads/{threadId}/</code>, and the upload folder uses <code>upload/</code> (replace the placeholder with the actual session ID). The path must not contain <code>..</code>, backslashes, or control characters. When downloading a file, pass the returned file <code>path</code> to <code>GetLoopieArtifactDownloadUrl</code>.</p>
+     * <p>The session artifact directory uses <code>threads/{threadId}/</code>, and the upload directory uses <code>upload/</code> (replace the placeholder with the actual session ID). The path must not contain <code>..</code>, backslashes, or control characters. When downloading a file, pass the returned file <code>path</code> to <code>GetLoopieArtifactDownloadUrl</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.</p>
+     * <p>Queries the Loopie artifact files and subdirectory in a specified folder by using paging.</p>
      * 
      * @param request ListLoopieArtifactsRequest
      * @return ListLoopieArtifactsResponse
@@ -4553,10 +4561,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Omit <code>nextToken</code> in the first request. If a non-empty <code>nextToken</code> is returned, keep the filter conditions unchanged and continue to paginate, even if the <code>threads</code> array on the current page is empty. When filtering for global assistant sessions, filter by <code>attributes.entry_type</code> being <code>global_assistant</code> in the returned items.</p>
+     * <p>Omit nextToken in the first request. If a non-empty nextToken is returned, continue pagination with the same filter conditions, even if the threads array on the current page is empty. When filtering for global assistant sessions, filter by attributes.entry_type equal to global_assistant in the returned items.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.</p>
+     * <p>Queries the Loopie session list by paging to retrieve information such as session IDs, titles, and statuses.</p>
      * 
      * @param request ListLoopieThreadsRequest
      * @param headers map
@@ -4618,10 +4626,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Omit <code>nextToken</code> in the first request. If a non-empty <code>nextToken</code> is returned, keep the filter conditions unchanged and continue to paginate, even if the <code>threads</code> array on the current page is empty. When filtering for global assistant sessions, filter by <code>attributes.entry_type</code> being <code>global_assistant</code> in the returned items.</p>
+     * <p>Omit nextToken in the first request. If a non-empty nextToken is returned, continue pagination with the same filter conditions, even if the threads array on the current page is empty. When filtering for global assistant sessions, filter by attributes.entry_type equal to global_assistant in the returned items.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.</p>
+     * <p>Queries the Loopie session list by paging to retrieve information such as session IDs, titles, and statuses.</p>
      * 
      * @param request ListLoopieThreadsRequest
      * @return ListLoopieThreadsResponse

@@ -5,13 +5,17 @@ import com.aliyun.tea.*;
 
 public class CreateLoopieAgentRequest extends TeaModel {
     /**
+     * <p>The description of the agent. The existing description is not updated when you repeatedly create the agent.</p>
+     * 
      * <strong>example:</strong>
-     * <p>AgentLoop 全局助手</p>
+     * <p>AgentLoop global assistant</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
+     * <p>The business name of the Loopie assistant. This parameter is required. Set this parameter to agentloop_bot.</p>
+     * 
      * <strong>example:</strong>
      * <p>agentloop_bot</p>
      */

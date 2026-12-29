@@ -14,7 +14,7 @@ public class CreateLoopieThreadRequest extends TeaModel {
     public String agentspace;
 
     /**
-     * <p>The attributes of the session. For a global assistant session, you must set agentspace to the name of the AgentSpace, entry_type to global_assistant, and business_region to the ID of the region where your business is located.</p>
+     * <p>The session attributes. For a global assistant session, you must set agentspace to the name of the AgentSpace, entry_type to global_assistant, and business_region to the ID of the region where your business is located.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;agentspace&quot;:&quot;demo-space&quot;,&quot;entry_type&quot;:&quot;global_assistant&quot;,&quot;business_region&quot;:&quot;cn-beijing&quot;}</p>

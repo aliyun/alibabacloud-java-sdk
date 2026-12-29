@@ -14,7 +14,7 @@ public class CreateLoopieThreadResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the new session. Pass this value when you call CreateChat to send messages.</p>
+     * <p>The ID of the new session. Pass this value when you call CreateChat to send a message.</p>
      * 
      * <strong>example:</strong>
      * <p>thread-abc123</p>

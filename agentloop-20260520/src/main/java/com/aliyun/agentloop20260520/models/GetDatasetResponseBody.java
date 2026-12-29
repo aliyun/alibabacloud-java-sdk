@@ -14,13 +14,13 @@ public class GetDatasetResponseBody extends TeaModel {
     public String agentSpace;
 
     /**
-     * <p>复制自数据广场时的开源许可证与来源归属快照信息。</p>
+     * <p>The snapshot information of the open-source license and source attribution when copied from the data marketplace.</p>
      */
     @NameInMap("attribution")
     public GetDatasetResponseBodyAttribution attribution;
 
     /**
-     * <p>The time when the resource was created in RFC 3339 format.</p>
+     * <p>The time when the resource was created, in RFC 3339 format.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
      * 
      * <strong>example:</strong>
@@ -77,7 +77,7 @@ public class GetDatasetResponseBody extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>D17DE39E-6C62-50E3-9EB7-FDE41BB0D43D</p>
@@ -116,7 +116,7 @@ public class GetDatasetResponseBody extends TeaModel {
     public Integer ttlDays;
 
     /**
-     * <p>The time when the resource was last updated in RFC 3339 format.</p>
+     * <p>The time when the resource was last updated, in RFC 3339 format.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
      * 
      * <strong>example:</strong>
@@ -228,6 +228,8 @@ public class GetDatasetResponseBody extends TeaModel {
 
     public static class GetDatasetResponseBodyAttribution extends TeaModel {
         /**
+         * <p>The author or publisher of the dataset.</p>
+         * 
          * <strong>example:</strong>
          * <p>Datacurve AI</p>
          */
@@ -235,6 +237,8 @@ public class GetDatasetResponseBody extends TeaModel {
         public String author;
 
         /**
+         * <p>The ID of the source entry in the data marketplace.</p>
+         * 
          * <strong>example:</strong>
          * <p>deepswe</p>
          */
@@ -242,6 +246,8 @@ public class GetDatasetResponseBody extends TeaModel {
         public String catalogId;
 
         /**
+         * <p>The SPDX identifier of the open-source license.</p>
+         * 
          * <strong>example:</strong>
          * <p>Apache-2.0</p>
          */
@@ -249,6 +255,8 @@ public class GetDatasetResponseBody extends TeaModel {
         public String license;
 
         /**
+         * <p>The full text of the open-source license.</p>
+         * 
          * <strong>example:</strong>
          * <p>Apache License, Version 2.0</p>
          */
@@ -256,6 +264,8 @@ public class GetDatasetResponseBody extends TeaModel {
         public String licenseText;
 
         /**
+         * <p>The name of the source dataset.</p>
+         * 
          * <strong>example:</strong>
          * <p>DeepSWE</p>
          */
@@ -263,6 +273,8 @@ public class GetDatasetResponseBody extends TeaModel {
         public String name;
 
         /**
+         * <p>The content of the open-source attribution notice.</p>
+         * 
          * <strong>example:</strong>
          * <p>DeepSWE by Datacurve AI, licensed under Apache-2.0</p>
          */
@@ -270,6 +282,8 @@ public class GetDatasetResponseBody extends TeaModel {
         public String notice;
 
         /**
+         * <p>The version identifier of the source dataset.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-12-21</p>
          */
@@ -277,6 +291,8 @@ public class GetDatasetResponseBody extends TeaModel {
         public String releaseId;
 
         /**
+         * <p>The SHA-256 checksum of the source data package.</p>
+         * 
          * <strong>example:</strong>
          * <p>0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
          */
@@ -284,6 +300,8 @@ public class GetDatasetResponseBody extends TeaModel {
         public String sha256;
 
         /**
+         * <p>The URL of the upstream open-source repository.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://github.com/datacurve-ai/deep-swe">https://github.com/datacurve-ai/deep-swe</a></p>
          */
@@ -291,6 +309,8 @@ public class GetDatasetResponseBody extends TeaModel {
         public String sourceUrl;
 
         /**
+         * <p>The variant identifier of the source dataset.</p>
+         * 
          * <strong>example:</strong>
          * <p>sample-20</p>
          */

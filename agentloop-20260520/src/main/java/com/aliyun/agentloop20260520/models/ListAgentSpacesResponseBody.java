@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentSpacesResponseBody extends TeaModel {
     /**
-     * <p>The AgentSpaces information.</p>
+     * <p>The AgentSpace information.</p>
      */
     @NameInMap("agentSpaces")
     public java.util.List<ListAgentSpacesResponseBodyAgentSpaces> agentSpaces;
@@ -20,7 +20,7 @@ public class ListAgentSpacesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. This parameter is empty if no next page exists.</p>
+     * <p>The pagination token. This parameter is empty if there is no next page.</p>
      * 
      * <strong>example:</strong>
      * <p>b5754ef15c784abc8696d82790d2985c</p>
@@ -93,7 +93,7 @@ public class ListAgentSpacesResponseBody extends TeaModel {
 
     public static class ListAgentSpacesResponseBodyAgentSpacesMseNamespace extends TeaModel {
         /**
-         * <p>The attach method for the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.</p>
+         * <p>The binding method of the MSE namespace. AutoCreated indicates that the namespace is automatically created by AgentLoop. UserSelected indicates that an existing namespace is selected and bound during the creation of the AgentSpace.</p>
          * 
          * <strong>example:</strong>
          * <p>AutoCreated</p>
@@ -246,6 +246,15 @@ public class ListAgentSpacesResponseBody extends TeaModel {
         public String regionId;
 
         /**
+         * <p>The resource group ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-aek65sd6g6cmnhi</p>
+         */
+        @NameInMap("resourceGroupId")
+        public String resourceGroupId;
+
+        /**
          * <p>The name of the Simple Log Service project.</p>
          * 
          * <strong>example:</strong>
@@ -255,7 +264,7 @@ public class ListAgentSpacesResponseBody extends TeaModel {
         public String slsProject;
 
         /**
-         * <p>Returns only AgentSpace tags that are active in the current region and match the local instance. An empty array is returned when it is confirmed that no tags exist. This field is omitted for entries in other regions, inactive entries, or entries that do not match the local instance. Omission of this field does not indicate the absence of tags.</p>
+         * <p>Returns only the tags of AgentSpaces that are active in the current region and match the local instance. The value is an empty array if it is confirmed that no tags exist. This field is omitted for entries in other regions, inactive entries, or entries that do not match the local instance. The omission of this field does not indicate the absence of tags.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;key&quot;:&quot;env&quot;,&quot;value&quot;:&quot;test&quot;}]</p>
@@ -324,6 +333,14 @@ public class ListAgentSpacesResponseBody extends TeaModel {
         }
         public String getRegionId() {
             return this.regionId;
+        }
+
+        public ListAgentSpacesResponseBodyAgentSpaces setResourceGroupId(String resourceGroupId) {
+            this.resourceGroupId = resourceGroupId;
+            return this;
+        }
+        public String getResourceGroupId() {
+            return this.resourceGroupId;
         }
 
         public ListAgentSpacesResponseBodyAgentSpaces setSlsProject(String slsProject) {
