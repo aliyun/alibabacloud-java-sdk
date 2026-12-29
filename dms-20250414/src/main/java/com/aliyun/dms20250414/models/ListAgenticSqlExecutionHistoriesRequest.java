@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     /**
-     * <p>The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own executions and those of their agents, while an agent queries only its own executions. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.</p>
+     * <p>The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own history and the history of their agents, while an agent queries only its own history. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.</p>
      * 
      * <strong>example:</strong>
      * <p>usr_10001</p>
@@ -50,7 +50,7 @@ public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     public String databaseUuid;
 
     /**
-     * <p>The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default value is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.</p>
+     * <p>The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default end time is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-06-01 00:00:00</p>
@@ -68,7 +68,23 @@ public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     public Integer page;
 
     /**
-     * <p>The execution scenario for exact matching. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow. If you do not specify this parameter, both scenarios are queried.</p>
+     * <p>Specifies whether to return only the execution history that involves protected objects. Valid values:</p>
+     * <ul>
+     * <li>true: Returns only records that involve sensitive data.</li>
+     * <li>false: Returns only records that explicitly do not involve sensitive data.
+     * If you do not specify this parameter, no filtering is applied. Standard row-level authorization is not considered as involving sensitive data.</li>
+     * </ul>
+     */
+    @NameInMap("ProtectedObjectInvolved")
+    public Boolean protectedObjectInvolved;
+
+    /**
+     * <p>The execution scenario for exact matching. Valid values:</p>
+     * <ul>
+     * <li>AGENT_QUERY: The agent directly executes the SQL statement.</li>
+     * <li>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+     * If you do not specify this parameter, both scenarios are queried.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>AGENT_QUERY</p>
@@ -86,7 +102,7 @@ public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     public Integer size;
 
     /**
-     * <p>The keyword for fuzzy matching based on the original SQL statement.</p>
+     * <p>The keyword for fuzzy matching against the original SQL statement.</p>
      * 
      * <strong>example:</strong>
      * <p>SELECT</p>
@@ -171,6 +187,14 @@ public class ListAgenticSqlExecutionHistoriesRequest extends TeaModel {
     }
     public Integer getPage() {
         return this.page;
+    }
+
+    public ListAgenticSqlExecutionHistoriesRequest setProtectedObjectInvolved(Boolean protectedObjectInvolved) {
+        this.protectedObjectInvolved = protectedObjectInvolved;
+        return this;
+    }
+    public Boolean getProtectedObjectInvolved() {
+        return this.protectedObjectInvolved;
     }
 
     public ListAgenticSqlExecutionHistoriesRequest setScenario(String scenario) {

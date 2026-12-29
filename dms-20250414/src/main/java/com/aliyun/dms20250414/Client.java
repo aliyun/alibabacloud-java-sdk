@@ -4661,7 +4661,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.</p>
+     * <p>Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.</p>
      * 
      * @param request ListAgenticGlobalSqlExecutionHistoriesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4696,6 +4696,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.page)) {
             query.put("Page", request.page);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.protectedObjectInvolved)) {
+            query.put("ProtectedObjectInvolved", request.protectedObjectInvolved);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.scenario)) {
@@ -4737,7 +4741,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.</p>
+     * <p>Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.</p>
      * 
      * @param request ListAgenticGlobalSqlExecutionHistoriesRequest
      * @return ListAgenticGlobalSqlExecutionHistoriesResponse
@@ -4858,6 +4862,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.page)) {
             query.put("Page", request.page);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.protectedObjectInvolved)) {
+            query.put("ProtectedObjectInvolved", request.protectedObjectInvolved);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.scenario)) {

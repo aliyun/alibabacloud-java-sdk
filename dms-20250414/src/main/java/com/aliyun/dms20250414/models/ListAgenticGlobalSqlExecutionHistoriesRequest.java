@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     /**
-     * <p>The ID of the actor. User IDs start with usr_, and agent IDs start with agt_. If not specified, all records within the current tenant are queried. If a user ID is specified, the records of the user and their agents are included. If an agent ID is specified, only the records of the agent are matched. The actor must belong to the current tenant.</p>
+     * <p>The ID of the actor. A user ID starts with usr_, and an agent ID starts with agt_. If you do not specify this parameter, all records within the current tenant are queried. If you specify a user ID, the records of the user and the agents under the user are included. If you specify an agent ID, only the records of the agent are matched. The actor must belong to the current tenant.</p>
      * 
      * <strong>example:</strong>
      * <p>usr_10001</p>
@@ -14,7 +14,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String actorId;
 
     /**
-     * <p>The name of the actor for exact match.</p>
+     * <p>The name of the actor for exact matching.</p>
      * 
      * <strong>example:</strong>
      * <p>demo-user</p>
@@ -23,7 +23,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String actorName;
 
     /**
-     * <p>The type of the actor for exact match. Valid values: HUMAN and AGENT.</p>
+     * <p>The type of the actor for exact matching. Valid values: HUMAN and AGENT.</p>
      * 
      * <strong>example:</strong>
      * <p>HUMAN</p>
@@ -32,7 +32,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String actorType;
 
     /**
-     * <p>The catalog UUID for exact match. You can obtain this value by calling ListAgenticCatalog or SearchAgenticCatalog.</p>
+     * <p>The catalog UUID for exact matching. You can obtain this value by calling ListAgenticCatalog or SearchAgenticCatalog.</p>
      * 
      * <strong>example:</strong>
      * <p>mc-HZ-OfjcNc2z***</p>
@@ -41,7 +41,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String catalogUuid;
 
     /**
-     * <p>The database UUID for exact match. You can obtain this value by calling ListAgenticDatabase or SearchAgenticDatabase.</p>
+     * <p>The database UUID for exact matching. You can obtain this value by calling ListAgenticDatabase or SearchAgenticDatabase.</p>
      * 
      * <strong>example:</strong>
      * <p>md-HZ-fp9K7r***</p>
@@ -50,7 +50,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String databaseUuid;
 
     /**
-     * <p>The end time of the query, in the yyyy-MM-dd HH:mm:ss format. If not specified, the default value is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.</p>
+     * <p>The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default value is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-06-01 00:00:00</p>
@@ -59,7 +59,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The page number, starting from 1. Default value: 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -68,7 +68,23 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public Integer page;
 
     /**
-     * <p>The execution scenario for exact match. AGENT_QUERY indicates that the agent directly executes the SQL statement, and WORKFLOW_QUERY indicates that the SQL statement is asynchronously executed through a workflow. If not specified, both scenarios are queried.</p>
+     * <p>Specifies whether to return only the execution history that involves protected objects. Valid values:</p>
+     * <ul>
+     * <li>true: Returns only records that involve sensitive data.</li>
+     * <li>false: Returns only records that explicitly do not involve sensitive data.
+     * If you do not specify this parameter, no filtering is applied. Regular row-level authorization is not considered as involving sensitive data.</li>
+     * </ul>
+     */
+    @NameInMap("ProtectedObjectInvolved")
+    public Boolean protectedObjectInvolved;
+
+    /**
+     * <p>The execution scenario for exact matching. Valid values:</p>
+     * <ul>
+     * <li>AGENT_QUERY: The agent directly executes the SQL statement.</li>
+     * <li>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+     * If you do not specify this parameter, both scenarios are queried.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>AGENT_QUERY</p>
@@ -86,7 +102,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public Integer size;
 
     /**
-     * <p>The keyword for fuzzy match against the original SQL statement.</p>
+     * <p>The keyword for fuzzy matching based on the original SQL statement.</p>
      * 
      * <strong>example:</strong>
      * <p>SELECT</p>
@@ -95,7 +111,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String sqlKeyword;
 
     /**
-     * <p>The SQL type for exact match.</p>
+     * <p>The SQL type for exact matching.</p>
      * 
      * <strong>example:</strong>
      * <p>SELECT</p>
@@ -104,7 +120,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String sqlType;
 
     /**
-     * <p>The start time of the query, in the yyyy-MM-dd HH:mm:ss format. If not specified, the default time range is the last 7 days. If the specified time is earlier than 730 days ago or cannot be parsed, the query starts from 730 days ago.</p>
+     * <p>The start time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default time range is the last 7 days. If the specified time is earlier than 730 days ago or the format cannot be parsed, the query is performed based on the time 730 days ago.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-01-01 00:00:00</p>
@@ -171,6 +187,14 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     }
     public Integer getPage() {
         return this.page;
+    }
+
+    public ListAgenticGlobalSqlExecutionHistoriesRequest setProtectedObjectInvolved(Boolean protectedObjectInvolved) {
+        this.protectedObjectInvolved = protectedObjectInvolved;
+        return this;
+    }
+    public Boolean getProtectedObjectInvolved() {
+        return this.protectedObjectInvolved;
     }
 
     public ListAgenticGlobalSqlExecutionHistoriesRequest setScenario(String scenario) {
