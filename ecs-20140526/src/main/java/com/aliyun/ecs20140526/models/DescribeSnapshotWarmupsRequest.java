@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeSnapshotWarmupsRequest extends TeaModel {
     /**
-     * <p>The maximum number of entries per page in a paging query. Maximum value: 100.</p>
-     * <p>Default value:</p>
+     * <p>The maximum number of entries per page in a paging query. Maximum value: 100. </p>
+     * <p>Default value: </p>
      * <ul>
-     * <li>If you do not specify a value in the Settings or the specified value is less than 10, the default value is 10.</li>
-     * <li>If the specified value is greater than 100, the default value is 100.</li>
+     * <li>If you do not specify a value in the Settings or the specified value is less than 10, the default value is 10. </li>
+     * <li>If the specified value in the Settings is greater than 100, the default value is 100.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class DescribeSnapshotWarmupsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Set the value to the NextToken value returned from the previous API call.</p>
+     * <p>The query token. Set the value to the <code>NextToken</code> value returned from the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a****</p>
@@ -41,7 +41,7 @@ public class DescribeSnapshotWarmupsRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The snapshot IDs. Array length: 1 to 10.</p>
+     * <p>The IDs of the snapshots. The array length ranges from 1 to 10.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;s-bp67acfmxazb4p****&quot;]</p>
@@ -50,13 +50,13 @@ public class DescribeSnapshotWarmupsRequest extends TeaModel {
     public java.util.List<String> snapshotId;
 
     /**
-     * <p>The warm-up status. Valid values:</p>
+     * <p>The prefetch status. Valid values:</p>
      * <ul>
-     * <li>Enabling: The warm-up is being enabled.</li>
-     * <li>Progressing: The warm-up is in progress.</li>
-     * <li>Enabled: The warm-up is completed.</li>
-     * <li>Disabling: The warm-up is being disabled.</li>
-     * <li>Disabled: The warm-up is disabled.</li>
+     * <li>Enabling: The prefetch is being enabled.</li>
+     * <li>Progressing: The prefetch is in progress.</li>
+     * <li>Enabled: The prefetch is completed.</li>
+     * <li>Disabling: The prefetch is being disabled.</li>
+     * <li>Disabled: The prefetch is disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -66,7 +66,7 @@ public class DescribeSnapshotWarmupsRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The zone IDs. Array length: 1 to 10.</p>
+     * <p>The IDs of the zones. The array length ranges from 1 to 10.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;cn-hangzhou-h&quot;]</p>

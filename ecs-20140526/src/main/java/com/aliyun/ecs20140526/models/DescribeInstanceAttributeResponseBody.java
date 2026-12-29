@@ -7,7 +7,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     /**
      * <p>The ID of the cluster to which the instance belongs.</p>
      * <blockquote>
-     * <p>This parameter will be deprecated. To improve compatibility, use other parameters instead.</p>
+     * <p>This parameter is about to be deprecated. To improve compatibility, use other parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -26,6 +26,12 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     public Integer cpu;
 
     /**
+     * <p>The CPU options.</p>
+     */
+    @NameInMap("CpuOptions")
+    public DescribeInstanceAttributeResponseBodyCpuOptions cpuOptions;
+
+    /**
      * <p>The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. For more information, see <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a>.</p>
      * 
      * <strong>example:</strong>
@@ -35,10 +41,10 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     public String creationTime;
 
     /**
-     * <p>The operating pattern of the burstable instance. Valid values:</p>
+     * <p>The running mode of the burstable instance. Valid values:</p>
      * <ul>
-     * <li>Standard: Standard pattern. For more information about instance performance, see <a href="~~59977#section-svb-w9d-dju~~">performance schema</a>. </li>
-     * <li>Unlimited: Unlimited pattern. For more information about instance performance, see <a href="~~59977#section-svb-w9d-dju~~">performance schema</a>.</li>
+     * <li>Standard: Standard mode. For more information about instance performance, see <a href="~~59977#section-svb-w9d-dju~~">Performance schema</a>. </li>
+     * <li>Unlimited: Unlimited mode. For more information about instance performance, see <a href="~~59977#section-svb-w9d-dju~~">Performance schema</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,13 +69,13 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The Elastic IP Address (EIP) binding information.</p>
+     * <p>The EIP information.</p>
      */
     @NameInMap("EipAddress")
     public DescribeInstanceAttributeResponseBodyEipAddress eipAddress;
 
     /**
-     * <p>Specifies whether the jumbo frame feature is enabled for the ECS instance. Valid values:</p>
+     * <p>Indicates whether the jumbo frame feature is enabled for the ECS instance. Valid values:</p>
      * <ul>
      * <li><p>true: Enabled.</p>
      * </li>
@@ -85,7 +91,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     public Boolean enableJumboFrame;
 
     /**
-     * <p>Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:</p>
+     * <p>Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:</p>
      * <ul>
      * <li>true: Enabled.</li>
      * <li>false: Disabled.<blockquote>
@@ -190,7 +196,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
      * <li>PayByTraffic: Pay-by-traffic.</li>
      * </ul>
      * <blockquote>
-     * <p>In the <strong>pay-by-traffic</strong> pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <strong>pay-by-bandwidth</strong> pattern.</p>
+     * <p>In the <strong>pay-by-traffic</strong> mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <strong>pay-by-bandwidth</strong> mode.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -310,7 +316,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
      * <ul>
      * <li>KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved for you.</li>
      * <li>StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be successfully restarted depends on the availability of resources in the current region.</li>
-     * <li>Not-applicable: The instance does not support the economical mode.</li>
+     * <li>Not-applicable: The instance does not support economical mode.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -322,7 +328,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     /**
      * <p>The VLAN ID of the instance.</p>
      * <blockquote>
-     * <p>This parameter will be deprecated. To improve compatibility, use other parameters instead.</p>
+     * <p>This parameter is about to be deprecated. To improve compatibility, use other parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -365,6 +371,14 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     }
     public Integer getCpu() {
         return this.cpu;
+    }
+
+    public DescribeInstanceAttributeResponseBody setCpuOptions(DescribeInstanceAttributeResponseBodyCpuOptions cpuOptions) {
+        this.cpuOptions = cpuOptions;
+        return this;
+    }
+    public DescribeInstanceAttributeResponseBodyCpuOptions getCpuOptions() {
+        return this.cpuOptions;
     }
 
     public DescribeInstanceAttributeResponseBody setCreationTime(String creationTime) {
@@ -639,6 +653,61 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
         return this.zoneId;
     }
 
+    public static class DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms extends TeaModel {
+        @NameInMap("AllowedCpuPlatform")
+        public java.util.List<String> allowedCpuPlatform;
+
+        public static DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms build(java.util.Map<String, ?> map) throws Exception {
+            DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms self = new DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms setAllowedCpuPlatform(java.util.List<String> allowedCpuPlatform) {
+            this.allowedCpuPlatform = allowedCpuPlatform;
+            return this;
+        }
+        public java.util.List<String> getAllowedCpuPlatform() {
+            return this.allowedCpuPlatform;
+        }
+
+    }
+
+    public static class DescribeInstanceAttributeResponseBodyCpuOptions extends TeaModel {
+        @NameInMap("AllowedCpuPlatforms")
+        public DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms allowedCpuPlatforms;
+
+        /**
+         * <p>The actual CPU platform on which the instance is running, such as intel. This parameter is valid only for instances of cross-platform instance types, which currently include only e instances.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>intel</p>
+         */
+        @NameInMap("CpuPlatform")
+        public String cpuPlatform;
+
+        public static DescribeInstanceAttributeResponseBodyCpuOptions build(java.util.Map<String, ?> map) throws Exception {
+            DescribeInstanceAttributeResponseBodyCpuOptions self = new DescribeInstanceAttributeResponseBodyCpuOptions();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeInstanceAttributeResponseBodyCpuOptions setAllowedCpuPlatforms(DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms allowedCpuPlatforms) {
+            this.allowedCpuPlatforms = allowedCpuPlatforms;
+            return this;
+        }
+        public DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms getAllowedCpuPlatforms() {
+            return this.allowedCpuPlatforms;
+        }
+
+        public DescribeInstanceAttributeResponseBodyCpuOptions setCpuPlatform(String cpuPlatform) {
+            this.cpuPlatform = cpuPlatform;
+            return this;
+        }
+        public String getCpuPlatform() {
+            return this.cpuPlatform;
+        }
+
+    }
+
     public static class DescribeInstanceAttributeResponseBodyDedicatedHostAttribute extends TeaModel {
         /**
          * <p>The dedicated host ID.</p>
@@ -692,7 +761,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
         public String allocationId;
 
         /**
-         * <p>The public bandwidth limit of the EIP. Unit: Mbit/s.</p>
+         * <p>The Internet bandwidth limit of the EIP. Unit: Mbit/s.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -707,7 +776,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
          * <li>PayByTraffic: Pay-by-traffic.</li>
          * </ul>
          * <blockquote>
-         * <p>In the <strong>pay-by-traffic</strong> pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <strong>pay-by-bandwidth</strong> pattern.</p>
+         * <p>In the <strong>pay-by-traffic</strong> mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <strong>pay-by-bandwidth</strong> mode.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -786,7 +855,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     public static class DescribeInstanceAttributeResponseBodyNetworkOptions extends TeaModel {
         /**
          * <p>The bandwidth weight.</p>
-         * <p>The supported values vary by instance type. You can call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the supported bandwidth weights for the current instance type.</p>
+         * <p>The supported values vary by instance type. You can call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the supported bandwidth weight values for the current instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>Vpc-L1</p>
@@ -795,7 +864,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
         public String bandwidthWeighting;
 
         /**
-         * <p>Specifies whether the jumbo frame feature is enabled for the instance. Valid values:</p>
+         * <p>Indicates whether the jumbo frame feature is enabled for the instance. Valid values:</p>
          * <ul>
          * <li><p>true: Enabled.</p>
          * </li>
@@ -811,7 +880,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
         public Boolean enableJumboFrame;
 
         /**
-         * <p>Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:</p>
+         * <p>Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:</p>
          * <ul>
          * <li>true: Enabled.</li>
          * <li>false: Disabled.</li>
@@ -932,7 +1001,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
 
     public static class DescribeInstanceAttributeResponseBodySecurityOptions extends TeaModel {
         /**
-         * <p>Specifies whether UEFI Secure Boot is enabled.</p>
+         * <p>Indicates whether UEFI Secure Boot is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

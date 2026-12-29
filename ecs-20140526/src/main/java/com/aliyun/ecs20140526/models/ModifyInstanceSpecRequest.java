@@ -11,21 +11,21 @@ public class ModifyInstanceSpecRequest extends TeaModel {
     public ModifyInstanceSpecRequestTemporary temporary;
 
     /**
-     * <p>Specifies whether to allow cross-cluster instance type upgrades. Valid values:</p>
+     * <p>Specifies whether to support cross-cluster instance type upgrades.</p>
      * <ul>
-     * <li>true: yes.</li>
-     * <li>false: no.</li>
+     * <li>true: Yes.</li>
+     * <li>false: No.</li>
      * </ul>
      * <p>Default value: false.</p>
-     * <p>If you set the <code>AllowMigrateAcrossZone</code> parameter to true and upgrade the server based on the returned information, take note of the following precautions:</p>
+     * <p>When the <code>AllowMigrateAcrossZone</code> parameter is set to true, once you upgrade the Elastic Compute Service based on the returned information, take note of the following items:</p>
      * <p>Instances of the classic network type:</p>
      * <ul>
-     * <li><p>For <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>, when a non-I/O optimized instance is upgraded to an I/O optimized instance, the private IP address, disk device names, and software authorization codes of the instance change. For Linux instances, basic disks (<code>cloud</code>) are identified as <strong>xvda</strong> or <strong>xvdb</strong>, and ultra disks (<code>cloud_efficiency</code>) and standard SSDs (<code>cloud_ssd</code>) are identified as <strong>vda</strong> or <strong>vdb</strong>.</p>
+     * <li><p>For <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>, when a non-I/O optimized instance is upgraded to an I/O optimized instance, the private IP address, disk device names, and software authorization code of the instance change. For Linux instances, basic disks (<code>cloud</code>) are identified as <strong>xvda</strong> or <strong>xvdb</strong>, and ultra disks (<code>cloud_efficiency</code>) and standard SSDs (<code>cloud_ssd</code>) are identified as <strong>vda</strong> or <strong>vdb</strong>.</p>
      * </li>
-     * <li><p>For <a href="https://help.aliyun.com/document_detail/25378.html">available instance family</a>, the private IP address of the instance changes.</p>
+     * <li><p>For <a href="https://help.aliyun.com/document_detail/25378.html">regular instance families</a>, the private IP address of the instance changes.</p>
      * </li>
      * </ul>
-     * <p>Instances of the VPC network type: For <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>, when a non-I/O optimized instance is upgraded to an I/O optimized instance, the server disk device names and software authorization codes change. For Linux instances, basic disks (<code>cloud</code>) are identified as <strong>xvda</strong> or <strong>xvdb</strong>, and ultra disks (<code>cloud_efficiency</code>) and standard SSDs (<code>cloud_ssd</code>) are identified as <strong>vda</strong> or <strong>vdb</strong>.</p>
+     * <p>Instances of the VPC network type: For <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>, when a non-I/O optimized instance is upgraded to an I/O optimized instance, the Elastic Compute Service server disk device names and software authorization code change. For Linux instances, basic disks (<code>cloud</code>) are identified as <strong>xvda</strong> or <strong>xvdb</strong>, and ultra disks (<code>cloud_efficiency</code>) and standard SSDs (<code>cloud_ssd</code>) are identified as <strong>vda</strong> or <strong>vdb</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -36,8 +36,8 @@ public class ModifyInstanceSpecRequest extends TeaModel {
     /**
      * <p>Specifies whether to submit an asynchronous request. Valid values:</p>
      * <ul>
-     * <li>true: yes.</li>
-     * <li>false: no.</li>
+     * <li>true: Yes.</li>
+     * <li>false: No.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -48,7 +48,7 @@ public class ModifyInstanceSpecRequest extends TeaModel {
     public Boolean async;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The <strong>ClientToken</strong> parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>0c593ea1-3bea-11e9-b96b-88e9fe637760</p>
@@ -67,8 +67,8 @@ public class ModifyInstanceSpecRequest extends TeaModel {
     /**
      * <p>Specifies whether to only precheck the request. Valid values:</p>
      * <ul>
-     * <li>true: The request is prechecked but not executed. The instance type and public bandwidth of the instance are not modified. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li>false (default): The request is prechecked and executed. If the check succeeds, the instance type and public bandwidth of the instance are modified.</li>
+     * <li>true: The request is prechecked but the instance type and public bandwidth of the instance are not modified. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the <code>DryRunOperation</code> error code is returned.</li>
+     * <li>false (default): The request is sent. If the check succeeds, the instance type and public bandwidth of the instance are directly modified.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,7 +78,7 @@ public class ModifyInstanceSpecRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The specified instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class ModifyInstanceSpecRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The target instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a>. You can also call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to obtain the latest instance family list.</p>
+     * <p>The target instance type of the instance. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a>. You can also invoke the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to obtain the latest instance type list.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.g6.large</p>
@@ -103,7 +103,7 @@ public class ModifyInstanceSpecRequest extends TeaModel {
      * <li>If the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of <code>InternetMaxBandwidthOut</code>. Default value: the value of <code>InternetMaxBandwidthOut</code>.</li>
      * </ul>
      * <blockquote>
-     * <p>In the <strong>pay-by-traffic</strong> billing method, the peak inbound and outbound bandwidth values are the upper limits of bandwidth and are not guaranteed service level indicators. When resource contention occurs, the peak bandwidth values may be limited. If your business requires guaranteed bandwidth, use the <strong>pay-by-bandwidth</strong> billing method.</p>
+     * <p>When the <strong>pay-by-traffic</strong> billing method is used, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. When resource contention occurs, the peak bandwidth values may be limited. If your business requires guaranteed bandwidth, use the <strong>pay-by-bandwidth</strong> billing method.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class ModifyInstanceSpecRequest extends TeaModel {
     /**
      * <p>The maximum outbound public bandwidth. Unit: Mbit/s. Valid values: 0 to 100.</p>
      * <blockquote>
-     * <p>In the <strong>pay-by-traffic</strong> billing method, the peak inbound and outbound bandwidth values are the upper limits of bandwidth and are not guaranteed service level indicators. When resource contention occurs, the peak bandwidth values may be limited. If your business requires guaranteed bandwidth, use the <strong>pay-by-bandwidth</strong> billing method.</p>
+     * <p>When the <strong>pay-by-traffic</strong> billing method is used, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. When resource contention occurs, the peak bandwidth values may be limited. If your business requires guaranteed bandwidth, use the <strong>pay-by-bandwidth</strong> billing method.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -290,7 +290,7 @@ public class ModifyInstanceSpecRequest extends TeaModel {
          * </li>
          * </ul>
          * <blockquote>
-         * <p>This parameter is valid only when you upgrade from a <a href="https://help.aliyun.com/document_detail/55263.html">retired instance type</a> to an <a href="https://help.aliyun.com/document_detail/25378.html">available instance family</a> and change a non-I/O optimized instance type to an I/O optimized instance type.</p>
+         * <p>This parameter is valid only when you upgrade an instance from a <a href="https://help.aliyun.com/document_detail/55263.html">retired instance type</a> to a <a href="https://help.aliyun.com/document_detail/25378.html">regular instance family</a> and change a non-I/O optimized instance type to an I/O optimized instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -25,10 +25,10 @@ public class DescribeInstancesRequest extends TeaModel {
     public Boolean deviceAvailable;
 
     /**
-     * <p>Specifies whether to perform only a dry run on the request. Valid values:</p>
+     * <p>Specifies whether to perform a dry run on this request. Valid values:</p>
      * <ul>
-     * <li>true: sends a check request and does not query resources. The system checks whether your AccessKey pair is valid, the authorization status of the RAM user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.  </li>
-     * <li>false: sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and resources are directly queried.</li>
+     * <li>true: sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, the authorization status of the Resource Access Management (RAM) user, and whether required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.  </li>
+     * <li>false: sends a normal request. If the check succeeds, the 2XX HTTP status code is returned and resources are directly queried.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -85,14 +85,14 @@ public class DescribeInstancesRequest extends TeaModel {
     public Integer httpPutResponseHopLimit;
 
     /**
-     * <p>Specifies whether to forcibly use the security hardening mode (IMDSv2) to access instance metadata. Valid values:</p>
+     * <p>Specifies whether to forcibly use the security access mode (IMDSv2) to access instance metadata. Valid values:</p>
      * <ul>
-     * <li>optional: does not forcibly use the security hardening mode.</li>
-     * <li>required: forcibly uses the security hardening mode. After you set this parameter to required, you cannot access instance metadata in normal mode.</li>
+     * <li>optional: does not forcibly use the security access mode.</li>
+     * <li>required: forcibly uses the security access mode. After this value is set, instance metadata cannot be accessed in normal mode.</li>
      * </ul>
      * <p>Default value: optional.</p>
      * <blockquote>
-     * <p>For more information about the modes of accessing instance metadata, see <a href="https://help.aliyun.com/document_detail/150575.html">Access modes of instance metadata</a>.</p>
+     * <p>For more information about the modes of accessing instance metadata, see <a href="https://help.aliyun.com/document_detail/150575.html">Modes of accessing instance metadata</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -111,10 +111,10 @@ public class DescribeInstancesRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The internal IP addresses of classic network-connected instances. This parameter takes effect only when InstanceNetworkType is set to classic. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,). </p>
+     * <p>The internal IP addresses of instances in the classic network. This parameter takes effect only when InstanceNetworkType is set to classic. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,). </p>
      * <blockquote>
      * <ul>
-     * <li>The classic network feature is retired. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Retirement announcement</a>.</li>
+     * <li>The classic network feature is retired. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Retirement notice</a>.</li>
      * </ul>
      * </blockquote>
      * 
@@ -147,7 +147,7 @@ public class DescribeInstancesRequest extends TeaModel {
     public String instanceIds;
 
     /**
-     * <p>The instance name. Wildcard characters (*) are supported for fuzzy search.</p>
+     * <p>The instance name. You can use the asterisk (*) wildcard for fuzzy search.</p>
      * 
      * <strong>example:</strong>
      * <p>Test</p>
@@ -159,7 +159,7 @@ public class DescribeInstancesRequest extends TeaModel {
      * <p>The network type of the instance. Valid values:</p>
      * <ul>
      * <li>vpc: VPC.</li>
-     * <li>classic: classic network. The classic network feature is retired. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Retirement announcement</a>.</li>
+     * <li>classic: classic network. The classic network feature is retired. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Retirement notice</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -205,8 +205,8 @@ public class DescribeInstancesRequest extends TeaModel {
     /**
      * <p>Specifies whether the instance is I/O optimized. Valid values:</p>
      * <ul>
-     * <li>true: Yes.</li>
-     * <li>false: No.</li>
+     * <li>true: yes.</li>
+     * <li>false: no.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -216,7 +216,7 @@ public class DescribeInstancesRequest extends TeaModel {
     public Boolean ioOptimized;
 
     /**
-     * <p>The IPv6 address specified for the Elastic Network Interface (ENI).</p>
+     * <p>The IPv6 address specified for the elastic network interface (ENI).</p>
      * 
      * <strong>if can be null:</strong>
      * <p>false</p>
@@ -255,8 +255,8 @@ public class DescribeInstancesRequest extends TeaModel {
     public String lockReason;
 
     /**
-     * <p>The number of entries per page in a paged query. Maximum value: 100.</p>
-     * <p>Default values:</p>
+     * <p>The number of rows per page in a paged query. Maximum value: 100.</p>
+     * <p>Default value:</p>
      * <ul>
      * <li>If this parameter is not specified or the specified value is less than 10, the default value is 10.</li>
      * <li>If the specified value is greater than 100, the default value is 100.</li>
@@ -280,7 +280,7 @@ public class DescribeInstancesRequest extends TeaModel {
     public Boolean needSaleCycle;
 
     /**
-     * <p>The pagination token. The value is the <code>NextToken</code> parameter value returned from the previous API call.</p>
+     * <p>The query token. Set the value to the <code>NextToken</code> value returned from the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -296,7 +296,7 @@ public class DescribeInstancesRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter will soon be retired. We recommend that you use NextToken and MaxResults to complete paged query operations.</p>
+     * <p>This parameter will be deprecated soon. We recommend that you use NextToken and MaxResults to perform paged queries.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -307,7 +307,7 @@ public class DescribeInstancesRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter will soon be retired. We recommend that you use NextToken and MaxResults to complete paged query operations.</p>
+     * <p>This parameter will be deprecated soon. We recommend that you use NextToken and MaxResults to perform paged queries.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -317,7 +317,7 @@ public class DescribeInstancesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The private IP addresses of VPC-connected instances. This parameter takes effect only when InstanceNetworkType is set to vpc. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,).</p>
+     * <p>The private IP addresses of instances in a VPC. This parameter takes effect only when InstanceNetworkType is set to vpc. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;172.16.1.1&quot;, &quot;172.16.2.1&quot;, … &quot;172.16.10.1&quot;]</p>
@@ -386,7 +386,7 @@ public class DescribeInstancesRequest extends TeaModel {
      * <li>Pending: The instance is being created.</li>
      * <li>Running: The instance is running.</li>
      * <li>Starting: The instance is starting.</li>
-     * <li>Stopping: The instance is being stopped.</li>
+     * <li>Stopping: The instance is stopping.</li>
      * <li>Stopped: The instance is stopped.</li>
      * </ul>
      * 
@@ -772,7 +772,7 @@ public class DescribeInstancesRequest extends TeaModel {
 
     public static class DescribeInstancesRequestFilter extends TeaModel {
         /**
-         * <p>The filter key used to query resources. The value must be <code>CreationStartTime</code>. If you specify both <code>Filter.1.Key</code> and <code>Filter.1.Value</code>, you can query resources created after a specified point in time.</p>
+         * <p>The filter key used to query resources. Set the value to <code>CreationStartTime</code>. If you specify both <code>Filter.1.Key</code> and <code>Filter.1.Value</code>, you can query resources created after a specified point in time.</p>
          * 
          * <strong>example:</strong>
          * <p>CreationStartTime</p>
@@ -781,7 +781,7 @@ public class DescribeInstancesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The filter value used to query resources. If you specify this parameter, you must also specify the <code>Filter.1.Key</code> parameter. The value must be in the <code>yyyy-MM-ddTHH:mmZ</code> format and use the UTC+0 time zone.</p>
+         * <p>The filter value used to query resources. When you specify this parameter, you must also specify the <code>Filter.1.Key</code> parameter. Format: <code>yyyy-MM-ddTHH:mmZ</code>. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2017-12-05T22:40Z</p>
@@ -815,7 +815,7 @@ public class DescribeInstancesRequest extends TeaModel {
     public static class DescribeInstancesRequestTag extends TeaModel {
         /**
          * <p>The tag key of the instance. Valid values of N: 1 to 20.</p>
-         * <p>If you use a single tag to filter resources, the resource count under this tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources attached with all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, use the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query resources.</p>
+         * <p>When you use a single tag to filter resources, the number of returned resources cannot exceed 1,000. When you use multiple tags to filter resources, the number of resources attached to all the specified tags cannot exceed 1,000. If the number of resources exceeds 1,000, use the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query resources.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EnableSnapshotWarmupRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/how-to-ensure-idempotence">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/how-to-ensure-idempotence">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>5EC38E7D-389F-1925-ABE2-D7925A8F****</p>
@@ -15,7 +15,7 @@ public class EnableSnapshotWarmupRequest extends TeaModel {
 
     /**
      * <p>The maximum number of disks with lossless performance that can be concurrently created from a prefetched snapshot at a time.</p>
-     * <p>Disks created within the specified limit deliver lossless data loading performance. Disks created beyond this limit do not benefit from the performance advantages of prefetching.</p>
+     * <p>Disks created within the specified limit have lossless data loading performance. Disks created beyond this limit do not benefit from the performance improvements provided by prefetching.</p>
      * <p>Valid values: 100 to 10000. The value must be a multiple of 100.</p>
      * <p>Default value: 100.</p>
      * <blockquote>
@@ -29,7 +29,7 @@ public class EnableSnapshotWarmupRequest extends TeaModel {
     public Integer maxConcurrencyCreateDiskCount;
 
     /**
-     * <p>The region ID. You can call <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeregions">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID. You can call the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeregions">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class EnableSnapshotWarmupRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The duration for which snapshot prefetching is effective, in hours. The value cannot exceed the retention period of the snapshot.</p>
+     * <p>The validity period of snapshot prefetching. Unit: hours. The value cannot exceed the retention period of the snapshot.</p>
      * <p>Default value: 1.</p>
      * 
      * <strong>example:</strong>

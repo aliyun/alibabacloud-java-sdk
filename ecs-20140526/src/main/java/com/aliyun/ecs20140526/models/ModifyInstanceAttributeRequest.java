@@ -22,9 +22,9 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public String creditSpecification;
 
     /**
-     * <p>The release protection property of the instance. Specifies whether the instance can be released from the ECS console or by calling the <a href="https://help.aliyun.com/document_detail/25507.html">DeleteInstance</a> operation.</p>
+     * <p>The release protection attribute of the instance. Specifies whether the instance can be released from the ECS console or by calling the <a href="https://help.aliyun.com/document_detail/25507.html">DeleteInstance</a> operation.</p>
      * <blockquote>
-     * <p>This property applies only to pay-as-you-go instances. It only restricts manual release operations and does not take effect on system release operations.</p>
+     * <p>This attribute applies only to pay-as-you-go instances and restricts only manual release operations. It does not take effect on system release operations.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public Boolean deletionProtection;
 
     /**
-     * <p>The description of the instance. The description must be 2 to 256 characters in length and can contain letters and Chinese characters. It cannot start with http:// or https://.</p>
+     * <p>The instance description. The description must be 2 to 256 characters in length and can contain letters and Chinese characters. It cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>testInstanceDescription</p>
@@ -43,17 +43,17 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to enable the Jumbo Frame communication mode for the MTU of the instance. Valid values:</p>
+     * <p>Specifies whether to enable the Jumbo Frame communication mode for the instance MTU. Valid values:</p>
      * <ul>
      * <li>true: enables the Jumbo Frame communication mode.</li>
      * <li>false: disables the Jumbo Frame communication mode.</li>
      * </ul>
-     * <p>When you use this parameter, take note of the following items:</p>
+     * <p>Take note of the following items when you use this parameter:</p>
      * <ul>
      * <li>The instance must be in the Running or Stopped state.</li>
      * <li>The instance must be an ECS instance in a virtual private cloud (VPC).</li>
-     * <li>After the Jumbo Frame feature is enabled, the MTU value of the instance is changed to 8500. After the feature is disabled, the MTU value is rolled back to 1500.
-     * Only specific instance types support the Jumbo Frame feature. For more information, see <a href="https://help.aliyun.com/document_detail/200512.html">MTU of ECS instances</a>.</li>
+     * <li>After you enable the Jumbo Frame feature, the MTU value of the instance is changed to 8500. After you disable the feature, the MTU value is rolled back to 1500.
+     * Only specific instance types support the Jumbo Frame feature. For more information, see <a href="https://help.aliyun.com/document_detail/200512.html">ECS instance MTU</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public Boolean enableJumboFrame;
 
     /**
-     * <p>Specifies whether to enable or disable VPC network traffic encryption. Valid values:</p>
+     * <p>Specifies whether to enable VPC network traffic encryption. Valid values:</p>
      * <ul>
      * <li>true: enables VPC network traffic encryption.</li>
      * <li>false: disables VPC network traffic encryption.<blockquote>
@@ -79,14 +79,14 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public Boolean enableNetworkEncryption;
 
     /**
-     * <p>The hostname of the operating system. When you use this parameter, take note of the following items:</p>
+     * <p>The hostname of the operating system. Take note of the following items when you use this parameter:</p>
      * <ul>
      * <li><p>The instance cannot be in the Pending or Starting state. Otherwise, the hostname and the /etc/hosts configuration may become invalid. You can call the <a href="https://help.aliyun.com/document_detail/25506.html">DescribeInstances</a> operation to query the current state of the instance.</p>
      * </li>
      * <li><p>The new hostname takes effect after you restart the instance. You can restart the instance in the ECS console (for more information, see <a href="https://help.aliyun.com/document_detail/25440.html">Restart an instance</a>) or by calling the <a href="https://help.aliyun.com/document_detail/25502.html">RebootInstance</a> operation. Restarting the instance from within the operating system does not take effect.</p>
      * </li>
      * </ul>
-     * <p>The hostname has the following limits based on the operating system:</p>
+     * <p>The hostname is subject to the following limits based on the operating system:</p>
      * <ul>
      * <li><p>Windows Server: The hostname must be 2 to 15 characters in length and can contain uppercase letters, lowercase letters, digits, and hyphens (-). It cannot start or end with a hyphen (-), contain consecutive hyphens (-), or contain only digits.</p>
      * </li>
@@ -111,7 +111,7 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The name of the instance. The name must be 2 to 128 characters in length and can contain letters and Chinese characters. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
+     * <p>The instance name. The name must be 2 to 128 characters in length and can contain letters and Chinese characters. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>testInstanceName</p>
@@ -120,11 +120,11 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The number of queues for the primary ENI. When you use this parameter, take note of the following items:</p>
+     * <p>The number of queues for the primary network interface controller (NIC). Take note of the following items when you use this parameter:</p>
      * <ul>
      * <li>The instance must be in the Stopped state.</li>
-     * <li>The number cannot exceed the maximum number of queues per ENI allowed for the instance type. The total number of queues for all ENIs of the instance cannot exceed the total queue quota allowed for the instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the maximum number of queues per ENI and the total queue quota for the instance type.</li>
-     * <li>If you set this parameter to -1, the number of queues for the primary ENI is reset to the default value for the instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the default number of queues for the Elastic Network Interface (ENI) of the instance type.</li>
+     * <li>The value cannot exceed the maximum number of queues per NIC allowed for the instance type. The total number of queues for all NICs of the instance cannot exceed the total queue quota allowed for the instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the maximum number of queues per NIC and the total queue quota for the instance type.</li>
+     * <li>If you set this parameter to -1, the number of queues for the primary NIC is reset to the default value for the instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the default number of queues for the Elastic Network Interface (ENI) of the instance type.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -140,7 +140,7 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: <strong>()`~!@#$%^&amp;*-_+=|{}[]:;&quot;&lt;&gt;,.?/</strong>. For Windows instances, the password cannot start with a forward slash (/). When you use this parameter, take note of the following items:</p>
+     * <p>The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: <strong>()`~!@#$%^&amp;*-_+=|{}[]:;&quot;&lt;&gt;,.?/</strong>. For Windows instances, the password cannot start with a forward slash (/). Take note of the following items when you use this parameter:</p>
      * <ul>
      * <li>The instance cannot be in the Starting state.</li>
      * <li>The new password takes effect after you restart the instance. You can restart the instance in the ECS console (for more information, see <a href="https://help.aliyun.com/document_detail/25440.html">Restart an instance</a>) or by calling the <a href="https://help.aliyun.com/document_detail/25502.html">RebootInstance</a> operation. Restarting the instance from within the operating system does not take effect.</li>
@@ -188,15 +188,15 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The IDs of the security groups to which the instance is to be added. When you use this parameter, take note of the following items:</p>
+     * <p>The IDs of the security groups to which the instance is to be added. Take note of the following items when you use this parameter:</p>
      * <ul>
-     * <li>The security group IDs in the array cannot be duplicate. The length of the array is subject to the quota of security groups to which the instance can be added. For more information, see <a href="~~25412#SecurityGroupQuota1~~">Limits</a>.</li>
-     * <li>The instance is removed from its current security groups. To retain the current settings, you must add the current security group IDs to the array.</li>
+     * <li>The security group IDs in the array must be unique. The length of the array is subject to the quota of security groups to which an instance can be added. For more information, see <a href="~~25412#SecurityGroupQuota1~~">Limits</a>.</li>
+     * <li>The instance is removed from its current security groups. To retain the current settings, add the IDs of the current security groups to the array.</li>
      * <li>You can change the security group type, but the specified security group list cannot contain both basic security groups and advanced security groups.</li>
      * <li>The security groups and the instance must belong to the same VPC.</li>
      * </ul>
      * <blockquote>
-     * <p>Changes to security groups take effect on the instance shortly after, but a slight delay may occur.</p>
+     * <p>Changes to security groups take effect on the instance shortly, but a slight delay may occur.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -206,13 +206,13 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public java.util.List<String> securityGroupIds;
 
     /**
-     * <p>The user data of the instance. Encode the user data in Base64 before you pass it in. When you use this parameter, take note of the following items:</p>
+     * <p>The user data of the instance. Encode the user data in Base64 before passing it in. Take note of the following items when you use this parameter:</p>
      * <ul>
      * <li>The instance must meet the limits on user data. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</li>
-     * <li>After you restart the instance, the new user data is displayed on the instance, but the data is not executed.</li>
+     * <li>After you restart the instance, the new user data is displayed on the instance but is not executed.</li>
      * </ul>
      * <blockquote>
-     * <p>Before encoding, the size of the raw data cannot exceed 32 KB. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the data, encode it in Base64, and then pass it in. Decrypt the data in the same way within the instance.</p>
+     * <p>The size of the raw data cannot exceed 32 KB before encoding. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the information, encode it in Base64, and then pass it in. Decrypt the information in the same way within the instance.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -398,11 +398,11 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
         public Integer core;
 
         /**
-         * <p>The number of CPU threads. The number of vCPUs of the ECS instance = the value of CpuOptions.Core × the value of CpuOptions.ThreadsPerCore.</p>
+         * <p>The number of threads per core. The number of vCPUs of the ECS instance is calculated by using the following formula: Number of vCPUs = Value of CpuOptions.Core × Value of CpuOptions.ThreadsPerCore.</p>
          * <ul>
-         * <li><p>If CpuOptions.ThreadsPerCore is set to 1, CPU hyper-threading is disabled.</p>
+         * <li><p>A value of 1 for CpuOptions.ThreadsPerCore indicates that CPU hyper-threading is disabled.</p>
          * </li>
-         * <li><p>Only specific instance types support the configuration of the number of CPU threads.</p>
+         * <li><p>Only specific instance types support the configuration of the number of threads per core.</p>
          * </li>
          * </ul>
          * <p>&lt;props=&quot;china&quot;&gt;Valid values and default value: See <a href="https://help.aliyun.com/document_detail/145895.html">Customize CPU options</a>.</p>
@@ -416,16 +416,16 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
         /**
          * <p>The CPU topology type of the instance. Valid values:</p>
          * <ul>
-         * <li>ContinuousCoreToHTMapping: The hyper-threads (HTs) of the same core in the CPU topology of the instance are contiguous.</li>
-         * <li>DiscreteCoreToHTMapping: The HTs of the same core in the CPU topology of the instance are discrete.</li>
+         * <li>ContinuousCoreToHTMapping: In the CPU topology of the instance, the hyper-threads (HTs) of the same core are continuous.</li>
+         * <li>DiscreteCoreToHTMapping: The HTs of the same core are discrete.</li>
          * </ul>
          * <p>Default value: none.</p>
-         * <p>When you use this parameter, take note of the following items:</p>
+         * <p>Take note of the following item when you use this parameter:</p>
          * <ul>
          * <li>The instance must be in the Stopped state.</li>
          * </ul>
          * <blockquote>
-         * <p>Only a specific instance family supports this parameter. For more information about the supported instance family, see <a href="https://help.aliyun.com/document_detail/2636059.html">View and modify the CPU topology structure</a>.</p>
+         * <p>Only specific instance types support this parameter. For more information about the supported instance types, see <a href="https://help.aliyun.com/document_detail/2636059.html">View and modify the CPU topology structure</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -433,6 +433,15 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
          */
         @NameInMap("TopologyType")
         public String topologyType;
+
+        /**
+         * <p>The list of allowed CPU platforms. This field is valid only for cross-platform instance types, which currently include only e instances.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;intel&quot;]</p>
+         */
+        @NameInMap("AllowedCpuPlatforms")
+        public java.util.List<String> allowedCpuPlatforms;
 
         /**
          * <blockquote>
@@ -474,6 +483,14 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
             return this.topologyType;
         }
 
+        public ModifyInstanceAttributeRequestCpuOptions setAllowedCpuPlatforms(java.util.List<String> allowedCpuPlatforms) {
+            this.allowedCpuPlatforms = allowedCpuPlatforms;
+            return this;
+        }
+        public java.util.List<String> getAllowedCpuPlatforms() {
+            return this.allowedCpuPlatforms;
+        }
+
         public ModifyInstanceAttributeRequestCpuOptions setNestedVirtualization(String nestedVirtualization) {
             this.nestedVirtualization = nestedVirtualization;
             return this;
@@ -486,7 +503,7 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
 
     public static class ModifyInstanceAttributeRequestPrivateDnsNameOptions extends TeaModel {
         /**
-         * <p>Specifies whether to enable or disable the resolution of instance ID-based domain names to IPv6 addresses. Valid values:</p>
+         * <p>Specifies whether to enable the resolution of instance ID-based domain names to IPv6 addresses. Valid values:</p>
          * <ul>
          * <li>true: enables the resolution.</li>
          * <li>false: disables the resolution.</li>
@@ -500,7 +517,7 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
         public Boolean enableInstanceIdDnsAAAARecord;
 
         /**
-         * <p>Specifies whether to enable or disable the resolution of instance ID-based domain names to IPv4 addresses. Valid values:</p>
+         * <p>Specifies whether to enable the resolution of instance ID-based domain names to IPv4 addresses. Valid values:</p>
          * <ul>
          * <li>true: enables the resolution.</li>
          * <li>false: disables the resolution.</li>
@@ -514,7 +531,7 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
         public Boolean enableInstanceIdDnsARecord;
 
         /**
-         * <p>Specifies whether to enable or disable the resolution of IP-based domain names to IPv4 addresses. Valid values:</p>
+         * <p>Specifies whether to enable the resolution of IP-based domain names to IPv4 addresses. Valid values:</p>
          * <ul>
          * <li>true: enables the resolution.</li>
          * <li>false: disables the resolution.</li>
@@ -528,7 +545,7 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
         public Boolean enableIpDnsARecord;
 
         /**
-         * <p>Specifies whether to enable or disable the reverse resolution of IPv4 addresses to IP-based domain names. Valid values:</p>
+         * <p>Specifies whether to enable the reverse resolution of IPv4 addresses to IP-based domain names. Valid values:</p>
          * <ul>
          * <li>true: enables the resolution.</li>
          * <li>false: disables the resolution.</li>
@@ -544,7 +561,7 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
         /**
          * <p>The hostname type. Valid values:</p>
          * <ul>
-         * <li>Custom: custom.</li>
+         * <li>Custom: custom hostname.</li>
          * <li>IpBased: IP-based hostname.</li>
          * <li>InstanceIdBased: instance ID-based hostname.</li>
          * </ul>

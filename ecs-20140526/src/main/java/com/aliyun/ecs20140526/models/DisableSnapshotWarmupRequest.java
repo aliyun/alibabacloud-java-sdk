@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DisableSnapshotWarmupRequest extends TeaModel {
     /**
-     * <p>Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the parameter value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length. For more information, see <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/how-to-ensure-idempotence">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can generate a parameter value on your client to ensure that the parameter value is unique across different requests. The ClientToken parameter can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/how-to-ensure-idempotence">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>5EC38E7D-389F-1925-ABE2-D7925A8F****</p>
@@ -14,7 +14,7 @@ public class DisableSnapshotWarmupRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The region ID. You can call the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeregions">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The region ID. You can call <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeregions">DescribeRegions</a> to query the most recent Alibaba Cloud region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

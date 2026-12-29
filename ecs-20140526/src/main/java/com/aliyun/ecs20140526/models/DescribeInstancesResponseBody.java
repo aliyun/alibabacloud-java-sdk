@@ -8,7 +8,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
     public DescribeInstancesResponseBodyInstances instances;
 
     /**
-     * <p>The query token returned by the current call.</p>
+     * <p>The pagination token returned by this call.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -46,7 +46,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
     /**
      * <p>The total number of instances queried.</p>
      * <blockquote>
-     * <p>When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is meaningless.</p>
+     * <p>When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is invalid.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -172,9 +172,38 @@ public class DescribeInstancesResponseBody extends TeaModel {
 
     }
 
+    public static class DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms extends TeaModel {
+        @NameInMap("AllowedCpuPlatform")
+        public java.util.List<String> allowedCpuPlatform;
+
+        public static DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms build(java.util.Map<String, ?> map) throws Exception {
+            DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms self = new DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms setAllowedCpuPlatform(java.util.List<String> allowedCpuPlatform) {
+            this.allowedCpuPlatform = allowedCpuPlatform;
+            return this;
+        }
+        public java.util.List<String> getAllowedCpuPlatform() {
+            return this.allowedCpuPlatform;
+        }
+
+    }
+
     public static class DescribeInstancesResponseBodyInstancesInstanceCpuOptions extends TeaModel {
+        @NameInMap("AllowedCpuPlatforms")
+        public DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms allowedCpuPlatforms;
+
         @NameInMap("CoreCount")
         public Integer coreCount;
+
+        /**
+         * <strong>example:</strong>
+         * <p>intel</p>
+         */
+        @NameInMap("CpuPlatform")
+        public String cpuPlatform;
 
         @NameInMap("EnableVISST")
         public Boolean enableVISST;
@@ -206,12 +235,28 @@ public class DescribeInstancesResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        public DescribeInstancesResponseBodyInstancesInstanceCpuOptions setAllowedCpuPlatforms(DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms allowedCpuPlatforms) {
+            this.allowedCpuPlatforms = allowedCpuPlatforms;
+            return this;
+        }
+        public DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms getAllowedCpuPlatforms() {
+            return this.allowedCpuPlatforms;
+        }
+
         public DescribeInstancesResponseBodyInstancesInstanceCpuOptions setCoreCount(Integer coreCount) {
             this.coreCount = coreCount;
             return this;
         }
         public Integer getCoreCount() {
             return this.coreCount;
+        }
+
+        public DescribeInstancesResponseBodyInstancesInstanceCpuOptions setCpuPlatform(String cpuPlatform) {
+            this.cpuPlatform = cpuPlatform;
+            return this;
+        }
+        public String getCpuPlatform() {
+            return this.cpuPlatform;
         }
 
         public DescribeInstancesResponseBodyInstancesInstanceCpuOptions setEnableVISST(Boolean enableVISST) {

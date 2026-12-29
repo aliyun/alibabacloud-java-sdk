@@ -7,7 +7,7 @@ public class ModifyDiskSpecResponseBody extends TeaModel {
     /**
      * <p>The ID of the generated order.</p>
      * <blockquote>
-     * <p>This parameter is returned only when you change the specifications of a subscription disk.</p>
+     * <p>This parameter is returned only when you modify a subscription cloud disk.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -26,9 +26,9 @@ public class ModifyDiskSpecResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The task ID of the disk specification change.</p>
+     * <p>The ID of the disk upgrade or downgrade task.</p>
      * <blockquote>
-     * <p>This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD disk (not a standard SSD).</p>
+     * <p>This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

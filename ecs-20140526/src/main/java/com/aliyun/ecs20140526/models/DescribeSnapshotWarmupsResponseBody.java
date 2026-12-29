@@ -14,7 +14,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Set the value to the NextToken value returned from the previous API call.</p>
+     * <p>The query token. Set the value to the <code>NextToken</code> value returned from the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a****</p>
@@ -23,7 +23,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3****</p>
@@ -32,7 +32,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The snapshot warm-up information.</p>
+     * <p>The snapshot prefetch information.</p>
      */
     @NameInMap("SnapshotWarmups")
     public java.util.List<DescribeSnapshotWarmupsResponseBodySnapshotWarmups> snapshotWarmups;
@@ -76,7 +76,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
 
     public static class DescribeSnapshotWarmupsResponseBodySnapshotWarmups extends TeaModel {
         /**
-         * <p>The available number of concurrent creations of performance-preserved cloud disks from the warmed-up snapshot.</p>
+         * <p>The number of performance-preserved disks that can be concurrently created from the prefetched snapshot in a single operation.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -85,7 +85,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
         public Integer availablePerformancePreservedCount;
 
         /**
-         * <p>The time when the warm-up disabling was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format">ISO 8601</a> standard, and the time is displayed in UTC.</p>
+         * <p>The time when the prefetch disabling was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format">ISO 8601</a> standard. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-06-20T10:01:00Z</p>
@@ -94,7 +94,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
         public String disabledTime;
 
         /**
-         * <p>The time when the warm-up disabling started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format">ISO 8601</a> standard, and the time is displayed in UTC.</p>
+         * <p>The time when the prefetch disabling started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format">ISO 8601</a> standard. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-06-20T10:00:00Z</p>
@@ -103,7 +103,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
         public String disablingTime;
 
         /**
-         * <p>The time when the warm-up was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format">ISO 8601</a> standard, and the time is displayed in UTC.</p>
+         * <p>The time when the prefetch was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format">ISO 8601</a> standard. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-06-20T08:01:00Z</p>
@@ -112,7 +112,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
         public String enabledTime;
 
         /**
-         * <p>The time when the warm-up was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format">ISO 8601</a> standard, and the time is displayed in UTC.</p>
+         * <p>The time when the prefetch was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format">ISO 8601</a> standard. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-06-20T08:00:00Z</p>
@@ -121,7 +121,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
         public String enablingTime;
 
         /**
-         * <p>The maximum number of concurrent creations of performance-preserved cloud disks from the warmed-up snapshot.</p>
+         * <p>The maximum number of performance-preserved disks that can be concurrently created from the prefetched snapshot in a single operation.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -130,7 +130,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
         public Integer maxConcurrencyCreateDiskCount;
 
         /**
-         * <p>The warm-up retention period.</p>
+         * <p>The retention period of the snapshot prefetch.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -139,7 +139,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
         public Integer retentionHours;
 
         /**
-         * <p>The snapshot ID.</p>
+         * <p>The ID of the snapshot.</p>
          * 
          * <strong>example:</strong>
          * <p>s-bp15ed6xe1yxeycg7****</p>
@@ -148,7 +148,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
         public String snapshotId;
 
         /**
-         * <p>The warm-up status.</p>
+         * <p>The prefetch status.</p>
          * 
          * <strong>example:</strong>
          * <p>Enabled</p>
@@ -157,7 +157,7 @@ public class DescribeSnapshotWarmupsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The zone ID.</p>
+         * <p>The ID of the zone.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-h</p>
