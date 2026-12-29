@@ -8,7 +8,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
      * <p>The error code.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value</p>
+     * <p>Example value</p>
      */
     @NameInMap("Code")
     public String code;
@@ -32,7 +32,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
      * <p>The message.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value</p>
+     * <p>Example value</p>
      */
     @NameInMap("Message")
     public String message;
@@ -105,6 +105,82 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult extends TeaModel {
+        /**
+         * <p>Indicates whether the destination node name is inconsistent with the source and is retained. A value of true indicates that the user has modified the name and this run does not overwrite it.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("DisplayNameConflict")
+        public Boolean displayNameConflict;
+
+        /**
+         * <p>Indicates whether the destination node location is inconsistent with the source and is retained. A value of true indicates that the user has moved the parent directory of the node and this run does not overwrite it.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("ParentConflict")
+        public Boolean parentConflict;
+
+        /**
+         * <p>The ID of the corresponding node, such as a folder or document, in the destination knowledge base.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ad8c944a-d286-48f1-a6c1-f1693371c0bb</p>
+         */
+        @NameInMap("TargetNodeId")
+        public String targetNodeId;
+
+        /**
+         * <p>The destination node type. A value of FOLDER indicates a folder, and FILE indicates a document. This field is returned only when the write operation on the destination side is confirmed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FOLDER</p>
+         */
+        @NameInMap("TargetNodeType")
+        public String targetNodeType;
+
+        public static ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult build(java.util.Map<String, ?> map) throws Exception {
+            ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult self = new ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult();
+            return TeaModel.build(map, self);
+        }
+
+        public ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult setDisplayNameConflict(Boolean displayNameConflict) {
+            this.displayNameConflict = displayNameConflict;
+            return this;
+        }
+        public Boolean getDisplayNameConflict() {
+            return this.displayNameConflict;
+        }
+
+        public ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult setParentConflict(Boolean parentConflict) {
+            this.parentConflict = parentConflict;
+            return this;
+        }
+        public Boolean getParentConflict() {
+            return this.parentConflict;
+        }
+
+        public ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult setTargetNodeId(String targetNodeId) {
+            this.targetNodeId = targetNodeId;
+            return this;
+        }
+        public String getTargetNodeId() {
+            return this.targetNodeId;
+        }
+
+        public ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult setTargetNodeType(String targetNodeType) {
+            this.targetNodeType = targetNodeType;
+            return this;
+        }
+        public String getTargetNodeType() {
+            return this.targetNodeType;
+        }
+
+    }
+
     public static class ListContextDatabaseSyncRunItemsResponseBodyDataItems extends TeaModel {
         /**
          * <p>The document shard index.</p>
@@ -143,7 +219,16 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
         public String decisionCategory;
 
         /**
-         * <p>The number of link hops, which indicates how many levels of intra-document links the document has traversed from the user&quot;s selected scope to be brought into this synchronization. The value starts from 1, and the upper limit is determined by the link follow-up depth (linkDepth) in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user&quot;s selected scope (including subdocuments expanded along the folder) are not brought in by links, and null is returned.</p>
+         * <p>The item type. This field is returned only for source directory node items and is fixed to node. This field is not returned for document items.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>node</p>
+         */
+        @NameInMap("ItemKind")
+        public String itemKind;
+
+        /**
+         * <p>The number of link hops, which indicates how many levels of intra-document links the document has passed through from the user-selected scope to be brought into the current synchronization. The value starts from 1, and the upper limit is determined by the linkDepth parameter in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user-selected scope, including child documents expanded along the folder, are not brought in by links, and null is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -152,13 +237,28 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
         public Integer linkHop;
 
         /**
-         * <p>The document ID of the source parent document on the source side. This is the previous-hop document whose body contains the link that brought the current document into this synchronization. This field is returned together with LinkHop. For documents within the user&quot;s selected scope, null is returned.</p>
+         * <p>The document ID of the source parent document on the source side, which is the previous-hop document that contains the link in its body and brings this document into the current synchronization. This field is returned together with LinkHop. For documents within the user-selected scope, null is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>doc-1234567890</p>
          */
         @NameInMap("LinkParentProviderDocumentId")
         public String linkParentProviderDocumentId;
+
+        /**
+         * <p>The stable identifier of the source node, which is the SHA-256 digest of the source node key. The identifier remains the same for the same source directory node across multiple runs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>bd2d3443092793b588b5f9bb5919e787939de4306cc0839cdd04d0cad579e08d</p>
+         */
+        @NameInMap("NodeItemKey")
+        public String nodeItemKey;
+
+        /**
+         * <p>The synchronization result of the source node. This field is returned only when result fields are available. It is not returned in the pending state.</p>
+         */
+        @NameInMap("NodeResult")
+        public ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult nodeResult;
 
         /**
          * <p>The source document ID.</p>
@@ -191,7 +291,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
          * <p>The source path.</p>
          * 
          * <strong>example:</strong>
-         * <p>/R&amp;D Documents/Project plan</p>
+         * <p>/R&amp;D documents/Project plan</p>
          */
         @NameInMap("SourcePath")
         public String sourcePath;
@@ -222,6 +322,15 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
          */
         @NameInMap("UpdatedAt")
         public String updatedAt;
+
+        /**
+         * <p>The node write status. A value of pending indicates that the write operation on the destination side is not yet confirmed. A value of settled indicates that a conclusion has been reached in this run.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>settled</p>
+         */
+        @NameInMap("WriteState")
+        public String writeState;
 
         public static ListContextDatabaseSyncRunItemsResponseBodyDataItems build(java.util.Map<String, ?> map) throws Exception {
             ListContextDatabaseSyncRunItemsResponseBodyDataItems self = new ListContextDatabaseSyncRunItemsResponseBodyDataItems();
@@ -260,6 +369,14 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
             return this.decisionCategory;
         }
 
+        public ListContextDatabaseSyncRunItemsResponseBodyDataItems setItemKind(String itemKind) {
+            this.itemKind = itemKind;
+            return this;
+        }
+        public String getItemKind() {
+            return this.itemKind;
+        }
+
         public ListContextDatabaseSyncRunItemsResponseBodyDataItems setLinkHop(Integer linkHop) {
             this.linkHop = linkHop;
             return this;
@@ -274,6 +391,22 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
         }
         public String getLinkParentProviderDocumentId() {
             return this.linkParentProviderDocumentId;
+        }
+
+        public ListContextDatabaseSyncRunItemsResponseBodyDataItems setNodeItemKey(String nodeItemKey) {
+            this.nodeItemKey = nodeItemKey;
+            return this;
+        }
+        public String getNodeItemKey() {
+            return this.nodeItemKey;
+        }
+
+        public ListContextDatabaseSyncRunItemsResponseBodyDataItems setNodeResult(ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult nodeResult) {
+            this.nodeResult = nodeResult;
+            return this;
+        }
+        public ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult getNodeResult() {
+            return this.nodeResult;
         }
 
         public ListContextDatabaseSyncRunItemsResponseBodyDataItems setProviderDocumentId(String providerDocumentId) {
@@ -330,6 +463,14 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
         }
         public String getUpdatedAt() {
             return this.updatedAt;
+        }
+
+        public ListContextDatabaseSyncRunItemsResponseBodyDataItems setWriteState(String writeState) {
+            this.writeState = writeState;
+            return this;
+        }
+        public String getWriteState() {
+            return this.writeState;
         }
 
     }

@@ -105,9 +105,170 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes extends TeaModel {
+        /**
+         * <p>The number of node operations that were written and confirmed by read-back during this run, including creating folders, creating or binding documents, and updating node names or locations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("Applied")
+        public Integer applied;
+
+        /**
+         * <p>The number of nodes that failed to synchronize because target-side validation failed or the write operation was rejected. Each node is counted only once. For specific reasons, refer to the run details.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("Blocked")
+        public Integer blocked;
+
+        /**
+         * <p>The number of nodes whose names or locations on the target side are inconsistent with those on the source side, and user modifications are retained according to the conflict policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        @NameInMap("Conflicts")
+        public Integer conflicts;
+
+        /**
+         * <p>The number of documents that are confirmed deleted on the source side, for which deletion has been initiated on the target side and is pending completion.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("DeletePending")
+        public Integer deletePending;
+
+        /**
+         * <p>The number of folders that are confirmed deleted on the source side and have been deleted on the target side with confirmed non-existence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("Deleted")
+        public Integer deleted;
+
+        /**
+         * <p>The number of source directory nodes observed during this run, deduplicated by source node keys.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12</p>
+         */
+        @NameInMap("Observed")
+        public Integer observed;
+
+        /**
+         * <p>The number of nodes that are confirmed deleted on the source side but retained on the target side according to the keep policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        @NameInMap("Retained")
+        public Integer retained;
+
+        /**
+         * <p>Indicates whether the source directory was fully scanned during this run. If the value is false, deletions on the source side are not processed. The related judgment is deferred to the next run with a full scan, and the run status is partial.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("ScanComplete")
+        public Boolean scanComplete;
+
+        /**
+         * <p>The number of source nodes whose corresponding nodes on the target side no longer exist, typically because they were manually deleted by users. These nodes are not automatically rebuilt.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("TargetAbsent")
+        public Integer targetAbsent;
+
+        public static ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes build(java.util.Map<String, ?> map) throws Exception {
+            ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes self = new ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes();
+            return TeaModel.build(map, self);
+        }
+
+        public ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes setApplied(Integer applied) {
+            this.applied = applied;
+            return this;
+        }
+        public Integer getApplied() {
+            return this.applied;
+        }
+
+        public ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes setBlocked(Integer blocked) {
+            this.blocked = blocked;
+            return this;
+        }
+        public Integer getBlocked() {
+            return this.blocked;
+        }
+
+        public ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes setConflicts(Integer conflicts) {
+            this.conflicts = conflicts;
+            return this;
+        }
+        public Integer getConflicts() {
+            return this.conflicts;
+        }
+
+        public ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes setDeletePending(Integer deletePending) {
+            this.deletePending = deletePending;
+            return this;
+        }
+        public Integer getDeletePending() {
+            return this.deletePending;
+        }
+
+        public ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes setDeleted(Integer deleted) {
+            this.deleted = deleted;
+            return this;
+        }
+        public Integer getDeleted() {
+            return this.deleted;
+        }
+
+        public ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes setObserved(Integer observed) {
+            this.observed = observed;
+            return this;
+        }
+        public Integer getObserved() {
+            return this.observed;
+        }
+
+        public ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes setRetained(Integer retained) {
+            this.retained = retained;
+            return this;
+        }
+        public Integer getRetained() {
+            return this.retained;
+        }
+
+        public ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes setScanComplete(Boolean scanComplete) {
+            this.scanComplete = scanComplete;
+            return this;
+        }
+        public Boolean getScanComplete() {
+            return this.scanComplete;
+        }
+
+        public ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes setTargetAbsent(Integer targetAbsent) {
+            this.targetAbsent = targetAbsent;
+            return this;
+        }
+        public Integer getTargetAbsent() {
+            return this.targetAbsent;
+        }
+
+    }
+
     public static class ListContextDatabaseSyncRunsResponseBodyDataRunsSummary extends TeaModel {
         /**
-         * <p>The number of canceled items.</p>
+         * <p>The number of cancelled items.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -141,6 +302,12 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
          */
         @NameInMap("MetadataUpdated")
         public Integer metadataUpdated;
+
+        /**
+         * <p>The summary statistics of source directory node synchronization. This field is returned only when the job is configured with structureMode=source-tree or sourceDeletion=delete-confirmed.</p>
+         */
+        @NameInMap("Nodes")
+        public ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes nodes;
 
         /**
          * <p>The number of items being processed.</p>
@@ -222,6 +389,14 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
         }
         public Integer getMetadataUpdated() {
             return this.metadataUpdated;
+        }
+
+        public ListContextDatabaseSyncRunsResponseBodyDataRunsSummary setNodes(ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes nodes) {
+            this.nodes = nodes;
+            return this;
+        }
+        public ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes getNodes() {
+            return this.nodes;
         }
 
         public ListContextDatabaseSyncRunsResponseBodyDataRunsSummary setProcessing(Integer processing) {
@@ -310,7 +485,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
         public Boolean force;
 
         /**
-         * <p>The configuration version number of the import job.</p>
+         * <p>The version number of the import job configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -346,7 +521,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The latest error message.</p>
+         * <p>The most recent error message.</p>
          * 
          * <strong>example:</strong>
          * <p>The data source authorization has expired</p>

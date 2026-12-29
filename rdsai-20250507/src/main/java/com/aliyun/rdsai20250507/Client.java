@@ -771,8 +771,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
-     * On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.</p>
+     * <p>You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+     * Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an import task.</p>
@@ -785,8 +785,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.Common.validateModel(tmpReq);
         CreateContextDatabaseSyncJobShrinkRequest request = new CreateContextDatabaseSyncJobShrinkRequest();
         com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.customMetadataMapping)) {
+            request.customMetadataMappingShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.customMetadataMapping, "CustomMetadataMapping", "json");
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(tmpReq.filters)) {
             request.filtersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filters, "Filters", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.jobConfig)) {
+            request.jobConfigShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.jobConfig, "JobConfig", "json");
         }
 
         java.util.Map<String, Object> query = new java.util.HashMap<>();
@@ -794,8 +802,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ClientToken", request.clientToken);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.customMetadataMappingShrink)) {
+            query.put("CustomMetadataMapping", request.customMetadataMappingShrink);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.filtersShrink)) {
             query.put("Filters", request.filtersShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.jobConfigShrink)) {
+            query.put("JobConfig", request.jobConfigShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.knowledgeBaseId)) {
@@ -845,8 +861,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
-     * On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.</p>
+     * <p>You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+     * Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an import task.</p>
@@ -3898,7 +3914,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the details of a job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of an import job.</p>
+     * <p>Retrieves the details of an import task.</p>
      * 
      * @param request GetContextDatabaseSyncJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3937,7 +3953,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the details of a job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of an import job.</p>
+     * <p>Retrieves the details of an import task.</p>
      * 
      * @param request GetContextDatabaseSyncJobRequest
      * @return GetContextDatabaseSyncJobResponse
@@ -5377,7 +5393,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The list API returns paginated results by default. Page and PageSize are optional parameters.
+     * <p>By default, the list operation returns paginated results. Page and PageSize are optional parameters.
      * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</p>
      * 
      * <b>summary</b> : 
@@ -5425,7 +5441,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The list API returns paginated results by default. Page and PageSize are optional parameters.
+     * <p>By default, the list operation returns paginated results. Page and PageSize are optional parameters.
      * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</p>
      * 
      * <b>summary</b> : 
@@ -5491,11 +5507,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+     * <p>The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
      * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the run records.</p>
+     * <p>Lists run records.</p>
      * 
      * @param request ListContextDatabaseSyncRunItemsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5539,11 +5555,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+     * <p>The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
      * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the run records.</p>
+     * <p>Lists run records.</p>
      * 
      * @param request ListContextDatabaseSyncRunItemsRequest
      * @return ListContextDatabaseSyncRunItemsResponse
@@ -5619,8 +5635,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The list API returns paginated results by default. Page and PageSize are optional parameters.
-     * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</p>
+     * <p>By default, the list API returns paginated results. Page and PageSize are optional parameters.
+     * The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists runs.</p>
@@ -5667,8 +5683,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The list API returns paginated results by default. Page and PageSize are optional parameters.
-     * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</p>
+     * <p>By default, the list API returns paginated results. Page and PageSize are optional parameters.
+     * The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists runs.</p>
@@ -6092,7 +6108,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of basic information about all inspection configurations for a specified user ID.</p>
+     * <p>Queries a list of basic information for all inspection configurations under a specified user ID.</p>
      * 
      * @param request ListScheduledTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6132,7 +6148,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of basic information about all inspection configurations for a specified user ID.</p>
+     * <p>Queries a list of basic information for all inspection configurations under a specified user ID.</p>
      * 
      * @param request ListScheduledTasksRequest
      * @return ListScheduledTasksResponse
@@ -7005,6 +7021,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
             query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enabled)) {
+            query.put("Enabled", request.enabled);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.frequency)) {
@@ -8236,7 +8256,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.</p>
+     * <p>For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the metadata of an import task.</p>
@@ -8249,13 +8269,25 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.Common.validateModel(tmpReq);
         UpdateContextDatabaseSyncJobShrinkRequest request = new UpdateContextDatabaseSyncJobShrinkRequest();
         com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.customMetadataMapping)) {
+            request.customMetadataMappingShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.customMetadataMapping, "CustomMetadataMapping", "json");
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(tmpReq.filters)) {
             request.filtersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filters, "Filters", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.jobConfig)) {
+            request.jobConfigShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.jobConfig, "JobConfig", "json");
         }
 
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
             query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customMetadataMappingShrink)) {
+            query.put("CustomMetadataMapping", request.customMetadataMappingShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.enabled)) {
@@ -8264,6 +8296,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.filtersShrink)) {
             query.put("Filters", request.filtersShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.jobConfigShrink)) {
+            query.put("JobConfig", request.jobConfigShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
@@ -8305,7 +8341,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.</p>
+     * <p>For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the metadata of an import task.</p>

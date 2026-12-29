@@ -198,18 +198,111 @@ public class GetContextDatabaseSyncJobResponseBody extends TeaModel {
 
     }
 
-    public static class GetContextDatabaseSyncJobResponseBodyData extends TeaModel {
+    public static class GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync extends TeaModel {
         /**
-         * <p>The reason for the automatic pause.</p>
+         * <p>The source deletion policy. Valid values:</p>
+         * <ul>
+         * <li>keep: Retains the content on the target side after the source node is deleted.</li>
+         * <li>delete-confirmed: Synchronously deletes the corresponding content on the target side after confirming that the source is deleted.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>3 consecutive execution failures</p>
+         * <p>keep</p>
+         */
+        @NameInMap("SourceDeletion")
+        public String sourceDeletion;
+
+        /**
+         * <p>The structure conflict policy on the target side. Valid values:</p>
+         * <ul>
+         * <li>preserve-user: Retains the node names or locations modified by users on the target side without overwriting them with source values.</li>
+         * <li>source-wins: Overwrites target values with source values.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>preserve-user</p>
+         */
+        @NameInMap("StructureConflict")
+        public String structureConflict;
+
+        /**
+         * <p>The directory structure mode. Valid values:</p>
+         * <ul>
+         * <li>flat: Does not retain the source directory hierarchy and writes documents directly to the target knowledge base.</li>
+         * <li>source-tree: Creates a folder hierarchy in the target knowledge base based on the source directory structure.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>source-tree</p>
+         */
+        @NameInMap("StructureMode")
+        public String structureMode;
+
+        public static GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync build(java.util.Map<String, ?> map) throws Exception {
+            GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync self = new GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync();
+            return TeaModel.build(map, self);
+        }
+
+        public GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync setSourceDeletion(String sourceDeletion) {
+            this.sourceDeletion = sourceDeletion;
+            return this;
+        }
+        public String getSourceDeletion() {
+            return this.sourceDeletion;
+        }
+
+        public GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync setStructureConflict(String structureConflict) {
+            this.structureConflict = structureConflict;
+            return this;
+        }
+        public String getStructureConflict() {
+            return this.structureConflict;
+        }
+
+        public GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync setStructureMode(String structureMode) {
+            this.structureMode = structureMode;
+            return this;
+        }
+        public String getStructureMode() {
+            return this.structureMode;
+        }
+
+    }
+
+    public static class GetContextDatabaseSyncJobResponseBodyDataJobConfig extends TeaModel {
+        /**
+         * <p>The source directory node synchronization configuration.</p>
+         */
+        @NameInMap("NodeSync")
+        public GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync nodeSync;
+
+        public static GetContextDatabaseSyncJobResponseBodyDataJobConfig build(java.util.Map<String, ?> map) throws Exception {
+            GetContextDatabaseSyncJobResponseBodyDataJobConfig self = new GetContextDatabaseSyncJobResponseBodyDataJobConfig();
+            return TeaModel.build(map, self);
+        }
+
+        public GetContextDatabaseSyncJobResponseBodyDataJobConfig setNodeSync(GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync nodeSync) {
+            this.nodeSync = nodeSync;
+            return this;
+        }
+        public GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync getNodeSync() {
+            return this.nodeSync;
+        }
+
+    }
+
+    public static class GetContextDatabaseSyncJobResponseBodyData extends TeaModel {
+        /**
+         * <p>The reason for automatic pause.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3 consecutive run failures</p>
          */
         @NameInMap("AutoPauseReason")
         public String autoPauseReason;
 
         /**
-         * <p>Indicates whether the job is automatically paused.</p>
+         * <p>Indicates whether the task is automatically paused.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -227,7 +320,16 @@ public class GetContextDatabaseSyncJobResponseBody extends TeaModel {
         public Integer configVersion;
 
         /**
-         * <p>Indicates whether the job is enabled.</p>
+         * <p>The custom metadata mapping part of the task. It is a JSON string where the keys are metadata field names. This field is not returned if it is not configured.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Document title&quot;:{&quot;from&quot;:&quot;source.title&quot;}}</p>
+         */
+        @NameInMap("CustomMetadataMapping")
+        public String customMetadataMapping;
+
+        /**
+         * <p>Indicates whether the task is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -254,6 +356,12 @@ public class GetContextDatabaseSyncJobResponseBody extends TeaModel {
         public String id;
 
         /**
+         * <p>The currently effective configuration of the task, which currently only includes nodeSync.</p>
+         */
+        @NameInMap("JobConfig")
+        public GetContextDatabaseSyncJobResponseBodyDataJobConfig jobConfig;
+
+        /**
          * <p>The target knowledge base ID.</p>
          * 
          * <strong>example:</strong>
@@ -261,6 +369,15 @@ public class GetContextDatabaseSyncJobResponseBody extends TeaModel {
          */
         @NameInMap("KnowledgeBaseId")
         public String knowledgeBaseId;
+
+        /**
+         * <p>The complete metadata mapping that finally takes effect for the task, which is the result of merging the source default mapping and the custom mapping. It is a JSON string where the keys are metadata field names.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Source platform&quot;:&quot;Feishu&quot;,&quot;create_timestamp&quot;:{&quot;from&quot;:&quot;source.sourceCreatedAt&quot;}}</p>
+         */
+        @NameInMap("MetadataMapping")
+        public String metadataMapping;
 
         /**
          * <p>The name.</p>
@@ -272,7 +389,7 @@ public class GetContextDatabaseSyncJobResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The next execution time.</p>
+         * <p>The next run time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-23T10:00:00+08:00</p>
@@ -281,7 +398,7 @@ public class GetContextDatabaseSyncJobResponseBody extends TeaModel {
         public String nextRunAt;
 
         /**
-         * <p>The schedule type. Valid values: interval and daily-times.</p>
+         * <p>The schedule type. Valid values: interval, daily-times.</p>
          * 
          * <strong>example:</strong>
          * <p>daily-times</p>
@@ -336,6 +453,14 @@ public class GetContextDatabaseSyncJobResponseBody extends TeaModel {
             return this.configVersion;
         }
 
+        public GetContextDatabaseSyncJobResponseBodyData setCustomMetadataMapping(String customMetadataMapping) {
+            this.customMetadataMapping = customMetadataMapping;
+            return this;
+        }
+        public String getCustomMetadataMapping() {
+            return this.customMetadataMapping;
+        }
+
         public GetContextDatabaseSyncJobResponseBodyData setEnabled(Boolean enabled) {
             this.enabled = enabled;
             return this;
@@ -360,12 +485,28 @@ public class GetContextDatabaseSyncJobResponseBody extends TeaModel {
             return this.id;
         }
 
+        public GetContextDatabaseSyncJobResponseBodyData setJobConfig(GetContextDatabaseSyncJobResponseBodyDataJobConfig jobConfig) {
+            this.jobConfig = jobConfig;
+            return this;
+        }
+        public GetContextDatabaseSyncJobResponseBodyDataJobConfig getJobConfig() {
+            return this.jobConfig;
+        }
+
         public GetContextDatabaseSyncJobResponseBodyData setKnowledgeBaseId(String knowledgeBaseId) {
             this.knowledgeBaseId = knowledgeBaseId;
             return this;
         }
         public String getKnowledgeBaseId() {
             return this.knowledgeBaseId;
+        }
+
+        public GetContextDatabaseSyncJobResponseBodyData setMetadataMapping(String metadataMapping) {
+            this.metadataMapping = metadataMapping;
+            return this;
+        }
+        public String getMetadataMapping() {
+            return this.metadataMapping;
         }
 
         public GetContextDatabaseSyncJobResponseBodyData setName(String name) {

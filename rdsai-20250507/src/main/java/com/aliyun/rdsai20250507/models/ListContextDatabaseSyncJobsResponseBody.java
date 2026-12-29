@@ -134,7 +134,7 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
         public java.util.List<String> include;
 
         /**
-         * <p>The size limit in bytes.</p>
+         * <p>The size limit, in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>2147483648</p>
@@ -198,12 +198,105 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
 
     }
 
-    public static class ListContextDatabaseSyncJobsResponseBodyDataJobs extends TeaModel {
+    public static class ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync extends TeaModel {
         /**
-         * <p>The auto-pause reason.</p>
+         * <p>The source deletion policy. Valid values:</p>
+         * <ul>
+         * <li>keep: Retains the content on the target side after the source node is deleted.</li>
+         * <li>delete-confirmed: Synchronously deletes the corresponding content on the target side after confirming that the source is deleted.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>Three consecutive run failures</p>
+         * <p>keep</p>
+         */
+        @NameInMap("SourceDeletion")
+        public String sourceDeletion;
+
+        /**
+         * <p>The structure conflict policy on the target side. Valid values:</p>
+         * <ul>
+         * <li>preserve-user: Retains the node names or locations modified by users on the target side and does not overwrite them with source values.</li>
+         * <li>source-wins: Overwrites target values with source values.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>preserve-user</p>
+         */
+        @NameInMap("StructureConflict")
+        public String structureConflict;
+
+        /**
+         * <p>The directory structure mode. Valid values:</p>
+         * <ul>
+         * <li>flat: Does not retain the source directory hierarchy. Documents are directly written to the target knowledge base.</li>
+         * <li>source-tree: Creates a folder hierarchy in the target knowledge base based on the source directory structure.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>source-tree</p>
+         */
+        @NameInMap("StructureMode")
+        public String structureMode;
+
+        public static ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync build(java.util.Map<String, ?> map) throws Exception {
+            ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync self = new ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync();
+            return TeaModel.build(map, self);
+        }
+
+        public ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync setSourceDeletion(String sourceDeletion) {
+            this.sourceDeletion = sourceDeletion;
+            return this;
+        }
+        public String getSourceDeletion() {
+            return this.sourceDeletion;
+        }
+
+        public ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync setStructureConflict(String structureConflict) {
+            this.structureConflict = structureConflict;
+            return this;
+        }
+        public String getStructureConflict() {
+            return this.structureConflict;
+        }
+
+        public ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync setStructureMode(String structureMode) {
+            this.structureMode = structureMode;
+            return this;
+        }
+        public String getStructureMode() {
+            return this.structureMode;
+        }
+
+    }
+
+    public static class ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig extends TeaModel {
+        /**
+         * <p>The source directory node synchronization configuration.</p>
+         */
+        @NameInMap("NodeSync")
+        public ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync nodeSync;
+
+        public static ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig build(java.util.Map<String, ?> map) throws Exception {
+            ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig self = new ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig();
+            return TeaModel.build(map, self);
+        }
+
+        public ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig setNodeSync(ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync nodeSync) {
+            this.nodeSync = nodeSync;
+            return this;
+        }
+        public ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync getNodeSync() {
+            return this.nodeSync;
+        }
+
+    }
+
+    public static class ListContextDatabaseSyncJobsResponseBodyDataJobs extends TeaModel {
+        /**
+         * <p>The reason for the automatic pause.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3 consecutive run failures</p>
          */
         @NameInMap("AutoPauseReason")
         public String autoPauseReason;
@@ -225,6 +318,15 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
          */
         @NameInMap("ConfigVersion")
         public Integer configVersion;
+
+        /**
+         * <p>The custom metadata mapping part of the job. It is a JSON string where keys are metadata field names. This field is not returned if it is not configured.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Document title&quot;:{&quot;from&quot;:&quot;source.title&quot;}}</p>
+         */
+        @NameInMap("CustomMetadataMapping")
+        public String customMetadataMapping;
 
         /**
          * <p>Indicates whether the job is enabled.</p>
@@ -254,13 +356,28 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The destination knowledge base ID.</p>
+         * <p>The currently effective configuration of the job. Currently, only nodeSync is included.</p>
+         */
+        @NameInMap("JobConfig")
+        public ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig jobConfig;
+
+        /**
+         * <p>The target knowledge base ID.</p>
          * 
          * <strong>example:</strong>
          * <p>kb-as1llqmkol****</p>
          */
         @NameInMap("KnowledgeBaseId")
         public String knowledgeBaseId;
+
+        /**
+         * <p>The complete metadata mapping that finally takes effect for the job, which is the result of merging the source default mapping and the custom mapping. It is a JSON string where keys are metadata field names.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Source platform&quot;:&quot;Feishu&quot;,&quot;create_timestamp&quot;:{&quot;from&quot;:&quot;source.sourceCreatedAt&quot;}}</p>
+         */
+        @NameInMap("MetadataMapping")
+        public String metadataMapping;
 
         /**
          * <p>The name.</p>
@@ -299,7 +416,7 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
         public String sourceId;
 
         /**
-         * <p>The destination ID, which is a system-generated UUID.</p>
+         * <p>The target ID, which is a system-generated UUID.</p>
          * 
          * <strong>example:</strong>
          * <p>550e8400-e29b-41d4-a716-446655440000</p>
@@ -336,6 +453,14 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
             return this.configVersion;
         }
 
+        public ListContextDatabaseSyncJobsResponseBodyDataJobs setCustomMetadataMapping(String customMetadataMapping) {
+            this.customMetadataMapping = customMetadataMapping;
+            return this;
+        }
+        public String getCustomMetadataMapping() {
+            return this.customMetadataMapping;
+        }
+
         public ListContextDatabaseSyncJobsResponseBodyDataJobs setEnabled(Boolean enabled) {
             this.enabled = enabled;
             return this;
@@ -360,12 +485,28 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
             return this.id;
         }
 
+        public ListContextDatabaseSyncJobsResponseBodyDataJobs setJobConfig(ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig jobConfig) {
+            this.jobConfig = jobConfig;
+            return this;
+        }
+        public ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig getJobConfig() {
+            return this.jobConfig;
+        }
+
         public ListContextDatabaseSyncJobsResponseBodyDataJobs setKnowledgeBaseId(String knowledgeBaseId) {
             this.knowledgeBaseId = knowledgeBaseId;
             return this;
         }
         public String getKnowledgeBaseId() {
             return this.knowledgeBaseId;
+        }
+
+        public ListContextDatabaseSyncJobsResponseBodyDataJobs setMetadataMapping(String metadataMapping) {
+            this.metadataMapping = metadataMapping;
+            return this;
+        }
+        public String getMetadataMapping() {
+            return this.metadataMapping;
         }
 
         public ListContextDatabaseSyncJobsResponseBodyDataJobs setName(String name) {

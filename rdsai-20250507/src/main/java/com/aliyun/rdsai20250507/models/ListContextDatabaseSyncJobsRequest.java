@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListContextDatabaseSyncJobsRequest extends TeaModel {
     /**
-     * <p>The destination knowledge base ID.</p>
+     * <p>The target knowledge base ID.</p>
      * 
      * <strong>example:</strong>
      * <p>kb-as1llqmkol****</p>

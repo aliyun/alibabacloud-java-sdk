@@ -105,6 +105,167 @@ public class GetContextDatabaseSyncRunResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class GetContextDatabaseSyncRunResponseBodyDataSummaryNodes extends TeaModel {
+        /**
+         * <p>The number of node operations that were written and confirmed by read-back during this run, including creating folders, creating or binding documents, and updating node names or locations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("Applied")
+        public Integer applied;
+
+        /**
+         * <p>The number of nodes that failed to synchronize because target-side validation failed or writes were rejected. Each node is counted only once. For specific reasons, see the run details.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("Blocked")
+        public Integer blocked;
+
+        /**
+         * <p>The number of nodes whose names or locations on the target side are inconsistent with the source side, and for which user modifications are retained according to the conflict policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        @NameInMap("Conflicts")
+        public Integer conflicts;
+
+        /**
+         * <p>The number of documents that are confirmed deleted on the source side, for which deletion has been initiated on the target side and is pending completion.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("DeletePending")
+        public Integer deletePending;
+
+        /**
+         * <p>The number of folders that are confirmed deleted on the source side and have been deleted and confirmed non-existent on the target side.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("Deleted")
+        public Integer deleted;
+
+        /**
+         * <p>The number of source directory nodes observed during this run, deduplicated by source node keys.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12</p>
+         */
+        @NameInMap("Observed")
+        public Integer observed;
+
+        /**
+         * <p>The number of nodes that are confirmed deleted on the source side but retained on the target side according to the keep policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        @NameInMap("Retained")
+        public Integer retained;
+
+        /**
+         * <p>Indicates whether the source directory was fully scanned during this run. If this value is false, deletions on the source side are not processed. The related judgments are deferred to the next full scan run, and the run status is partial.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("ScanComplete")
+        public Boolean scanComplete;
+
+        /**
+         * <p>The number of source nodes whose corresponding nodes no longer exist on the target side, usually because they were manually deleted by users. These nodes are not automatically rebuilt.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("TargetAbsent")
+        public Integer targetAbsent;
+
+        public static GetContextDatabaseSyncRunResponseBodyDataSummaryNodes build(java.util.Map<String, ?> map) throws Exception {
+            GetContextDatabaseSyncRunResponseBodyDataSummaryNodes self = new GetContextDatabaseSyncRunResponseBodyDataSummaryNodes();
+            return TeaModel.build(map, self);
+        }
+
+        public GetContextDatabaseSyncRunResponseBodyDataSummaryNodes setApplied(Integer applied) {
+            this.applied = applied;
+            return this;
+        }
+        public Integer getApplied() {
+            return this.applied;
+        }
+
+        public GetContextDatabaseSyncRunResponseBodyDataSummaryNodes setBlocked(Integer blocked) {
+            this.blocked = blocked;
+            return this;
+        }
+        public Integer getBlocked() {
+            return this.blocked;
+        }
+
+        public GetContextDatabaseSyncRunResponseBodyDataSummaryNodes setConflicts(Integer conflicts) {
+            this.conflicts = conflicts;
+            return this;
+        }
+        public Integer getConflicts() {
+            return this.conflicts;
+        }
+
+        public GetContextDatabaseSyncRunResponseBodyDataSummaryNodes setDeletePending(Integer deletePending) {
+            this.deletePending = deletePending;
+            return this;
+        }
+        public Integer getDeletePending() {
+            return this.deletePending;
+        }
+
+        public GetContextDatabaseSyncRunResponseBodyDataSummaryNodes setDeleted(Integer deleted) {
+            this.deleted = deleted;
+            return this;
+        }
+        public Integer getDeleted() {
+            return this.deleted;
+        }
+
+        public GetContextDatabaseSyncRunResponseBodyDataSummaryNodes setObserved(Integer observed) {
+            this.observed = observed;
+            return this;
+        }
+        public Integer getObserved() {
+            return this.observed;
+        }
+
+        public GetContextDatabaseSyncRunResponseBodyDataSummaryNodes setRetained(Integer retained) {
+            this.retained = retained;
+            return this;
+        }
+        public Integer getRetained() {
+            return this.retained;
+        }
+
+        public GetContextDatabaseSyncRunResponseBodyDataSummaryNodes setScanComplete(Boolean scanComplete) {
+            this.scanComplete = scanComplete;
+            return this;
+        }
+        public Boolean getScanComplete() {
+            return this.scanComplete;
+        }
+
+        public GetContextDatabaseSyncRunResponseBodyDataSummaryNodes setTargetAbsent(Integer targetAbsent) {
+            this.targetAbsent = targetAbsent;
+            return this;
+        }
+        public Integer getTargetAbsent() {
+            return this.targetAbsent;
+        }
+
+    }
+
     public static class GetContextDatabaseSyncRunResponseBodyDataSummary extends TeaModel {
         /**
          * <p>The number of cancelled items.</p>
@@ -141,6 +302,12 @@ public class GetContextDatabaseSyncRunResponseBody extends TeaModel {
          */
         @NameInMap("MetadataUpdated")
         public Integer metadataUpdated;
+
+        /**
+         * <p>The summary statistics of source directory node synchronization. This field is returned only when the job is configured with structureMode=source-tree or sourceDeletion=delete-confirmed.</p>
+         */
+        @NameInMap("Nodes")
+        public GetContextDatabaseSyncRunResponseBodyDataSummaryNodes nodes;
 
         /**
          * <p>The number of items being processed.</p>
@@ -224,6 +391,14 @@ public class GetContextDatabaseSyncRunResponseBody extends TeaModel {
             return this.metadataUpdated;
         }
 
+        public GetContextDatabaseSyncRunResponseBodyDataSummary setNodes(GetContextDatabaseSyncRunResponseBodyDataSummaryNodes nodes) {
+            this.nodes = nodes;
+            return this;
+        }
+        public GetContextDatabaseSyncRunResponseBodyDataSummaryNodes getNodes() {
+            return this.nodes;
+        }
+
         public GetContextDatabaseSyncRunResponseBodyDataSummary setProcessing(Integer processing) {
             this.processing = processing;
             return this;
@@ -286,7 +461,7 @@ public class GetContextDatabaseSyncRunResponseBody extends TeaModel {
         public String cancelRequestedAt;
 
         /**
-         * <p>Specifies whether the run is a dry run.</p>
+         * <p>Indicates whether the run is a dry run.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -304,7 +479,7 @@ public class GetContextDatabaseSyncRunResponseBody extends TeaModel {
         public String finishedAt;
 
         /**
-         * <p>Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.</p>
+         * <p>Indicates whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.</p>
          */
         @NameInMap("Force")
         public Boolean force;
