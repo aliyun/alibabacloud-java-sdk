@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateKillInstanceSessionTaskRequest extends TeaModel {
     /**
-     * <p>The database account that has the permission to terminate sessions.</p>
+     * <p>The database account that has the permissions to terminate sessions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,9 +25,9 @@ public class CreateKillInstanceSessionTaskRequest extends TeaModel {
     public String dbUserPassword;
 
     /**
-     * <p>The list of accounts whose sessions will not be terminated.</p>
+     * <p>The list of ignored accounts. Sessions of the accounts in this list are not terminated.</p>
      * <blockquote>
-     * <p>The data is in JSONArray format, such as [&quot;DatabaseAccount1&quot;,&quot;DatabaseAccount2&quot;]. Separate multiple database accounts with commas (,).</p>
+     * <p>The data format is a JSON array string, such as [&quot;DatabaseAccount1&quot;,&quot;DatabaseAccount2&quot;]. Separate multiple database accounts with commas (,).</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class CreateKillInstanceSessionTaskRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Specifies whether to terminate all sessions.</p>
+     * <p>Specifies whether to terminate all sessions. Valid values:</p>
      * <ul>
      * <li><p><strong>true</strong>: Yes.</p>
      * </li>
@@ -55,7 +55,7 @@ public class CreateKillInstanceSessionTaskRequest extends TeaModel {
      * </li>
      * </ul>
      * <blockquote>
-     * <p>When this parameter is set to <strong>true</strong>, sessions of accounts specified in the <strong>IgnoredUsers</strong> request parameter, sessions of Alibaba Cloud internal operations accounts, and <strong>Binlog Dump</strong> sessions are not terminated.</p>
+     * <p>If this parameter is set to <strong>true</strong>, sessions of the accounts specified in the <strong>IgnoredUsers</strong> request parameter, sessions of Alibaba Cloud internal operations accounts, and <strong>Binlog Dump</strong> sessions are not terminated.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -68,7 +68,7 @@ public class CreateKillInstanceSessionTaskRequest extends TeaModel {
     /**
      * <p>The node ID.</p>
      * <blockquote>
-     * <p>For PolarDB for MySQL instances, provide the node ID. If no node ID is provided and the <strong>KillAllSessions</strong> request parameter is set to <strong>true</strong> (terminate all sessions), the system traverses all nodes of the PolarDB for MySQL instance and terminates ongoing sessions on each node.</p>
+     * <p>For a PolarDB for MySQL instance, you must specify the node ID. If the node ID is not specified and the <strong>KillAllSessions</strong> request parameter is set to <strong>true</strong> (which means terminating all sessions), the system traverses all nodes of the PolarDB for MySQL instance and terminates the ongoing sessions on each node.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -80,7 +80,7 @@ public class CreateKillInstanceSessionTaskRequest extends TeaModel {
     /**
      * <p>The list of session IDs to be terminated.</p>
      * <blockquote>
-     * <p>The data is in JSONArray format, such as [SessionID1,SessionID2]. Separate multiple session IDs with commas (,). If the <strong>KillAllSessions</strong> request parameter is set to <strong>true</strong> (terminate all sessions), this list is ignored.</p>
+     * <p>The data format is a JSON array, such as [SessionID1,SessionID2]. Separate multiple session IDs with commas (,). If the <strong>KillAllSessions</strong> request parameter is set to <strong>true</strong> (which means terminating all sessions), this list is ignored.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

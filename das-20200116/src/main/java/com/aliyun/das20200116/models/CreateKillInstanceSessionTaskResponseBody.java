@@ -14,9 +14,9 @@ public class CreateKillInstanceSessionTaskResponseBody extends TeaModel {
     public Long code;
 
     /**
-     * <p>The task ID for terminating sessions.</p>
+     * <p>The ID of the task to terminate sessions.</p>
      * <blockquote>
-     * <p>When you invoke this API operation for a PolarDB for MySQL instance with the <strong>NodeId</strong> request parameter left empty (no node ID specified) and the <strong>KillAllSessions</strong> request parameter set to <strong>true</strong> (terminate all sessions), a list of task IDs is returned based on the number of nodes, such as [&quot;f77d535b45405bd462b21caa3ee8****&quot;, &quot;e93ab549abb081eb5dcd5396a29b****&quot;].</p>
+     * <p>If you invoke this API operation for a PolarDB for MySQL instance, leave the <strong>NodeId</strong> request parameter empty (which means no node ID is specified), and set the <strong>KillAllSessions</strong> request parameter to <strong>true</strong> (which means terminating all sessions), a list of task IDs is returned based on the number of nodes. Example: [&quot;f77d535b45405bd462b21caa3ee8****&quot;, &quot;e93ab549abb081eb5dcd5396a29b****&quot;].</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class CreateKillInstanceSessionTaskResponseBody extends TeaModel {
     /**
      * <p>The returned message.</p>
      * <blockquote>
-     * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
+     * <p>If the request is successful, Successful is returned. If the request fails, an error message such as an error code is returned.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -47,10 +47,10 @@ public class CreateKillInstanceSessionTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request is successful.</li>
-     * <li><strong>false</strong>: The request fails.</li>
+     * <li><strong>true</strong>: The request was successful.</li>
+     * <li><strong>false</strong>: The request failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

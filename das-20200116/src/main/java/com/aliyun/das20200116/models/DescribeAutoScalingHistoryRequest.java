@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAutoScalingHistoryRequest extends TeaModel {
     /**
-     * <p>The elastic scaling business type to query. Only <strong>SPEC</strong> is supported, which indicates that only the history of automatic scaling for performance optimization is queried.</p>
+     * <p>The elastic scaling task type to query. Currently, only <strong>SPEC</strong> is supported, which indicates that only the automatic performance extension history can be queried.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class DescribeAutoScalingHistoryRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p>Only ApsaraDB RDS for MySQL instances are supported.</p>
+     * <p>Currently, only ApsaraDB RDS for MySQL instances are supported.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

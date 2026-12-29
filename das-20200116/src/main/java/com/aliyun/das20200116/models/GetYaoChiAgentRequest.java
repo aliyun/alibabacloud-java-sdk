@@ -14,7 +14,7 @@ public class GetYaoChiAgentRequest extends TeaModel {
     public String extraInfo;
 
     /**
-     * <p>Optional. Required for multimodal interaction. The OSS paths of multimodal resources. Separate multiple paths with commas.</p>
+     * <p>Optional. Required for multimodal interaction. The resource paths for multimodal resources, such as OSS paths. Separate multiple paths with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;yaochi-agent/112xxxxx/2026-06-06/9273yyyyy/iwzzzzz.png&quot;]</p>
@@ -41,7 +41,7 @@ public class GetYaoChiAgentRequest extends TeaModel {
     public String messages;
 
     /**
-     * <p>The conversation protocol. If omitted, the original protocol is used. To use AG-UI, set this parameter to agui in every request.</p>
+     * <p>The conversation protocol. If omitted, the original protocol is used. To use AG-UI, set this parameter to agui for every request.</p>
      * 
      * <strong>example:</strong>
      * <p>agui</p>
@@ -68,7 +68,7 @@ public class GetYaoChiAgentRequest extends TeaModel {
     public String resume;
 
     /**
-     * <p>Optional. The session ID in UUID format. If not specified, a new session is created. To maintain context in a conversation, use the same session ID.</p>
+     * <p>Optional. The session ID in UUID format. If this parameter is not specified, a new session is created. To maintain context in a conversation, use the same session ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-xxxxxxxxxxxx</p>
@@ -77,7 +77,7 @@ public class GetYaoChiAgentRequest extends TeaModel {
     public String sessionId;
 
     /**
-     * <p>Optional. The source cloud service. Specifies the cloud service to which the Q&amp;A belongs. Default value: yaochi.</p>
+     * <p>Optional. The source cloud service. Specifies the cloud service to which the query belongs. Default value: yaochi.</p>
      * 
      * <strong>example:</strong>
      * <p>yaochi</p>

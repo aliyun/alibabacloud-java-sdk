@@ -8,7 +8,7 @@ public class GetYaoChiAgentResponseBody extends TeaModel {
      * <p>The structured content of the activity card. The format is determined by ActivityType.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;questions&quot;:[&quot;How do I view slow SQL queries?&quot;]}</p>
+     * <p>{&quot;questions&quot;:[&quot;How do I view slow SQL statements?&quot;]}</p>
      */
     @NameInMap("ActivityContent")
     public Object activityContent;
@@ -191,7 +191,7 @@ public class GetYaoChiAgentResponseBody extends TeaModel {
     public String parentToolCallId;
 
     /**
-     * <p>The array of JSON Patch operations used to update the activity card content in sequence.</p>
+     * <p>The array of JSON Patch operations that sequentially update the content of the activity card.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;op&quot;:&quot;replace&quot;,&quot;path&quot;:&quot;/questions/0&quot;,&quot;value&quot;:&quot;How do I view bills?&quot;}]</p>
@@ -209,7 +209,7 @@ public class GetYaoChiAgentResponseBody extends TeaModel {
     public String product;
 
     /**
-     * <p>The query ID. This is the same as the QueryId request parameter.</p>
+     * <p>The query ID. This value is the same as the QueryId request parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-xxxxxxxxxxxx</p>
@@ -263,7 +263,7 @@ public class GetYaoChiAgentResponseBody extends TeaModel {
     public Object result;
 
     /**
-     * <p>The role of the sender of the current message.</p>
+     * <p>The sender role of the current message.</p>
      * 
      * <strong>example:</strong>
      * <p>assistant</p>
@@ -281,7 +281,7 @@ public class GetYaoChiAgentResponseBody extends TeaModel {
     public String runId;
 
     /**
-     * <p>The sequence number of the event within the current turn, which is used for sorting and resuming interrupted streams.</p>
+     * <p>The sequence number of the event within the current turn. This number is used for sorting and resuming interrupted connections.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -290,7 +290,7 @@ public class GetYaoChiAgentResponseBody extends TeaModel {
     public Long sequence;
 
     /**
-     * <p>The session ID. This is the same as the SessionId request parameter.</p>
+     * <p>The session ID. This value is the same as the SessionId request parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-xxxxxxxxxxxx</p>
@@ -320,13 +320,13 @@ public class GetYaoChiAgentResponseBody extends TeaModel {
      * <p>The name of the current execution step.</p>
      * 
      * <strong>example:</strong>
-     * <p>Query instances</p>
+     * <p>Query instance</p>
      */
     @NameInMap("StepName")
     public String stepName;
 
     /**
-     * <p>The list of sub-agent calls.</p>
+     * <p>The list of sub-agent call information.</p>
      */
     @NameInMap("SubAgentCall")
     public java.util.List<GetYaoChiAgentResponseBodySubAgentCall> subAgentCall;
@@ -395,7 +395,7 @@ public class GetYaoChiAgentResponseBody extends TeaModel {
     public String toolCallName;
 
     /**
-     * <p>The AG-UI event type, which is used to determine which fields are included in the current event.</p>
+     * <p>The AG-UI event type. This type is used to determine which fields are included in the current event.</p>
      * 
      * <strong>example:</strong>
      * <p>TEXT_MESSAGE_CONTENT</p>
@@ -818,7 +818,7 @@ public class GetYaoChiAgentResponseBody extends TeaModel {
 
     public static class GetYaoChiAgentResponseBodyFunctionCall extends TeaModel {
         /**
-         * <p>The arguments for the tool call.</p>
+         * <p>The arguments of the called tool.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;arg&quot;: &quot;xxx&quot;}</p>
@@ -845,7 +845,7 @@ public class GetYaoChiAgentResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The status of the tool invoke.</p>
+         * <p>The tool invoke status.</p>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>

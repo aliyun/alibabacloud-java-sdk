@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCloudBenchTasksResponseBody extends TeaModel {
     /**
-     * <p>The returned status code.</p>
+     * <p>The returned HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -19,7 +19,7 @@ public class CreateCloudBenchTasksResponseBody extends TeaModel {
     /**
      * <p>The returned message.</p>
      * <blockquote>
-     * <p>When the request is successful, <strong>Successful</strong> is returned. When the request fails, exception information such as an error code is returned.</p>
+     * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,7 +29,7 @@ public class CreateCloudBenchTasksResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>B6D17591-B48B-4D31-9CD6-9B9796B2****</p>
@@ -38,12 +38,10 @@ public class CreateCloudBenchTasksResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful:</p>
+     * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The request was successful.</p>
-     * </li>
-     * <li><p><strong>false</strong>: The request failed.</p>
-     * </li>
+     * <li><strong>true</strong>: The request was successful.</li>
+     * <li><strong>false</strong>: The request failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

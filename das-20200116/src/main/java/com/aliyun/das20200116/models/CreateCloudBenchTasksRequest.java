@@ -14,7 +14,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String amount;
 
     /**
-     * <p>The ID of the backup set. You can call the <a href="https://help.aliyun.com/document_detail/26273.html">DescribeBackups</a> operation to query the backup list and obtain the ID.</p>
+     * <p>The ID of the backup set. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/26273.html">DescribeBackups</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>229132</p>
@@ -23,7 +23,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String backupId;
 
     /**
-     * <p>The time of the backup. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</p>
+     * <p>The time of the backup. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-04-23T13:22:14Z</p>
@@ -32,12 +32,10 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String backupTime;
 
     /**
-     * <p>The type of stress testing machine. Valid values:</p>
+     * <p>The type of the stress testing machine. Valid values:</p>
      * <ul>
-     * <li><p><strong>ECS</strong>: You need to prepare a <a href="https://help.aliyun.com/document_detail/64905.html">Database Gateway</a> yourself.</p>
-     * </li>
-     * <li><p><strong>DAS_ECS</strong>: An ECS instance that is automatically purchased and deployed by DAS.</p>
-     * </li>
+     * <li><strong>ECS</strong>: You must prepare a <a href="https://help.aliyun.com/document_detail/64905.html">database gateway</a> by yourself.</li>
+     * <li><strong>DAS_ECS</strong>: An ECS instance automatically purchased and deployed by DAS.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -61,9 +59,9 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The connection address of the target instance. Only RDS MySQL and PolarDB MySQL instances are supported.</p>
+     * <p>The endpoint of the target instance. Only ApsaraDB RDS for MySQL and PolarDB for MySQL instances are supported.</p>
      * <blockquote>
-     * <p>This parameter takes effect when <strong>DstType</strong> is set to <strong>ConnectionString</strong>.</p>
+     * <p>This parameter is valid only when <strong>DstType</strong> is set to <strong>ConnectionString</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -73,7 +71,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String dstConnectionString;
 
     /**
-     * <p>The ID of the target instance. Only RDS MySQL and PolarDB MySQL instances are supported. You can call the <a href="https://help.aliyun.com/document_detail/202857.html">GetInstanceInspections</a> operation to obtain the ID.</p>
+     * <p>The ID of the target instance. Only ApsaraDB RDS for MySQL and PolarDB for MySQL instances are supported. You can invoke the <a href="https://help.aliyun.com/document_detail/202857.html">GetInstanceInspections</a> operation to obtain the instance ID.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>DstType</strong> is set to <strong>Instance</strong>.</p>
      * </blockquote>
@@ -87,7 +85,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     /**
      * <p>The port of the target instance.</p>
      * <blockquote>
-     * <p>This parameter takes effect when <strong>DstType</strong> is set to <strong>ConnectionString</strong>.</p>
+     * <p>This parameter is valid only when <strong>DstType</strong> is set to <strong>ConnectionString</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -117,10 +115,8 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     /**
      * <p>The type of the target instance. Valid values:</p>
      * <ul>
-     * <li><p><strong>Instance</strong> (default): instance ID.</p>
-     * </li>
-     * <li><p><strong>ConnectionString</strong>: connection address of the instance.</p>
-     * </li>
+     * <li><strong>Instance</strong> (default): The instance ID.</li>
+     * <li><strong>ConnectionString</strong>: The endpoint of the instance.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -130,9 +126,9 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String dstType;
 
     /**
-     * <p>The specification of the DTS migration task. You can call the <a href="https://help.aliyun.com/document_detail/230669.html">DescribeCloudbenchTask</a> operation to obtain the specification.</p>
+     * <p>The specifications of the DTS migration task. You can invoke the <a href="https://help.aliyun.com/document_detail/230669.html">DescribeCloudbenchTask</a> operation to obtain the specifications.</p>
      * <blockquote>
-     * <p>The stress testing task needs to migrate the baseline data from the source instance to the target instance. This parameter is required when you create a new DTS task.</p>
+     * <p>The stress testing task requires migrating the benchmark data from the source instance to the target instance first. This parameter is required when you create a DTS task.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -142,7 +138,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String dtsJobClass;
 
     /**
-     * <p>The ID of the DTS migration task. You can call the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to obtain the ID.</p>
+     * <p>The ID of the DTS migration task. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation.</p>
      * <blockquote>
      * <p>This parameter is required when a DTS task has been created in the DTS console.</p>
      * </blockquote>
@@ -154,19 +150,15 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String dtsJobId;
 
     /**
-     * <p>The status after the stress testing task ends. Valid values:</p>
+     * <p>The state of the stress testing task after it ends. Valid values:</p>
      * <ul>
-     * <li><p><strong>WAIT_TARGET</strong>: Prepare the target instance for stress testing.</p>
-     * </li>
-     * <li><p><strong>WAIT_DBGATEWAY</strong>: Prepare the stress testing deployment.</p>
-     * </li>
-     * <li><p><strong>WAIT_SQL</strong>: Prepare the full SQL statements.</p>
-     * </li>
-     * <li><p><strong>WAIT_LOGIC</strong>: Prepare to start replaying the traffic.</p>
-     * </li>
+     * <li><strong>WAIT_TARGET</strong>: Prepare the target instance for stress testing.</li>
+     * <li><strong>WAIT_DBGATEWAY</strong>: Prepare the stress testing deployment.</li>
+     * <li><strong>WAIT_SQL</strong>: Prepare full SQL statements.</li>
+     * <li><strong>WAIT_LOGIC</strong>: Prepare to start traffic replay.</li>
      * </ul>
      * <blockquote>
-     * <p>When the stress testing task completes the status set by EndState, the task directly reaches the completed status.</p>
+     * <p>After the stress testing task reaches the state specified by EndState, the task directly enters the completed state.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -176,7 +168,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String endState;
 
     /**
-     * <p>The virtual private cloud (VPC) ID of the Database Gateway.</p>
+     * <p>The VPC ID of the database gateway.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>ClientType</strong> is set to <strong>ECS</strong>.</p>
      * </blockquote>
@@ -188,7 +180,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String gatewayVpcId;
 
     /**
-     * <p>The IP address or domain name of the Database Gateway.</p>
+     * <p>The IP address or domain name of the database gateway.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>ClientType</strong> is set to <strong>ECS</strong>.</p>
      * </blockquote>
@@ -200,7 +192,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String gatewayVpcIp;
 
     /**
-     * <p>The replay speed of the source instance traffic on the target instance. The replay speed must be a positive integer. Valid values: <strong>1</strong> to <strong>30</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The replay speed of the traffic from the source instance on the target instance. The replay speed must be a positive integer. Valid values: <strong>1</strong> to <strong>30</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -209,7 +201,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String rate;
 
     /**
-     * <p>The duration of the stress testing task. Unit: milliseconds.</p>
+     * <p>The duration of the stress testing task, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>86400000</p>
@@ -218,7 +210,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String requestDuration;
 
     /**
-     * <p>The end time of the stress testing task. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
+     * <p>The end time of the stress testing task. The time is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1608888296001</p>
@@ -227,7 +219,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String requestEndTime;
 
     /**
-     * <p>The start time of the stress testing task. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
+     * <p>The start time of the stress testing task. The time is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1608888296000</p>
@@ -236,7 +228,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String requestStartTime;
 
     /**
-     * <p>The duration of the generated stress testing. Unit: milliseconds.</p>
+     * <p>The duration of the generated stress testing, in milliseconds.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>TaskType</strong> is set to <strong>smart pressure test</strong>.</p>
      * </blockquote>
@@ -248,7 +240,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String smartPressureTime;
 
     /**
-     * <p>The ID of the source instance. Only RDS MySQL and PolarDB MySQL instances are supported. You can call the <a href="https://help.aliyun.com/document_detail/202857.html">GetInstanceInspections</a> operation to obtain the ID.</p>
+     * <p>Instance ID of the source instance. Only ApsaraDB RDS for MySQL and PolarDB for MySQL instances are supported. You can obtain instance ID by calling the <a href="https://help.aliyun.com/document_detail/202857.html">GetInstanceInspections</a> operation.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>DstType</strong> is set to <strong>Instance</strong>.</p>
      * </blockquote>
@@ -261,7 +253,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String srcInstanceId;
 
     /**
-     * <p>Reserved parameter.</p>
+     * <p>A reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -270,7 +262,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String srcPublicIp;
 
     /**
-     * <p>The privileged account of the source instance. Value: <strong>admin</strong>.</p>
+     * <p>The privileged account of the source instance. Valid value: <strong>admin</strong>.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>DstType</strong> is set to <strong>Instance</strong>.</p>
      * </blockquote>
@@ -294,12 +286,10 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String srcSuperPassword;
 
     /**
-     * <p>The type of stress testing task. Valid values:</p>
+     * <p>The type of the stress testing task. Valid values:</p>
      * <ul>
-     * <li><p><strong>pressure test</strong> (default): Intelligent stress testing, which replays the traffic captured from the source instance on the target instance at the maximum speed supported by the target instance type.</p>
-     * </li>
-     * <li><p><strong>smart pressure test</strong>: Generated stress testing, which analyzes and learns from the traffic captured from the source instance in a short period of time, generates traffic that is consistent with the business model and traffic distribution of the original traffic for continuous stress testing, reduces the time for collecting data from the source instance, and reduces storage costs and performance overhead.</p>
-     * </li>
+     * <li><strong>pressure test</strong> (default): Intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.</li>
+     * <li><strong>smart pressure test</strong>: Generated stress testing. Traffic captured from the target instance over a short period is analyzed and learned to generate traffic that maintains the same business model and traffic distribution as the original traffic for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -310,7 +300,7 @@ public class CreateCloudBenchTasksRequest extends TeaModel {
     public String taskType;
 
     /**
-     * <p>The temporary directory generated by the stress testing.</p>
+     * <p>The temporary directory generated for stress testing.</p>
      * 
      * <strong>example:</strong>
      * <p>/tmp/bench/</p>
