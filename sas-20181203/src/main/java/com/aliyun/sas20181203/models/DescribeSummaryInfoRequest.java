@@ -18,6 +18,18 @@ public class DescribeSummaryInfoRequest extends TeaModel {
     public String lang;
 
     /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public String resourceDirectoryAccountId;
+
+    /**
      * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
@@ -37,6 +49,14 @@ public class DescribeSummaryInfoRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeSummaryInfoRequest setResourceDirectoryAccountId(String resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeSummaryInfoRequest setSourceIp(String sourceIp) {

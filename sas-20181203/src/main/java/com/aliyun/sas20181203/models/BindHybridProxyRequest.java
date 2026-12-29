@@ -15,7 +15,19 @@ public class BindHybridProxyRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The UUIDs of the servers connected to the proxy.</p>
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The UUIDs of the machines to connect to the proxy.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("YundunUuids")
@@ -32,6 +44,14 @@ public class BindHybridProxyRequest extends TeaModel {
     }
     public String getClusterName() {
         return this.clusterName;
+    }
+
+    public BindHybridProxyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public BindHybridProxyRequest setYundunUuids(java.util.List<String> yundunUuids) {

@@ -5,6 +5,18 @@ import com.aliyun.tea.*;
 
 public class ListPluginForUuidRequest extends TeaModel {
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The list of plug-in types.</p>
      */
     @NameInMap("Types")
@@ -26,6 +38,14 @@ public class ListPluginForUuidRequest extends TeaModel {
     public static ListPluginForUuidRequest build(java.util.Map<String, ?> map) throws Exception {
         ListPluginForUuidRequest self = new ListPluginForUuidRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ListPluginForUuidRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListPluginForUuidRequest setTypes(java.util.List<String> types) {

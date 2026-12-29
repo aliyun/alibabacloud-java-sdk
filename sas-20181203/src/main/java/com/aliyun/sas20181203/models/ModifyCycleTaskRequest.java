@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifyCycleTaskRequest extends TeaModel {
     /**
-     * <p>The ID of the configuration. You can call the <a href="~~DescribeCycleTaskList~~">DescribeCycleTaskList</a> operation to query the value of this parameter.</p>
+     * <p>The ID of the configuration.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeCycleTaskList~~">DescribeCycleTaskList</a> operation to obtain this parameter.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,8 +20,8 @@ public class ModifyCycleTaskRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the task. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: enabled</li>
-     * <li><strong>0</strong>: disabled</li>
+     * <li><strong>1</strong>: enabled.</li>
+     * <li><strong>0</strong>: disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -70,8 +73,8 @@ public class ModifyCycleTaskRequest extends TeaModel {
     /**
      * <p>The unit of the scan cycle. Valid values:</p>
      * <ul>
-     * <li><strong>day</strong>: day</li>
-     * <li><strong>hour</strong>: hour</li>
+     * <li><strong>day</strong>: day.</li>
+     * <li><strong>hour</strong>: hour.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -79,6 +82,18 @@ public class ModifyCycleTaskRequest extends TeaModel {
      */
     @NameInMap("PeriodUnit")
     public String periodUnit;
+
+    /**
+     * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The end time of the task, in hours.</p>
@@ -99,11 +114,11 @@ public class ModifyCycleTaskRequest extends TeaModel {
     public Integer targetStartTime;
 
     /**
-     * <p>The name of the node. Valid values:</p>
+     * <p>The name of the task. Valid values:</p>
      * <ul>
-     * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning</li>
-     * <li><strong>IMAGE_SCAN</strong>: image scanning</li>
-     * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning</li>
+     * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning.</li>
+     * <li><strong>IMAGE_SCAN</strong>: image scanning.</li>
+     * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -113,11 +128,11 @@ public class ModifyCycleTaskRequest extends TeaModel {
     public String taskName;
 
     /**
-     * <p>The type of the node. Valid values:</p>
+     * <p>The type of the task. Valid values:</p>
      * <ul>
-     * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning</li>
-     * <li><strong>IMAGE_SCAN</strong>: image scanning</li>
-     * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning</li>
+     * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning.</li>
+     * <li><strong>IMAGE_SCAN</strong>: image scanning.</li>
+     * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -177,6 +192,14 @@ public class ModifyCycleTaskRequest extends TeaModel {
     }
     public String getPeriodUnit() {
         return this.periodUnit;
+    }
+
+    public ModifyCycleTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyCycleTaskRequest setTargetEndTime(Integer targetEndTime) {

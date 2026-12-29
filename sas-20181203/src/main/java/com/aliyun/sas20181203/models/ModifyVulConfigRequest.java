@@ -43,6 +43,9 @@ public class ModifyVulConfigRequest extends TeaModel {
     @NameInMap("DryRun")
     public Boolean dryRun;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public String resourceDirectoryAccountId;
+
     /**
      * <p>The type of vulnerability to modify. Valid values:</p>
      * <ul>
@@ -88,6 +91,14 @@ public class ModifyVulConfigRequest extends TeaModel {
     }
     public Boolean getDryRun() {
         return this.dryRun;
+    }
+
+    public ModifyVulConfigRequest setResourceDirectoryAccountId(String resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyVulConfigRequest setType(String type) {

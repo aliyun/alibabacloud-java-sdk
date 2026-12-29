@@ -5,6 +5,18 @@ import com.aliyun.tea.*;
 
 public class DescribeVulConfigRequest extends TeaModel {
     /**
+     * <p>The ID of the member account in the Resource Directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public String resourceDirectoryAccountId;
+
+    /**
      * <p>The source IP address of the request.</p>
      * 
      * <strong>example:</strong>
@@ -19,11 +31,11 @@ public class DescribeVulConfigRequest extends TeaModel {
      * <li><strong>cve</strong>: Linux software vulnerability</li>
      * <li><strong>sys</strong>: Windows system vulnerability</li>
      * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-     * <li><strong>app</strong>: Application vulnerability (web scanner)</li>
-     * <li><strong>emg</strong>: Emergency vulnerability</li>
-     * <li><strong>scanMode</strong>: Show actual risk vulnerabilities</li>
-     * <li><strong>imageVulClean</strong>: Vulnerability retention period</li>
-     * <li><strong>yum</strong>: Prioritize Alibaba Cloud repositories for vulnerability fixing</li>
+     * <li><strong>app</strong>: application vulnerability (web scanner)</li>
+     * <li><strong>emg</strong>: emergency vulnerability</li>
+     * <li><strong>scanMode</strong>: display real-risk vulnerabilities</li>
+     * <li><strong>imageVulClean</strong>: vulnerability retention period</li>
+     * <li><strong>yum</strong>: prioritize Alibaba Cloud repositories for vulnerability fixing</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -35,6 +47,14 @@ public class DescribeVulConfigRequest extends TeaModel {
     public static DescribeVulConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeVulConfigRequest self = new DescribeVulConfigRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeVulConfigRequest setResourceDirectoryAccountId(String resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeVulConfigRequest setSourceIp(String sourceIp) {

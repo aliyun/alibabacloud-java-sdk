@@ -24,6 +24,9 @@ public class InstallHybridProxyRequest extends TeaModel {
     @NameInMap("InstallCode")
     public String installCode;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The list of UUIDs for the proxy machines.</p>
      * <p>This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.</p>
@@ -50,6 +53,14 @@ public class InstallHybridProxyRequest extends TeaModel {
     }
     public String getInstallCode() {
         return this.installCode;
+    }
+
+    public InstallHybridProxyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public InstallHybridProxyRequest setYundunUuids(java.util.List<String> yundunUuids) {

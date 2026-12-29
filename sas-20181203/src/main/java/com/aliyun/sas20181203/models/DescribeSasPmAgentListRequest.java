@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSasPmAgentListRequest extends TeaModel {
     /**
-     * <p>Sets the language type for requests and received messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -16,6 +16,18 @@ public class DescribeSasPmAgentListRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).</p>
@@ -38,6 +50,14 @@ public class DescribeSasPmAgentListRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeSasPmAgentListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeSasPmAgentListRequest setUuids(String uuids) {

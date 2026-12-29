@@ -31,6 +31,9 @@ public class AddUninstallClientsByUuidsRequest extends TeaModel {
     @NameInMap("Region")
     public String region;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.</p>
      * 
@@ -80,6 +83,14 @@ public class AddUninstallClientsByUuidsRequest extends TeaModel {
     }
     public String getRegion() {
         return this.region;
+    }
+
+    public AddUninstallClientsByUuidsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public AddUninstallClientsByUuidsRequest setSourceIp(String sourceIp) {

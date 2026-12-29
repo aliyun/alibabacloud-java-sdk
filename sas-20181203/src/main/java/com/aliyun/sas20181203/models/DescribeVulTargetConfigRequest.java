@@ -5,12 +5,24 @@ import com.aliyun.tea.*;
 
 public class DescribeVulTargetConfigRequest extends TeaModel {
     /**
-     * <p>The type of the vulnerability. Valid values:</p>
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The type of vulnerability to query. Valid values:</p>
      * <ul>
      * <li><strong>cve</strong>: Linux software vulnerability</li>
      * <li><strong>sys</strong>: Windows system vulnerability</li>
      * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-     * <li><strong>emg</strong>: urgent vulnerability</li>
+     * <li><strong>emg</strong>: emergency vulnerability</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,6 +43,14 @@ public class DescribeVulTargetConfigRequest extends TeaModel {
     public static DescribeVulTargetConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeVulTargetConfigRequest self = new DescribeVulTargetConfigRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeVulTargetConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeVulTargetConfigRequest setType(String type) {

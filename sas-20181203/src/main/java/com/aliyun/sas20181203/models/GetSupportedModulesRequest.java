@@ -17,6 +17,9 @@ public class GetSupportedModulesRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetSupportedModulesRequest build(java.util.Map<String, ?> map) throws Exception {
         GetSupportedModulesRequest self = new GetSupportedModulesRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class GetSupportedModulesRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetSupportedModulesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

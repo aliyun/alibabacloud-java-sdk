@@ -67,8 +67,8 @@ public class DescribeCycleTaskListResponseBody extends TeaModel {
         /**
          * <p>Specifies whether the task is enabled. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: enabled</li>
-         * <li><strong>0</strong>: disabled</li>
+         * <li><strong>1</strong>: enabled.</li>
+         * <li><strong>0</strong>: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -125,8 +125,8 @@ public class DescribeCycleTaskListResponseBody extends TeaModel {
         /**
          * <p>The unit of the scan period. Valid values:</p>
          * <ul>
-         * <li><strong>day</strong>: day</li>
-         * <li><strong>hour</strong>: hour</li>
+         * <li><strong>day</strong>: day.</li>
+         * <li><strong>hour</strong>: hour.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -136,7 +136,7 @@ public class DescribeCycleTaskListResponseBody extends TeaModel {
         public String periodUnit;
 
         /**
-         * <p>The end time of the task, in hours.</p>
+         * <p>The end time of the task (in hours).</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -145,7 +145,7 @@ public class DescribeCycleTaskListResponseBody extends TeaModel {
         public Integer targetEndTime;
 
         /**
-         * <p>The start time of the task, in hours.</p>
+         * <p>The start time of the task (in hours).</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -276,7 +276,7 @@ public class DescribeCycleTaskListResponseBody extends TeaModel {
 
     public static class DescribeCycleTaskListResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries returned on the current page for a paging query.</p>
+         * <p>The number of entries returned on the current page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -285,7 +285,7 @@ public class DescribeCycleTaskListResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page for a paging query.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -294,7 +294,7 @@ public class DescribeCycleTaskListResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries returned on each page for a paging query.</p>
+         * <p>The maximum number of entries returned per page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

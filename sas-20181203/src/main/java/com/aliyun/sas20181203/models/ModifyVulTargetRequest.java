@@ -22,6 +22,9 @@ public class ModifyVulTargetRequest extends TeaModel {
     @NameInMap("Config")
     public String config;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public String resourceDirectoryAccountId;
+
     /**
      * <p>The operation target. This parameter is in JSON format and contains the following fields:</p>
      * <ul>
@@ -51,6 +54,14 @@ public class ModifyVulTargetRequest extends TeaModel {
     }
     public String getConfig() {
         return this.config;
+    }
+
+    public ModifyVulTargetRequest setResourceDirectoryAccountId(String resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyVulTargetRequest setTarget(String target) {

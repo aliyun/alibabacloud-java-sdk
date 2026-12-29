@@ -17,6 +17,9 @@ public class GetCheckSaleRequest extends TeaModel {
     @NameInMap("RegionId")
     public String regionId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetCheckSaleRequest build(java.util.Map<String, ?> map) throws Exception {
         GetCheckSaleRequest self = new GetCheckSaleRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class GetCheckSaleRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public GetCheckSaleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

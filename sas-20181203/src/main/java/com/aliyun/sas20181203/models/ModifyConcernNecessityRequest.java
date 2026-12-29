@@ -18,6 +18,9 @@ public class ModifyConcernNecessityRequest extends TeaModel {
     @NameInMap("ConcernNecessity")
     public String concernNecessity;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public String resourceDirectoryAccountId;
+
     public static ModifyConcernNecessityRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyConcernNecessityRequest self = new ModifyConcernNecessityRequest();
         return TeaModel.build(map, self);
@@ -29,6 +32,14 @@ public class ModifyConcernNecessityRequest extends TeaModel {
     }
     public String getConcernNecessity() {
         return this.concernNecessity;
+    }
+
+    public ModifyConcernNecessityRequest setResourceDirectoryAccountId(String resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -5,7 +5,20 @@ import com.aliyun.tea.*;
 
 public class ListInstanceCatalogRequest extends TeaModel {
     /**
-     * <p>The language of the request and response. Valid values:</p>
+     * <p>Specifies whether to skip filtering the currently effective predefined asset scope. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: Skips filtering.</li>
+     * <li><strong>false</strong>: Filters the scope. This is the default value.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("AllType")
+    public Boolean allType;
+
+    /**
+     * <p>The language of the request and response messages. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -21,7 +34,7 @@ public class ListInstanceCatalogRequest extends TeaModel {
      * <p>Specifies whether to filter assets that support custom checks. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Filters assets that support custom checks.</li>
-     * <li><strong>false</strong>: All checked assets. This is the default value.</li>
+     * <li><strong>false</strong>: Includes all checked assets. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,10 +44,10 @@ public class ListInstanceCatalogRequest extends TeaModel {
     public Boolean onlyCustom;
 
     /**
-     * <p>The ID of the region where the instances to query reside. Valid values:</p>
+     * <p>The region ID of the instance to query. Valid values:</p>
      * <ul>
-     * <li><strong>cn-hangzhou</strong>: Center.</li>
-     * <li><strong>ap-southeast-1</strong>: Singapore.</li>
+     * <li><strong>cn-hangzhou</strong>: Center</li>
+     * <li><strong>ap-southeast-1</strong>: Singapore</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,25 +57,37 @@ public class ListInstanceCatalogRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The list of requirement IDs.</p>
+     * <p>The IDs of the requirements.</p>
      */
     @NameInMap("RequirementIds")
     public java.util.List<Long> requirementIds;
 
     /**
-     * <p>The list of standard IDs.</p>
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The IDs of the standards.</p>
      */
     @NameInMap("StandardIds")
     public java.util.List<Long> standardIds;
 
     /**
-     * <p>The list of task sources.</p>
+     * <p>The sources of the tasks.</p>
      */
     @NameInMap("TaskSources")
     public java.util.List<String> taskSources;
 
     /**
-     * <p>The list of types to which the check standards belong.</p>
+     * <p>The types of the check standards.</p>
      */
     @NameInMap("Types")
     public java.util.List<String> types;
@@ -70,6 +95,14 @@ public class ListInstanceCatalogRequest extends TeaModel {
     public static ListInstanceCatalogRequest build(java.util.Map<String, ?> map) throws Exception {
         ListInstanceCatalogRequest self = new ListInstanceCatalogRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ListInstanceCatalogRequest setAllType(Boolean allType) {
+        this.allType = allType;
+        return this;
+    }
+    public Boolean getAllType() {
+        return this.allType;
     }
 
     public ListInstanceCatalogRequest setLang(String lang) {
@@ -102,6 +135,14 @@ public class ListInstanceCatalogRequest extends TeaModel {
     }
     public java.util.List<Long> getRequirementIds() {
         return this.requirementIds;
+    }
+
+    public ListInstanceCatalogRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListInstanceCatalogRequest setStandardIds(java.util.List<Long> standardIds) {

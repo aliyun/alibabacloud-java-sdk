@@ -20,7 +20,7 @@ public class ListPluginForUuidResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The detailed information of the error code.</p>
+     * <p>The detailed information about the error code.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -78,8 +78,8 @@ public class ListPluginForUuidResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the plug-in is enabled. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: enabled</li>
-         * <li><strong>false</strong>: disabled</li>
+         * <li><strong>true</strong>: Enabled.</li>
+         * <li><strong>false</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -91,10 +91,10 @@ public class ListPluginForUuidResponseBody extends TeaModel {
         /**
          * <p>The authorization and binding information of the plug-in. Valid values:</p>
          * <ul>
-         * <li><strong>authorized</strong>: authorized</li>
-         * <li><strong>unauthorized</strong>: unauthorized</li>
-         * <li><strong>unbind</strong>: unbound</li>
-         * <li><strong>nonsupport</strong>: not supported</li>
+         * <li><strong>authorized</strong>: Authorized.</li>
+         * <li><strong>unauthorized</strong>: Unauthorized.</li>
+         * <li><strong>unbind</strong>: Unbound.</li>
+         * <li><strong>nonsupport</strong>: Not supported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,8 +106,8 @@ public class ListPluginForUuidResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the configuration is global. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes</li>
-         * <li><strong>false</strong>: no</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,9 +119,9 @@ public class ListPluginForUuidResponseBody extends TeaModel {
         /**
          * <p>The name of the plugin type. Valid values:</p>
          * <ul>
-         * <li><strong>alihips</strong>: executes virus and trojan protection features</li>
-         * <li><strong>alisecguard</strong>: executes attack prevention features</li>
-         * <li><strong>alinet</strong>: protects servers against network-side attacks</li>
+         * <li><strong>alihips</strong>: Executes virus and trojan protection features.</li>
+         * <li><strong>alisecguard</strong>: Executes attack prevention features.</li>
+         * <li><strong>alinet</strong>: Defends against network-side attacks on the server.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -179,8 +179,8 @@ public class ListPluginForUuidResponseBody extends TeaModel {
         /**
          * <p>The runtime mode last reported by the plug-in. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: eBPF mode</li>
-         * <li><strong>0</strong>: kernel driver mode</li>
+         * <li><strong>1</strong>: eBPF mode.</li>
+         * <li><strong>0</strong>: Kernel driver mode.</li>
          * </ul>
          * <p>If this field is not returned, the runtime mode has not been reported.</p>
          * 
@@ -202,9 +202,9 @@ public class ListPluginForUuidResponseBody extends TeaModel {
         /**
          * <p>The name of the plugin type. Valid values:</p>
          * <ul>
-         * <li><strong>alihips</strong>: executes virus and trojan protection features</li>
-         * <li><strong>alisecguard</strong>: executes attack prevention features</li>
-         * <li><strong>alinet</strong>: protects servers against network-side attacks</li>
+         * <li><strong>alihips</strong>: Executes virus and trojan protection features.</li>
+         * <li><strong>alisecguard</strong>: Executes attack prevention features.</li>
+         * <li><strong>alinet</strong>: Defends against network-side attacks on the server.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -216,8 +216,8 @@ public class ListPluginForUuidResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the plug-in is installed. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: installed</li>
-         * <li><strong>false</strong>: not installed</li>
+         * <li><strong>true</strong>: Installed.</li>
+         * <li><strong>false</strong>: Not installed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -229,8 +229,8 @@ public class ListPluginForUuidResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the plug-in is online. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: online</li>
-         * <li><strong>false</strong>: offline</li>
+         * <li><strong>true</strong>: Online.</li>
+         * <li><strong>false</strong>: Offline.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -240,7 +240,7 @@ public class ListPluginForUuidResponseBody extends TeaModel {
         public Boolean pluginOnlineStatus;
 
         /**
-         * <p>The version of the plug-in.</p>
+         * <p>The plug-in version.</p>
          * 
          * <strong>example:</strong>
          * <p>00_10</p>

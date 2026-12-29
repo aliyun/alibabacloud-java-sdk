@@ -18,6 +18,9 @@ public class ModifyAutoDelConfigRequest extends TeaModel {
     @NameInMap("Days")
     public Integer days;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public String resourceDirectoryAccountId;
+
     public static ModifyAutoDelConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyAutoDelConfigRequest self = new ModifyAutoDelConfigRequest();
         return TeaModel.build(map, self);
@@ -29,6 +32,14 @@ public class ModifyAutoDelConfigRequest extends TeaModel {
     }
     public Integer getDays() {
         return this.days;
+    }
+
+    public ModifyAutoDelConfigRequest setResourceDirectoryAccountId(String resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

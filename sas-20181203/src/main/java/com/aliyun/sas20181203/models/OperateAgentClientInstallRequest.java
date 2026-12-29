@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class OperateAgentClientInstallRequest extends TeaModel {
     /**
-     * <p>The list of IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).</p>
+     * <p>The IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).</p>
      * <blockquote>
-     * <p>You must specify either <strong>InstanceIds</strong> or <strong>Uuids</strong> to successfully call this operation. If you specify <strong>InstanceIds</strong>, you must also specify <strong>Region</strong> and <strong>Os</strong>.</p>
+     * <p>You must specify either <strong>InstanceIds</strong> or <strong>Uuids</strong> to call this operation. If you specify <strong>InstanceIds</strong>, you must also specify <strong>Region</strong> and <strong>Os</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -47,15 +47,15 @@ public class OperateAgentClientInstallRequest extends TeaModel {
     /**
      * <p>The region where the server resides. Valid values include but are not limited to:</p>
      * <ul>
-     * <li><p>cn-hangzhou: China (Hangzhou)</p>
+     * <li><p>cn-hangzhou: Hangzhou</p>
      * </li>
-     * <li><p>cn-beijing: China (Beijing)</p>
+     * <li><p>cn-beijing: Beijing</p>
      * </li>
-     * <li><p>cn-shanghai: China (Shanghai)</p>
+     * <li><p>cn-shanghai: Shanghai</p>
      * </li>
-     * <li><p>cn-zhangjiakou: China (Zhangjiakou)</p>
+     * <li><p>cn-zhangjiakou: Zhangjiakou</p>
      * </li>
-     * <li><p>cn-shenzhen: China (Shenzhen)</p>
+     * <li><p>cn-shenzhen: Shenzhen</p>
      * </li>
      * </ul>
      * 
@@ -66,9 +66,21 @@ public class OperateAgentClientInstallRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The list of UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).</p>
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
      * <blockquote>
-     * <p>You must specify either <strong>InstanceIds</strong> or <strong>Uuids</strong> to successfully call this operation.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).</p>
+     * <blockquote>
+     * <p>You must specify either <strong>InstanceIds</strong> or <strong>Uuids</strong> to call this operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -112,6 +124,14 @@ public class OperateAgentClientInstallRequest extends TeaModel {
     }
     public String getRegion() {
         return this.region;
+    }
+
+    public OperateAgentClientInstallRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public OperateAgentClientInstallRequest setUuids(String uuids) {

@@ -23,6 +23,18 @@ public class CreateUserSettingRequest extends TeaModel {
     public Integer invalidWarningKeepDays;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public String resourceDirectoryAccountId;
+
+    /**
      * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
@@ -50,6 +62,14 @@ public class CreateUserSettingRequest extends TeaModel {
     }
     public Integer getInvalidWarningKeepDays() {
         return this.invalidWarningKeepDays;
+    }
+
+    public CreateUserSettingRequest setResourceDirectoryAccountId(String resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateUserSettingRequest setSourceIp(String sourceIp) {

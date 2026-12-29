@@ -137,12 +137,12 @@ public class GetAssetDetailByUuidResponseBody extends TeaModel {
         /**
          * <p>The asset type. Valid values:  </p>
          * <ul>
-         * <li><strong>0</strong>: Elastic Compute Service (ECS) server</li>
-         * <li><strong>1</strong>: Server Load Balancer (SLB)</li>
+         * <li><strong>0</strong>: ECS instance</li>
+         * <li><strong>1</strong>: SLB instance</li>
          * <li><strong>2</strong>: NAT gateway</li>
-         * <li><strong>3</strong>: RDS database</li>
-         * <li><strong>4</strong>: MongoDB database</li>
-         * <li><strong>5</strong>: Redis database</li>
+         * <li><strong>3</strong>: ApsaraDB RDS instance</li>
+         * <li><strong>4</strong>: ApsaraDB for MongoDB instance</li>
+         * <li><strong>5</strong>: ApsaraDB for Redis instance</li>
          * <li><strong>6</strong>: Container image</li>
          * <li><strong>7</strong>: Container</li>
          * </ul>
@@ -163,7 +163,7 @@ public class GetAssetDetailByUuidResponseBody extends TeaModel {
         public Long authModifyTime;
 
         /**
-         * <p>The authorization version of the asset. Valid values:</p>
+         * <p>The authorization edition of the asset. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: Free Edition (unauthorized)</li>
          * <li><strong>6</strong>: Anti-virus Edition</li>
@@ -192,11 +192,11 @@ public class GetAssetDetailByUuidResponseBody extends TeaModel {
         public Boolean bind;
 
         /**
-         * <p>The status of the Security Center agent. Valid values:  </p>
+         * <p>The status of the agent. Valid values:  </p>
          * <ul>
-         * <li><strong>pause</strong>: Protection paused.</li>
-         * <li><strong>online</strong>: Protected.</li>
-         * <li><strong>offline</strong>: Unprotected.</li>
+         * <li><strong>pause</strong>: protection paused</li>
+         * <li><strong>online</strong>: protected</li>
+         * <li><strong>offline</strong>: unprotected</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,11 +208,11 @@ public class GetAssetDetailByUuidResponseBody extends TeaModel {
         /**
          * <p>The sub-status of the agent on the instance. Valid values:</p>
          * <ul>
-         * <li><strong>online</strong>: Online. This indicates that the Security Center agent on the asset is <strong>enabled</strong>.</li>
-         * <li><strong>offline</strong>: Offline. This indicates that the Security Center agent on the asset is <strong>disabled</strong>.</li>
-         * <li><strong>pause</strong>: Paused. This indicates that the Security Center agent on the asset is <strong>paused for protection</strong>.</li>
-         * <li><strong>uninstalled</strong>: Uninstalled. This indicates that the Security Center agent is <strong>not installed</strong> on the asset.</li>
-         * <li><strong>stopped</strong>: Stopped. This indicates that the server where the asset resides is <strong>shut down</strong>.</li>
+         * <li><strong>online</strong>: Online, which indicates that the agent is <strong>enabled</strong>.</li>
+         * <li><strong>offline</strong>: Offline, which indicates that the agent is <strong>disabled</strong>.</li>
+         * <li><strong>pause</strong>: Paused, which indicates that the agent protection is <strong>paused</strong>.</li>
+         * <li><strong>uninstalled</strong>: Uninstalled, which indicates that the agent is <strong>not installed</strong>.</li>
+         * <li><strong>stopped</strong>: Stopped, which indicates that the server is <strong>shut down</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -222,7 +222,7 @@ public class GetAssetDetailByUuidResponseBody extends TeaModel {
         public String clientSubStatus;
 
         /**
-         * <p>The version of the Security Center agent.</p>
+         * <p>The version of the agent.</p>
          * 
          * <strong>example:</strong>
          * <p>2.0.0</p>
@@ -340,7 +340,7 @@ public class GetAssetDetailByUuidResponseBody extends TeaModel {
         public String ip;
 
         /**
-         * <p>The IP addresses of the server.</p>
+         * <p>The list of IP addresses of the server.</p>
          */
         @NameInMap("IpList")
         public java.util.List<String> ipList;
@@ -388,7 +388,7 @@ public class GetAssetDetailByUuidResponseBody extends TeaModel {
         public String os;
 
         /**
-         * <p>The bit version of the operating system on the server.</p>
+         * <p>The bit length of the server operating system version.</p>
          * 
          * <strong>example:</strong>
          * <p>Linux 64bit</p>
@@ -462,7 +462,7 @@ public class GetAssetDetailByUuidResponseBody extends TeaModel {
         /**
          * <p>The name of the account to which the AccessKey pair belongs.</p>
          * <blockquote>
-         * <p>This parameter is returned only for third-party host assets. If the value of this parameter is empty, it is not returned.</p>
+         * <p>This parameter is returned only for third-party host assets. If the value is empty, this parameter is not returned.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -472,7 +472,7 @@ public class GetAssetDetailByUuidResponseBody extends TeaModel {
         public String vendorAuthAlias;
 
         /**
-         * <p>The instance ID of the VPC-connected instance where the server resides.</p>
+         * <p>The ID of the VPC where the server resides.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1fs3bwonlfq503w****</p>

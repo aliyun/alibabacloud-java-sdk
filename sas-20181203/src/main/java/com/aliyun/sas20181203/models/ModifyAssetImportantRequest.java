@@ -18,6 +18,9 @@ public class ModifyAssetImportantRequest extends TeaModel {
     @NameInMap("ImportantCode")
     public Integer importantCode;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The list of server UUIDs. Separate multiple UUIDs with commas (,).</p>
      * <blockquote>
@@ -41,6 +44,14 @@ public class ModifyAssetImportantRequest extends TeaModel {
     }
     public Integer getImportantCode() {
         return this.importantCode;
+    }
+
+    public ModifyAssetImportantRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyAssetImportantRequest setUuidList(String uuidList) {

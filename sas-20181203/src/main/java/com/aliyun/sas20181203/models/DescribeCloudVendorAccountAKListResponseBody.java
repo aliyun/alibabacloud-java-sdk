@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
     /**
-     * <p>The list of AKs.</p>
+     * <p>The list of AK information.</p>
      */
     @NameInMap("CloudVendorAccountAKs")
     public java.util.List<DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs> cloudVendorAccountAKs;
@@ -56,7 +56,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
 
     public static class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKsAuthModules extends TeaModel {
         /**
-         * <p>The error message of the module.</p>
+         * <p>The exception message of the module.</p>
          * 
          * <strong>example:</strong>
          * <p>ak_domain_error</p>
@@ -103,7 +103,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
          * <li><strong>0</strong>: In use.</li>
          * <li><strong>1</strong>: Abnormal.</li>
          * <li><strong>2</strong>: Validating.</li>
-         * <li><strong>3</strong>: Validation timed out.</li>
+         * <li><strong>3</strong>: Validation timeout.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -133,12 +133,12 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
         /**
          * <p>The accessed state of log audit. Valid values:</p>
          * <ul>
-         * <li><strong>init</strong>: Initializing.</li>
-         * <li><strong>verify</strong>: Verifying.</li>
-         * <li><strong>enable</strong>: Enabled.</li>
-         * <li><strong>disable</strong>: Disabled.</li>
+         * <li><strong>init</strong>: Initialization.</li>
+         * <li><strong>verify</strong>: authenticate.</li>
+         * <li><strong>enable</strong>: Active.</li>
+         * <li><strong>disable</strong>: Inactive.</li>
          * <li><strong>error</strong>: Abnormal.</li>
-         * <li><strong>timeout</strong>: Verification timed out.</li>
+         * <li><strong>timeout</strong>: authenticate timeout.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -250,7 +250,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
         /**
          * <p>The account ID.</p>
          * <blockquote>
-         * <p>The account ID of the connected cloud provider.</p>
+         * <p>The account ID of the connected cloud vendor.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -262,8 +262,8 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
         /**
          * <p>The extended information.</p>
          * <blockquote>
-         * <p>Used to record the extended information of different providers.
-         * Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the provider is <strong>OracleCloud</strong>, this parameter contains the following keys: <strong>fingerprint</strong>, which indicates the fingerprint; <strong>tenancy</strong>, which indicates the tenant; and <strong>domain</strong>, which indicates the region to which the connected account belongs.</p>
+         * <p>This parameter records the extended information for different vendors.
+         * Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and private_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the vendor is <strong>OracleCloud</strong>, this parameter contains the following keys: <strong>fingerprint</strong> for the fingerprint, <strong>tenancy</strong> for the tenant, and <strong>domain</strong> for the region to which the connected account belongs.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -273,7 +273,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
         public String extendInfo;
 
         /**
-         * <p>The error message of the AK.</p>
+         * <p>The exception message of the AK.</p>
          * 
          * <strong>example:</strong>
          * <p>The IAM user is forbidden in the currently selected region</p>
@@ -282,7 +282,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The ID of the AK parameter.</p>
+         * <p>The secret ID of the AK.</p>
          * 
          * <strong>example:</strong>
          * <p>S3D6c4O***</p>
@@ -296,7 +296,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
          * <li><strong>0</strong>: In use.</li>
          * <li><strong>1</strong>: Abnormal.</li>
          * <li><strong>2</strong>: Validating.</li>
-         * <li><strong>3</strong>: Validation timed out.</li>
+         * <li><strong>3</strong>: Validation timeout.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -319,10 +319,10 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The cloud asset provider. Valid values:</p>
+         * <p>The cloud asset vendor. Valid values:</p>
          * <ul>
          * <li><strong>Tencent</strong>: Tencent Cloud.</li>
-         * <li><strong>HUAWEICLOUD</strong>: HUAWEI CLOUD.</li>
+         * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
          * <li><strong>Azure</strong>: Azure.</li>
          * <li><strong>AWS</strong>: AWS.</li>
          * <li><strong>VOLCENGINE</strong>: Volcengine.</li>
@@ -335,7 +335,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
          * <li><strong>BaiduCloud</strong>: Baidu AI Cloud.</li>
          * <li><strong>WIZ</strong>: Wiz.</li>
          * <li><strong>OracleCloud</strong>: Oracle Cloud.</li>
-         * <li><strong>StateCloud</strong>: CTYun.</li>
+         * <li><strong>StateCloud</strong>: e-Surfing Cloud.</li>
          * </ul>
          * 
          * <strong>example:</strong>

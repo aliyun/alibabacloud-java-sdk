@@ -17,6 +17,9 @@ public class ModifyStrategyTargetRequest extends TeaModel {
     @NameInMap("Config")
     public String config;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public String resourceDirectoryAccountId;
+
     /**
      * <p>The source IP address.</p>
      * 
@@ -67,6 +70,14 @@ public class ModifyStrategyTargetRequest extends TeaModel {
     }
     public String getConfig() {
         return this.config;
+    }
+
+    public ModifyStrategyTargetRequest setResourceDirectoryAccountId(String resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyStrategyTargetRequest setSourceIp(String sourceIp) {

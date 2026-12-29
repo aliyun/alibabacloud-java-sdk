@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ModifyAssetGroupRequest extends TeaModel {
     /**
-     * <p>The ID of the new server group.</p>
+     * <p>The ID of the new group for the servers.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the ID of the server group.</p>
+     * <p>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to obtain the group ID.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -16,6 +16,18 @@ public class ModifyAssetGroupRequest extends TeaModel {
      */
     @NameInMap("GroupId")
     public Long groupId;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The source IP address.</p>
@@ -27,9 +39,9 @@ public class ModifyAssetGroupRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The UUIDs of the servers whose groups you want to change. Separate multiple UUIDs with commas (,).</p>
+     * <p>The UUIDs of the servers whose group you want to change. Separate multiple UUIDs with commas (,).</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs of the servers.</p>
+     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUIDs of the servers.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -50,6 +62,14 @@ public class ModifyAssetGroupRequest extends TeaModel {
     }
     public Long getGroupId() {
         return this.groupId;
+    }
+
+    public ModifyAssetGroupRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyAssetGroupRequest setSourceIp(String sourceIp) {

@@ -5,7 +5,19 @@ import com.aliyun.tea.*;
 
 public class DeleteTagWithUuidRequest extends TeaModel {
     /**
-     * <p>The tag name.</p>
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The name of the tag.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +27,9 @@ public class DeleteTagWithUuidRequest extends TeaModel {
     public String tagName;
 
     /**
-     * <p>The list of server UUIDs.</p>
+     * <p>The UUIDs of the servers.</p>
      * <blockquote>
-     * <p>If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is empty, Security Center deletes the tag from all servers.</p>
+     * <p>If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is left empty, Security Center deletes the tag from all servers.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,6 +41,14 @@ public class DeleteTagWithUuidRequest extends TeaModel {
     public static DeleteTagWithUuidRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteTagWithUuidRequest self = new DeleteTagWithUuidRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DeleteTagWithUuidRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteTagWithUuidRequest setTagName(String tagName) {

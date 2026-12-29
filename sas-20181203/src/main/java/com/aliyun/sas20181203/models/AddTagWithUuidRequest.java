@@ -5,7 +5,19 @@ import com.aliyun.tea.*;
 
 public class AddTagWithUuidRequest extends TeaModel {
     /**
-     * <p>The name of the tag.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The tag name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +27,9 @@ public class AddTagWithUuidRequest extends TeaModel {
     public String tagName;
 
     /**
-     * <p>The UUIDs of the servers. Separate multiple UUIDs with commas (,).</p>
+     * <p>The list of server UUIDs. Separate multiple UUIDs with commas (,).</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</p>
+     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,6 +41,14 @@ public class AddTagWithUuidRequest extends TeaModel {
     public static AddTagWithUuidRequest build(java.util.Map<String, ?> map) throws Exception {
         AddTagWithUuidRequest self = new AddTagWithUuidRequest();
         return TeaModel.build(map, self);
+    }
+
+    public AddTagWithUuidRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public AddTagWithUuidRequest setTagName(String tagName) {

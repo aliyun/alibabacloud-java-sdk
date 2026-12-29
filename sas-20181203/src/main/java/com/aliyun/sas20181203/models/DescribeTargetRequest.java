@@ -20,6 +20,18 @@ public class DescribeTargetRequest extends TeaModel {
     public String config;
 
     /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public String resourceDirectoryAccountId;
+
+    /**
      * <p>The query type. Set the value to vul.</p>
      * 
      * <strong>example:</strong>
@@ -39,6 +51,14 @@ public class DescribeTargetRequest extends TeaModel {
     }
     public String getConfig() {
         return this.config;
+    }
+
+    public DescribeTargetRequest setResourceDirectoryAccountId(String resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeTargetRequest setType(String type) {

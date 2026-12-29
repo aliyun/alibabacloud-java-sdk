@@ -45,6 +45,18 @@ public class DescribeCloudVendorAccountAKListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The status of the AK. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Enabled.</li>
@@ -58,7 +70,7 @@ public class DescribeCloudVendorAccountAKListRequest extends TeaModel {
     public Integer status;
 
     /**
-     * <p>The username of the sub-account of the cloud provider to which the AK belongs.</p>
+     * <p>The username of the sub-account of the cloud vendor to which the AK belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>AlibabaCloud_***</p>
@@ -67,10 +79,10 @@ public class DescribeCloudVendorAccountAKListRequest extends TeaModel {
     public String subAccountName;
 
     /**
-     * <p>The cloud asset provider. Valid values:</p>
+     * <p>The cloud asset vendor. Valid values:</p>
      * <ul>
      * <li><strong>Tencent</strong>: Tencent Cloud.</li>
-     * <li><strong>HUAWEICLOUD</strong>: HUAWEI CLOUD.</li>
+     * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
      * <li><strong>Azure</strong>: Azure.</li>
      * <li><strong>AWS</strong>: AWS.</li>
      * <li><strong>VOLCENGINE</strong>: Volcengine.</li>
@@ -83,7 +95,7 @@ public class DescribeCloudVendorAccountAKListRequest extends TeaModel {
      * <li><strong>BaiduCloud</strong>: Baidu AI Cloud.</li>
      * <li><strong>WIZ</strong>: Wiz.</li>
      * <li><strong>OracleCloud</strong>: Oracle Cloud.</li>
-     * <li><strong>StateCloud</strong>: CTYun.</li>
+     * <li><strong>StateCloud</strong>: e-Surfing Cloud.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -136,6 +148,14 @@ public class DescribeCloudVendorAccountAKListRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeCloudVendorAccountAKListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeCloudVendorAccountAKListRequest setStatus(Integer status) {

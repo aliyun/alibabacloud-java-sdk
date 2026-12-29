@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OperateAgentClientInstallResponseBody extends TeaModel {
     /**
-     * <p>The result of the agent installation request.</p>
+     * <p>The result of the request to install the agent.</p>
      */
     @NameInMap("AegisCelintInstallResposeList")
     public java.util.List<OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList> aegisCelintInstallResposeList;
