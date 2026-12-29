@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class DescribeCostRulesResponseBody extends TeaModel {
     /**
      * <p>The list of cost rules.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;InputCostPointsPerMillion&quot;:&quot;1000&quot;,&quot;OutputCostPointsPerMillion&quot;:&quot;2000&quot;,&quot;CacheCostPointsPerMillion&quot;:&quot;40&quot;,&quot;ExplicitCacheCostPointsPerMillion&quot;:&quot;100&quot;,&quot;CacheCreationCostPointsPerMillion&quot;:&quot;400&quot;,&quot;ImageCostPointsPerCount&quot;:&quot;5&quot;,&quot;VideoCostPointsPerSecond&quot;:&quot;20&quot;,&quot;InputTokenTier&quot;:&quot;0-32K&quot;,&quot;InputTokenTiers&quot;:[{&quot;Tier&quot;:&quot;0-32K&quot;,&quot;InputCostPointsPerMillion&quot;:&quot;1000&quot;}],&quot;EffectiveStartTime&quot;:&quot;2026-09-01T00:00:00Z&quot;,&quot;EffectiveEndTime&quot;:&quot;2026-10-01T00:00:00Z&quot;,&quot;EffectiveTargetType&quot;:&quot;consumer&quot;,&quot;EffectiveTargetValue&quot;:&quot;c-xxx&quot;,&quot;Model&quot;:&quot;qwen3-max&quot;,&quot;ModelServiceId&quot;:&quot;ms-xxx&quot;,&quot;ModelServiceName&quot;:&quot;qwen-service&quot;,&quot;CostRuleId&quot;:&quot;cr-xxx&quot;,&quot;GwClusterId&quot;:&quot;gw-xxx&quot;,&quot;GmtCreated&quot;:&quot;2026-09-01T12:00:00Z&quot;,&quot;GmtModified&quot;:&quot;2026-09-21T11:23:57Z&quot;}]</p>
      */
     @NameInMap("Items")
     public java.util.List<DescribeCostRulesResponseBodyItems> items;
@@ -47,7 +50,7 @@ public class DescribeCostRulesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of pages.</p>
+     * <p>The total number of pages calculated based on the total number of filtered logical cost rules and the number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -127,7 +130,7 @@ public class DescribeCostRulesResponseBody extends TeaModel {
 
     public static class DescribeCostRulesResponseBodyItemsInputTokenTiers extends TeaModel {
         /**
-         * <p>The input cost points per million tokens for this tier.</p>
+         * <p>The input cost points per million tokens for the tier.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -169,7 +172,7 @@ public class DescribeCostRulesResponseBody extends TeaModel {
 
     public static class DescribeCostRulesResponseBodyItems extends TeaModel {
         /**
-         * <p>The cache read cost points per million tokens. Default value: 0.</p>
+         * <p>The cache cost points per million tokens. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -187,7 +190,7 @@ public class DescribeCostRulesResponseBody extends TeaModel {
         public String cacheCreationCostPointsPerMillion;
 
         /**
-         * <p>The ID of the cost rule.</p>
+         * <p>The cost rule ID.</p>
          * 
          * <strong>example:</strong>
          * <p>924d450014e64e88ac6e8486f8e990**</p>
@@ -196,7 +199,7 @@ public class DescribeCostRulesResponseBody extends TeaModel {
         public String costRuleId;
 
         /**
-         * <p>The effective end time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC time).</p>
+         * <p>The effective end time. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-01T00:00:00Z</p>
@@ -205,7 +208,7 @@ public class DescribeCostRulesResponseBody extends TeaModel {
         public String effectiveEndTime;
 
         /**
-         * <p>The effective start time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC time).</p>
+         * <p>The effective start time. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-01T00:00:00Z</p>
@@ -250,7 +253,7 @@ public class DescribeCostRulesResponseBody extends TeaModel {
         public String gmtCreated;
 
         /**
-         * <p>The last update time.</p>
+         * <p>The update time.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-10-16 16:46:20</p>
@@ -295,13 +298,16 @@ public class DescribeCostRulesResponseBody extends TeaModel {
         public String inputTokenTier;
 
         /**
-         * <p>The non-cumulative tiered pricing for input tokens. Each element contains Tier and InputCostPointsPerMillion.</p>
+         * <p>The non-cumulative tiered pricing for input tokens. Each element includes Tier and InputCostPointsPerMillion.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;Tier&quot;:&quot;0-32K&quot;,&quot;InputCostPointsPerMillion&quot;:&quot;1000&quot;}]</p>
          */
         @NameInMap("InputTokenTiers")
         public java.util.List<DescribeCostRulesResponseBodyItemsInputTokenTiers> inputTokenTiers;
 
         /**
-         * <p>The name of the model.</p>
+         * <p>The model name.</p>
          * 
          * <strong>example:</strong>
          * <p>gpt-4</p>
@@ -310,7 +316,7 @@ public class DescribeCostRulesResponseBody extends TeaModel {
         public String model;
 
         /**
-         * <p>The ID of the model service.</p>
+         * <p>The model service ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ms-xxxxxxxxx</p>

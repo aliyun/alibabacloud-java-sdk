@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCostRulesRequest extends TeaModel {
     /**
-     * <p>The cost rule ID.</p>
+     * <p>The ID of the cost rule.</p>
      * 
      * <strong>example:</strong>
      * <p>cr-xxx</p>
@@ -14,7 +14,12 @@ public class DescribeCostRulesRequest extends TeaModel {
     public String costRuleId;
 
     /**
-     * <p>The effective target type. Valid values: global, consumerGroup, and consumer.</p>
+     * <p>The type of the effective target. Valid values:</p>
+     * <ul>
+     * <li>global</li>
+     * <li>consumerGroup</li>
+     * <li>consumer</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>global</p>
@@ -23,7 +28,7 @@ public class DescribeCostRulesRequest extends TeaModel {
     public String effectiveTargetType;
 
     /**
-     * <p>The effective target value.</p>
+     * <p>The value of the effective target.</p>
      * 
      * <strong>example:</strong>
      * <p>user</p>
@@ -42,7 +47,16 @@ public class DescribeCostRulesRequest extends TeaModel {
     public String gwClusterId;
 
     /**
-     * <p>The input token tier used for filtering. Returns rules that include this tier. An empty string filters the default tier. Valid values: 0-32K, 32K-64K, 64K-128K, 128K-256K, 256K-512K, 512K-1M, and 1M+.</p>
+     * <p>The input token tier used for filtering. Rules that include this tier are returned. An empty string specifies the default tier. Valid values:</p>
+     * <ul>
+     * <li>0-32K</li>
+     * <li>32K-64K</li>
+     * <li>64K-128K</li>
+     * <li>128K-256K</li>
+     * <li>256K-512K</li>
+     * <li>512K-1M</li>
+     * <li>1M+</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>0-32K</p>
@@ -58,6 +72,15 @@ public class DescribeCostRulesRequest extends TeaModel {
      */
     @NameInMap("ModelName")
     public String modelName;
+
+    /**
+     * <p>The prefix of the model name. You do not need to add wildcards. The percent sign (%) and underscore (_) are matched as regular characters. If both ModelPrefix and ModelName are specified, the intersection of the two conditions is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwen3.5-</p>
+     */
+    @NameInMap("ModelPrefix")
+    public String modelPrefix;
 
     /**
      * <p>The ID of the model service.</p>
@@ -152,6 +175,14 @@ public class DescribeCostRulesRequest extends TeaModel {
     }
     public String getModelName() {
         return this.modelName;
+    }
+
+    public DescribeCostRulesRequest setModelPrefix(String modelPrefix) {
+        this.modelPrefix = modelPrefix;
+        return this;
+    }
+    public String getModelPrefix() {
+        return this.modelPrefix;
     }
 
     public DescribeCostRulesRequest setModelServiceId(String modelServiceId) {

@@ -14,7 +14,7 @@ public class GetPolarClawConfigResponseBody extends TeaModel {
     public String applicationId;
 
     /**
-     * <p>The response status code.</p>
+     * <p>The returned status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -34,7 +34,7 @@ public class GetPolarClawConfigResponseBody extends TeaModel {
     public java.util.Map<String, ?> config;
 
     /**
-     * <p>The configuration hash, which is used as an optimistic lock for subsequent patch operations.</p>
+     * <p>The configuration hash.</p>
      * 
      * <strong>example:</strong>
      * <p>005b55a8e870aaf866598e48a6af0bdbfa3fef704770c5e1cbad99648beaa661</p>
@@ -43,7 +43,7 @@ public class GetPolarClawConfigResponseBody extends TeaModel {
     public String hash;
 
     /**
-     * <p>The response message.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>

@@ -65,7 +65,13 @@ public class DescribeDBClusterBranchesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status of the branch feature. Valid values: ON, OFF, and UNKNOWN. ON indicates that the feature is enabled. OFF indicates that the feature is disabled. UNKNOWN indicates that the control status cannot be determined. The backend status is retained, and UNKNOWN is not converted to OFF.</p>
+     * <p>The status of the branch feature. Valid values:</p>
+     * <ul>
+     * <li>ON: Enabled.</li>
+     * <li>OFF: Disabled.</li>
+     * <li>UNKNOWN: The control status cannot be determined.
+     * The backend status is retained, and UNKNOWN is not converted to OFF.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>ON</p>
@@ -161,7 +167,7 @@ public class DescribeDBClusterBranchesResponseBody extends TeaModel {
 
     public static class DescribeDBClusterBranchesResponseBodyItems extends TeaModel {
         /**
-         * <p>The branch name. The name and letter case returned by the backend are retained.</p>
+         * <p>The name and letter case returned by the backend are retained.</p>
          * 
          * <strong>example:</strong>
          * <p>dev</p>

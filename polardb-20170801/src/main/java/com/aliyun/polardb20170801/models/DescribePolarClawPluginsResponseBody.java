@@ -107,7 +107,7 @@ public class DescribePolarClawPluginsResponseBody extends TeaModel {
 
     public static class DescribePolarClawPluginsResponseBodyDiagnostics extends TeaModel {
         /**
-         * <p>The diagnostic level. Valid values: <code>error</code> and <code>warn</code>.</p>
+         * <p>The level of the diagnostic information. Valid values: <code>error</code> and <code>warn</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>warn</p>
@@ -116,7 +116,7 @@ public class DescribePolarClawPluginsResponseBody extends TeaModel {
         public String level;
 
         /**
-         * <p>The details of the diagnostic message.</p>
+         * <p>The details of the diagnostic information.</p>
          * 
          * <strong>example:</strong>
          * <p>loaded without install/load-path provenance; treat as untracked local code</p>
@@ -183,7 +183,7 @@ public class DescribePolarClawPluginsResponseBody extends TeaModel {
 
     public static class DescribePolarClawPluginsResponseBodyPlugins extends TeaModel {
         /**
-         * <p>The list of provided channel IDs. An empty array indicates that no channel IDs are available.</p>
+         * <p>The list of provided channel IDs. An empty array indicates no channel IDs.</p>
          */
         @NameInMap("ChannelIds")
         public java.util.List<String> channelIds;
@@ -198,7 +198,7 @@ public class DescribePolarClawPluginsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The error message. If this field is missing, no error occurred.</p>
+         * <p>The error message. A missing value indicates no error.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -207,7 +207,7 @@ public class DescribePolarClawPluginsResponseBody extends TeaModel {
         public String error;
 
         /**
-         * <p>The format of the plugin. This field can be an empty string.</p>
+         * <p>The format of the plugin. This can be an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p>openclaw</p>
@@ -234,7 +234,7 @@ public class DescribePolarClawPluginsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The origin of the plugin. Valid values: <code>bundled</code> (built-in), <code>global</code> (global), and <code>user-install</code> (user-installed).</p>
+         * <p>The origin. Valid values: <code>bundled</code> (built-in), <code>global</code> (global), and <code>user-install</code> (user-installed).</p>
          * 
          * <strong>example:</strong>
          * <p>global</p>
@@ -243,7 +243,7 @@ public class DescribePolarClawPluginsResponseBody extends TeaModel {
         public String origin;
 
         /**
-         * <p>The list of provided provider IDs. An empty array indicates that no provider IDs are available.</p>
+         * <p>The list of provided provider IDs. An empty array indicates no provider IDs.</p>
          */
         @NameInMap("ProviderIds")
         public java.util.List<String> providerIds;
@@ -258,7 +258,7 @@ public class DescribePolarClawPluginsResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The status of the plugin. Valid values: <code>loaded</code> (loaded), <code>disabled</code> (disabled), and <code>error</code> (failed to load).</p>
+         * <p>The status of the plugin. Valid values: <code>loaded</code>, <code>disabled</code>, and <code>error</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>loaded</p>
