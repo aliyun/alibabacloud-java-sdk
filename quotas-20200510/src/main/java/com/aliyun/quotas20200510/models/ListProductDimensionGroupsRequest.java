@@ -26,7 +26,7 @@ public class ListProductDimensionGroupsRequest extends TeaModel {
     /**
      * <p>The abbreviation of the Alibaba Cloud service name.</p>
      * <blockquote>
-     * <p>For information about how to obtain the abbreviation of an Alibaba Cloud service name, see the \<code>ProductCode\\</code> parameter in <a href="https://help.aliyun.com/document_detail/440555.html">ListProducts</a>.</p>
+     * <p>For information about how to obtain the abbreviation of an Alibaba Cloud service name, see the `ProductCode` parameter in <a href="https://help.aliyun.com/document_detail/440555.html">ListProducts</a>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

@@ -32,7 +32,7 @@ public class StartQuotaUtilizationReportResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The UTC time when the next refresh can be initiated, in the yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot; format, such as 2026-10-26T08:00:00Z. This parameter is returned when a task is not submitted due to refresh limits. This parameter is empty when a task is successfully submitted.</p>
+     * <p>The UTC time when the next refresh can be initiated, in the yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot; format, such as 2026-10-26T08:00:00Z. This parameter is returned when a task is not submitted due to refresh limits. This parameter is empty when a task is successfully submitted.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-26T08:00:00Z</p>

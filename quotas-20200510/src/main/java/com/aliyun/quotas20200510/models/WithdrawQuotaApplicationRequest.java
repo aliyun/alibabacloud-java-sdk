@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class WithdrawQuotaApplicationRequest extends TeaModel {
     /**
-     * <p>The ID of the quota application.</p>
+     * <p>The ID of the quota increase application.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class WithdrawQuotaApplicationRequest extends TeaModel {
     public String applicationId;
 
     /**
-     * <p>The reason for withdrawing the quota increase request.</p>
+     * <p>The reason for withdrawing the quota increase application.</p>
      * 
      * <strong>example:</strong>
      * <p>DesireValue is wrong</p>

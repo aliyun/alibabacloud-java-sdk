@@ -736,6 +736,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>获取配额申请流程信息</p>
+     * 
+     * @param request GetQuotaApplicationProgressInfoRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetQuotaApplicationProgressInfoResponse
+     */
+    public GetQuotaApplicationProgressInfoResponse getQuotaApplicationProgressInfoWithOptions(GetQuotaApplicationProgressInfoRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.applicationId)) {
+            body.put("ApplicationId", request.applicationId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetQuotaApplicationProgressInfo"),
+            new TeaPair("version", "2020-05-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetQuotaApplicationProgressInfoResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>获取配额申请流程信息</p>
+     * 
+     * @param request GetQuotaApplicationProgressInfoRequest
+     * @return GetQuotaApplicationProgressInfoResponse
+     */
+    public GetQuotaApplicationProgressInfoResponse getQuotaApplicationProgressInfo(GetQuotaApplicationProgressInfoRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getQuotaApplicationProgressInfoWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>The default status of a quota template is unset (that is, <code>ServiceStatus</code> is <code>0</code>). You can use the features of the quota template only when its status is enabled (that is, <code>ServiceStatus</code> is <code>1</code>).</p>
      * 
@@ -1922,7 +1966,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Withdraws a quota application.</p>
+     * <p>Withdraws a quota increase application.</p>
      * 
      * @param request WithdrawQuotaApplicationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1958,7 +2002,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Withdraws a quota application.</p>
+     * <p>Withdraws a quota increase application.</p>
      * 
      * @param request WithdrawQuotaApplicationRequest
      * @return WithdrawQuotaApplicationResponse

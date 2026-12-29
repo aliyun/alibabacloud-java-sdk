@@ -23,7 +23,7 @@ public class ListQuotaUtilizationReportResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The data generation time or statistical date. For general quotas, the time is in UTC and formatted as yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot;. For API rate quotas, the date is formatted as yyyy-MM-dd.</p>
+     * <p>The data generation time or statistical date. For general quotas, the time is in UTC and formatted as yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;. For API rate quotas, the date is formatted as yyyy-MM-dd.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-26T06:24:57Z</p>
