@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchGetMediasRequest extends TeaModel {
     /**
-     * <p>The validity period of the authenticated file access URL, in seconds.</p>
+     * <p>The validity period of the authenticated file access URL. Unit: seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>3600</p>
@@ -14,7 +14,7 @@ public class BatchGetMediasRequest extends TeaModel {
     public Long authTimeout;
 
     /**
-     * <p>The business configuration as a JSON string.</p>
+     * <p>The business configurations in JSON string format.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;test&quot;:&quot;codex&quot;}</p>
@@ -23,13 +23,40 @@ public class BatchGetMediasRequest extends TeaModel {
     public String bizConfig;
 
     /**
-     * <p>The IDs of all media assets to query, separated by commas.</p>
+     * <p>Specifies whether to query public media assets.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("IsPublicAsset")
+    public Boolean isPublicAsset;
+
+    /**
+     * <p>The IDs of all media assets to be queried, separated by commas.</p>
      * 
      * <strong>example:</strong>
      * <p><strong><strong><strong>b48fb04483915d4f2cd8</strong></strong></strong>,<strong><strong><strong>c48fb37407365d4f2cd8</strong></strong></strong></p>
      */
     @NameInMap("MediaIds")
     public String mediaIds;
+
+    /**
+     * <p>The project ID, used to filter media assets under a specified project. If both ProjectId and ProductionId in BizConfig are specified, ProjectId takes precedence.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pd_123456</p>
+     */
+    @NameInMap("ProjectId")
+    public String projectId;
+
+    /**
+     * <p>The custom unique identifiers defined by the customer.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>md435<strong><strong>36754,md435</strong></strong>34138</p>
+     */
+    @NameInMap("ReferenceIds")
+    public String referenceIds;
 
     /**
      * <p>Specifies whether to return dynamic metadata.</p>
@@ -58,12 +85,36 @@ public class BatchGetMediasRequest extends TeaModel {
         return this.bizConfig;
     }
 
+    public BatchGetMediasRequest setIsPublicAsset(Boolean isPublicAsset) {
+        this.isPublicAsset = isPublicAsset;
+        return this;
+    }
+    public Boolean getIsPublicAsset() {
+        return this.isPublicAsset;
+    }
+
     public BatchGetMediasRequest setMediaIds(String mediaIds) {
         this.mediaIds = mediaIds;
         return this;
     }
     public String getMediaIds() {
         return this.mediaIds;
+    }
+
+    public BatchGetMediasRequest setProjectId(String projectId) {
+        this.projectId = projectId;
+        return this;
+    }
+    public String getProjectId() {
+        return this.projectId;
+    }
+
+    public BatchGetMediasRequest setReferenceIds(String referenceIds) {
+        this.referenceIds = referenceIds;
+        return this;
+    }
+    public String getReferenceIds() {
+        return this.referenceIds;
     }
 
     public BatchGetMediasRequest setReturnDynamicMeta(Boolean returnDynamicMeta) {

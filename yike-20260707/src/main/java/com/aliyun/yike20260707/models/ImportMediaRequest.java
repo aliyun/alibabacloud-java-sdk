@@ -59,7 +59,7 @@ public class ImportMediaRequest extends TeaModel {
     public String entityId;
 
     /**
-     * <p>The source of the media asset. Set this parameter to url.</p>
+     * <p>The source of the media asset. Set the value to url.</p>
      * 
      * <strong>example:</strong>
      * <p>url</p>
@@ -111,6 +111,15 @@ public class ImportMediaRequest extends TeaModel {
      */
     @NameInMap("ProjectId")
     public String projectId;
+
+    /**
+     * <p>The user-defined unique identifier.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>md435****36754</p>
+     */
+    @NameInMap("ReferenceId")
+    public String referenceId;
 
     /**
      * <p>The configuration for registering the media asset.</p>
@@ -247,6 +256,14 @@ public class ImportMediaRequest extends TeaModel {
     }
     public String getProjectId() {
         return this.projectId;
+    }
+
+    public ImportMediaRequest setReferenceId(String referenceId) {
+        this.referenceId = referenceId;
+        return this;
+    }
+    public String getReferenceId() {
+        return this.referenceId;
     }
 
     public ImportMediaRequest setRegisterConfig(String registerConfig) {

@@ -62,7 +62,7 @@ public class SubmitStoryboardComposeResponseBody extends TeaModel {
 
     public static class SubmitStoryboardComposeResponseBodyArtifacts extends TeaModel {
         /**
-         * <p>The asset ID, which is the media asset ID obtained after registration.</p>
+         * <p>The ID of the asset, which is the media asset ID obtained after registration.</p>
          * 
          * <strong>example:</strong>
          * <p>xxxx77i16crgqtn96ip914bmixxxx</p>
@@ -71,7 +71,7 @@ public class SubmitStoryboardComposeResponseBody extends TeaModel {
         public String assetId;
 
         /**
-         * <p>The asset name. The name of the same asset must remain consistent across consecutive calls.</p>
+         * <p>The name of the asset. The name of the same asset must remain consistent across calls.</p>
          * 
          * <strong>example:</strong>
          * <p>test_pre</p>
@@ -80,7 +80,7 @@ public class SubmitStoryboardComposeResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The asset status. Valid values: generating, completed, and failed.</p>
+         * <p>The status of the asset. Valid values: generating, completed, and failed.</p>
          * 
          * <strong>example:</strong>
          * <p>generating</p>
@@ -89,7 +89,7 @@ public class SubmitStoryboardComposeResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The asset type. Valid values: image, audio, video, document, mainBody, and editing.</p>
+         * <p>The Asset Type. Valid values: image, audio, video, document, mainBody, and editing.</p>
          * 
          * <strong>example:</strong>
          * <p>editing</p>

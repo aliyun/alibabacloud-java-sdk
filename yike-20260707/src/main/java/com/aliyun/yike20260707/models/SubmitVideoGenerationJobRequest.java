@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class SubmitVideoGenerationJobRequest extends TeaModel {
     /**
-     * <p>The aspect ratio. Valid values: 16:9 (default), 9:16, 4:3, 3:4, 1:1, 21:9, and adaptive. For Wonder-Select-*, adaptive is available only for video_edit and video_extend.</p>
+     * <p>The aspect ratio. Valid values: 16:9 (default), 9:16, 4:3, 3:4, 1:1, 21:9, and adaptive.</p>
+     * <ul>
+     * <li>Wonder-Select-*: adaptive is available only for video_edit and video_extend.</li>
+     * <li>kling-4.5-preview: This parameter can be set only for text-to-video tasks.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>9:16</p>
@@ -14,7 +18,7 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     public String aspectRatio;
 
     /**
-     * <p>The idempotency parameter. A unique, case-sensitive, 32-character random string. This parameter ensures that the request is completed only once, preventing duplicate operations caused by multiple retries.</p>
+     * <p>The idempotency parameter. A unique, case-sensitive, 32-character random string. This parameter ensures that the request is completed only once and prevents duplicate operations caused by multiple retries.</p>
      * 
      * <strong>example:</strong>
      * <p><strong><strong>3e761e9d11edba640c42a1b7</strong></strong></p>
@@ -23,11 +27,12 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The output duration. Valid values: 4 to 15 seconds. Default value: 5s.</p>
+     * <p>The output duration. Valid values: 4 to 15 seconds. Default value: 5 seconds.</p>
      * <ul>
-     * <li>For the video_edit type, only -1 (adaptive) can be specified.</li>
-     * <li>For Wonder-Ultra-* models, the supported duration is 4 to 30 seconds.</li>
-     * <li>For Wonder-Select-* models, the supported duration is 2 to 45 seconds.</li>
+     * <li>video_edit: Only -1 (adaptive) can be specified.</li>
+     * <li>Wonder-Ultra-*: Supports 4 to 30 seconds.</li>
+     * <li>Wonder-Select-*: Supports 2 to 45 seconds.</li>
+     * <li>kling-4.5-preview: Supports 3 to 45 seconds.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,13 +44,17 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     /**
      * <p>The task input. Required. A JSON string that contains the following fields:</p>
      * <ul>
-     * <li>Prompt: String. Required. The prompt. For the Wonder-Select series, this field is required only for text-to-video and is optional for other job types.</li>
+     * <li>Prompt: String. Required. The prompt.<ul>
+     * <li>For the Wonder-Select series, this field is required only for text-to-video tasks and optional for other tasks.</li>
+     * <li>For kling-4.5-preview, this field is required only for text-to-video tasks and optional for other tasks.</li>
+     * </ul>
+     * </li>
      * <li>Medias: The media list.<ul>
      * <li>When JobType is set to image_to_video, this field is required and only one media file is needed.</li>
      * <li>When JobType is set to first_last_frame, this field is required and exactly two media files are needed.</li>
      * <li>When JobType is set to last_frame, this field is required and only one media file is needed.</li>
-     * <li>When JobType is set to reference_to_video, this field is required. The maximum number of media files is 9 (up to 15 for Wonder-Pro and Wonder-Standard, up to 50 for Wonder-Ultra, up to 20 for Wonder-Ultra-Flash, and at least 1 for Wonder-Select-* with up to 50 images, 10 videos, and 10 audio files. The duration of a single video must be between 2 and 45 seconds).<blockquote>
-     * <p>The Media structure contains the following fields: Type, the media type. String. Valid values: <code>image</code>, <code>video</code>, and <code>audio</code>. URL, the media download URL. String. MediaId, the media asset ID. String.</p>
+     * <li>When JobType is set to reference_to_video, this field is required. A maximum of 9 media files are supported. For Wonder-Pro and Wonder-Standard, a maximum of 15 files are supported. For Wonder-Ultra, a maximum of 50 files are supported. For Wonder-Ultra-Flash, a maximum of 20 files are supported. For Wonder-Select-*, at least 1 file is required, with a maximum of 50 images, 10 videos, and 10 audio files. The duration of a single video must be between 2 and 45 seconds.<blockquote>
+     * <p>The Media structure contains the following fields: Type, the media type, String. Valid values: image, video, and audio. URL, the media download URL, String. MediaId, the media asset ID, String.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -59,12 +68,15 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     public String input;
 
     /**
-     * <p>The job feature parameters. A JSON string that contains the following fields:</p>
+     * <p>The task feature parameters. A JSON string that contains the following fields:</p>
      * <ul>
-     * <li>EnableAudio: Boolean. Optional. Specifies whether to output audio. Valid values: true (yes) and false (no).</li>
-     * <li>Watermark: Boolean. Optional. Specifies whether to include a watermark. Valid values: true (includes an &quot;AI-generated&quot; watermark in the bottom right corner of the video) and false (no watermark).</li>
-     * <li>OutputFormat: String. Optional. Valid values: mov and mp4. Valid only for Wonder-Ultra-* and Wonder-Select-*.</li>
-     * <li>ReturnLastFrame: Boolean. Optional. Specifies whether to return the last frame. Valid values: true (yes) and false (no). Valid only for the Wonder series.</li>
+     * <li>EnableAudio: Bool. Optional. Specifies whether to output audio. Valid values: true and false.<ul>
+     * <li>kling-4.5-preview does not support the EnableAudio parameter.</li>
+     * </ul>
+     * </li>
+     * <li>Watermark: Bool. Optional. Specifies whether to include a watermark. Valid values: true (the generated video contains an &quot;AI-generated&quot; watermark in the lower-right corner) and false (the generated video does not contain a watermark).</li>
+     * <li>OutputFormat: String. Optional. The output format. Valid values: mov and mp4. Valid only for Wonder-Ultra-* and Wonder-Select-*.</li>
+     * <li>ReturnLastFrame: Bool. Optional. Specifies whether to return the last frame. Valid values: true and false. Valid only for the Wonder series.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -74,16 +86,17 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     public String jobParameters;
 
     /**
-     * <p>The job type. Required. Valid values:</p>
+     * <p>The task type. Required. Valid values:</p>
      * <ul>
-     * <li>text_to_video: text-to-video</li>
-     * <li>image_to_video: image-to-video</li>
-     * <li>first_last_frame: first and last frame-to-video</li>
-     * <li>reference_to_video: reference-to-video</li>
-     * <li>video_extend: video extension (valid only for Wonder-Ultra-* and Wonder-Select-*)</li>
-     * <li>video_edit: video editing (valid only for Wonder-Ultra-* and Wonder-Select-*)</li>
-     * <li>last_frame: last frame-to-video (valid only for Wonder-Select-*)</li>
-     * <li>auto: all-purpose reference model (valid only for Wonder-Select-*)</li>
+     * <li>text_to_video: Text-to-video.</li>
+     * <li>image_to_video: Image-to-video.</li>
+     * <li>first_last_frame: First and last frame-to-video.</li>
+     * <li>reference_to_video: Reference-to-video.</li>
+     * <li>video_extend: Video extension. Valid only for Wonder-Ultra-* and Wonder-Select-*.</li>
+     * <li>video_edit: Video editing. Valid only for Wonder-Ultra-* and Wonder-Select-*.</li>
+     * <li>last_frame: Last frame-to-video. Valid only for Wonder-Select-*.</li>
+     * <li>auto: All-purpose reference model. Valid only for Wonder-Select-*.</li>
+     * <li>draft_to_master: Draft-to-master. The Model parameter is not required.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -95,9 +108,8 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     /**
      * <p>The media processing configuration. A JSON string that contains the following fields:</p>
      * <ul>
-     * <li>EnableSubtitleRemoval: Boolean. Specifies whether to remove subtitles. Valid values: true (yes) and false (no, default).</li>
+     * <li>EnableSubtitleRemoval: Bool. Specifies whether to remove subtitles. Valid values: true and false (default).</li>
      * <li>EnableAudioRemoval: Array. Specifies whether to remove unexpected audio effects. Valid values: empty or <code>[]</code> (no processing), <code>[&quot;bgm&quot;]</code> (remove background music), and <code>[&quot;sfx&quot;]</code> (remove sound effects).</li>
-     * <li>EnableVideoEnhanced: Boolean. Specifies whether to enable image enhancement. Valid values: true (yes) and false (no, default). Valid only for Wonder-Select-*.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -115,6 +127,7 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
      * <li>Wonder-Standard</li>
      * <li>Wonder-Select-Standard</li>
      * <li>Wonder-Select-Prime</li>
+     * <li>kling-4.5-preview</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -133,7 +146,7 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     public Integer n;
 
     /**
-     * <p>The output configuration JSON string. OssUri is the optional customer OSS output directory. If not specified, a signed URL for the service-generated artifact is returned.</p>
+     * <p>The output configuration JSON string. OssUri is the optional Object Storage Service (OSS) output directory of the customer. If this parameter is not specified, a signed URL for the service-generated artifact is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;OssUri&quot;:&quot;oss://example-bucket/video-translation/output/&quot;}</p>
@@ -148,6 +161,7 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
      * <li>720P (default)</li>
      * <li>480P</li>
      * </ul>
+     * <p><strong>Note:</strong> kling-4.5-preview supports only 480P and 1080P. The default value is 1080P.</p>
      * 
      * <strong>example:</strong>
      * <p>720P</p>
@@ -156,7 +170,7 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     public String resolution;
 
     /**
-     * <p>The scene type. Enumerated type. Currently, only <code>general</code> is supported.</p>
+     * <p>The scene type. Valid values: general.</p>
      * 
      * <strong>example:</strong>
      * <p>general</p>
@@ -165,7 +179,7 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     public String scene;
 
     /**
-     * <p>The user-defined parameters. A JSON string that is returned as-is in the callback result. The system reserved field NotifyAddress specifies the callback URL. The system calls back this URL after the task is completed.</p>
+     * <p>The custom user parameters. A JSON string. The callback result returns this parameter as is. The system reserves the NotifyAddress field, which is the callback URL. A callback is triggered after the task is completed.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;NotifyAddress&quot;: &quot;<a href="http://xxx.callback.url%22%7D">http://xxx.callback.url&quot;}</a></p>

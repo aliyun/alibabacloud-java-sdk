@@ -51,7 +51,7 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
         public String aspectRatio;
 
         /**
-         * <p>The error message. The value is a string. This field is returned when the job status is Failed.</p>
+         * <p>The error message. The value is a string and is returned when the job status is Failed.</p>
          * 
          * <strong>example:</strong>
          * <p>Input file not found.</p>
@@ -60,10 +60,19 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
+         * <p>The extended response fields.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;ErrorCode&quot;:&quot;InvalidParameter&quot;,&quot;ErrorMessage&quot;:&quot;media[1]: model error &quot;</p>
+         */
+        @NameInMap("ExtendData")
+        public String extendData;
+
+        /**
          * <p>The job input.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;Prompt&quot;:&quot;Image 1 is on the basketball court, performing a slam dunk using Image 2&quot;}</p>
+         * <p>{&quot;Prompt&quot;:&quot;Image 1 is on the basketball court, performing a slam dunk with Image 2&quot;}</p>
          */
         @NameInMap("Input")
         public String input;
@@ -78,7 +87,7 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
         public String jobId;
 
         /**
-         * <p>The job feature configurations. No configuration is required at this time.</p>
+         * <p>The job feature configurations. No configuration is required.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -151,8 +160,8 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
          * <p>The job status. Valid values:</p>
          * <ul>
          * <li>Created: The job is created.</li>
-         * <li>Queuing: The job is queuing.</li>
-         * <li>Executing: The job is executing.</li>
+         * <li>Queuing: The job is queued.</li>
+         * <li>Executing: The job is being executed.</li>
          * <li>Finished: The job succeeded.</li>
          * <li>Failed: The job failed.</li>
          * </ul>
@@ -191,6 +200,14 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
         }
         public String getErrorMessage() {
             return this.errorMessage;
+        }
+
+        public GetImageGenerationJobResponseBodyImageGenerationJob setExtendData(String extendData) {
+            this.extendData = extendData;
+            return this;
+        }
+        public String getExtendData() {
+            return this.extendData;
         }
 
         public GetImageGenerationJobResponseBodyImageGenerationJob setInput(String input) {

@@ -27,6 +27,15 @@ public class SearchMediaRequest extends TeaModel {
     public Long categoryId;
 
     /**
+     * <p>Specifies whether to query public media assets.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("IsPublicAsset")
+    public Boolean isPublicAsset;
+
+    /**
      * <p>The filter conditions. For syntax rules, see <a href="https://www.alibabacloud.com/help/en/ims/developer-reference/media-asset-search-filter-description">Media asset search protocol</a>.</p>
      * 
      * <strong>example:</strong>
@@ -99,6 +108,14 @@ public class SearchMediaRequest extends TeaModel {
     }
     public Long getCategoryId() {
         return this.categoryId;
+    }
+
+    public SearchMediaRequest setIsPublicAsset(Boolean isPublicAsset) {
+        this.isPublicAsset = isPublicAsset;
+        return this;
+    }
+    public Boolean getIsPublicAsset() {
+        return this.isPublicAsset;
     }
 
     public SearchMediaRequest setMatch(String match) {

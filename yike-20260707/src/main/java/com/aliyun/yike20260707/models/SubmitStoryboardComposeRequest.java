@@ -9,7 +9,7 @@ public class SubmitStoryboardComposeRequest extends TeaModel {
      * <ul>
      * <li>subtitleParams (Object): The subtitle parameter object, which is passed through to the engine as-is.</li>
      * <li>bgmUrl (String): The URL of the background music. The URL must start with http:// or https:// and be no more than 2,048 characters in length. Otherwise, the request is rejected.</li>
-     * <li>shotIds (Array): The array of shot IDs that participate in the composition and their sequence. By default, all completed shots are used. If this field is specified, each item must be a completed shot that has the status of completed and video artifacts generated. Otherwise, the request is rejected.</li>
+     * <li>shotIds (Array): The array of shot IDs to include in the composition and their order. By default, all completed shots are used. If specified, each item must be a completed shot that has the completed status and generated video artifacts. Otherwise, the request is rejected.</li>
      * </ul>
      * 
      * <strong>example:</strong>

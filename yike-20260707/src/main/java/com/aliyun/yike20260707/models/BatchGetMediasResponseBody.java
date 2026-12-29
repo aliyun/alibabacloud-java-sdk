@@ -11,7 +11,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
     public java.util.List<String> ignoredList;
 
     /**
-     * <p>The collection of media assets that meet the requirements.</p>
+     * <p>The collection of matching media assets.</p>
      */
     @NameInMap("MediaInfos")
     public java.util.List<BatchGetMediasResponseBodyMediaInfos> mediaInfos;
@@ -56,7 +56,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
 
     public static class BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList extends TeaModel {
         /**
-         * <p>The bitrate.</p>
+         * <p>The bitrate of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>48236800</p>
@@ -128,7 +128,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String codecTimeBase;
 
         /**
-         * <p>The duration.</p>
+         * <p>The duration of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -209,7 +209,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The timebase.</p>
+         * <p>The time base.</p>
          * 
          * <strong>example:</strong>
          * <p>1/48000</p>
@@ -370,7 +370,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
 
     public static class BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo extends TeaModel {
         /**
-         * <p>The bitrate.</p>
+         * <p>The bitrate of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -379,7 +379,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The duration.</p>
+         * <p>The duration of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -397,7 +397,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The size of the file, in bytes.</p>
+         * <p>The size of the file in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>191</p>
@@ -433,7 +433,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String fileUrl;
 
         /**
-         * <p>The container format.</p>
+         * <p>The container format of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>jpg</p>
@@ -442,7 +442,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String formatName;
 
         /**
-         * <p>The height.</p>
+         * <p>The height of the video.</p>
          * 
          * <strong>example:</strong>
          * <p>416</p>
@@ -460,7 +460,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The width.</p>
+         * <p>The width of the video.</p>
          * 
          * <strong>example:</strong>
          * <p>640</p>
@@ -610,7 +610,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String codecTimeBase;
 
         /**
-         * <p>The duration.</p>
+         * <p>The duration of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -646,7 +646,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The timebase.</p>
+         * <p>The time base.</p>
          * 
          * <strong>example:</strong>
          * <p>1/1000000</p>
@@ -752,7 +752,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String avgFPS;
 
         /**
-         * <p>The bitrate.</p>
+         * <p>The bitrate of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>23736607</p>
@@ -815,7 +815,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String dar;
 
         /**
-         * <p>The duration.</p>
+         * <p>The duration of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -833,7 +833,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String fps;
 
         /**
-         * <p>Indicates whether the video stream contains B-frames.</p>
+         * <p>Specifies whether B-frames are present.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -842,7 +842,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String hasBFrames;
 
         /**
-         * <p>The height.</p>
+         * <p>The height of the video.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -851,7 +851,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String height;
 
         /**
-         * <p>The index of the video stream.</p>
+         * <p>The video stream index.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -941,7 +941,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The timebase.</p>
+         * <p>The time base.</p>
          * 
          * <strong>example:</strong>
          * <p>1/10240</p>
@@ -950,7 +950,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String timebase;
 
         /**
-         * <p>The width.</p>
+         * <p>The width of the video.</p>
          * 
          * <strong>example:</strong>
          * <p>720</p>
@@ -1159,13 +1159,13 @@ public class BatchGetMediasResponseBody extends TeaModel {
 
     public static class BatchGetMediasResponseBodyMediaInfosFileInfoList extends TeaModel {
         /**
-         * <p>The audio stream information. A media asset may contain multiple audio streams.</p>
+         * <p>The information about the audio streams. A media asset may contain multiple audio streams.</p>
          */
         @NameInMap("AudioStreamInfoList")
         public java.util.List<BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList> audioStreamInfoList;
 
         /**
-         * <p>The basic information about the file, including the duration and size.</p>
+         * <p>The basic information of the file, including duration and size.</p>
          */
         @NameInMap("FileBasicInfo")
         public BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo fileBasicInfo;
@@ -1259,7 +1259,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The description.</p>
+         * <p>The description of the media asset.</p>
          * 
          * <strong>example:</strong>
          * <p>sample_description</p>
@@ -1286,7 +1286,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String mediaId;
 
         /**
-         * <p>The tags.</p>
+         * <p>The tags of the media asset.</p>
          * 
          * <strong>example:</strong>
          * <p>tag1，tag2</p>
@@ -1304,13 +1304,22 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String mediaType;
 
         /**
-         * <p>The time when the media asset was modified.</p>
+         * <p>The time when the media asset was last modified.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-08T16:52:04Z</p>
          */
         @NameInMap("ModifiedTime")
         public String modifiedTime;
+
+        /**
+         * <p>The custom unique identifiers defined by the customer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>md435****36754</p>
+         */
+        @NameInMap("ReferenceId")
+        public String referenceId;
 
         /**
          * <p>The snapshots.</p>
@@ -1322,7 +1331,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String snapshots;
 
         /**
-         * <p>The source.</p>
+         * <p>The source of the media asset.</p>
          * 
          * <strong>example:</strong>
          * <p>oss</p>
@@ -1340,7 +1349,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String spriteImages;
 
         /**
-         * <p>The status of the resource.</p>
+         * <p>The status of the media asset.</p>
          * 
          * <strong>example:</strong>
          * <p>Normal</p>
@@ -1349,7 +1358,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The title.</p>
+         * <p>The title of the media asset.</p>
          * 
          * <strong>example:</strong>
          * <p>title</p>
@@ -1449,6 +1458,14 @@ public class BatchGetMediasResponseBody extends TeaModel {
         }
         public String getModifiedTime() {
             return this.modifiedTime;
+        }
+
+        public BatchGetMediasResponseBodyMediaInfosMediaBasicInfo setReferenceId(String referenceId) {
+            this.referenceId = referenceId;
+            return this;
+        }
+        public String getReferenceId() {
+            return this.referenceId;
         }
 
         public BatchGetMediasResponseBodyMediaInfosMediaBasicInfo setSnapshots(String snapshots) {
@@ -1556,7 +1573,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         public java.util.List<BatchGetMediasResponseBodyMediaInfosFileInfoList> fileInfoList;
 
         /**
-         * <p>The basic information about the media asset.</p>
+         * <p>The basic information of the media asset.</p>
          */
         @NameInMap("MediaBasicInfo")
         public BatchGetMediasResponseBodyMediaInfosMediaBasicInfo mediaBasicInfo;

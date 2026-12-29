@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMediaRequest extends TeaModel {
     /**
-     * <p>Specifies the validity period, in seconds, for accessing file URLs that require authentication.</p>
+     * <p>Specifies the validity period, in seconds, of the file URL that requires authentication for access.</p>
      * 
      * <strong>example:</strong>
      * <p>3600</p>
@@ -14,7 +14,7 @@ public class GetMediaRequest extends TeaModel {
     public Long authTimeout;
 
     /**
-     * <p>The business configuration. The value is a JSON string.</p>
+     * <p>The business configuration, which is a JSON string.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;UrlType&quot;:&quot;raw&quot;}</p>
@@ -32,13 +32,40 @@ public class GetMediaRequest extends TeaModel {
     public String inputURL;
 
     /**
-     * <p>The ID of the media asset. If this parameter is not empty, the system queries based on the ID and verifies whether it is a valid MediaId.</p>
+     * <p>Specifies whether to query public media assets.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("IsPublicAsset")
+    public Boolean isPublicAsset;
+
+    /**
+     * <p>The media asset ID. If specified, the system queries based on this ID and verifies whether it is a valid MediaId.</p>
      * 
      * <strong>example:</strong>
      * <p><strong><strong>20b48fb04483915d4f2cd8ac</strong></strong></p>
      */
     @NameInMap("MediaId")
     public String mediaId;
+
+    /**
+     * <p>The project ID, used to filter media assets under a specified project. If both this parameter and ProductionId in BizConfig are specified, ProjectId takes precedence.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pd_123456</p>
+     */
+    @NameInMap("ProjectId")
+    public String projectId;
+
+    /**
+     * <p>The custom unique identifier.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>md435****36754</p>
+     */
+    @NameInMap("ReferenceId")
+    public String referenceId;
 
     public static GetMediaRequest build(java.util.Map<String, ?> map) throws Exception {
         GetMediaRequest self = new GetMediaRequest();
@@ -69,12 +96,36 @@ public class GetMediaRequest extends TeaModel {
         return this.inputURL;
     }
 
+    public GetMediaRequest setIsPublicAsset(Boolean isPublicAsset) {
+        this.isPublicAsset = isPublicAsset;
+        return this;
+    }
+    public Boolean getIsPublicAsset() {
+        return this.isPublicAsset;
+    }
+
     public GetMediaRequest setMediaId(String mediaId) {
         this.mediaId = mediaId;
         return this;
     }
     public String getMediaId() {
         return this.mediaId;
+    }
+
+    public GetMediaRequest setProjectId(String projectId) {
+        this.projectId = projectId;
+        return this;
+    }
+    public String getProjectId() {
+        return this.projectId;
+    }
+
+    public GetMediaRequest setReferenceId(String referenceId) {
+        this.referenceId = referenceId;
+        return this;
+    }
+    public String getReferenceId() {
+        return this.referenceId;
     }
 
 }
