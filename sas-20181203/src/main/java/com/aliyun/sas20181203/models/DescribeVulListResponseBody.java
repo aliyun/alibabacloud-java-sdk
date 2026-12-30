@@ -479,7 +479,7 @@ public class DescribeVulListResponseBody extends TeaModel {
          * <p>The returned message that indicates the urgent vulnerability.</p>
          * 
          * <strong>example:</strong>
-         * <p>com.xxl.rpc.util.XxlRpcException: xxl-rpc request data is empty.\n\tat com.xxl.rpc.remoting.net.impl.servlet.serve&quot;</p>
+         * <p>com.xxl.rpc.util.XxlRpcException: xxl-rpc request data is empty.\\n\\tat com.xxl.rpc.remoting.net.impl.servlet.serve&quot;</p>
          */
         @NameInMap("EmgProof")
         public String emgProof;

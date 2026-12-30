@@ -179,7 +179,7 @@ public class GetAssetsPropertyDetailResponseBody extends TeaModel {
          * <p>The description of the asset.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;Type&quot;: &quot;text&quot;, &quot;Value&quot;: u&quot;\u786e\u4fdd\u7f51\u5173\u5b89\u5168\u9632\u62a4\u3002\u8981\u6c42\uff1a\u5f00\u542fWAF\u9632\u706b\u5899\u9632\u62a4\u529f\u80fd\u3002&quot;}</p>
+         * <p>{&quot;Type&quot;: &quot;text&quot;, &quot;Value&quot;: u&quot;\\u786e\\u4fdd\\u7f51\\u5173\\u5b89\\u5168\\u9632\\u62a4\\u3002\\u8981\\u6c42\\uff1a\\u5f00\\u542fWAF\\u9632\\u706b\\u5899\\u9632\\u62a4\\u529f\\u80fd\\u3002&quot;}</p>
          */
         @NameInMap("Description")
         public String description;

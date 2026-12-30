@@ -540,7 +540,7 @@ public class DescribeAutoFixVulListResponseBody extends TeaModel {
          * <p>The verification signature or PoC echo text for emergency vulnerabilities. Shared schema key for emergency and application vulnerability scenarios: This key is typically not output for CVE records in this API.</p>
          * 
          * <strong>example:</strong>
-         * <p>com.xxl.rpc.util.XxlRpcException: xxl-rpc request data is empty.\n\tat com.xxl.rpc.remoting.net.impl.servlet.serve&quot;</p>
+         * <p>com.xxl.rpc.util.XxlRpcException: xxl-rpc request data is empty.\\n\\tat com.xxl.rpc.remoting.net.impl.servlet.serve&quot;</p>
          */
         @NameInMap("EmgProof")
         public String emgProof;

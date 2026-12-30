@@ -223,7 +223,7 @@ public class DescribeWebLockFileEventsResponseBody extends TeaModel {
          * <p>The file path.</p>
          * 
          * <strong>example:</strong>
-         * <p>D:\test-tamper-proofing\123.html</p>
+         * <p>D:\\test-tamper-proofing\\123.html</p>
          */
         @NameInMap("Path")
         public String path;
@@ -241,7 +241,7 @@ public class DescribeWebLockFileEventsResponseBody extends TeaModel {
          * <p>The process path.</p>
          * 
          * <strong>example:</strong>
-         * <p>C:\Windows\explorer.exe</p>
+         * <p>C:\\Windows\\explorer.exe</p>
          */
         @NameInMap("ProcessPath")
         public String processPath;

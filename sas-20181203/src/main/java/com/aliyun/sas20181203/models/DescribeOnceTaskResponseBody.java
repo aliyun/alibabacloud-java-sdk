@@ -158,7 +158,7 @@ public class DescribeOnceTaskResponseBody extends TeaModel {
          *                   &quot;1003&quot;
          *             ],
          *             &quot;resMsg&quot;: [
-         *                   &quot;powershell -executionpolicy bypass -c &quot;(New-Object Net.WebClient).DownloadFile(&quot;<a href="http://aegis.alicdn.com/download/aegis_client_self_check/win32/aegis_checker.exe%5C">http://aegis.alicdn.com/download/aegis_client_self_check/win32/aegis_checker.exe\</a>&quot;, $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath(&quot;.\\aegis_checker.exe&quot;))&quot;; &quot;./aegis_checker.exe -b eyJtb2RlIjoxLCJqc3J2X2RvbWFpbiI6W10sImlzc3VlIjoib2ZmbGluZSIsInVwZGF0ZV9kb21haW4iOltdLCJ1dWlkIjoiaW5ldC1lYWUwNDg2Ny0wMDJmLTQyM2QtYWYwMC1jNzJjZDYyOWIyNDgiLCJjbWRfaWR4IjoiNDRjZThiZWI3ZGYyYTQxMjQ1NGM4ZDc5OTE1ODI1MzMifQ==&quot;&quot;
+         *                   &quot;powershell -executionpolicy bypass -c &quot;(New-Object Net.WebClient).DownloadFile(&quot;<a href="http://aegis.alicdn.com/download/aegis_client_self_check/win32/aegis_checker.exe%5C">http://aegis.alicdn.com/download/aegis_client_self_check/win32/aegis_checker.exe\\</a>&quot;, $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath(&quot;.\\\\aegis_checker.exe&quot;))&quot;; &quot;./aegis_checker.exe -b eyJtb2RlIjoxLCJqc3J2X2RvbWFpbiI6W10sImlzc3VlIjoib2ZmbGluZSIsInVwZGF0ZV9kb21haW4iOltdLCJ1dWlkIjoiaW5ldC1lYWUwNDg2Ny0wMDJmLTQyM2QtYWYwMC1jNzJjZDYyOWIyNDgiLCJjbWRfaWR4IjoiNDRjZThiZWI3ZGYyYTQxMjQ1NGM4ZDc5OTE1ODI1MzMifQ==&quot;&quot;
          *             ],
          *             &quot;problemType&quot;: &quot;offline&quot;,
          *             &quot;uuid&quot;: &quot;inet-eae04867-002f-423d-af00-c72cd629****&quot;

@@ -150,7 +150,7 @@ public class ModifyWebLockUpdateConfigRequest extends TeaModel {
      * <p>The local backup path used to securely back up the protected directory.<br>The format of the protected directory path may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:</p>
      * <ul>
      * <li>Linux server: /usr/local/aegis/bak</li>
-     * <li>Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak</li>
+     * <li>Windows server: C:\\Program Files (x86)\\Alibaba\\Aegis\\bak</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        final String __userAgentInitialEndpoint = super._endpoint;
         this._productId = "Sas";
         com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
         this._spi = gatewayClient;
@@ -55,6 +56,42 @@ public class Client extends com.aliyun.teaopenapi.Client {
         );
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("sas", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+        super._endpoint = this._endpoint;
+        try {
+            java.lang.Object __uaAttributes = com.aliyun.teaopenapi.Client.class.getField("_attributeMap").get(this);
+            if (__uaAttributes != null) {
+                @SuppressWarnings("unchecked")
+                java.util.Map<String, String> __uaMetadata = (java.util.Map<String, String>) __uaAttributes.getClass().getField("key").get(__uaAttributes);
+                if (__uaMetadata != null) {
+                    __uaMetadata.put("productVersion", __getProductVersion());
+                    if (super._endpoint == null || super._endpoint.isEmpty()) {
+                        __uaMetadata.put("endpointSource", "u");
+                    } else if (!java.util.Objects.equals(super._endpoint, __userAgentInitialEndpoint)) {
+                        __uaMetadata.put("endpointSource", "l");
+                    } else {
+                        __uaMetadata.put("endpointSource", "p");
+                    }
+                }
+            }
+        } catch (java.lang.ReflectiveOperationException | java.lang.RuntimeException | java.lang.LinkageError __uaUnavailable) {
+            // Optional UA metadata must not prevent construction with an older core.
+        }
+    }
+
+    private static String __getProductVersion() {
+        try (java.io.InputStream input = Client.class.getResourceAsStream("sdk-ua/Client.properties")) {
+            if (input != null) {
+                java.util.Properties properties = new java.util.Properties();
+                properties.load(input);
+                String version = properties.getProperty("sdk.project.version");
+                if (version != null && version.matches("[0-9][A-Za-z0-9._+-]{0,127}")) {
+                    return version;
+                }
+            }
+        } catch (java.io.IOException | java.lang.RuntimeException ignored) {
+            // Missing or malformed optional metadata must not break the request.
+        }
+        return "u";
     }
 
 
@@ -1640,7 +1677,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds servers from which you want to uninstall the Security Center agent.</p>
+     * <p>Adds the client uninstallation instance name.</p>
      * 
      * @param request AddUninstallClientsByUuidsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1692,7 +1729,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds servers from which you want to uninstall the Security Center agent.</p>
+     * <p>Adds the client uninstallation instance name.</p>
      * 
      * @param request AddUninstallClientsByUuidsRequest
      * @return AddUninstallClientsByUuidsResponse
@@ -40960,7 +40997,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries the list of assets for agentless scanning.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the assets for agentless scanning.</p>
+     * <p>Queries agentless scan assets.</p>
      * 
      * @param request ListAgentlessAssetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -41031,7 +41068,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries the list of assets for agentless scanning.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the assets for agentless scanning.</p>
+     * <p>Queries agentless scan assets.</p>
      * 
      * @param request ListAgentlessAssetRequest
      * @return ListAgentlessAssetResponse
@@ -53289,6 +53326,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("AutoBind", request.autoBind);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.autoOpenServerless)) {
+            query.put("AutoOpenServerless", request.autoOpenServerless);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.bindAll)) {
             query.put("BindAll", request.bindAll);
         }
@@ -53299,6 +53340,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.bindAssetType)) {
             query.put("BindAssetType", request.bindAssetType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.bindTemplateIdList)) {
+            query.put("BindTemplateIdList", request.bindTemplateIdList);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.bindUuidList)) {
@@ -53339,6 +53384,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.unBindAppList)) {
             query.put("UnBindAppList", request.unBindAppList);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.unBindTemplateIdList)) {
+            query.put("UnBindTemplateIdList", request.unBindTemplateIdList);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.unBindUuidList)) {
@@ -61555,7 +61604,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the allocation of authorizations in multi-account authorization management.</p>
+     * <p>Modifies the authorization allocation in multi-account authorization management.</p>
      * 
      * @param request UpdateMultiUserInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -61591,7 +61640,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the allocation of authorizations in multi-account authorization management.</p>
+     * <p>Modifies the authorization allocation in multi-account authorization management.</p>
      * 
      * @param request UpdateMultiUserInstancesRequest
      * @return UpdateMultiUserInstancesResponse

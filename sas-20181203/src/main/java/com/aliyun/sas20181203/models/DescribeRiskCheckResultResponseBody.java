@@ -130,7 +130,7 @@ public class DescribeRiskCheckResultResponseBody extends TeaModel {
          * <p>The details of the check result.</p>
          * 
          * <strong>example:</strong>
-         * <p>{   &quot;type&quot;: &quot;link&quot;,   &quot;value&quot;: &quot;Multi-factor authentication is not enabled. Risks exist.\n&quot;,   &quot;url&quot;: &quot;https://***.aliyun.com/#/secure\n&quot; }</p>
+         * <p>{   &quot;type&quot;: &quot;link&quot;,   &quot;value&quot;: &quot;Multi-factor authentication is not enabled. Risks exist.\\n&quot;,   &quot;url&quot;: &quot;https://***.aliyun.com/#/secure\\n&quot; }</p>
          */
         @NameInMap("ContentResource")
         public java.util.Map<String, ?> contentResource;

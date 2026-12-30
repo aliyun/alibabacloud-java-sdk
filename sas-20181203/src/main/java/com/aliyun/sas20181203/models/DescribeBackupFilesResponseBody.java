@@ -77,7 +77,7 @@ public class DescribeBackupFilesResponseBody extends TeaModel {
          * <p>The path of the subdirectory of the backup file.</p>
          * 
          * <strong>example:</strong>
-         * <p>Python27\</p>
+         * <p>Python27\\</p>
          */
         @NameInMap("Subtree")
         public String subtree;

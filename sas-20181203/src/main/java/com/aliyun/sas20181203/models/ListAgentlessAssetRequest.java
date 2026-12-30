@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentlessAssetRequest extends TeaModel {
     /**
-     * <p>The page number of the current page during paging for a paged query.</p>
+     * <p>The page number of the current page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -53,7 +53,7 @@ public class ListAgentlessAssetRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The maximum number of entries to return per page during paging for a paged query.</p>
+     * <p>The maximum number of entries to return on each page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -71,6 +71,11 @@ public class ListAgentlessAssetRequest extends TeaModel {
     public String platform;
 
     /**
+     * <p>The ID of the Alibaba Cloud account that belongs to the member accounts in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -87,14 +92,14 @@ public class ListAgentlessAssetRequest extends TeaModel {
     public String scanRegionId;
 
     /**
-     * <p>The object type. Valid values:</p>
+     * <p>The object type to scan. Valid values:</p>
      * <ul>
      * <li><p><strong>3</strong>: user snapshot</p>
      * </li>
      * <li><p><strong>4</strong>: custom image</p>
      * </li>
      * </ul>
-     * <p>This parameter is required. If this parameter is not specified, the service returns InvalidTargetTypeParam (HTTP 400).</p>
+     * <p>This parameter is required. If it is not provided, the service returns InvalidTargetTypeParam (HTTP 400).</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

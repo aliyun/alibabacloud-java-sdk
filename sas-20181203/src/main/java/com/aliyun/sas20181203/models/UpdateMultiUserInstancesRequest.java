@@ -13,7 +13,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
     /**
      * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
      * <blockquote>
-     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
 
     public static class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary extends TeaModel {
         /**
-         * <p>The number of core authorizations allocated to the member.</p>
+         * <p>The number of authorized cores allocated to the member.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -54,7 +54,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public Long coreCount;
 
         /**
-         * <p>The number of ECS instance authorizations allocated to the member.</p>
+         * <p>The number of authorized instances allocated to the member.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -70,7 +70,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
          * <li><strong>5</strong>: Premium Edition</li>
          * <li><strong>6</strong>: Anti-virus Edition    </li>
          * <li><strong>7</strong>: Ultimate Edition   </li>
-         * <li><strong>8</strong>: Multi-edition   </li>
+         * <li><strong>8</strong>: Multiple editions   </li>
          * <li><strong>10</strong>: Value-added services only</li>
          * </ul>
          * 
@@ -133,9 +133,8 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li><strong>PREPAID</strong>: subscription.</li>
-         * <li><strong>POSTPAID</strong>: pay-as-you-go.
-         * Default value: POSTPAID.</li>
+         * <li><strong>PREPAID</strong>: subscription</li>
+         * <li><strong>POSTPAID</strong> (default): pay-as-you-go</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -181,7 +180,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public Long imageScanCapacity;
 
         /**
-         * <p>The Security Center instance ID purchased by the member accounts.</p>
+         * <p>The instance ID of the Security Center purchased by the member accounts.</p>
          * 
          * <strong>example:</strong>
          * <p>sas-p0anpb26my69</p>
@@ -204,7 +203,16 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public String optType;
 
         /**
-         * <p>The number of application protection authorizations allocated to the member. Unit: authorizations per month.</p>
+         * <p>The synthetic order ID pre-registered by the frontend for custom binding during new purchases. This is not a real transaction order ID. If you specify this parameter, the system uses it and skips the default binding. If you do not specify this parameter, the backend generates an ID and performs the default binding.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123</p>
+         */
+        @NameInMap("OrderId")
+        public Long orderId;
+
+        /**
+         * <p>The application protection quota allocated to the member. Unit: quotas per month.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -253,7 +261,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public Long threatAnalysisCapacity;
 
         /**
-         * <p>The log ingestion traffic for Cloud Threat Detection and Response (CTDR) allocated to the member. Unit: GB per day.</p>
+         * <p>The log ingestion traffic for Cloud Threat Detection and Response allocated to the member. Unit: GB per day.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -262,7 +270,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public Long threatAnalysisFlow;
 
         /**
-         * <p>The Security Center edition to be bound. Valid values:  </p>
+         * <p>The Security Center edition to bind. Valid values:  </p>
          * <ul>
          * <li><strong>1</strong>: Free Edition </li>
          * <li><strong>3</strong>: Enterprise Edition</li>
@@ -367,6 +375,14 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         }
         public String getOptType() {
             return this.optType;
+        }
+
+        public UpdateMultiUserInstancesRequestMemberInstances setOrderId(Long orderId) {
+            this.orderId = orderId;
+            return this;
+        }
+        public Long getOrderId() {
+            return this.orderId;
         }
 
         public UpdateMultiUserInstancesRequestMemberInstances setRaspCapacity(Long raspCapacity) {
