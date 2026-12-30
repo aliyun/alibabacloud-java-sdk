@@ -15,7 +15,7 @@ public class UpdateBizEntityRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The ID of the user who performs the operation.</p>
+     * <p>The user ID of the operator.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -61,6 +61,15 @@ public class UpdateBizEntityRequest extends TeaModel {
 
     public static class UpdateBizEntityRequestUpdateCommandBizObject extends TeaModel {
         /**
+         * <p>Specifies whether to remove the parent-child relationship. Set this parameter to true only when removing the inheritance of a common business object, and omit ParentId. Specifying both is rejected. If this parameter is omitted or set to false, the inheritance is not actively removed. Inheritance cannot be removed if a logical table is associated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("ClearParent")
+        public Boolean clearParent;
+
+        /**
          * <p>The description of the business object. The description can be up to 128 characters in length.</p>
          * 
          * <strong>example:</strong>
@@ -70,7 +79,7 @@ public class UpdateBizEntityRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The display name of the business object. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores (_), and hyphens (-).</p>
+         * <p>The name of the business object. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores, and hyphens.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -80,7 +89,7 @@ public class UpdateBizEntityRequest extends TeaModel {
         public String displayName;
 
         /**
-         * <p>The coded name of the business object. The name can be up to 64 characters in length and can contain only letters, digits, and underscores (_). If the ADB_PG engine is used, the coded name can be up to 40 characters in length.</p>
+         * <p>The code name of the business object. The name can be up to 64 characters in length and can contain only letters, digits, and underscores. For the ADB_PG engine, the code name can be up to 40 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -90,7 +99,7 @@ public class UpdateBizEntityRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The ID of the user who is the owner of the business object.</p>
+         * <p>The user ID of the business object owner.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -100,7 +109,7 @@ public class UpdateBizEntityRequest extends TeaModel {
         public String ownerUserId;
 
         /**
-         * <p>The ID of the parent entity inherited by the business object. Only common business objects can be configured to inherit entities, and they can only inherit online business objects.</p>
+         * <p>The inheritance entity information of the business object. Only common business objects can be configured with inheritance entities, and they can only inherit online business objects.</p>
          * 
          * <strong>example:</strong>
          * <p>116306</p>
@@ -109,7 +118,7 @@ public class UpdateBizEntityRequest extends TeaModel {
         public Long parentId;
 
         /**
-         * <p>The list of IDs of associated online business entities. If you do not specify this parameter, the original values are cleared.</p>
+         * <p>The list of IDs of associated online business entities. If this parameter is not specified, the original values are cleared.</p>
          */
         @NameInMap("RefBizEntityIdList")
         public java.util.List<Long> refBizEntityIdList;
@@ -117,6 +126,14 @@ public class UpdateBizEntityRequest extends TeaModel {
         public static UpdateBizEntityRequestUpdateCommandBizObject build(java.util.Map<String, ?> map) throws Exception {
             UpdateBizEntityRequestUpdateCommandBizObject self = new UpdateBizEntityRequestUpdateCommandBizObject();
             return TeaModel.build(map, self);
+        }
+
+        public UpdateBizEntityRequestUpdateCommandBizObject setClearParent(Boolean clearParent) {
+            this.clearParent = clearParent;
+            return this;
+        }
+        public Boolean getClearParent() {
+            return this.clearParent;
         }
 
         public UpdateBizEntityRequestUpdateCommandBizObject setDescription(String description) {
@@ -171,7 +188,7 @@ public class UpdateBizEntityRequest extends TeaModel {
 
     public static class UpdateBizEntityRequestUpdateCommandBizProcess extends TeaModel {
         /**
-         * <p>The list of IDs of business event activities included in the business process activity. This parameter is valid only when the current activity is a business process activity.</p>
+         * <p>Valid only when the current entity is a business flow activity. The list of IDs of business event activities included in the business flow activity.</p>
          */
         @NameInMap("BizEventEntityIdList")
         public java.util.List<Long> bizEventEntityIdList;
@@ -186,7 +203,7 @@ public class UpdateBizEntityRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The display name of the business activity. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores (_), and hyphens (-).</p>
+         * <p>The name of the business activity. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores, and hyphens.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -196,7 +213,7 @@ public class UpdateBizEntityRequest extends TeaModel {
         public String displayName;
 
         /**
-         * <p>The coded name of the business activity. The name can be up to 64 characters in length and can contain only letters, digits, and underscores (_). If the ADB_PG engine is used, the coded name can be up to 40 characters in length.</p>
+         * <p>The code name of the business activity. The name can be up to 64 characters in length and can contain only letters, digits, and underscores. For the ADB_PG engine, the code name can be up to 40 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -206,7 +223,7 @@ public class UpdateBizEntityRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The ID of the user who is the owner of the business activity.</p>
+         * <p>The user ID of the business activity owner.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,13 +233,13 @@ public class UpdateBizEntityRequest extends TeaModel {
         public String ownerUserId;
 
         /**
-         * <p>The preceding business process activities of the business process activity.</p>
+         * <p>The preceding business flow activities of the business flow activity.</p>
          */
         @NameInMap("PreBizProcessIdList")
         public java.util.List<Long> preBizProcessIdList;
 
         /**
-         * <p>The list of IDs of associated online business entities. If you do not specify this parameter, the original values are cleared.</p>
+         * <p>The list of IDs of associated online business entities. If this parameter is not specified, the original values are cleared.</p>
          */
         @NameInMap("RefBizEntityIdList")
         public java.util.List<Long> refBizEntityIdList;
@@ -314,7 +331,7 @@ public class UpdateBizEntityRequest extends TeaModel {
         public Long bizUnitId;
 
         /**
-         * <p>The ID of the subject domain to which the business activity belongs.</p>
+         * <p>The ID of the data domain to which the business activity belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -324,7 +341,7 @@ public class UpdateBizEntityRequest extends TeaModel {
         public Long dataDomainId;
 
         /**
-         * <p>The ID of the business entity.</p>
+         * <p>The business entity ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -334,7 +351,7 @@ public class UpdateBizEntityRequest extends TeaModel {
         public Long id;
 
         /**
-         * <p>The type of the business entity. For more information, see the Create a business entity operation.</p>
+         * <p>The business entity type. Refer to the Create business entity operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

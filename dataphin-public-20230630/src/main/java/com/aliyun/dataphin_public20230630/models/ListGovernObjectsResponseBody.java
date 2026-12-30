@@ -339,7 +339,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Store scheduled power-on and power-off business domain grayscale list\n</p>
+         * <p>Store scheduled power-on and power-off business domain grayscale list\\n</p>
          */
         @NameInMap("Desc")
         public String desc;

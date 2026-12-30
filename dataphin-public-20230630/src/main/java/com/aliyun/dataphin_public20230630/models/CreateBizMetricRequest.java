@@ -288,7 +288,7 @@ public class CreateBizMetricRequest extends TeaModel {
         public Boolean metricRelationDiagramSwitchOpen;
 
         /**
-         * <p>The name of the business metric. The name must be unique within the tenant. Only English letters, digits, and specific special characters (-_/\·#$^&amp;*()%+=) are supported. Maximum length: 256 characters.</p>
+         * <p>The name of the business metric. The name must be unique within the tenant. Only English letters, digits, and specific special characters (-_/\\·#$^&amp;*()%+=) are supported. Maximum length: 256 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

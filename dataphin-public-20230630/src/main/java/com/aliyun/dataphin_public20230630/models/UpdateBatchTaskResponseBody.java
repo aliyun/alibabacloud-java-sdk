@@ -32,7 +32,7 @@ public class UpdateBatchTaskResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>75DD06F8-1661-5A6E-B0A6-7E23133BDC60</p>
@@ -107,7 +107,7 @@ public class UpdateBatchTaskResponseBody extends TeaModel {
 
     public static class UpdateBatchTaskResponseBodyUpdateResult extends TeaModel {
         /**
-         * <p>The ID of the node in the task directory tree.</p>
+         * <p>The ID of the task directory tree node.</p>
          * 
          * <strong>example:</strong>
          * <p>12113111</p>

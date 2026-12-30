@@ -15,7 +15,7 @@ public class PublishObjectListRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The ID of the operator.</p>
+     * <p>The operator user ID.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -61,7 +61,16 @@ public class PublishObjectListRequest extends TeaModel {
 
     public static class PublishObjectListRequestPublishCommand extends TeaModel {
         /**
-         * <p>The publish information. The maximum length of the string is 1,024 characters.</p>
+         * <p>The publish remark.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Publish</p>
+         */
+        @NameInMap("ApplyReason")
+        public String applyReason;
+
+        /**
+         * <p>The publish comment. The maximum string length is 1,024 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -90,7 +99,7 @@ public class PublishObjectListRequest extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The list of pending publish record IDs to be published. The maximum number of submit IDs is 50.</p>
+         * <p>The list of IDs for the pending submit records to be published. A maximum of 50 submit IDs are supported.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("SubmitIdList")
@@ -99,6 +108,14 @@ public class PublishObjectListRequest extends TeaModel {
         public static PublishObjectListRequestPublishCommand build(java.util.Map<String, ?> map) throws Exception {
             PublishObjectListRequestPublishCommand self = new PublishObjectListRequestPublishCommand();
             return TeaModel.build(map, self);
+        }
+
+        public PublishObjectListRequestPublishCommand setApplyReason(String applyReason) {
+            this.applyReason = applyReason;
+            return this;
+        }
+        public String getApplyReason() {
+            return this.applyReason;
         }
 
         public PublishObjectListRequestPublishCommand setComment(String comment) {

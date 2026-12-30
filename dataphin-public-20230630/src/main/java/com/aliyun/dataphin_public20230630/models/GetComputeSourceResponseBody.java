@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetComputeSourceResponseBody extends TeaModel {
     /**
-     * <p>The error code. OK indicates that the request is successful.</p>
+     * <p>The error code of the request. OK indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -108,6 +108,48 @@ public class GetComputeSourceResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class GetComputeSourceResponseBodyComputeSourceInfoConfigList extends TeaModel {
+        /**
+         * <p>The name of the configuration item.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>database</p>
+         */
+        @NameInMap("Key")
+        public String key;
+
+        /**
+         * <p>The value of the configuration item.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>analytics</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static GetComputeSourceResponseBodyComputeSourceInfoConfigList build(java.util.Map<String, ?> map) throws Exception {
+            GetComputeSourceResponseBodyComputeSourceInfoConfigList self = new GetComputeSourceResponseBodyComputeSourceInfoConfigList();
+            return TeaModel.build(map, self);
+        }
+
+        public GetComputeSourceResponseBodyComputeSourceInfoConfigList setKey(String key) {
+            this.key = key;
+            return this;
+        }
+        public String getKey() {
+            return this.key;
+        }
+
+        public GetComputeSourceResponseBodyComputeSourceInfoConfigList setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
     public static class GetComputeSourceResponseBodyComputeSourceInfo extends TeaModel {
         /**
          * <p>Indicates whether the compute source is bound to a project.</p>
@@ -135,6 +177,12 @@ public class GetComputeSourceResponseBody extends TeaModel {
          */
         @NameInMap("BindProjectName")
         public String bindProjectName;
+
+        /**
+         * <p>The effective configurations of the compute source. Viewing these configurations requires tenant-level permissions. Credentials such as passwords and keys are masked. Provide the target credentials when copying.</p>
+         */
+        @NameInMap("ConfigList")
+        public java.util.List<GetComputeSourceResponseBodyComputeSourceInfoConfigList> configList;
 
         /**
          * <p>The ID of the compute source creator.</p>
@@ -262,6 +310,14 @@ public class GetComputeSourceResponseBody extends TeaModel {
         }
         public String getBindProjectName() {
             return this.bindProjectName;
+        }
+
+        public GetComputeSourceResponseBodyComputeSourceInfo setConfigList(java.util.List<GetComputeSourceResponseBodyComputeSourceInfoConfigList> configList) {
+            this.configList = configList;
+            return this;
+        }
+        public java.util.List<GetComputeSourceResponseBodyComputeSourceInfoConfigList> getConfigList() {
+            return this.configList;
         }
 
         public GetComputeSourceResponseBodyComputeSourceInfo setCreator(String creator) {

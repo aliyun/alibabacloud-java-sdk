@@ -29,7 +29,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The details of the backend exception.</p>
+     * <p>The backend exception details.</p>
      * 
      * <strong>example:</strong>
      * <p>internal error</p>
@@ -47,7 +47,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -119,7 +119,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
          * <p>The username.</p>
          * 
          * <strong>example:</strong>
-         * <p>John</p>
+         * <p>Zhang San</p>
          */
         @NameInMap("UserName")
         public String userName;
@@ -203,7 +203,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
          * <p>The username.</p>
          * 
          * <strong>example:</strong>
-         * <p>Jane</p>
+         * <p>Li Si</p>
          */
         @NameInMap("UserName")
         public String userName;
@@ -242,7 +242,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
         public String assetType;
 
         /**
-         * <p>The last modified time.</p>
+         * <p>The last modification time. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-06-30 00:00:00</p>
@@ -255,6 +255,15 @@ public class ListAssetTopicsResponseBody extends TeaModel {
          */
         @NameInMap("Owners")
         public java.util.List<ListAssetTopicsResponseBodyDataTopicListOwners> owners;
+
+        /**
+         * <p>The topic status. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DRAFT</p>
+         */
+        @NameInMap("Status")
+        public String status;
 
         /**
          * <p>The topic description.</p>
@@ -284,7 +293,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
         public String topicName;
 
         /**
-         * <p>The visibility scope. Valid values: PUBLIC, SPECIFIED.</p>
+         * <p>The visibility scope. Valid values: PUBLIC and SPECIFIED.</p>
          * 
          * <strong>example:</strong>
          * <p>SPECIFIED</p>
@@ -331,6 +340,14 @@ public class ListAssetTopicsResponseBody extends TeaModel {
         }
         public java.util.List<ListAssetTopicsResponseBodyDataTopicListOwners> getOwners() {
             return this.owners;
+        }
+
+        public ListAssetTopicsResponseBodyDataTopicList setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
         }
 
         public ListAssetTopicsResponseBodyDataTopicList setTopicDescription(String topicDescription) {
@@ -385,13 +402,13 @@ public class ListAssetTopicsResponseBody extends TeaModel {
 
     public static class ListAssetTopicsResponseBodyData extends TeaModel {
         /**
-         * <p>The list of topics.</p>
+         * <p>The topic list.</p>
          */
         @NameInMap("TopicList")
         public java.util.List<ListAssetTopicsResponseBodyDataTopicList> topicList;
 
         /**
-         * <p>The total number of records that match the query conditions.</p>
+         * <p>The total number of records that meet the conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>-599403204152</p>

@@ -15,7 +15,7 @@ public class GetAssetAttributesShrinkRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The ID of the operator user.</p>
+     * <p>The user ID of the operator.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -24,7 +24,7 @@ public class GetAssetAttributesShrinkRequest extends TeaModel {
     public String opUserId;
 
     /**
-     * <p>The query instruction.</p>
+     * <p>The query command.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("QueryCommand")

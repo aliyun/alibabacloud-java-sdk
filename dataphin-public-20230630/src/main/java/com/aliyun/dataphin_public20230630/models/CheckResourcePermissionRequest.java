@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CheckResourcePermissionRequest extends TeaModel {
     /**
-     * <p>The user resource permission check command.</p>
+     * <p>Checks the resource permissions of a user.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("CheckCommand")
@@ -22,7 +22,7 @@ public class CheckResourcePermissionRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The ID of the operator.</p>
+     * <p>The operator ID.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -97,7 +97,7 @@ public class CheckResourcePermissionRequest extends TeaModel {
         public String operate;
 
         /**
-         * <p>The resources.</p>
+         * <p>The permission resources.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("ResourceList")
@@ -106,28 +106,28 @@ public class CheckResourcePermissionRequest extends TeaModel {
         /**
          * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li>PHYSICAL_TABLE: Physical table.</li>
-         * <li>PHYSICAL_FIELD: Physical table field.</li>
-         * <li>LOGICAL_TABLE: Logical fact table.</li>
-         * <li>LOGICAL_FIELD: Logical fact table field.</li>
-         * <li>LABEL_TABLE: Logical label table.</li>
-         * <li>LABEL_FIELD: Logical label table field.</li>
-         * <li>DATASOURCE: Data source.</li>
-         * <li>GLOBAL_PARAM: Global parameter.</li>
-         * <li>REALTIME_LOGICAL_TABLE: Real-time metadata table.</li>
-         * <li>REALTIME_LOGICAL_FIELD: Real-time metadata table field.</li>
-         * <li>REALTIME_MIRROR_TABLE: Mirror table.</li>
-         * <li>REALTIME_MIRROR_FIELD: Real-time mirror table field.</li>
-         * <li>FUNCTION: Function.</li>
-         * <li>FEATURE: Feature permission.</li>
-         * <li>PHYSICAL_VIEW: Physical view.</li>
-         * <li>LOGICAL_VIEW: Logical view.</li>
-         * <li>QD_SERVICE_FEATURE: Service label.</li>
-         * <li>QD_ADVANCED_FEATURE: Advanced label.</li>
-         * <li>QD_CLUSTER: Group.</li>
-         * <li>QD_EVENT: Event.</li>
-         * <li>QD_OFFLINE_SERVICE: Offline label service task.</li>
-         * <li>PHYSICAL_MATERIALIZED_VIEW: Materialized view.</li>
+         * <li>PHYSICAL_TABLE: physical table</li>
+         * <li>PHYSICAL_FIELD: physical table field</li>
+         * <li>LOGICAL_TABLE: logical fact table</li>
+         * <li>LOGICAL_FIELD: logical fact table field</li>
+         * <li>LABEL_TABLE: logical label table</li>
+         * <li>LABEL_FIELD: logical label table field</li>
+         * <li>DATASOURCE: data source</li>
+         * <li>GLOBAL_PARAM: global parameter</li>
+         * <li>REALTIME_LOGICAL_TABLE: real-time logical table</li>
+         * <li>REALTIME_LOGICAL_FIELD: real-time logical table field</li>
+         * <li>REALTIME_MIRROR_TABLE: mirror table</li>
+         * <li>REALTIME_MIRROR_FIELD: real-time mirror table field</li>
+         * <li>FUNCTION: function</li>
+         * <li>FEATURE: feature permission</li>
+         * <li>PHYSICAL_VIEW: physical view</li>
+         * <li>LOGICAL_VIEW: logical view</li>
+         * <li>QD_SERVICE_FEATURE: service label</li>
+         * <li>QD_ADVANCED_FEATURE: advanced label</li>
+         * <li>QD_CLUSTER: group</li>
+         * <li>QD_EVENT: event</li>
+         * <li>QD_OFFLINE_SERVICE: offline label service task</li>
+         * <li>PHYSICAL_MATERIALIZED_VIEW: materialized view</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

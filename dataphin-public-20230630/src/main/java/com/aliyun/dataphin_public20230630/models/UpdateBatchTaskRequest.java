@@ -15,7 +15,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The operator ID.</p>
+     * <p>The ID of the operator.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -61,7 +61,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
 
     public static class UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList extends TeaModel {
         /**
-         * <p>The condition name.</p>
+         * <p>The name of the condition.</p>
          * 
          * <strong>example:</strong>
          * <p>condition1</p>
@@ -88,7 +88,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>Specifies whether to follow the main scheduling parameters.</p>
+         * <p>Specifies whether to follow the primary scheduling parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -97,7 +97,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public Boolean followScheduleParam;
 
         /**
-         * <p>The node scheduling status after the condition is met. Valid values:</p>
+         * <p>The scheduling status of the node after the condition is met. Valid values:</p>
          * <ul>
          * <li>1: Normal.</li>
          * <li>2: Paused.</li>
@@ -111,7 +111,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public Integer nodeStatus;
 
         /**
-         * <p>The JSON string of the conditional expression tree. The keys use lower camel case characters and must be parsed by the invoker.</p>
+         * <p>The JSON string of the conditional expression tree. The key names use lower camel case characters and must be parsed by the invoker.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;type&quot;:&quot;EXPRESSION&quot;,&quot;operator&quot;:&quot;or&quot;}</p>
@@ -120,7 +120,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String scheduleConditionJson;
 
         /**
-         * <p>The schedule time used after the condition is met.</p>
+         * <p>The scheduling time used after the condition is met.</p>
          * 
          * <strong>example:</strong>
          * <p>01:00</p>
@@ -286,7 +286,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String intervalUnit;
 
         /**
-         * <p>The scheduling cycle. Valid values:</p>
+         * <p>The scheduling period. Valid values:</p>
          * <ul>
          * <li>YEARLY: Yearly.</li>
          * <li>MONTHLY: Monthly.</li>
@@ -371,7 +371,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String customRerunInterval;
 
         /**
-         * <p>The custom retry count.</p>
+         * <p>The custom number of retries.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -544,10 +544,10 @@ public class UpdateBatchTaskRequest extends TeaModel {
         /**
          * <p>The dependency period type. Valid values:</p>
          * <ul>
-         * <li>CURRENT_PERIOD: Current period.</li>
-         * <li>LAST_PERIOD: Last period.</li>
-         * <li>LAST_N_PERIOD: Last N days.</li>
-         * <li>LAST_24_HOUR: Last 24 hours.</li>
+         * <li>CURRENT_PERIOD: current period</li>
+         * <li>LAST_PERIOD: previous period</li>
+         * <li>LAST_N_PERIOD: last N days</li>
+         * <li>LAST_24_HOUR: last 24 hours</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -590,10 +590,10 @@ public class UpdateBatchTaskRequest extends TeaModel {
         /**
          * <p>The dependency strategy. Valid values:</p>
          * <ul>
-         * <li>ALL: All.</li>
-         * <li>FIRST: First.</li>
-         * <li>LAST: Last.</li>
-         * <li>NEAR: Nearest.</li>
+         * <li>ALL: all</li>
+         * <li>FIRST: first</li>
+         * <li>LAST: last</li>
+         * <li>NEAR: nearest</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -609,10 +609,10 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public java.util.List<String> fieldList;
 
         /**
-         * <p>The upstream dependency node type. Valid values:</p>
+         * <p>The type of the upstream dependency node. Valid values:</p>
          * <ul>
-         * <li>PHYSICAL: Physical node.</li>
-         * <li>LOGICAL: Logical table dependency.</li>
+         * <li>PHYSICAL: physical node</li>
+         * <li>LOGICAL: logical table dependency</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -622,7 +622,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String nodeType;
 
         /**
-         * <p>The period difference. A value of 0 indicates a same-period dependency. A positive number indicates a dependency on the previous N periods.</p>
+         * <p>The period difference. A value of 0 indicates a dependency on the same period. A positive number indicates a dependency on the previous N periods.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -746,7 +746,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
 
     public static class UpdateBatchTaskRequestUpdateCommand extends TeaModel {
         /**
-         * <p>The base schedule template ID. This parameter applies when the configuration method is set to schedule template. If this parameter is not specified and no other scheduling fields are specified, the original binding is retained.</p>
+         * <p>The ID of the base schedule template. This parameter applies when the configuration method is set to schedule template. If this parameter and all other schedule fields are not specified, the original binding is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>7305621095333696</p>
@@ -774,13 +774,13 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public Boolean conditionScheduleEnable;
 
         /**
-         * <p>The conditional scheduling configuration details. This parameter fully overwrites the existing configuration. If this parameter is not specified, the original configuration remains unchanged. This parameter is supported only for periodic tasks.</p>
+         * <p>The details of the conditional scheduling configurations. This parameter fully overwrites the existing configurations. If you do not specify this parameter, the original configurations remain unchanged. This parameter is supported only for periodic nodes.</p>
          */
         @NameInMap("ConditionScheduleParamList")
         public java.util.List<UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList> conditionScheduleParamList;
 
         /**
-         * <p>The conditional scheduling template ID.</p>
+         * <p>The ID of the conditional schedule template.</p>
          * 
          * <strong>example:</strong>
          * <p>7305621095333697</p>
@@ -789,7 +789,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public Long conditionScheduleTemplateId;
 
         /**
-         * <p>The cross-node parameters, which are the output parameters declared by the current node for downstream nodes to reference. This parameter fully overwrites the existing parameters. If this parameter is not specified, the original parameters remain unchanged.</p>
+         * <p>The list of cross-node parameters. These are output parameters declared by the current node for downstream nodes to reference. This parameter fully overwrites the existing parameters. If you do not specify this parameter, the original parameters remain unchanged.</p>
          */
         @NameInMap("ContextParamList")
         public java.util.List<UpdateBatchTaskRequestUpdateCommandContextParamList> contextParamList;
@@ -813,13 +813,22 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String cronExpression;
 
         /**
+         * <p>Specifies whether to use custom time points for hourly scheduling. This feature is enabled only when you explicitly set this parameter to true. Each segment represents a fixed daily time, and multiple times are separated by a vertical bar (|), such as 0 2 3 * * ?|0 6 5 * * ?. Set this parameter to false to disable the feature. Passing a multi-segment expression alone does not automatically enable this feature.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("CustomCronExpression")
+        public Boolean customCronExpression;
+
+        /**
          * <p>The custom scheduling interval configuration.</p>
          */
         @NameInMap("CustomScheduleConfig")
         public UpdateBatchTaskRequestUpdateCommandCustomScheduleConfig customScheduleConfig;
 
         /**
-         * <p>The data source catalog for database SQL tasks. This parameter takes effect only for data source types that require a catalog, such as Presto.</p>
+         * <p>The data source catalog for database SQL nodes. This parameter takes effect only for data source types that require a catalog, such as Presto.</p>
          * 
          * <strong>example:</strong>
          * <p>mysql_catalog</p>
@@ -828,7 +837,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String dataSourceCatalog;
 
         /**
-         * <p>The data source ID for database SQL tasks.</p>
+         * <p>The data source ID for database SQL nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>12131111</p>
@@ -837,7 +846,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String dataSourceId;
 
         /**
-         * <p>The data source schema for database SQL tasks. This parameter takes effect only for data source types that require a schema, such as Oracle.</p>
+         * <p>The data source schema for database SQL nodes. This parameter takes effect only for data source types that require a schema, such as Oracle.</p>
          * 
          * <strong>example:</strong>
          * <p>erp</p>
@@ -846,7 +855,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String dataSourceSchema;
 
         /**
-         * <p>The HTTP path in the development environment for Databricks tasks.</p>
+         * <p>The HTTP path in the development environment. This parameter is used for Databricks nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>/sql/protocolv1/o/xxx</p>
@@ -855,7 +864,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String devHttpPath;
 
         /**
-         * <p>The schedule resource group ID for development tasks.</p>
+         * <p>The ID of the schedule resource group for development nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-def456</p>
@@ -864,17 +873,17 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String devResourceGroupId;
 
         /**
-         * <p>The list of lead developer IDs.</p>
+         * <p>The list of development owner IDs.</p>
          */
         @NameInMap("DevelopOwnerIdList")
         public java.util.List<String> developOwnerIdList;
 
         /**
-         * <p>The task execution engine, such as Python tasks. Valid values:</p>
+         * <p>The execution engine of the task, such as Python. Valid values:</p>
          * <ul>
-         * <li>PYTHON2_7: Python 2.7.</li>
-         * <li>PYTHON3_7: Python 3.7.</li>
-         * <li>PYTHON3_11: Python 3.11.</li>
+         * <li>PYTHON2_7</li>
+         * <li>PYTHON3_7</li>
+         * <li>PYTHON3_11</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -884,19 +893,19 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String engine;
 
         /**
-         * <p>The failure retry configuration. If not specified, the current configuration of the node is retained. If specified, the entire configuration object is replaced.</p>
+         * <p>The failure retry configuration. If this parameter is not specified, the current configuration of the node is retained. If this parameter is specified, the entire configuration object is replaced.</p>
          */
         @NameInMap("ExecuteRerunConfig")
         public UpdateBatchTaskRequestUpdateCommandExecuteRerunConfig executeRerunConfig;
 
         /**
-         * <p>The execution timeout configuration. If not specified, the current configuration of the node is retained. If specified, the entire configuration object is replaced.</p>
+         * <p>The execution timeout configuration. If this parameter is not specified, the current configuration of the node is retained. If this parameter is specified, the entire configuration object is replaced.</p>
          */
         @NameInMap("ExecuteTimeOutConfig")
         public UpdateBatchTaskRequestUpdateCommandExecuteTimeOutConfig executeTimeOutConfig;
 
         /**
-         * <p>The ID of the node in the task directory tree.</p>
+         * <p>The ID of the task directory tree node.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -925,7 +934,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The description of the node.</p>
+         * <p>The task description.</p>
          * 
          * <strong>example:</strong>
          * <p>xx test</p>
@@ -940,7 +949,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public java.util.List<String> nodeOutputNameList;
 
         /**
-         * <p>The status of the node. Valid values:</p>
+         * <p>The node status. Valid values:</p>
          * <ul>
          * <li>1: Normal.</li>
          * <li>2: Paused.</li>
@@ -954,7 +963,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public Integer nodeStatus;
 
         /**
-         * <p>The list of O&amp;M owner IDs. If not specified, the O&amp;M owners are not modified.</p>
+         * <p>The list of O&amp;M owner IDs. If you do not specify this parameter, the O&amp;M owners are not modified.</p>
          */
         @NameInMap("OpsOwnerIdList")
         public java.util.List<String> opsOwnerIdList;
@@ -966,7 +975,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public java.util.List<UpdateBatchTaskRequestUpdateCommandParamList> paramList;
 
         /**
-         * <p>The scheduling priority of the node. Valid values: 1 to 9. A larger value indicates a lower priority.</p>
+         * <p>The task scheduling priority. Valid values: 1 to 9. A larger value indicates a lower priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -984,7 +993,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String prodHttpPath;
 
         /**
-         * <p>The ID of the project to which the node belongs.</p>
+         * <p>The ID of the project to which the task belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -994,13 +1003,13 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The third-party Python packages that the node depends on.</p>
+         * <p>The Python third-party packages that the node depends on.</p>
          */
         @NameInMap("PythonModuleList")
         public java.util.List<String> pythonModuleList;
 
         /**
-         * <p>The ID of the scheduling resource group for production nodes.</p>
+         * <p>The ID of the schedule resource group for production nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-abc123</p>
@@ -1009,13 +1018,13 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The list of referenced resources, specified by resource name.</p>
+         * <p>The list of referenced resources by resource name.</p>
          */
         @NameInMap("ResourceReferenceList")
         public java.util.List<String> resourceReferenceList;
 
         /**
-         * <p>Specifies whether to retry the node upon timeout.</p>
+         * <p>Specifies whether to retry upon timeout.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1024,14 +1033,14 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public Boolean retryOnTimeoutEnable;
 
         /**
-         * <p>The scheduling cycle. Valid values:</p>
+         * <p>The scheduling period. Valid values:</p>
          * <ul>
-         * <li>YEARLY</li>
-         * <li>MONTHLY</li>
-         * <li>WEEKLY</li>
-         * <li>DAILY</li>
-         * <li>HOURLY</li>
-         * <li>MINUTELY</li>
+         * <li>YEARLY: Yearly.</li>
+         * <li>MONTHLY: Monthly.</li>
+         * <li>WEEKLY: Weekly.</li>
+         * <li>DAILY: Daily.</li>
+         * <li>HOURLY: Hourly.</li>
+         * <li>MINUTELY: Minutely.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1047,7 +1056,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public UpdateBatchTaskRequestUpdateCommandSparkClientInfo sparkClientInfo;
 
         /**
-         * <p>The switch for Spark dynamic resources.</p>
+         * <p>Specifies whether to enable dynamic resources for Spark.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1065,7 +1074,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String sparkResourceEffectScope;
 
         /**
-         * <p>The resource configuration for the Spark node. The value is a JSON string, such as {&quot;spark.executor.memory&quot;:&quot;2g&quot;}.</p>
+         * <p>The resource configuration for the Spark task. The value is a JSON string, such as {&quot;spark.executor.memory&quot;:&quot;2g&quot;}.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;spark.executor.memory&quot;:&quot;2g&quot;}</p>
@@ -1074,13 +1083,13 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String sparkSqlResourceConfigMap;
 
         /**
-         * <p>The list of node tag names. This parameter overwrites all existing tags. If not specified, the original tags remain unchanged.</p>
+         * <p>The list of task tag names. This parameter fully overwrites the existing tags. If you do not specify this parameter, the original tags remain unchanged.</p>
          */
         @NameInMap("TaskTagList")
         public java.util.List<String> taskTagList;
 
         /**
-         * <p>The type of the node. Valid values:</p>
+         * <p>The task type. Valid values:</p>
          * <ul>
          * <li>1: Hive_SQL.</li>
          * <li>5: MaxCompute_SQL.</li>
@@ -1102,7 +1111,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public java.util.List<UpdateBatchTaskRequestUpdateCommandUpStreamList> upStreamList;
 
         /**
-         * <p>The end date of the validity period. Format: yyyy-MM-dd. This parameter must be specified together with ValidStartDate.</p>
+         * <p>The effective end date. Format: yyyy-MM-dd. This parameter must be specified together with ValidStartDate.</p>
          * 
          * <strong>example:</strong>
          * <p>9999-12-31</p>
@@ -1111,7 +1120,7 @@ public class UpdateBatchTaskRequest extends TeaModel {
         public String validEndDate;
 
         /**
-         * <p>The start date of the validity period. Format: yyyy-MM-dd. This parameter must be specified together with ValidEndDate.</p>
+         * <p>The effective start date. Format: yyyy-MM-dd. This parameter must be specified together with ValidEndDate.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-01</p>
@@ -1186,6 +1195,14 @@ public class UpdateBatchTaskRequest extends TeaModel {
         }
         public String getCronExpression() {
             return this.cronExpression;
+        }
+
+        public UpdateBatchTaskRequestUpdateCommand setCustomCronExpression(Boolean customCronExpression) {
+            this.customCronExpression = customCronExpression;
+            return this;
+        }
+        public Boolean getCustomCronExpression() {
+            return this.customCronExpression;
         }
 
         public UpdateBatchTaskRequestUpdateCommand setCustomScheduleConfig(UpdateBatchTaskRequestUpdateCommandCustomScheduleConfig customScheduleConfig) {

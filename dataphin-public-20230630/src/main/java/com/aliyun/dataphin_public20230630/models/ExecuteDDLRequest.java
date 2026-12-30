@@ -59,11 +59,7 @@ public class ExecuteDDLRequest extends TeaModel {
 
     public static class ExecuteDDLRequestContext extends TeaModel {
         /**
-         * <p>The current operating environment. Valid values:</p>
-         * <ul>
-         * <li>DEV: development environment.</li>
-         * <li>PROD: production environment.</li>
-         * </ul>
+         * <p>The current operation environment. Valid values: DEV: the development environment. PROD: the production environment.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,14 +112,7 @@ public class ExecuteDDLRequest extends TeaModel {
         public String catalog;
 
         /**
-         * <p>The data source category. Valid values:</p>
-         * <ul>
-         * <li>DATA_SOURCE: physical data source.</li>
-         * <li>PROJECT_COMPUTE_SOURCE: compute source bound to a project.</li>
-         * <li>ONE_CATALOG: compute source or data source in multi-engine mode (OneCatalog).</li>
-         * <li>DATA_SET: dataset.</li>
-         * </ul>
-         * <p>This parameter is optional. The system automatically infers the category based on other fields if this parameter is not specified.</p>
+         * <p>The data source category. Valid values: DATA_SOURCE: physical data source. PROJECT_COMPUTE_SOURCE: compute source bound to a project. ONE_CATALOG: compute source or data source in multi-engine mode (OneCatalog). DATA_SET: dataset. If this parameter is left empty, the system automatically infers the value based on other fields.</p>
          * 
          * <strong>example:</strong>
          * <p>DATA_SOURCE</p>
@@ -132,7 +121,7 @@ public class ExecuteDDLRequest extends TeaModel {
         public String dsCategory;
 
         /**
-         * <p>The ID of the data source, compute source, or dataset. This parameter is optional when DsCategory is set to PROJECT_COMPUTE_SOURCE.</p>
+         * <p>The ID of the data source, compute source, or dataset. You do not need to specify the compute source ID for a project compute source.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -141,11 +130,7 @@ public class ExecuteDDLRequest extends TeaModel {
         public String dsId;
 
         /**
-         * <p>The environment. Valid values:</p>
-         * <ul>
-         * <li>DEV: development environment.</li>
-         * <li>PROD: production environment.</li>
-         * </ul>
+         * <p>The environment. Valid values: DEV: development environment. PROD: production environment.</p>
          * 
          * <strong>example:</strong>
          * <p>DEV</p>
@@ -154,11 +139,7 @@ public class ExecuteDDLRequest extends TeaModel {
         public String env;
 
         /**
-         * <p>The catalog type when DsCategory is set to ONE_CATALOG. Valid values:</p>
-         * <ul>
-         * <li>COMPUTE_CLUSTER: compute cluster.</li>
-         * <li>DATA_SOURCE: physical data source.</li>
-         * </ul>
+         * <p>The catalog type when DsCategory is set to ONE_CATALOG. Valid values: COMPUTE_CLUSTER: compute cluster. DATA_SOURCE: physical data source.</p>
          * 
          * <strong>example:</strong>
          * <p>COMPUTE_CLUSTER</p>
@@ -274,6 +255,24 @@ public class ExecuteDDLRequest extends TeaModel {
         @NameInMap("DropTable")
         public Boolean dropTable;
 
+        /**
+         * <p>The execution engine. Valid values: spark and hive.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>spark</p>
+         */
+        @NameInMap("Engine")
+        public String engine;
+
+        /**
+         * <p>The lakehouse table format. Valid values: hudi, iceberg, and paimon.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>iceberg</p>
+         */
+        @NameInMap("TableFormat")
+        public String tableFormat;
+
         public static ExecuteDDLRequestDDLCommand build(java.util.Map<String, ?> map) throws Exception {
             ExecuteDDLRequestDDLCommand self = new ExecuteDDLRequestDDLCommand();
             return TeaModel.build(map, self);
@@ -301,6 +300,22 @@ public class ExecuteDDLRequest extends TeaModel {
         }
         public Boolean getDropTable() {
             return this.dropTable;
+        }
+
+        public ExecuteDDLRequestDDLCommand setEngine(String engine) {
+            this.engine = engine;
+            return this;
+        }
+        public String getEngine() {
+            return this.engine;
+        }
+
+        public ExecuteDDLRequestDDLCommand setTableFormat(String tableFormat) {
+            this.tableFormat = tableFormat;
+            return this;
+        }
+        public String getTableFormat() {
+            return this.tableFormat;
         }
 
     }

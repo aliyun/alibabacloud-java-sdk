@@ -60,7 +60,7 @@ public class ListAlertNotificationsRequest extends TeaModel {
 
     public static class ListAlertNotificationsRequestListQuery extends TeaModel {
         /**
-         * <p>The list of alert reasons.</p>
+         * <p>The list of alert causes.</p>
          */
         @NameInMap("AlertReasonList")
         public java.util.List<String> alertReasonList;

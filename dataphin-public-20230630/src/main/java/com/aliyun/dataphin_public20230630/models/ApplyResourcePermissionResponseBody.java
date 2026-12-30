@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ApplyResourcePermissionResponseBody extends TeaModel {
     /**
-     * <p>The error code of the request. A value of OK indicates that the request is successful.</p>
+     * <p>The error code. A value of OK indicates that the request is normal.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -29,7 +29,7 @@ public class ApplyResourcePermissionResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The error message of the request.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>

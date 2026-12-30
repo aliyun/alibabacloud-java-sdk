@@ -22,7 +22,7 @@ public class GrantResourcePermissionShrinkRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The ID of the operator.</p>
+     * <p>The operator ID.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>

@@ -79,8 +79,7 @@ public class PublishKgSchemaRequest extends TeaModel {
 
     public static class PublishKgSchemaRequestPublishCommandDataAdjustmentPoliciesBackFillDefaultValuePolicy extends TeaModel {
         /**
-         * <p>The default value to be backfilled for the property.</p>
-         * <p>This parameter is required.</p>
+         * <p>The default value of the property to be backfilled.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -90,7 +89,6 @@ public class PublishKgSchemaRequest extends TeaModel {
 
         /**
          * <p>The property code.</p>
-         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>name</p>
@@ -123,14 +121,13 @@ public class PublishKgSchemaRequest extends TeaModel {
 
     public static class PublishKgSchemaRequestPublishCommandDataAdjustmentPolicies extends TeaModel {
         /**
-         * <p>The default value backfill policy for properties. This policy takes effect only when the policy type is BackFillDefault.</p>
-         * <p>This parameter is required.</p>
+         * <p>The backfill property default value policy. This parameter is valid only when PolicyType is set to BackFillDefault.</p>
          */
         @NameInMap("BackFillDefaultValuePolicy")
         public PublishKgSchemaRequestPublishCommandDataAdjustmentPoliciesBackFillDefaultValuePolicy backFillDefaultValuePolicy;
 
         /**
-         * <p>The policy type. Valid value: BackFillDefault (backfills default values when a property changes from optional to required).</p>
+         * <p>The policy type. Valid values: BackFillDefault: backfills default values when a property changes from optional to required.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -140,8 +137,7 @@ public class PublishKgSchemaRequest extends TeaModel {
         public String policyType;
 
         /**
-         * <p>The policy scope. Valid values: ENTITY (applies to entity types) and RELATION (applies to relationship types).</p>
-         * <p>This parameter is required.</p>
+         * <p>The policy effective type. Valid values: ENTITY: applies to entity types. RELATION: applies to relation types.</p>
          * 
          * <strong>example:</strong>
          * <p>ENTITY</p>
@@ -150,8 +146,7 @@ public class PublishKgSchemaRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The code of the entity type or relationship type.</p>
-         * <p>This parameter is required.</p>
+         * <p>The code of the entity type or relation type.</p>
          * 
          * <strong>example:</strong>
          * <p>Product</p>

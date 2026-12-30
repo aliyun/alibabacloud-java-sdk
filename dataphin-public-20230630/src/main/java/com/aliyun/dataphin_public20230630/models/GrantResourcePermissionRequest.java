@@ -22,7 +22,7 @@ public class GrantResourcePermissionRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The ID of the operator.</p>
+     * <p>The operator ID.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -61,6 +61,15 @@ public class GrantResourcePermissionRequest extends TeaModel {
 
     public static class GrantResourcePermissionRequestGrantCommandResourceList extends TeaModel {
         /**
+         * <p>The authorization environment for the current project or data block. Valid values: DEV and PROD. This field takes precedence over GrantCommand.ResourceEnv. For example, if DEV is specified at the request level and PROD is specified for a specific resource item, the item is authorized in the PROD environment. To grant both DEV and PROD permissions for the same project or block, include two identical ResourceIds in ResourceList and specify DEV and PROD for each. Example: <code>{&quot;ResourceId&quot;:&quot;20001&quot;,&quot;ResourceEnv&quot;:&quot;PROD&quot;}</code> authorizes the item in the PROD environment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DEV</p>
+         */
+        @NameInMap("ResourceEnv")
+        public String resourceEnv;
+
+        /**
          * <p>The resource ID.</p>
          * 
          * <strong>example:</strong>
@@ -72,6 +81,14 @@ public class GrantResourcePermissionRequest extends TeaModel {
         public static GrantResourcePermissionRequestGrantCommandResourceList build(java.util.Map<String, ?> map) throws Exception {
             GrantResourcePermissionRequestGrantCommandResourceList self = new GrantResourcePermissionRequestGrantCommandResourceList();
             return TeaModel.build(map, self);
+        }
+
+        public GrantResourcePermissionRequestGrantCommandResourceList setResourceEnv(String resourceEnv) {
+            this.resourceEnv = resourceEnv;
+            return this;
+        }
+        public String getResourceEnv() {
+            return this.resourceEnv;
         }
 
         public GrantResourcePermissionRequestGrantCommandResourceList setResourceId(String resourceId) {
@@ -86,8 +103,25 @@ public class GrantResourcePermissionRequest extends TeaModel {
 
     public static class GrantResourcePermissionRequestGrantCommand extends TeaModel {
         /**
-         * <p>The timestamp for the end of the validity period, in milliseconds.</p>
-         * <p>This parameter is required.</p>
+         * <p>Specifies the account type for the entire UserIdList. Valid values: PERSONAL for individual accounts, USER_GROUP for user groups, and PRODUCE for production accounts. If omitted, the server identifies individual and production accounts one by one. When granting permissions to a user group, you must explicitly pass USER_GROUP. For full-scope authorization, you can omit this field or pass PRODUCE, and the server will still verify the actual account type for each ID. Example: <code>&quot;PRODUCE&quot;</code> corresponds to a production account, <code>&quot;USER_GROUP&quot;</code> corresponds to a user group, and <code>&quot;PERSONAL&quot;</code> corresponds to an individual account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PRODUCE</p>
+         */
+        @NameInMap("AccountType")
+        public String accountType;
+
+        /**
+         * <p>If omitted, permissions are granted based on the specific resources listed in ResourceList. For single-engine tenants, you can pass projectAllTable to grant permissions on all tables in the selected environment of the project, or pass bizUnitAllLogicTable to grant permissions on all logical tables in the selected environment of the data block. Both full-scope authorizations require that every ID in UserIdList corresponds to a real production account. If any account does not meet this requirement, the entire batch is rejected. Example: <code>&quot;projectAllTable&quot;</code> grants full-scope permissions for the project, <code>&quot;bizUnitAllLogicTable&quot;</code> grants full-scope permissions for the block, and this field can be omitted when authorizing only a single table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>projectAllTable</p>
+         */
+        @NameInMap("AuthScope")
+        public String authScope;
+
+        /**
+         * <p>The expiration timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1717343597000</p>
@@ -96,7 +130,7 @@ public class GrantResourcePermissionRequest extends TeaModel {
         public String effectiveEnd;
 
         /**
-         * <p>The operation types.</p>
+         * <p>The operation type.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("OperateList")
@@ -106,10 +140,19 @@ public class GrantResourcePermissionRequest extends TeaModel {
          * <p>The reason for authorization.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>Required for business data analytics</p>
          */
         @NameInMap("Reason")
         public String reason;
+
+        /**
+         * <p>The request-level default environment for full-scope authorization of a project or block. Valid values: DEV for the development environment and PROD for the production environment. Each resource item prioritizes its own ResourceEnv. If omitted at the item level, this field is used. If omitted in both places, PROD is used. Example: <code>&quot;DEV&quot;</code> authorizes resources without item-specific environments to the development environment, and <code>&quot;PROD&quot;</code> authorizes them to the production environment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PROD</p>
+         */
+        @NameInMap("ResourceEnv")
+        public String resourceEnv;
 
         /**
          * <p>The resources.</p>
@@ -140,6 +183,22 @@ public class GrantResourcePermissionRequest extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        public GrantResourcePermissionRequestGrantCommand setAccountType(String accountType) {
+            this.accountType = accountType;
+            return this;
+        }
+        public String getAccountType() {
+            return this.accountType;
+        }
+
+        public GrantResourcePermissionRequestGrantCommand setAuthScope(String authScope) {
+            this.authScope = authScope;
+            return this;
+        }
+        public String getAuthScope() {
+            return this.authScope;
+        }
+
         public GrantResourcePermissionRequestGrantCommand setEffectiveEnd(String effectiveEnd) {
             this.effectiveEnd = effectiveEnd;
             return this;
@@ -162,6 +221,14 @@ public class GrantResourcePermissionRequest extends TeaModel {
         }
         public String getReason() {
             return this.reason;
+        }
+
+        public GrantResourcePermissionRequestGrantCommand setResourceEnv(String resourceEnv) {
+            this.resourceEnv = resourceEnv;
+            return this;
+        }
+        public String getResourceEnv() {
+            return this.resourceEnv;
         }
 
         public GrantResourcePermissionRequestGrantCommand setResourceList(java.util.List<GrantResourcePermissionRequestGrantCommandResourceList> resourceList) {

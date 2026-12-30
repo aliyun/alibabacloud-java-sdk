@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAlertNotificationsResponseBody extends TeaModel {
     /**
-     * <p>The error code. OK indicates that the request is successful.</p>
+     * <p>The error code. A value of OK indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -110,7 +110,7 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
 
     public static class ListAlertNotificationsResponseBodyListResultDataAlertObject extends TeaModel {
         /**
-         * <p>The object name.</p>
+         * <p>The name of the object.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -141,32 +141,33 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
         /**
          * <p>The alert object type. Valid values:</p>
          * <ul>
-         * <li>OS_API: API operation.</li>
-         * <li>OS_APPLICATION_SERVICE: Service application.</li>
-         * <li>STREAM_TASK: Real-time computing.</li>
-         * <li>REAL_TIME_PIPELINE_TASK: Real-time integration.</li>
-         * <li>VDM_BATCH_SHELL: SHELL.</li>
-         * <li>VDM_BATCH_PYTHON: PYTHON.</li>
-         * <li>VDM_BATCH_DATAX: DATAX.</li>
-         * <li>VDM_BATCH_DLINK: DLINK.</li>
-         * <li>VDM_BATCH_VIRTUAL: VIRTUAL.</li>
-         * <li>VDM_BATCH_PYTHON37: PYTHON37.</li>
-         * <li>VDM_BATCH_PYTHON311: PYTHON311.</li>
-         * <li>VDM_BATCH_MAX_COMPUTE_SQL: MAXCOMPUTE_SQL.</li>
-         * <li>VDM_BATCH_MAX_COMPUTE_MR: MAXCOMPUTE_MR.</li>
-         * <li>VDM_BATCH_SPARK_JAR_ON_MAX_COMPUTE: SPARK_JAR_ON_MAX_COMPUTE.</li>
-         * <li>VDM_BATCH_HIVE_SQL: HIVE_SQL.</li>
-         * <li>VDM_BATCH_HADOOP_MR: HADOOP_MR.</li>
-         * <li>VDM_BATCH_SPARK_JAR_ON_HIVE: SPARK_JAR_ON_HIVE.</li>
-         * <li>VDM_BATCH_SPARK_SQL_ON_HIVE: SPARK_SQL_ON_HIVE.</li>
-         * <li>VDM_BATCH_SPARK_SQL: VDM_BATCH_SPARK_SQL.</li>
-         * <li>DQE_LOGICAL_TABLE: Logical table.</li>
-         * <li>DQE_PHYSICAL_TABLE: Physical table.</li>
-         * <li>DQE_REALTIME_TABLE: Real-time metadata table.</li>
-         * <li>DQE_DATA_SOURCE: Data source.</li>
-         * <li>DQE_INDEX: Metric.</li>
-         * <li>QD_DECISION_INVOKE: QD decision invocation.</li>
-         * <li>BASELINE: Baseline.</li>
+         * <li>OS_API: API operation</li>
+         * <li>OS_APPLICATION_SERVICE: Service application</li>
+         * <li>STREAM_TASK: Real-time computing</li>
+         * <li>REAL_TIME_PIPELINE_TASK: Real-time integration</li>
+         * <li>VDM_BATCH_SHELL: SHELL</li>
+         * <li>VDM_BATCH_PYTHON: PYTHON</li>
+         * <li>VDM_BATCH_DATAX: DATAX</li>
+         * <li>VDM_BATCH_DLINK: DLINK</li>
+         * <li>VDM_BATCH_VIRTUAL: VIRTUAL</li>
+         * <li>VDM_BATCH_PYTHON37: PYTHON37</li>
+         * <li>VDM_BATCH_PYTHON311: PYTHON311</li>
+         * <li>VDM_BATCH_MAX_COMPUTE_SQL: MAXCOMPUTE_SQL</li>
+         * <li>VDM_BATCH_MAX_COMPUTE_MR: MAXCOMPUTE_MR</li>
+         * <li>VDM_BATCH_SPARK_JAR_ON_MAX_COMPUTE: SPARK_JAR_ON_MAX_COMPUTE</li>
+         * <li>VDM_BATCH_HIVE_SQL: HIVE_SQL</li>
+         * <li>VDM_BATCH_HADOOP_MR: HADOOP_MR</li>
+         * <li>VDM_BATCH_SPARK_JAR_ON_HIVE: SPARK_JAR_ON_HIVE</li>
+         * <li>VDM_BATCH_SPARK_SQL_ON_HIVE: SPARK_SQL_ON_HIVE</li>
+         * <li>VDM_BATCH_SPARK_SQL: VDM_BATCH_SPARK_SQL</li>
+         * <li>DQE_LOGICAL_TABLE: Logical table</li>
+         * <li>DQE_PHYSICAL_TABLE: Physical table</li>
+         * <li>DQE_REALTIME_TABLE: Real-time metadata table</li>
+         * <li>DQE_DATA_SOURCE: Data source</li>
+         * <li>DQE_INDEX: Metric</li>
+         * <li>QD_DECISION_INVOKE: QD decision invocation</li>
+         * <li>BASELINE: Baseline
+         * etc.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,7 +209,7 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
 
     public static class ListAlertNotificationsResponseBodyListResultDataAlertReasonAlertReasonParamList extends TeaModel {
         /**
-         * <p>The alert parameter name.</p>
+         * <p>The name of the alert parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>biz_date</p>
@@ -217,7 +218,7 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>The alert parameter value.</p>
+         * <p>The value of the alert parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-11-24 00:00:00</p>
@@ -265,7 +266,7 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
         public String bizDate;
 
         /**
-         * <p>The alert reason type. Valid values:</p>
+         * <p>The alert cause type. Valid values:</p>
          * <ul>
          * <li>DQE_COLUMN: Field rule exception.</li>
          * <li>DQE_DATA_SOURCE: Data source rule exception.</li>
@@ -283,17 +284,17 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
          * <li>STREAM_TPS_OUT_RANGE: TPS out of range.</li>
          * <li>STREAM_CHECKPOINT_FAILURE: Checkpoint failures exceed configuration.</li>
          * <li>STREAM_BACKPRESSURE: Backpressure duration exceeds configuration.</li>
-         * <li>STREAM_JOB_FAILURE: Execution failed.</li>
+         * <li>STREAM_JOB_FAILURE: Job execution failed.</li>
          * <li>VDM_BATCH_ERROR: Error occurred.</li>
          * <li>VDM_BATCH_FINISH: Completed.</li>
          * <li>VDM_BATCH_TIME_OUT: Execution timed out.</li>
-         * <li>VDM_BATCH_UNDONE: Incomplete.</li>
+         * <li>VDM_BATCH_UNDONE: Not completed.</li>
          * <li>VDM_BATCH_LOGIC_DATA_DELAY: Data delay.</li>
          * <li>QD_DECISION_CALL_TIMES: Decision call count exception.</li>
          * <li>QD_DECISION_MAX_RESPONSE: Maximum response time exception.</li>
          * <li>QD_DECISION_ERROR_RATE: Error rate exception.</li>
-         * <li>QD_DECISION_PARAM_COUNT: Decision parameter statistics count exception.</li>
-         * <li>QD_DECISION_PARAM_PERCENTAGE: Decision parameter statistics percentage exception.</li>
+         * <li>QD_DECISION_PARAM_COUNT: Decision parameter count exception.</li>
+         * <li>QD_DECISION_PARAM_PERCENTAGE: Decision parameter percentage exception.</li>
          * <li>QD_DECISION_PARAM_SUM: Decision parameter sum exception.</li>
          * <li>QD_DECISION_PARAM_AVG: Decision parameter average exception.</li>
          * <li>LOGICAL_INSTANCE_GENERATION: Logical instance generation monitoring.</li>
@@ -360,7 +361,7 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
 
     public static class ListAlertNotificationsResponseBodyListResultDataAlertReceiverUser extends TeaModel {
         /**
-         * <p>The alert recipient name.</p>
+         * <p>The name of the alert recipient.</p>
          * 
          * <strong>example:</strong>
          * <p>ADMIN</p>
@@ -387,10 +388,10 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
         /**
          * <p>The push channel type. Valid values:</p>
          * <ul>
-         * <li>VOICE: Voice calls.</li>
-         * <li>SMS: Text messages.</li>
+         * <li>VOICE: Voice call.</li>
+         * <li>SMS: SMS message.</li>
          * <li>MAIL: Email.</li>
-         * <li>DINGTALK_ROBOT: DingTalk robot.</li>
+         * <li>DINGTALK_ROBOT: DingTalk chatbot.</li>
          * <li>DINGDING: DingTalk work notification.</li>
          * <li>CUSTOM: Custom message channel.</li>
          * <li>WECHAT: WeCom.</li>
@@ -405,7 +406,7 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
         public String alertChannelType;
 
         /**
-         * <p>The custom message channel ID.</p>
+         * <p>The ID of the custom message channel.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -414,7 +415,7 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
         public String customAlertChannelId;
 
         /**
-         * <p>The on-call schedule ID.</p>
+         * <p>The ID of the on-call schedule.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>
@@ -423,7 +424,7 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
         public String onCallTableId;
 
         /**
-         * <p>The on-call schedule name.</p>
+         * <p>The name of the on-call schedule.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -432,11 +433,11 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
         public String onCallTableName;
 
         /**
-         * <p>The alert recipient type. Valid values:</p>
+         * <p>The type of the alert recipient. Valid values:</p>
          * <ul>
-         * <li>ON_CALL_TABLE: On-call schedule.</li>
-         * <li>USER_DEFINED: Custom user.</li>
-         * <li>OWNER: Owner.</li>
+         * <li>ON_CALL_TABLE: On-call schedule</li>
+         * <li>USER_DEFINED: Custom user</li>
+         * <li>OWNER: Owner</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -517,7 +518,7 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
         public String failReason;
 
         /**
-         * <p>The delivery content.</p>
+         * <p>The delivered content.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -535,11 +536,11 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
         public String sendTime;
 
         /**
-         * <p>The delivery status. Valid values:</p>
+         * <p>The push status. Valid values:</p>
          * <ul>
-         * <li>SUCCESS: Delivered successfully.</li>
-         * <li>FAILE: Delivery failed.</li>
-         * <li>SENDING: Delivering.</li>
+         * <li>SUCCESS: Sent successfully</li>
+         * <li>FAILE: Failed to send</li>
+         * <li>SENDING: Sending</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -589,7 +590,7 @@ public class ListAlertNotificationsResponseBody extends TeaModel {
 
     public static class ListAlertNotificationsResponseBodyListResultData extends TeaModel {
         /**
-         * <p>The alert event ID.</p>
+         * <p>The ID of the alert event.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CheckResourcePermissionShrinkRequest extends TeaModel {
     /**
-     * <p>The user resource permission check command.</p>
+     * <p>Checks the resource permissions of a user.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("CheckCommand")
@@ -22,7 +22,7 @@ public class CheckResourcePermissionShrinkRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The ID of the operator.</p>
+     * <p>The operator ID.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>

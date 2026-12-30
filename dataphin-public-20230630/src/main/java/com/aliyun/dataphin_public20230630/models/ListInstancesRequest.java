@@ -8,7 +8,7 @@ public class ListInstancesRequest extends TeaModel {
      * <p>The environment identifier. Valid values:</p>
      * <ul>
      * <li>DEV: Development environment. </li>
-     * <li>PROD (default): Production environment.</li>
+     * <li>PROD: Production environment. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ListInstancesRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The operator user ID.</p>
+     * <p>The operator ID.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -94,7 +94,7 @@ public class ListInstancesRequest extends TeaModel {
         public String bizType;
 
         /**
-         * <p>The business unit ID. Required when querying aggregate logical tables.</p>
+         * <p>The business unit ID. This parameter is required when you query aggregate logical tables.</p>
          * 
          * <strong>example:</strong>
          * <p>6232322111</p>
@@ -103,7 +103,7 @@ public class ListInstancesRequest extends TeaModel {
         public Long bizUnitId;
 
         /**
-         * <p>The workflow ID.</p>
+         * <p>The task flow ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1021</p>
@@ -112,7 +112,7 @@ public class ListInstancesRequest extends TeaModel {
         public String flowId;
 
         /**
-         * <p>The end business date and time. The time format must match the partition format specified by the business unit.</p>
+         * <p>The end business date and time. The time format must comply with the partition format specified by the business unit.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-05-31</p>
@@ -121,7 +121,7 @@ public class ListInstancesRequest extends TeaModel {
         public String maxBizDate;
 
         /**
-         * <p>The maximum instance run time.</p>
+         * <p>The maximum instance run time, in the YYYY-MM-DD format.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-05-31</p>
@@ -130,7 +130,7 @@ public class ListInstancesRequest extends TeaModel {
         public String maxRunDate;
 
         /**
-         * <p>The start business date and time. The time format must match the partition format specified by the business unit.</p>
+         * <p>The start business date and time. The time format must comply with the partition format specified by the business unit.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-05-30</p>
@@ -139,7 +139,7 @@ public class ListInstancesRequest extends TeaModel {
         public String minBizDate;
 
         /**
-         * <p>The minimum instance run time.</p>
+         * <p>The minimum instance run time, in the YYYY-MM-DD format.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-05-30</p>
@@ -173,7 +173,7 @@ public class ListInstancesRequest extends TeaModel {
         public Integer page;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of records per page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -183,7 +183,7 @@ public class ListInstancesRequest extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The priority. Valid values:</p>
+         * <p>The priorities. Valid values:</p>
          * <ul>
          * <li>HIGHEST</li>
          * <li>HIGH</li>
@@ -208,11 +208,11 @@ public class ListInstancesRequest extends TeaModel {
         /**
          * <p>The run status. Valid values:</p>
          * <ul>
-         * <li>INIT: Init.</li>
-         * <li>WAIT_SUBMISSION: Waiting for submission.</li>
-         * <li>WAIT_SCHEDULE: Waiting for schedule time.</li>
+         * <li>INIT: Initialization.</li>
+         * <li>WAIT_SUBMISSION: Waiting for commit.</li>
+         * <li>WAIT_SCHEDULE: Waiting for the scheduling time.</li>
          * <li>DISPATCH_BLOCKED: Throttled.</li>
-         * <li>WAIT_RESOURCE: Waiting for schedule resource.</li>
+         * <li>WAIT_RESOURCE: Waiting for scheduling resources.</li>
          * <li>RUNNING: Running.</li>
          * <li>SUCCESS: Succeeded.</li>
          * <li>FAILED: Failed.</li>
@@ -228,7 +228,7 @@ public class ListInstancesRequest extends TeaModel {
         public Boolean schedulePaused;
 
         /**
-         * <p>The scheduling period. Valid values:</p>
+         * <p>The scheduling periods. Valid values:</p>
          * <ul>
          * <li>YEARLY</li>
          * <li>MONTHLY</li>
@@ -256,16 +256,16 @@ public class ListInstancesRequest extends TeaModel {
         public String scheduleType;
 
         /**
-         * <p>Fuzzy match by node name or exact match by node ID.</p>
+         * <p>The search text for fuzzy matching by node name or exact matching by node ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>example-node</p>
          */
         @NameInMap("SearchText")
         public String searchText;
 
         /**
-         * <p>The sub-business type. Valid values:</p>
+         * <p>The sub-business types. Valid values:</p>
          * <ul>
          * <li>MAX_COMPUTE_SQL</li>
          * <li>HIVE_SQL</li>
@@ -279,7 +279,7 @@ public class ListInstancesRequest extends TeaModel {
         public java.util.List<String> subBizTypeList;
 
         /**
-         * <p>The node tag filter list. Each element is a numeric string of a node tag ID (such as &quot;123&quot;). Filters the instance list by node tags. If not specified or empty, no filtering is applied and all instances are returned. Multiple tags use OR logic. Invalid elements (non-numeric or overflow) are ignored.</p>
+         * <p>The task tag filter list. Elements are numeric strings of task tag IDs, such as &quot;123&quot;. Filters the instance list by task tags. If this parameter is not specified or is empty, no filtering is applied and all instances are returned. If multiple tags are specified, instances matching any of the tags are returned (OR logic). Invalid elements, such as non-numeric values or values that exceed the maximum length, are ignored.</p>
          */
         @NameInMap("TagList")
         public java.util.List<String> tagList;

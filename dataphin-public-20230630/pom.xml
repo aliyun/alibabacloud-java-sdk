@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>dataphin_public20230630</artifactId>
-  <version>2.18.1</version>
+  <version>2.19.0</version>
   <packaging>jar</packaging>
   <name>dataphin_public20230630</name>
   <description>Alibaba Cloud dataphin-public (20230630) SDK for Java
@@ -187,5 +187,20 @@
         </configuration>
       </plugin>
     </plugins>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <excludes>
+          <exclude>com/aliyun/dataphin_public20230630/sdk-ua/Client.properties</exclude>
+        </excludes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>com/aliyun/dataphin_public20230630/sdk-ua/Client.properties</include>
+        </includes>
+      </resource>
+    </resources>
   </build>
 </project>

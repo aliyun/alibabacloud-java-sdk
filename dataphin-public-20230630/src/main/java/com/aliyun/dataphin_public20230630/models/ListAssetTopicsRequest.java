@@ -61,7 +61,7 @@ public class ListAssetTopicsRequest extends TeaModel {
 
     public static class ListAssetTopicsRequestListQuery extends TeaModel {
         /**
-         * <p>The asset type. Valid values: TABLE, INDEX, API, DASHBOARD.</p>
+         * <p>The asset type. Valid values: TABLE, INDEX, API, and DASHBOARD.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -74,7 +74,7 @@ public class ListAssetTopicsRequest extends TeaModel {
          * <p>The keyword for the topic name. Maximum length: 256 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>Core Metrics</p>
+         * <p>Core metrics</p>
          */
         @NameInMap("Keyword")
         public String keyword;
@@ -96,6 +96,15 @@ public class ListAssetTopicsRequest extends TeaModel {
          */
         @NameInMap("PageSize")
         public Integer pageSize;
+
+        /**
+         * <p>The topic status. If this parameter is not specified, topics in all statuses are returned. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DRAFT</p>
+         */
+        @NameInMap("Status")
+        public String status;
 
         public static ListAssetTopicsRequestListQuery build(java.util.Map<String, ?> map) throws Exception {
             ListAssetTopicsRequestListQuery self = new ListAssetTopicsRequestListQuery();
@@ -132,6 +141,14 @@ public class ListAssetTopicsRequest extends TeaModel {
         }
         public Integer getPageSize() {
             return this.pageSize;
+        }
+
+        public ListAssetTopicsRequestListQuery setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
         }
 
     }

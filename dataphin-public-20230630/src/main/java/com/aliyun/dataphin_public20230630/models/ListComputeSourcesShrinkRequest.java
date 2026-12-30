@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListComputeSourcesShrinkRequest extends TeaModel {
     /**
-     * <p>The query conditions.</p>
+     * <p>The search criteria.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ListQuery")

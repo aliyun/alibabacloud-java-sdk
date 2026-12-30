@@ -14,7 +14,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The result of updating asset property values.</p>
+     * <p>The result of updating the asset attribute values.</p>
      */
     @NameInMap("Data")
     public UpdateAssetAttributesResponseBodyData data;
@@ -29,7 +29,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The backend exception details.</p>
+     * <p>The details of the backend exception.</p>
      * 
      * <strong>example:</strong>
      * <p>internal error</p>
@@ -47,7 +47,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -107,7 +107,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
 
     public static class UpdateAssetAttributesResponseBodyDataResultList extends TeaModel {
         /**
-         * <p>The error code returned when the update fails. This value is empty when the update succeeds.</p>
+         * <p>The error code returned when the update fails. This parameter is empty when the update is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>AssetNotFound</p>
@@ -116,7 +116,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error message returned when the update fails. This value is empty when the update succeeds.</p>
+         * <p>The error message returned when the update fails. This parameter is empty when the update is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Asset does not exist: odps.project_a.table_not_exist</p>
@@ -125,7 +125,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The globally unique identifier (GUID) of the asset.</p>
+         * <p>The GUID of the asset.</p>
          * 
          * <strong>example:</strong>
          * <p>odps.project_a.table_orders</p>
@@ -134,7 +134,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
         public String guid;
 
         /**
-         * <p>Indicates whether the asset was updated successfully.</p>
+         * <p>Indicates whether the asset is successfully updated.</p>
          */
         @NameInMap("Success")
         public Boolean success;
@@ -180,7 +180,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
 
     public static class UpdateAssetAttributesResponseBodyData extends TeaModel {
         /**
-         * <p>The number of assets that failed to be updated.</p>
+         * <p>The number of assets that fail to be updated.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -189,13 +189,13 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
         public Integer failCount;
 
         /**
-         * <p>The update results for each asset.</p>
+         * <p>The itemized update results. A successful request does not mean that every item is successfully updated. Check the Success and ErrorCode fields by GUID.</p>
          */
         @NameInMap("ResultList")
         public java.util.List<UpdateAssetAttributesResponseBodyDataResultList> resultList;
 
         /**
-         * <p>The number of assets that were updated successfully.</p>
+         * <p>The number of assets that are successfully updated.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>

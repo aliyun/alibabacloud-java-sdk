@@ -105,6 +105,48 @@ public class ListComputeSourcesResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList extends TeaModel {
+        /**
+         * <p>The name of the configuration item.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>database</p>
+         */
+        @NameInMap("Key")
+        public String key;
+
+        /**
+         * <p>The value of the configuration item.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>analytics</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList build(java.util.Map<String, ?> map) throws Exception {
+            ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList self = new ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList();
+            return TeaModel.build(map, self);
+        }
+
+        public ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList setKey(String key) {
+            this.key = key;
+            return this;
+        }
+        public String getKey() {
+            return this.key;
+        }
+
+        public ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
     public static class ListComputeSourcesResponseBodyPageResultComputeSourceList extends TeaModel {
         /**
          * <p>Specifies whether the compute source is bound to a project.</p>
@@ -129,6 +171,12 @@ public class ListComputeSourcesResponseBody extends TeaModel {
          */
         @NameInMap("BindProjectName")
         public String bindProjectName;
+
+        /**
+         * <p>The effective configurations of the compute source. Requires tenant-level configuration viewing permissions. Credentials such as passwords and keys are masked. Provide the target credentials when copying.</p>
+         */
+        @NameInMap("ConfigList")
+        public java.util.List<ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList> configList;
 
         /**
          * <p>The creator.</p>
@@ -258,6 +306,14 @@ public class ListComputeSourcesResponseBody extends TeaModel {
             return this.bindProjectName;
         }
 
+        public ListComputeSourcesResponseBodyPageResultComputeSourceList setConfigList(java.util.List<ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList> configList) {
+            this.configList = configList;
+            return this;
+        }
+        public java.util.List<ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList> getConfigList() {
+            return this.configList;
+        }
+
         public ListComputeSourcesResponseBodyPageResultComputeSourceList setCreator(String creator) {
             this.creator = creator;
             return this;
@@ -350,13 +406,13 @@ public class ListComputeSourcesResponseBody extends TeaModel {
 
     public static class ListComputeSourcesResponseBodyPageResult extends TeaModel {
         /**
-         * <p>The paginated list of compute sources.</p>
+         * <p>The list of compute sources.</p>
          */
         @NameInMap("ComputeSourceList")
         public java.util.List<ListComputeSourcesResponseBodyPageResultComputeSourceList> computeSourceList;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>68</p>

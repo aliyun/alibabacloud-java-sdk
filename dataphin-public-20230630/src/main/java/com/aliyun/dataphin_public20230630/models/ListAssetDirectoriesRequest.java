@@ -22,7 +22,7 @@ public class ListAssetDirectoriesRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The ID of the operator user.</p>
+     * <p>The operator user ID.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -61,10 +61,10 @@ public class ListAssetDirectoriesRequest extends TeaModel {
 
     public static class ListAssetDirectoriesRequestListQuery extends TeaModel {
         /**
-         * <p>The folder name keyword. Maximum length: 128 characters.</p>
+         * <p>The keyword for the directory name. Maximum length: 128 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>Core Metrics</p>
+         * <p>Core metrics</p>
          */
         @NameInMap("Keyword")
         public String keyword;
@@ -97,13 +97,22 @@ public class ListAssetDirectoriesRequest extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The parent folder ID. This parameter takes effect only in browse mode.</p>
+         * <p>The ID of the parent directory. This parameter takes effect only in browse mode.</p>
          * 
          * <strong>example:</strong>
          * <p>466096149777</p>
          */
         @NameInMap("ParentDirectoryId")
         public Long parentDirectoryId;
+
+        /**
+         * <p>The keyword scope. Default value: NAME. Valid values: NAME, NAME_AND_DESCRIPTION.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NAME</p>
+         */
+        @NameInMap("SearchScope")
+        public String searchScope;
 
         /**
          * <p>The topic ID.</p>
@@ -158,6 +167,14 @@ public class ListAssetDirectoriesRequest extends TeaModel {
         }
         public Long getParentDirectoryId() {
             return this.parentDirectoryId;
+        }
+
+        public ListAssetDirectoriesRequestListQuery setSearchScope(String searchScope) {
+            this.searchScope = searchScope;
+            return this;
+        }
+        public String getSearchScope() {
+            return this.searchScope;
         }
 
         public ListAssetDirectoriesRequestListQuery setTopicId(Long topicId) {

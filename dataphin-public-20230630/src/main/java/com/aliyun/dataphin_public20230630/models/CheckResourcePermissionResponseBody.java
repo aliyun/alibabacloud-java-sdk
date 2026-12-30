@@ -110,7 +110,7 @@ public class CheckResourcePermissionResponseBody extends TeaModel {
 
     public static class CheckResourcePermissionResponseBodyResourcePermissionList extends TeaModel {
         /**
-         * <p>Indicates whether the user has the specified resource permissions.</p>
+         * <p>Indicates whether the user has the specified resource permission.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

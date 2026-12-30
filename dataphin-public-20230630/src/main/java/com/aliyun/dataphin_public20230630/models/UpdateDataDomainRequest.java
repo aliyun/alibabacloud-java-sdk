@@ -81,6 +81,15 @@ public class UpdateDataDomainRequest extends TeaModel {
         public Long bizUnitId;
 
         /**
+         * <p>Specifies whether to clear the parent relationship. If you omit this parameter or set it to false, the parent relationship is not cleared. If you set it to true, the data domain is moved to the root level. In this case, you must omit ParentId. Otherwise, the request fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("ClearParent")
+        public Boolean clearParent;
+
+        /**
          * <p>The data domain ID.</p>
          * <p>This parameter is required.</p>
          * 
@@ -147,6 +156,14 @@ public class UpdateDataDomainRequest extends TeaModel {
         }
         public Long getBizUnitId() {
             return this.bizUnitId;
+        }
+
+        public UpdateDataDomainRequestUpdateCommand setClearParent(Boolean clearParent) {
+            this.clearParent = clearParent;
+            return this;
+        }
+        public Boolean getClearParent() {
+            return this.clearParent;
         }
 
         public UpdateDataDomainRequestUpdateCommand setDataDomainId(Long dataDomainId) {

@@ -14,7 +14,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The paginated result of asset topic folders.</p>
+     * <p>The paged results of asset topic directories.</p>
      */
     @NameInMap("Data")
     public ListAssetDirectoriesResponseBodyData data;
@@ -47,7 +47,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -119,7 +119,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
          * <p>The username.</p>
          * 
          * <strong>example:</strong>
-         * <p>John</p>
+         * <p>Zhang San</p>
          */
         @NameInMap("UserName")
         public String userName;
@@ -149,16 +149,16 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
 
     public static class ListAssetDirectoriesResponseBodyDataDirectoryList extends TeaModel {
         /**
-         * <p>The folder description.</p>
+         * <p>The directory description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Core metrics asset folder</p>
+         * <p>Core metric asset directory</p>
          */
         @NameInMap("DirectoryDescription")
         public String directoryDescription;
 
         /**
-         * <p>The folder ID.</p>
+         * <p>The directory ID.</p>
          * 
          * <strong>example:</strong>
          * <p>8223183275</p>
@@ -167,10 +167,10 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
         public Long directoryId;
 
         /**
-         * <p>The folder name.</p>
+         * <p>The directory name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Core Metrics</p>
+         * <p>Core metrics</p>
          */
         @NameInMap("DirectoryName")
         public String directoryName;
@@ -185,25 +185,25 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
         public String fullPath;
 
         /**
-         * <p>The ID path from the top level to the current folder.</p>
+         * <p>The ID path from the top level to the current directory.</p>
          */
         @NameInMap("FullPathIds")
         public java.util.List<Long> fullPathIds;
 
         /**
-         * <p>The name path from the top level to the current folder.</p>
+         * <p>The name path from the top level to the current directory.</p>
          */
         @NameInMap("FullPathNames")
         public java.util.List<String> fullPathNames;
 
         /**
-         * <p>Indicates whether published direct child folders exist.</p>
+         * <p>Indicates whether published direct child directories exist.</p>
          */
         @NameInMap("HasChildren")
         public Boolean hasChildren;
 
         /**
-         * <p>The absolute level of the folder.</p>
+         * <p>The absolute level of the directory.</p>
          * 
          * <strong>example:</strong>
          * <p>7120213</p>
@@ -218,7 +218,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
         public ListAssetDirectoriesResponseBodyDataDirectoryListModifier modifier;
 
         /**
-         * <p>The last modified time.</p>
+         * <p>The last modification time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-06-30 00:00:00</p>
@@ -227,7 +227,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
         public String modifyTime;
 
         /**
-         * <p>The parent folder ID.</p>
+         * <p>The parent directory ID.</p>
          * 
          * <strong>example:</strong>
          * <p>-292276281678</p>
@@ -332,7 +332,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
 
     public static class ListAssetDirectoriesResponseBodyData extends TeaModel {
         /**
-         * <p>The folder list.</p>
+         * <p>The directory list.</p>
          */
         @NameInMap("DirectoryList")
         public java.util.List<ListAssetDirectoriesResponseBodyDataDirectoryList> directoryList;
@@ -356,7 +356,16 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
         public String topicName;
 
         /**
-         * <p>The total number of records that match the conditions.</p>
+         * <p>The status of the associated topic. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DRAFT</p>
+         */
+        @NameInMap("TopicStatus")
+        public String topicStatus;
+
+        /**
+         * <p>The total number of records that meet the specified conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>-165955346599</p>
@@ -391,6 +400,14 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
         }
         public String getTopicName() {
             return this.topicName;
+        }
+
+        public ListAssetDirectoriesResponseBodyData setTopicStatus(String topicStatus) {
+            this.topicStatus = topicStatus;
+            return this;
+        }
+        public String getTopicStatus() {
+            return this.topicStatus;
         }
 
         public ListAssetDirectoriesResponseBodyData setTotalCount(Long totalCount) {

@@ -80,7 +80,7 @@ public class ApplyResourcePermissionRequest extends TeaModel {
         public String periodEnd;
 
         /**
-         * <p>The type of the permission validity period.</p>
+         * <p>The permission validity period type.</p>
          * 
          * <strong>example:</strong>
          * <p>DAYS_30</p>
@@ -89,7 +89,7 @@ public class ApplyResourcePermissionRequest extends TeaModel {
         public String periodType;
 
         /**
-         * <p>The project ID of the production account. This parameter is required when the account type is PRODUCE.</p>
+         * <p>The project ID of the production account. Required when the account type is set to PRODUCE.</p>
          * 
          * <strong>example:</strong>
          * <p>7298904510790528</p>
@@ -154,15 +154,46 @@ public class ApplyResourcePermissionRequest extends TeaModel {
 
     }
 
+    public static class ApplyResourcePermissionRequestApplyCommandResourceListChildren extends TeaModel {
+        /**
+         * <p>Required when submitting child resources of a rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>101</p>
+         */
+        @NameInMap("ResourceId")
+        public String resourceId;
+
+        public static ApplyResourcePermissionRequestApplyCommandResourceListChildren build(java.util.Map<String, ?> map) throws Exception {
+            ApplyResourcePermissionRequestApplyCommandResourceListChildren self = new ApplyResourcePermissionRequestApplyCommandResourceListChildren();
+            return TeaModel.build(map, self);
+        }
+
+        public ApplyResourcePermissionRequestApplyCommandResourceListChildren setResourceId(String resourceId) {
+            this.resourceId = resourceId;
+            return this;
+        }
+        public String getResourceId() {
+            return this.resourceId;
+        }
+
+    }
+
     public static class ApplyResourcePermissionRequestApplyCommandResourceList extends TeaModel {
         /**
-         * <p>The list of column names specified for column-level permissions. This parameter is required when the granularity is COLUMN.</p>
+         * <p>The selected child resources of the rule. Required only for row-level permission applications.</p>
+         */
+        @NameInMap("Children")
+        public java.util.List<ApplyResourcePermissionRequestApplyCommandResourceListChildren> children;
+
+        /**
+         * <p>The list of column names specified for column-level permissions. Required when the granularity is set to COLUMN.</p>
          */
         @NameInMap("ColumnList")
         public java.util.List<String> columnList;
 
         /**
-         * <p>The resource ID, which is the GUID of the table metadata.</p>
+         * <p>The resource ID. If you apply for row-level permissions, specify the row permission object ID. For tables, this is the table metadata GUID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -174,6 +205,14 @@ public class ApplyResourcePermissionRequest extends TeaModel {
         public static ApplyResourcePermissionRequestApplyCommandResourceList build(java.util.Map<String, ?> map) throws Exception {
             ApplyResourcePermissionRequestApplyCommandResourceList self = new ApplyResourcePermissionRequestApplyCommandResourceList();
             return TeaModel.build(map, self);
+        }
+
+        public ApplyResourcePermissionRequestApplyCommandResourceList setChildren(java.util.List<ApplyResourcePermissionRequestApplyCommandResourceListChildren> children) {
+            this.children = children;
+            return this;
+        }
+        public java.util.List<ApplyResourcePermissionRequestApplyCommandResourceListChildren> getChildren() {
+            return this.children;
         }
 
         public ApplyResourcePermissionRequestApplyCommandResourceList setColumnList(java.util.List<String> columnList) {
@@ -203,8 +242,7 @@ public class ApplyResourcePermissionRequest extends TeaModel {
         public java.util.List<ApplyResourcePermissionRequestApplyCommandGrantToUsers> grantToUsers;
 
         /**
-         * <p>The permission granularity. Valid values: TABLE (table-level permissions) and COLUMN (column-level permissions).</p>
-         * <p>This parameter is required.</p>
+         * <p>The permission granularity. Required for table resources. Valid values: TABLE for table-level permissions, and COLUMN for column-level permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>TABLE</p>
@@ -220,7 +258,7 @@ public class ApplyResourcePermissionRequest extends TeaModel {
         public java.util.List<String> operateList;
 
         /**
-         * <p>The reason for the application. This parameter is required and cannot be empty or contain only whitespace characters.</p>
+         * <p>The reason for the application. Required. It cannot be empty or contain only whitespace characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -228,6 +266,15 @@ public class ApplyResourcePermissionRequest extends TeaModel {
          */
         @NameInMap("Reason")
         public String reason;
+
+        /**
+         * <p>The resource environment. Required for function resources. Valid values: DEV and PROD.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PROD</p>
+         */
+        @NameInMap("ResourceEnv")
+        public String resourceEnv;
 
         /**
          * <p>The list of resources for which permissions are applied.</p>
@@ -281,6 +328,14 @@ public class ApplyResourcePermissionRequest extends TeaModel {
         }
         public String getReason() {
             return this.reason;
+        }
+
+        public ApplyResourcePermissionRequestApplyCommand setResourceEnv(String resourceEnv) {
+            this.resourceEnv = resourceEnv;
+            return this;
+        }
+        public String getResourceEnv() {
+            return this.resourceEnv;
         }
 
         public ApplyResourcePermissionRequestApplyCommand setResourceList(java.util.List<ApplyResourcePermissionRequestApplyCommandResourceList> resourceList) {

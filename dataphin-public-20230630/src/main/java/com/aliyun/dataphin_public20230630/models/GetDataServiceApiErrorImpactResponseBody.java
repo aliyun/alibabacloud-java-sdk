@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
     /**
-     * <p>The backend status code.</p>
+     * <p>The backend response code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -14,7 +14,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The summary of invocation error impacts.</p>
+     * <p>The exception impact summary.</p>
      */
     @NameInMap("Data")
     public GetDataServiceApiErrorImpactResponseBodyData data;
@@ -29,7 +29,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The backend error details.</p>
+     * <p>The backend exception details.</p>
      * 
      * <strong>example:</strong>
      * <p>internal error</p>
@@ -107,6 +107,15 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
 
     public static class GetDataServiceApiErrorImpactResponseBodyDataErrorApiList extends TeaModel {
         /**
+         * <p>The API code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2012</p>
+         */
+        @NameInMap("ApiId")
+        public Long apiId;
+
+        /**
          * <p>The name of the API.</p>
          * 
          * <strong>example:</strong>
@@ -116,16 +125,17 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
         public String apiName;
 
         /**
-         * <p>The code of the API.</p>
+         * <p>The API code.</p>
          * 
          * <strong>example:</strong>
          * <p>2012</p>
          */
         @NameInMap("AppId")
+        @Deprecated
         public Long appId;
 
         /**
-         * <p>The number of errors for the API.</p>
+         * <p>The number of exceptions for the API.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -138,6 +148,14 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        public GetDataServiceApiErrorImpactResponseBodyDataErrorApiList setApiId(Long apiId) {
+            this.apiId = apiId;
+            return this;
+        }
+        public Long getApiId() {
+            return this.apiId;
+        }
+
         public GetDataServiceApiErrorImpactResponseBodyDataErrorApiList setApiName(String apiName) {
             this.apiName = apiName;
             return this;
@@ -146,6 +164,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
             return this.apiName;
         }
 
+        @Deprecated
         public GetDataServiceApiErrorImpactResponseBodyDataErrorApiList setAppId(Long appId) {
             this.appId = appId;
             return this;
@@ -193,7 +212,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
         public String appName;
 
         /**
-         * <p>The number of errors for the application.</p>
+         * <p>The number of exceptions for the application.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -242,13 +261,13 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
 
     public static class GetDataServiceApiErrorImpactResponseBodyData extends TeaModel {
         /**
-         * <p>The APIs impacted by errors.</p>
+         * <p>The APIs affected by exceptions.</p>
          */
         @NameInMap("ErrorApiList")
         public java.util.List<GetDataServiceApiErrorImpactResponseBodyDataErrorApiList> errorApiList;
 
         /**
-         * <p>The applications impacted by errors.</p>
+         * <p>The applications affected by exceptions.</p>
          */
         @NameInMap("ErrorAppList")
         public java.util.List<GetDataServiceApiErrorImpactResponseBodyDataErrorAppList> errorAppList;

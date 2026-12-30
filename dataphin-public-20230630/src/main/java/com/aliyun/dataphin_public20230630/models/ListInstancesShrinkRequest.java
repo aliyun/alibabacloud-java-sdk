@@ -8,7 +8,7 @@ public class ListInstancesShrinkRequest extends TeaModel {
      * <p>The environment identifier. Valid values:</p>
      * <ul>
      * <li>DEV: Development environment. </li>
-     * <li>PROD (default): Production environment.</li>
+     * <li>PROD: Production environment. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ListInstancesShrinkRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The operator user ID.</p>
+     * <p>The operator ID.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
