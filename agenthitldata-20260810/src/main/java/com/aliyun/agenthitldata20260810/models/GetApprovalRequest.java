@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetApprovalRequest extends TeaModel {
     /**
-     * <p>The ID of the approval ticket. The ID can be up to 128 characters in length.</p>
+     * <p>The ID of the approval request. The ID can be up to 128 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

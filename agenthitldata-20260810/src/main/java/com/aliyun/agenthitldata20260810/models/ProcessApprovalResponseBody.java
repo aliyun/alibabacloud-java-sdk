@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ProcessApprovalResponseBody extends TeaModel {
     /**
-     * <p>The ID of the API request, which is used to correlate requests and troubleshoot issues.</p>
+     * <p>The ID of the request. The ID is used to correlate requests and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000002</p>
@@ -16,9 +16,9 @@ public class ProcessApprovalResponseBody extends TeaModel {
     /**
      * <p>The approval status after the action is performed. Valid values:</p>
      * <ul>
-     * <li>APPROVED: The request is approved.</li>
-     * <li>REJECTED: The request is rejected.</li>
-     * <li>RECALLED: The request is recalled.</li>
+     * <li>APPROVED: The ticket is approved.</li>
+     * <li>REJECTED: The ticket is rejected.</li>
+     * <li>RECALLED: The ticket is recalled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
