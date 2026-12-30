@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifyInstanceAutoRenewAttributeRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable auto-renewal before the instance expires.</p>
+     * <p>Specifies whether auto-renewal is enabled before the instance expires. Valid values:</p>
      * <ul>
-     * <li>true: enables auto-renewal.</li>
-     * <li>false: disables auto-renewal.</li>
+     * <li>true: yes.</li>
+     * <li>false: no.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -19,22 +19,36 @@ public class ModifyInstanceAutoRenewAttributeRequest extends TeaModel {
     public Boolean autoRenew;
 
     /**
+     * <p>Specifies whether to only precheck the request. Valid values:</p>
+     * <ul>
+     * <li>true: A precheck request is sent, and the auto-renewal attributes are not modified. If the check succeeds, the DryRunOperation error code is returned.</li>
+     * <li>false: A normal request is sent, and the auto-renewal attributes are modified if the check succeeds.</li>
+     * </ul>
+     * <p>Default value: false.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>False</p>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
+
+    /**
      * <p>The auto-renewal duration of the instance.</p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>If <code>PeriodUnit</code> is set to <code>Year</code>, valid values of <code>Duration</code> are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;}.</li>
-     * <li>If <code>PeriodUnit</code> is set to <code>Month</code>, valid values of <code>Duration</code> are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;6&quot;, &quot;12&quot;, &quot;24&quot;, &quot;36&quot;, &quot;48&quot;, &quot;60&quot;}.</li>
-     * <li>If <code>PeriodUnit</code> is set to <code>Week</code>, valid values of <code>Duration</code> are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;}.</li>
+     * <li>When PeriodUnit is set to Year, valid values of Duration are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;}.</li>
+     * <li>When PeriodUnit is set to Month, valid values of Duration are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;6&quot;, &quot;12&quot;, &quot;24&quot;, &quot;36&quot;, &quot;48&quot;, &quot;60&quot;}.</li>
+     * <li>When PeriodUnit is set to Week, valid values of Duration are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;}.</li>
      * </ul>
      * <p>&lt;props=&quot;intl&quot;&gt;</p>
      * <ul>
-     * <li>If <code>PeriodUnit</code> is set to <code>Year</code>, valid values of <code>Duration</code> are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;}.</li>
-     * <li>If <code>PeriodUnit</code> is set to <code>Month</code>, valid values of <code>Duration</code> are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;6&quot;, &quot;12&quot;, &quot;24&quot;, &quot;36&quot;, &quot;48&quot;, &quot;60&quot;}.</li>
+     * <li>When PeriodUnit is set to Year, valid values of Duration are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;}.</li>
+     * <li>When PeriodUnit is set to Month, valid values of Duration are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;6&quot;, &quot;12&quot;, &quot;24&quot;, &quot;36&quot;, &quot;48&quot;, &quot;60&quot;}.</li>
      * </ul>
      * <p>&lt;props=&quot;partner&quot;&gt;</p>
      * <ul>
-     * <li>If <code>PeriodUnit</code> is set to <code>Year</code>, valid values of <code>Duration</code> are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;}.</li>
-     * <li>If <code>PeriodUnit</code> is set to <code>Month</code>, valid values of <code>Duration</code> are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;6&quot;, &quot;12&quot;, &quot;24&quot;, &quot;36&quot;, &quot;48&quot;, &quot;60&quot;}.</li>
+     * <li>When PeriodUnit is set to Year, valid values of Duration are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;}.</li>
+     * <li>When PeriodUnit is set to Month, valid values of Duration are: {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;6&quot;, &quot;12&quot;, &quot;24&quot;, &quot;36&quot;, &quot;48&quot;, &quot;60&quot;}.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,7 +58,7 @@ public class ModifyInstanceAutoRenewAttributeRequest extends TeaModel {
     public Integer duration;
 
     /**
-     * <p>The instance IDs. You can specify up to 100 subscription instance IDs at a time. Separate multiple instance IDs with commas (,).</p>
+     * <p>The instance ID. You can specify up to 100 subscription instance IDs at a time. Separate multiple instance IDs with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,7 +74,7 @@ public class ModifyInstanceAutoRenewAttributeRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The unit of the renewal duration specified by the <code>Duration</code> parameter. Valid values:</p>
+     * <p>The unit of the renewal duration, which is the unit of the Duration parameter. Valid values:</p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
      * <li>Week</li>
@@ -85,7 +99,7 @@ public class ModifyInstanceAutoRenewAttributeRequest extends TeaModel {
     public String periodUnit;
 
     /**
-     * <p>The region ID of the instances. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID of the instance. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -95,17 +109,17 @@ public class ModifyInstanceAutoRenewAttributeRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The auto-renewal status of ECS instance. Valid values:</p>
+     * <p>The auto-renewal status of the instance. Valid values:</p>
      * <ul>
-     * <li><p>AutoRenewal: enables auto-renewal.</p>
+     * <li><p>AutoRenewal: The instance is automatically renewed.</p>
      * </li>
-     * <li><p>Normal: disables auto-renewal.</p>
+     * <li><p>Normal: Auto-renewal is disabled for the instance.</p>
      * </li>
-     * <li><p>NotRenewal: does not renew ECS instance. After this value is specified, the system no longer sends expiration notifications. Only a non-renewal reminder is sent three days before ECS instance expires. You can change the value for an instance from NotRenewal to <code>Normal</code> and then manually renew ECS instance or configure auto-renewal.</p>
+     * <li><p>NotRenewal: The instance is not renewed. After you set this parameter to NotRenewal, the system no longer sends expiration reminders, but sends a non-renewal reminder only on the third day before expiration. You can change the status of an ECS instance that is not renewed to Normal, and then manually renew the instance or enable auto-renewal for the instance.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>The <code>RenewalStatus</code> parameter takes precedence over the <code>AutoRenew</code> parameter. If <code>RenewalStatus</code> is not specified, the <code>AutoRenew</code> parameter is used by default.</p>
+     * <p>The RenewalStatus parameter takes precedence over the AutoRenew parameter. If you do not specify the RenewalStatus parameter, the AutoRenew parameter is used by default.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -131,6 +145,14 @@ public class ModifyInstanceAutoRenewAttributeRequest extends TeaModel {
     }
     public Boolean getAutoRenew() {
         return this.autoRenew;
+    }
+
+    public ModifyInstanceAutoRenewAttributeRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public ModifyInstanceAutoRenewAttributeRequest setDuration(Integer duration) {

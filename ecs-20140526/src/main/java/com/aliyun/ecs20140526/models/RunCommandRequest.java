@@ -393,7 +393,7 @@ public class RunCommandRequest extends TeaModel {
      * <p>Default value:</p>
      * <ul>
      * <li>For Linux instances, the default directory is the home directory of the root user, which is <code>/root</code>.</li>
-     * <li>For Windows instances, the default directory is the directory where the Cloud Assistant Agent process resides, such as <code>C:\Windows\System32</code>.</li>
+     * <li>For Windows instances, the default directory is the directory where the Cloud Assistant Agent process resides, such as <code>C:\\Windows\\System32</code>.</li>
      * </ul>
      * 
      * <strong>example:</strong>

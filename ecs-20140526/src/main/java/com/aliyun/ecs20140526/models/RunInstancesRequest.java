@@ -25,9 +25,9 @@ public class RunInstancesRequest extends TeaModel {
     /**
      * <p>Specifies whether the dedicated host instance is associated with a dedicated host. Valid values:</p>
      * <ul>
-     * <li><p>default: The instance is not associated with a dedicated host. If economical mode is enabled for the instance and the original dedicated host has insufficient resources when the instance is restarted after being stopped, the instance is placed on another dedicated host in the automatic deployment resource pool.</p>
+     * <li><p>default: The instance is not associated with a dedicated host. If an instance with economical mode enabled is stopped and then started, and the original dedicated host has insufficient resources, the instance is placed on another dedicated host in the automatic deployment resource pool.</p>
      * </li>
-     * <li><p>host: The instance is associated with a dedicated host. If economical mode is enabled for the instance and the instance is restarted after being stopped, the instance is still placed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to restart.</p>
+     * <li><p>host: The instance is associated with a dedicated host. If an instance with economical mode enabled is stopped and then started, it is still placed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to restart.</p>
      * </li>
      * </ul>
      * <p>Default value: default.</p>
@@ -42,13 +42,13 @@ public class RunInstancesRequest extends TeaModel {
      * <p>The number of ECS instances to create. Valid values: 1 to 100.</p>
      * <p>The number of successfully created ECS instances depends on the specified Amount and minAmount values:</p>
      * <ul>
-     * <li><p>If minAmount is not specified: The system creates instances based on the Amount value. If the inventory is insufficient, the API returns a creation failure, and no instances are created.</p>
+     * <li><p>If minAmount is not specified: The number of instances created is equal to the Amount value. If the inventory is insufficient, the API returns a creation failure, and no instances are created.</p>
      * </li>
      * <li><p>If minAmount is specified:</p>
      * <ul>
      * <li>If the ECS inventory is less than minAmount: No ECS instances are created, and the API returns a creation failure.</li>
-     * <li>If minAmount is less than or equal to the ECS inventory and the ECS inventory is less than Amount: Instances are created based on the inventory, and the API returns a creation success.</li>
-     * <li>If the ECS inventory is greater than or equal to Amount: Instances are created based on the specified Amount value, and the API returns a creation success.</li>
+     * <li>If minAmount is less than or equal to the ECS inventory and the inventory is less than Amount: Instances are created based on the inventory, and the API returns a creation success.</li>
+     * <li>If the ECS inventory is greater than or equal to Amount: Instances are created based on the specified Amount, and the API returns a creation success.</li>
      * </ul>
      * </li>
      * </ul>
@@ -62,18 +62,18 @@ public class RunInstancesRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter is not yet available for use.</p>
+     * <p>This parameter is not available.</p>
      * </blockquote>
      */
     @NameInMap("Arn")
     public java.util.List<RunInstancesRequestArn> arn;
 
     /**
-     * <p>Specifies whether to automatically pay for the instance when you create it. Valid values:</p>
+     * <p>Specifies whether to automatically pay for the instance when you create the instance. Valid values:</p>
      * <ul>
      * <li><p>true: Automatically pays for the instance.</p>
      * <blockquote>
-     * <p>If you set this parameter to true, make sure that automatic payment method has sufficient balance. Otherwise, an abnormal order is generated and can only be canceled. If automatic payment method has insufficient balance, you can set <code>AutoPay</code> to <code>false</code>. In this case, an unpaid order is generated, and you can log on to the ECS console to pay for the order.</p>
+     * <p>If you set this parameter to true, make sure that automatic payment method has sufficient balance. Otherwise, an abnormal order is generated and can only be canceled. If automatic payment method has insufficient balance, you can set the <code>AutoPay</code> parameter to <code>false</code>. In this case, an unpaid order is generated, and you can log on to the ECS console to pay for the order.</p>
      * </blockquote>
      * </li>
      * <li><p>false: Generates an order without deducting fees.</p>
@@ -93,11 +93,11 @@ public class RunInstancesRequest extends TeaModel {
     /**
      * <p>The automatic release time of the pay-as-you-go instance. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * <ul>
-     * <li><p>If the seconds (ss) value is not 00, it is automatically set to the start of the current minute (mm).</p>
+     * <li><p>If the seconds (ss) value is not 00, the time is automatically rounded down to the current minute (mm).</p>
      * </li>
-     * <li><p>The earliest release time is half an hour after the current time.</p>
+     * <li><p>The minimum release time is half an hour after the current time.</p>
      * </li>
-     * <li><p>The latest release time cannot be more than three years after the current time.</p>
+     * <li><p>The maximum release time cannot be more than three years after the current time.</p>
      * </li>
      * </ul>
      * 
@@ -110,8 +110,8 @@ public class RunInstancesRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable auto-renewal. This parameter takes effect only when the InstanceChargeType parameter is set to PrePaid. Valid values:</p>
      * <ul>
-     * <li>true: enables auto-renewal.</li>
-     * <li>false: disables auto-renewal.</li>
+     * <li>true: Enables auto-renewal.</li>
+     * <li>false: Disables auto-renewal.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -125,10 +125,10 @@ public class RunInstancesRequest extends TeaModel {
      * <p>The auto-renewal duration. Valid values: </p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>When PeriodUnit is set to Week: 1, 2, and 3.</li>
-     * <li>When PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.</li>
+     * <li>If PeriodUnit is set to Week: 1, 2, and 3.</li>
+     * <li>If PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.</li>
      * </ul>
-     * <p>&lt;props=&quot;intl&quot;&gt;When PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;If PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.</p>
      * <p>Default value: 1.</p>
      * 
      * <strong>example:</strong>
@@ -138,7 +138,7 @@ public class RunInstancesRequest extends TeaModel {
     public Integer autoRenewPeriod;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. <strong>ClientToken</strong> can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The <strong>ClientToken</strong> value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -147,16 +147,16 @@ public class RunInstancesRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The clock attributes of the instance.</p>
+     * <p>The clock attribute parameters of the instance.</p>
      */
     @NameInMap("ClockOptions")
     public RunInstancesRequestClockOptions clockOptions;
 
     /**
-     * <p>The running mode of the burstable instance. Valid values:</p>
+     * <p>The performance mode of the burstable instance. Valid values:</p>
      * <ul>
-     * <li>Standard: standard mode. For more information about instance performance, see the Performance constraint mode section in <a href="https://help.aliyun.com/document_detail/59977.html">What are burstable instances?</a>.</li>
-     * <li>Unlimited: unlimited mode. For more information about instance performance, see the Unlimited mode section in <a href="https://help.aliyun.com/document_detail/59977.html">What are burstable instances?</a>.</li>
+     * <li>Standard: standard mode. For more information about instance performance, see the &quot;Performance constraint mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">What are burstable instances?</a>.</li>
+     * <li>Unlimited: unlimited mode. For more information about instance performance, see the &quot;Unlimited mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">What are burstable instances?</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -166,15 +166,15 @@ public class RunInstancesRequest extends TeaModel {
     public String creditSpecification;
 
     /**
-     * <p>The list of data disk configurations.</p>
+     * <p>The list of data disk information.</p>
      */
     @NameInMap("DataDisk")
     public java.util.List<RunInstancesRequestDataDisk> dataDisk;
 
     /**
      * <p>The dedicated host ID.
-     * &lt;props=&quot;china&quot;&gt;You can call <a href="https://help.aliyun.com/document_detail/134242.html">DescribeDedicatedHosts</a> to query the list of dedicated host IDs.</p>
-     * <p>&lt;props=&quot;intl&quot;&gt;You can call <a href="https://help.aliyun.com/document_detail/134242.html">DescribeDedicatedHosts</a> to query the list of dedicated host IDs.</p>
+     * &lt;props=&quot;china&quot;&gt;You can call <a href="https://help.aliyun.com/document_detail/134242.html">DescribeDedicatedHosts</a> to query the dedicated host ID list.</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;You can call <a href="https://help.aliyun.com/document_detail/134242.html">DescribeDedicatedHosts</a> to query the dedicated host ID list.</p>
      * <blockquote>
      * <p>Notice: Dedicated hosts do not support the creation of spot instances. After you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit settings in the request are automatically ignored.</notice></p>
      * </blockquote>
@@ -186,14 +186,14 @@ public class RunInstancesRequest extends TeaModel {
     public String dedicatedHostId;
 
     /**
-     * <p>Specifies whether release protection is enabled for the instance. This attribute determines whether the instance can be released by using the console or by calling the <a href="https://help.aliyun.com/document_detail/25507.html">DeleteInstance</a> operation. Valid values:</p>
+     * <p>The release protection property of the instance. It specifies whether the instance can be released through the console or API (<a href="https://help.aliyun.com/document_detail/25507.html">DeleteInstance</a>). Valid values: </p>
      * <ul>
-     * <li>true: Enables release protection for the instance.</li>
-     * <li>false: Disables release protection for the instance.</li>
+     * <li>true: Enables release protection.</li>
+     * <li>false: Disables release protection.</li>
      * </ul>
      * <p>Default value: false.</p>
      * <blockquote>
-     * <p>This attribute applies only to pay-as-you-go instances. It restricts only manual release operations and does not prevent system-initiated release operations.</p>
+     * <p>This property applies only to pay-as-you-go instances and can only restrict manual release operations. It does not take effect on system release operations.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -203,7 +203,7 @@ public class RunInstancesRequest extends TeaModel {
     public Boolean deletionProtection;
 
     /**
-     * <p>The group number of the instance in the deployment set. If the policy of the deployment set is the high availability policy for deployment set groups (AvailabilityGroup), you can use this parameter to specify the group number. Valid values: 1 to 7.</p>
+     * <p>The group number of the instance in the deployment set. You can specify this parameter if the policy of the deployment set is the high availability policy (AvailabilityGroup). Valid values: 1 to 7.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -230,10 +230,10 @@ public class RunInstancesRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to only pre-check this request. Valid values:</p>
+     * <p>Specifies whether to pre-check this request. Valid values:</p>
      * <ul>
-     * <li>true: sends a check request, and no instance is created. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</li>
-     * <li>false (default): sends a normal request, and the instance is created directly after the check succeeds.</li>
+     * <li>true: Sends a check request. No instances are created. The check items include whether required parameters are specified, request format, business limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</li>
+     * <li>false (default): Sends a regular request. Instances are created directly after the check succeeds.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -243,20 +243,20 @@ public class RunInstancesRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The instance hostname. Limits:</p>
+     * <p>The hostname of the instance. Limits:</p>
      * <ul>
-     * <li>Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.</li>
-     * <li>Windows instances: The hostname must be 2 to 15 characters in length. It cannot contain periods (.) or contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
-     * <li>Other instance types (such as Linux):<ul>
-     * <li>The hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
+     * <li>Periods (.) and hyphens (-) cannot be used as the first or last character and cannot be used consecutively.</li>
+     * <li>Windows instances: The hostname must be 2 to 15 characters in length. It cannot contain periods (.) and cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
+     * <li>Other instances (such as Linux instances):<ul>
+     * <li>The hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two consecutive periods is a segment, which can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
      * <li>You can use the ${instance_id} placeholder to write the instance ID into the HostName parameter. For example, if HostName=k8s-${instance_id} and the created ECS instance ID is i-123abc****, the hostname of the instance is k8s-i-123abc****.</li>
      * </ul>
      * </li>
      * </ul>
      * <p>When you create multiple ECS instances, you can:</p>
      * <ul>
-     * <li>Batch configure sequential hostnames. For more information, see <a href="https://help.aliyun.com/document_detail/196048.html">Batch configure sequential instance names or hostnames</a>.</li>
-     * <li>Use the HostNames.N parameter to set hostnames for multiple instances separately. Note that you cannot set both the HostName and HostNames.N parameters.</li>
+     * <li>Specify sequential hostnames in batches. For more information, see <a href="https://help.aliyun.com/document_detail/196048.html">Specify sequential instance names or hostnames</a>.</li>
+     * <li>Use the HostNames.N parameter to specify hostnames for multiple instances separately. Note that you cannot specify both HostName and HostNames.N.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -273,7 +273,7 @@ public class RunInstancesRequest extends TeaModel {
 
     /**
      * <p>The ID of the HPC cluster to which the instance belongs. </p>
-     * <p>This parameter is required when you create an SCC instance. You can refer to <a href="https://help.aliyun.com/document_detail/109138.html">CreateHpcCluster</a> to create an HPC cluster.</p>
+     * <p>This parameter is required when you create an SCC instance. You can call <a href="https://help.aliyun.com/document_detail/109138.html">CreateHpcCluster</a> to create an HPC cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>hpc-bp67acfmxazb4p****</p>
@@ -284,8 +284,8 @@ public class RunInstancesRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the access channel for instance metadata. Valid values:</p>
      * <ul>
-     * <li>enabled: enables the access channel.</li>
-     * <li>disabled: disables the access channel.</li>
+     * <li>enabled: The access channel is enabled.</li>
+     * <li>disabled: The access channel is disabled.</li>
      * </ul>
      * <p>Default value: enabled.</p>
      * <blockquote>
@@ -300,7 +300,7 @@ public class RunInstancesRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter is not yet available for use.</p>
+     * <p>This parameter is not available.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -310,10 +310,10 @@ public class RunInstancesRequest extends TeaModel {
     public Integer httpPutResponseHopLimit;
 
     /**
-     * <p>Specifies whether to forcibly use the hardened mode (IMDSv2) when you access instance metadata. Valid values:</p>
+     * <p>Specifies whether to forcibly use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:</p>
      * <ul>
-     * <li>optional: does not forcibly use the hardened mode.</li>
-     * <li>required: forcibly uses the hardened mode. After you set this value, the normal mode cannot be used to access instance metadata.</li>
+     * <li>optional: The hardened mode is not forcibly used.</li>
+     * <li>required: The hardened mode is forcibly used. After this value is set, instance metadata cannot be accessed in normal mode.</li>
      * </ul>
      * <p>Default value: optional.</p>
      * <blockquote>
@@ -327,14 +327,14 @@ public class RunInstancesRequest extends TeaModel {
     public String httpTokens;
 
     /**
-     * <p>The name of the image family. Set this parameter to obtain the latest available image in the specified image family to create the instance.</p>
-     * <p>The name must be 2 to 128 characters in length. It cannot start with a special character, a digit, http://, or https://. It can contain only the following special characters: periods (.), underscores (_), hyphens (-), and colons (:).</p>
+     * <p>The name of the image family. You can set this parameter to obtain the latest available image in the specified image family to create the instance.</p>
+     * <p>The name must be 2 to 128 characters in length. It cannot start with a special character, digit, http://, or https://. It can contain only the following special characters: periods (.), underscores (_), hyphens (-), and colons (:).</p>
      * <p>Take note of the following items:</p>
      * <ul>
-     * <li>If ImageId is set, you cannot set this parameter.</li>
-     * <li>If ImageId is not set but ImageId is set in the launch template specified by LaunchTemplateId or LaunchTemplateName, you cannot set this parameter.</li>
-     * <li>If ImageId is not set and ImageId is not set in the launch template specified by LaunchTemplateId or LaunchTemplateName, you can set this parameter.</li>
-     * <li>If ImageId, LaunchTemplateId, and LaunchTemplateName are not set, you can set this parameter.<blockquote>
+     * <li>If ImageId is specified, you cannot specify this parameter.</li>
+     * <li>If ImageId is not specified but the launch template specified by LaunchTemplateId or LaunchTemplateName has ImageId configured, you cannot specify this parameter.</li>
+     * <li>If ImageId is not specified and the launch template specified by LaunchTemplateId or LaunchTemplateName does not have ImageId configured, you can specify this parameter.</li>
+     * <li>If neither ImageId nor LaunchTemplateId and LaunchTemplateName are specified, you can specify this parameter.<blockquote>
      * <p>For information about the image families associated with Alibaba Cloud official images, see <a href="https://help.aliyun.com/document_detail/108393.html">Public image overview</a>.</p>
      * </blockquote>
      * </li>
@@ -356,7 +356,7 @@ public class RunInstancesRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The image attributes.</p>
+     * <p>The image attribute information.</p>
      */
     @NameInMap("ImageOptions")
     public RunInstancesRequestImageOptions imageOptions;
@@ -368,8 +368,8 @@ public class RunInstancesRequest extends TeaModel {
      * <li>PostPaid: pay-as-you-go.</li>
      * </ul>
      * <p>Default value: PostPaid.</p>
-     * <p>&lt;props=&quot;china&quot;&gt;If you select subscription, you must ensure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error is returned.</p>
-     * <p>&lt;props=&quot;intl&quot;&gt;If you select subscription, you must ensure that your account supports credit payment. Otherwise, an InvalidPayMethod error is returned.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;If you select subscription, ensure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error is returned.</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;If you select subscription, ensure that your account supports credit payment. Otherwise, an InvalidPayMethod error is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>PrePaid</p>
@@ -378,8 +378,8 @@ public class RunInstancesRequest extends TeaModel {
     public String instanceChargeType;
 
     /**
-     * <p>The instance name. The name must be 2 to 128 characters in length. It can contain letters (including English and Chinese letters) and digits in the Unicode letter category. It can also contain colons (:), underscores (_), periods (.), and hyphens (-). The default value is the InstanceId of the instance.</p>
-     * <p>When you create multiple ECS instances, you can batch configure sequential instance names, which can contain brackets ([]) and commas (,). For more information, see <a href="https://help.aliyun.com/document_detail/196048.html">Batch configure sequential instance names or hostnames</a>.</p>
+     * <p>The instance name. The name must be 2 to 128 characters in length. It can contain letters and digits in the Unicode Letter category. It can also contain colons (:), underscores (_), periods (.), and hyphens (-). Default value: the InstanceId of the instance.</p>
+     * <p>When you create multiple ECS instances, you can specify sequential instance names in batches. The names can contain square brackets ([]) and commas (,). For more information, see <a href="https://help.aliyun.com/document_detail/196048.html">Specify sequential instance names or hostnames</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>k8s-node-[1,4]-alibabacloud</p>
@@ -388,10 +388,10 @@ public class RunInstancesRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The instance type. If you do not specify <code>LaunchTemplateId</code> or <code>LaunchTemplateName</code> to determine a launch template, the <code>InstanceType</code> parameter is required.  </p>
+     * <p>The instance type. If you do not specify <code>LaunchTemplateId</code> or <code>LaunchTemplateName</code> to determine a launch template, <code>InstanceType</code> is a required parameter.  </p>
      * <ul>
-     * <li>Instance family selection: See <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a> or invoke the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to view the performance data of the target instance. You can also see <a href="https://help.aliyun.com/document_detail/58291.html">Best practices for instance type selection</a> to learn how to select an instance type.</li>
-     * <li>Inventory query: invoke the <a href="https://help.aliyun.com/document_detail/66186.html">DescribeAvailableResource</a> operation to view the resource active in a specific region or zone.</li>
+     * <li>Instance type selection: See <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a> or invoke <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> to view the performance data of the target instance type. You can also see <a href="https://help.aliyun.com/document_detail/58291.html">Best practices for instance type selection</a> to learn how to select an instance type.</li>
+     * <li>Inventory query: Invoke <a href="https://help.aliyun.com/document_detail/66186.html">DescribeAvailableResource</a> to view the resource availability in a specified region or active zone.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -420,8 +420,8 @@ public class RunInstancesRequest extends TeaModel {
     /**
      * <p>The maximum inbound public bandwidth. Unit: Mbit/s. Valid values:</p>
      * <ul>
-     * <li>When the purchased outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.</li>
-     * <li>When the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of InternetMaxBandwidthOut. Default value: the value of InternetMaxBandwidthOut.</li>
+     * <li>If the purchased outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.</li>
+     * <li>If the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of InternetMaxBandwidthOut. Default value: the value of InternetMaxBandwidthOut.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -441,10 +441,10 @@ public class RunInstancesRequest extends TeaModel {
     public Integer internetMaxBandwidthOut;
 
     /**
-     * <p>Specifies whether the instance is an I/O optimized instance. The default value is <code>none</code> for <a href="https://help.aliyun.com/document_detail/55263.html">retired instance type</a> and <code>optimized</code> for other instance type. Valid values:</p>
+     * <p>Specifies whether the instance is an I/O optimized instance. The default value is none for <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a> and optimized for other instance types. Valid values:</p>
      * <ul>
-     * <li>none: The instance is not I/O optimization.</li>
-     * <li>optimized: The instance is I/O optimization.</li>
+     * <li>none: The instance is not an I/O optimized instance.</li>
+     * <li>optimized: The instance is an I/O optimized instance.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -454,7 +454,7 @@ public class RunInstancesRequest extends TeaModel {
     public String ioOptimized;
 
     /**
-     * <p>Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. That is, the valid values of N are 1 to 10.</p>
+     * <p>Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. Valid values of N: 1 to 10.</p>
      * <p>Example: <code>Ipv6Address.1=2001:db8:1234:1a00::***</code>.</p>
      * <p>Note:</p>
      * <ul>
@@ -474,9 +474,9 @@ public class RunInstancesRequest extends TeaModel {
      * <p>The number of IPv6 addresses to be randomly generated for the primary ENI. Valid values: 1 to 10.</p>
      * <p>Take note of the following items:</p>
      * <ul>
-     * <li><p>You cannot set both Ipv6Address.N and Ipv6AddressCount.</p>
+     * <li><p>You cannot specify both Ipv6Address.N and Ipv6AddressCount.</p>
      * </li>
-     * <li><p>If NetworkInterface.N.InstanceType is set to Primary, you cannot set Ipv6Address.N or Ipv6AddressCount. You can only set NetworkInterface.N.Ipv6Address.N or NetworkInterface.N.Ipv6AddressCount.</p>
+     * <li><p>If NetworkInterface.N.InstanceType is set to Primary, you cannot specify Ipv6Address.N or Ipv6AddressCount. You can only specify NetworkInterface.N.Ipv6Address.N or NetworkInterface.N.Ipv6AddressCount.</p>
      * </li>
      * </ul>
      * 
@@ -488,7 +488,7 @@ public class RunInstancesRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter is in invitational preview and is not yet available for use.</p>
+     * <p>This parameter is in invitational preview and is not available.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -500,7 +500,7 @@ public class RunInstancesRequest extends TeaModel {
     /**
      * <p>The name of the key pair.</p>
      * <blockquote>
-     * <p>For Windows instances, this parameter is ignored. The default value is empty. Even if this parameter is specified, only the Password parameter takes effect.</p>
+     * <p>For Windows instances, this parameter is ignored. The default value is empty. Even if this parameter is specified, only the Password value is executed.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -530,7 +530,7 @@ public class RunInstancesRequest extends TeaModel {
     public String launchTemplateName;
 
     /**
-     * <p>The launch template version. If you specify LaunchTemplateId or LaunchTemplateName without specifying the launch template version, the default version is used.</p>
+     * <p>The launch template version. If you specify LaunchTemplateId or LaunchTemplateName but do not specify the launch template version, the default version is used.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -539,7 +539,7 @@ public class RunInstancesRequest extends TeaModel {
     public Long launchTemplateVersion;
 
     /**
-     * <p>The unique identifier of the managed host, such as mh-f2d3647ca21****.</p>
+     * <p>The unique identifier of the managed host. Example: mh-f2d3647ca21****.</p>
      * 
      * <strong>example:</strong>
      * <p>mh-f2d3647ca21****</p>
@@ -548,16 +548,16 @@ public class RunInstancesRequest extends TeaModel {
     public String managedHostId;
 
     /**
-     * <p>The minimum Quantity of ECS instances to purchase. Valid values: 1 to 100.</p>
-     * <p>The number of created ECS instances depends on the specified <code>Amount</code> and <code>MinAmount</code> values:</p>
+     * <p>The minimum quantity of ECS instances to purchase. Valid values: 1 to 100.</p>
+     * <p>The number of successfully created ECS instances depends on the specified <code>Amount</code> and <code>minAmount</code> values:</p>
      * <ul>
-     * <li><p>If <code>MinAmount</code> is not specified: Instances are created based on the <code>Amount</code> value. If the inventory is insufficient, the API returns a creation failed, and no instances are created.</p>
+     * <li><p>If <code>minAmount</code> is not specified: The number of instances created is equal to the <code>Amount</code> value. If the inventory is insufficient, the API returns a creation failure, and no instances are created.</p>
      * </li>
-     * <li><p>If <code>MinAmount</code> is specified:</p>
+     * <li><p>If <code>minAmount</code> is specified:</p>
      * <ul>
-     * <li>If the ECS inventory is less than <code>MinAmount</code>: No ECS instances are created, and the API returns a creation failed.</li>
-     * <li>If <code>MinAmount</code> ≤ ECS inventory &lt; <code>Amount</code>: Instances are created based on the inventory, and the API returns a creation success.</li>
-     * <li>If the ECS inventory ≥ <code>Amount</code>: Instances are created based on the specified <code>Amount</code> value, and the API returns a creation success.</li>
+     * <li>If the ECS inventory is less than <code>minAmount</code>: No ECS instances are created, and the API returns a creation failure.</li>
+     * <li>If <code>minAmount</code> is less than or equal to the ECS inventory and the inventory is less than <code>Amount</code>: Instances are created based on the inventory, and the API returns a creation success.</li>
+     * <li>If the ECS inventory is greater than or equal to <code>Amount</code>: Instances are created based on the specified <code>Amount</code>, and the API returns a creation success.</li>
      * </ul>
      * </li>
      * </ul>
@@ -569,7 +569,7 @@ public class RunInstancesRequest extends TeaModel {
     public Integer minAmount;
 
     /**
-     * <p>The elastic network interface (ENI) information.</p>
+     * <p>The ENI information.</p>
      */
     @NameInMap("NetworkInterface")
     public java.util.List<RunInstancesRequestNetworkInterface> networkInterface;
@@ -579,9 +579,9 @@ public class RunInstancesRequest extends TeaModel {
      * <ul>
      * <li><p>The value cannot exceed the maximum number of queues per ENI allowed by the instance type.</p>
      * </li>
-     * <li><p>The total number of queues for all ENIs of the instance cannot exceed the total queue quota allowed by the instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the MaximumQueueNumberPerEni and TotalEniQueueQuantity fields for the maximum number of queues per ENI and the total quota of the instance type.</p>
+     * <li><p>The sum of queues for all ENIs of the instance cannot exceed the total queue quota allowed by the instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the MaximumQueueNumberPerEni and TotalEniQueueQuantity fields for the maximum number of queues per ENI and the total quota of the instance type.</p>
      * </li>
-     * <li><p>If NetworkInterface.N.InstanceType is set to Primary, you cannot set NetworkInterfaceQueueNumber. You can only set NetworkInterface.N.QueueNumber.</p>
+     * <li><p>If NetworkInterface.N.InstanceType is set to Primary, you cannot specify NetworkInterfaceQueueNumber. You can only specify NetworkInterface.N.QueueNumber.</p>
      * </li>
      * </ul>
      * 
@@ -592,7 +592,7 @@ public class RunInstancesRequest extends TeaModel {
     public Integer networkInterfaceQueueNumber;
 
     /**
-     * <p>The network attributes.</p>
+     * <p>The network attribute parameters.</p>
      */
     @NameInMap("NetworkOptions")
     public RunInstancesRequestNetworkOptions networkOptions;
@@ -605,11 +605,11 @@ public class RunInstancesRequest extends TeaModel {
 
     /**
      * <p>The instance password. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The special characters can be:</p>
-     * <pre><code>()`~!@#$%^&amp;*-_+=|{}[]:;\&quot;&lt;&gt;,.?/
+     * <pre><code>()`~!@#$%^&amp;*-_+=|{}[]:;\\&quot;&lt;&gt;,.?/
      * </code></pre>
      * <p>For Windows instances, the password cannot start with a forward slash (/).</p>
      * <blockquote>
-     * <p>If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.</p>
+     * <p>If you pass in the Password parameter, use HTTPS to send the request to prevent password leaks.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -626,7 +626,7 @@ public class RunInstancesRequest extends TeaModel {
      * </ul>
      * <p>Default value: false.</p>
      * <blockquote>
-     * <p>When you use this parameter, the Password parameter must be empty, and you must ensure that the image in use has a preset password.</p>
+     * <p>When you use this parameter, the Password parameter must be empty. Make sure that the image you use has a password configured.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -639,10 +639,10 @@ public class RunInstancesRequest extends TeaModel {
      * <p>The subscription period of the resource. The unit is specified by PeriodUnit. This parameter takes effect and is required only when the InstanceChargeType parameter is set to PrePaid. If DedicatedHostId is specified, the value cannot exceed the subscription period of the dedicated host. Valid values:</p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>When PeriodUnit is set to Week, valid values of Period are 1, 2, 3, and 4.</li>
-     * <li>When PeriodUnit is set to Month, valid values of Period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</li>
+     * <li>If PeriodUnit is set to Week, valid values of Period are 1, 2, 3, and 4.</li>
+     * <li>If PeriodUnit is set to Month, valid values of Period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</li>
      * </ul>
-     * <p>&lt;props=&quot;intl&quot;&gt;When PeriodUnit is set to Month, valid values of Period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;If PeriodUnit is set to Month, valid values of Period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -651,7 +651,7 @@ public class RunInstancesRequest extends TeaModel {
     public Integer period;
 
     /**
-     * <p>The unit of the billing cycle for the subscription billing method. Valid values: </p>
+     * <p>The time unit of the subscription billing method. Valid values: </p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
      * <li>Week.</li>
@@ -666,28 +666,28 @@ public class RunInstancesRequest extends TeaModel {
     public String periodUnit;
 
     /**
-     * <p>The private DNS name configurations of the instance.</p>
-     * <p>For more information about private domain resolution, see <a href="https://help.aliyun.com/document_detail/2844797.html">Private domain resolution for ECS</a>.</p>
+     * <p>The private domain name configuration information of the instance.</p>
+     * <p>For more information about private private domain resolution, see <a href="https://help.aliyun.com/document_detail/2844797.html">Private private domain resolution for ECS instances</a>.</p>
      */
     @NameInMap("PrivateDnsNameOptions")
     public RunInstancesRequestPrivateDnsNameOptions privateDnsNameOptions;
 
     /**
-     * <p>The private IP address of the instance. When you configure a private IP address for a VPC-type ECS instance, you must select an idle CIDR block from the vSwitch (VSwitchId).</p>
+     * <p>The private IP address of the instance. When you specify system reserved IP address for a VPC-connected ECS instance, the IP address must be selected from the idle CIDR block of the vSwitch (VSwitchId).</p>
      * <p>Take note of the following items:</p>
      * <ul>
-     * <li><p>After you set PrivateIpAddress:</p>
+     * <li><p>After PrivateIpAddress is specified:</p>
      * <ul>
-     * <li>If the Amount parameter is set to 1, the specified private IP address is assigned to the created ECS instance.</li>
-     * <li>If the Amount parameter is set to a value greater than 1, consecutive private IP addresses starting from the specified private IP address are assigned to the ECS instances created in a batch. Note that in this case, you cannot bind secondary ENIs to the instances (that is, you cannot configure parameters such as NetworkInterface.N.*).</li>
+     * <li>If the Amount parameter is set to 1, system reserved IP address is assigned to the created ECS instance.</li>
+     * <li>If the Amount parameter is greater than 1, consecutive private IP addresses starting from the specified private IP address are assigned to multiple ECS instances created in a batch. Note that in this case, you cannot bind secondary ENIs to the instances (that is, you cannot specify parameters such as NetworkInterface.N.*).</li>
      * </ul>
      * </li>
-     * <li><p>If NetworkInterface.N.InstanceType is set to Primary, you cannot set PrivateIpAddress. You can only set NetworkInterface.N.PrimaryIpAddress.</p>
+     * <li><p>If NetworkInterface.N.InstanceType is set to Primary, you cannot specify PrivateIpAddress. You can only specify NetworkInterface.N.PrimaryIpAddress.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>The first and last three IP addresses of each vSwitch are system reserved IP addresses and cannot be specified.
-     * For example, if the CIDR block of the vSwitch is 192.168.1.0/24, the IP addresses 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255 are system reserved IP addresses.</p>
+     * <p>The first and last three IP addresses of each vSwitch are system reserved addresses and cannot be specified.
+     * For example, if the CIDR block of the vSwitch is 192.168.1.0/24, the four addresses 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255 are system reserved addresses.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -697,7 +697,7 @@ public class RunInstancesRequest extends TeaModel {
     public String privateIpAddress;
 
     /**
-     * <p>The name of the instance RAM role. You can use the RAM API <a href="https://help.aliyun.com/document_detail/28713.html">ListRoles</a> to query the instance RAM roles that you have created.</p>
+     * <p>The name of the instance RAM role. You can use the RAM API operation <a href="https://help.aliyun.com/document_detail/28713.html">ListRoles</a> to query the instance RAM roles that you have created.</p>
      * 
      * <strong>example:</strong>
      * <p>RAM_Name</p>
@@ -733,8 +733,8 @@ public class RunInstancesRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable security hardening. Valid values:</p>
      * <ul>
-     * <li>Active: enables security hardening. This value takes effect only for public images.</li>
-     * <li>Deactive: disables security hardening. This value takes effect for all image types.</li>
+     * <li>Active: Enables security hardening. This value takes effect only for public images.</li>
+     * <li>Deactive: Disables security hardening. This value takes effect for all image types.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -744,15 +744,15 @@ public class RunInstancesRequest extends TeaModel {
     public String securityEnhancementStrategy;
 
     /**
-     * <p>The ID of the security group to which the new instance belongs. Instances in the same security group can access each other. The maximum number of instances that a security group can accommodate depends on the security group type. For more information, see the Security group section in <a href="~~25412#SecurityGroupQuota~~">Limits</a>.</p>
+     * <p>The ID of the security group to which the new instance belongs. Instances in the same security group can access each other. The maximum number of instances that a security group can contain depends on the security group type. For more information, see the &quot;Security group limits&quot; section in <a href="~~25412#SecurityGroupQuota~~">Limits</a>.</p>
      * <blockquote>
-     * <p>SecurityGroupId determines the network type of the instance. For example, if the network type of the specified security group is VPC, the instance is of the VPC type, and you must also specify the VSwitchId parameter.</p>
+     * <p>SecurityGroupId determines the network type of the instance. For example, if the network type of the specified security group is VPC, the instance is a VPC-connected instance and the VSwitchId parameter must be specified.</p>
      * </blockquote>
-     * <p>If you do not set LaunchTemplateId or LaunchTemplateName to determine a launch template, the security group ID is required. Take note of the following items:</p>
+     * <p>If you do not specify LaunchTemplateId or LaunchTemplateName to determine a launch template, the security group ID is required. Take note of the following items:</p>
      * <ul>
-     * <li><p>You can set SecurityGroupId to specify one security group, or set SecurityGroupIds.N to specify one or more security groups. However, you cannot set both SecurityGroupId and SecurityGroupIds.N.</p>
+     * <li><p>You can use SecurityGroupId to specify one security group, or use SecurityGroupIds.N to specify one or more security groups. However, you cannot specify both SecurityGroupId and SecurityGroupIds.N.</p>
      * </li>
-     * <li><p>If NetworkInterface.N.InstanceType is set to Primary, you cannot set SecurityGroupId or SecurityGroupIds.N. You can only set NetworkInterface.N.SecurityGroupId or NetworkInterface.N.SecurityGroupIds.N.</p>
+     * <li><p>If NetworkInterface.N.InstanceType is set to Primary, you cannot specify SecurityGroupId or SecurityGroupIds.N. You can only specify NetworkInterface.N.SecurityGroupId or NetworkInterface.N.SecurityGroupIds.N.</p>
      * </li>
      * </ul>
      * 
@@ -763,7 +763,7 @@ public class RunInstancesRequest extends TeaModel {
     public String securityGroupId;
 
     /**
-     * <p>Adds the instance to multiple security groups. The valid values of N depend on the quota of security groups that the instance can join. For more information, see <a href="https://help.aliyun.com/document_detail/101348.html">Security group limits</a>.</p>
+     * <p>Adds the instance to multiple security groups at the same time. The valid values of N depend on the quota of security groups that the instance can join. For more information, see <a href="https://help.aliyun.com/document_detail/101348.html">Security group limits</a>.</p>
      * <p>Note:</p>
      * <ul>
      * <li>You cannot specify both <code>SecurityGroupId</code> and <code>SecurityGroupIds.N</code>.</li>
@@ -776,15 +776,15 @@ public class RunInstancesRequest extends TeaModel {
     /**
      * <p>The protection period of the spot instance. Unit: hours. Valid values:</p>
      * <ul>
-     * <li>1: Alibaba Cloud guarantees that the instance runs for 1 hour after creation and is not automatic release. After 1 hour, the system compares the bid price with the marketplace price in real-time and checks the resource inventory to determine whether to retain or revoke the instance.</li>
-     * <li>0: Alibaba Cloud does not guarantee the runtime of the instance after creation. The system compares the bid price with the marketplace price in real-time and checks the resource inventory to determine whether to retain or revoke the instance.</li>
+     * <li>1: After the instance is created, Alibaba Cloud guarantees that the instance is not automatically released within 1 hour. After 1 hour, the system compares the bid price with the marketplace price in real-time and checks the resource inventory to determine whether to retain or revoke the instance.</li>
+     * <li>0: After the instance is created, Alibaba Cloud does not guarantee the runtime of the instance. The system compares the bid price with the marketplace price in real-time and checks the resource inventory to determine whether to retain or revoke the instance.</li>
      * </ul>
      * <p>Default value: 1.</p>
      * <blockquote>
      * <ul>
-     * <li>This parameter can only be set to 0 or 1.</li>
-     * <li>Spot instances are billed by the second. We recommend that you select an appropriate protection period based on the execution duration of your specific task.</li>
-     * <li>Alibaba Cloud sends you a notification through an ECS system event 5 minutes before the instance is revoke.</li>
+     * <li>This parameter currently only supports 0 or 1.</li>
+     * <li>Spot instances are billed by second. Select an appropriate protection period based on the execution duration of your specific task.</li>
+     * <li>Alibaba Cloud sends a notification through an ECS system event 5 minutes before the instance is revoked.</li>
      * </ul>
      * </blockquote>
      * 
@@ -797,10 +797,10 @@ public class RunInstancesRequest extends TeaModel {
     /**
      * <p>The break mode of the spot instance. Valid values:</p>
      * <ul>
-     * <li><p>Terminate: The instance is released.</p>
+     * <li><p>Terminate: Releases the instance.</p>
      * </li>
-     * <li><p>Stop: The instance enters economical mode.</p>
-     * <p>For more information about economical mode, see <a href="https://help.aliyun.com/document_detail/63353.html">economical mode for pay-as-you-go instances</a>.</p>
+     * <li><p>Stop: Puts the instance into economical mode.</p>
+     * <p>For more information about economical mode, see <a href="https://help.aliyun.com/document_detail/63353.html">Economical mode for pay-as-you-go instances</a>.</p>
      * </li>
      * </ul>
      * <p>Default value: Terminate.</p>
@@ -812,7 +812,7 @@ public class RunInstancesRequest extends TeaModel {
     public String spotInterruptionBehavior;
 
     /**
-     * <p>The maximum hourly price of the instance. The value can contain up to three decimal places. This parameter takes effect when the SpotStrategy parameter is set to SpotWithPriceLimit.</p>
+     * <p>The maximum hourly price of the instance. The value can have up to three decimal places. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit.</p>
      * 
      * <strong>example:</strong>
      * <p>0.97</p>
@@ -821,11 +821,11 @@ public class RunInstancesRequest extends TeaModel {
     public Float spotPriceLimit;
 
     /**
-     * <p>The bidding policy for the pay-as-you-go instance. This parameter takes effect when the InstanceChargeType parameter is set to PostPaid. Valid values:</p>
+     * <p>The bidding policy for the pay-as-you-go instance. This parameter takes effect only when the InstanceChargeType parameter is set to PostPaid. Valid values:</p>
      * <ul>
      * <li>NoSpot: regular pay-as-you-go instance.</li>
      * <li>SpotWithPriceLimit: spot instance with a maximum price limit.</li>
-     * <li>SpotAsPriceGo: spot instance whose price is automatically set by the system based on the current market price.</li>
+     * <li>SpotAsPriceGo: spot instance whose price is automatically offered based on the current market price.</li>
      * </ul>
      * <p>Default value: NoSpot.</p>
      * 
@@ -845,7 +845,7 @@ public class RunInstancesRequest extends TeaModel {
     public String storageSetId;
 
     /**
-     * <p>The maximum number of partitions in the storage set. Valid values: greater than or equal to 1.</p>
+     * <p>The maximum number of partitions in the storage set. Valid values: integers greater than or equal to 1.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -854,7 +854,7 @@ public class RunInstancesRequest extends TeaModel {
     public Integer storageSetPartitionNumber;
 
     /**
-     * <p>The tags of the instance, disks, and primary ENI.</p>
+     * <p>The tag information of the instance, cloud disks, and primary ENI.</p>
      */
     @NameInMap("Tag")
     public java.util.List<RunInstancesRequestTag> tag;
@@ -862,9 +862,9 @@ public class RunInstancesRequest extends TeaModel {
     /**
      * <p>Specifies whether to create the instance on a dedicated host. Valid values:</p>
      * <ul>
-     * <li><p>default: The instance is not created on a dedicated host.</p>
+     * <li><p>default: A non-dedicated host instance is created.</p>
      * </li>
-     * <li><p>host: The instance is created on a dedicated host. If you do not specify <code>DedicatedHostId</code>, Alibaba Cloud automatically selects a dedicated host to place the instance.</p>
+     * <li><p>host: A dedicated host instance is created. If you do not specify <code>DedicatedHostId</code>, Alibaba Cloud automatically selects a dedicated host for the instance.</p>
      * </li>
      * </ul>
      * <p>Default value: default.</p>
@@ -882,8 +882,8 @@ public class RunInstancesRequest extends TeaModel {
      * <li>false: Does not append sequential suffixes.</li>
      * </ul>
      * <p>Default value: false.</p>
-     * <p>If HostName or InstanceName is set in a specified sorting format without the naming suffix name_suffix (that is, the naming format is name_prefix[begin_number,bits]), UniqueSuffix does not take effect, and the names are sorted only in the specified order.</p>
-     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/196048.html">Batch configure sequential instance names or hostnames</a>.</p>
+     * <p>If HostName or InstanceName is set in a specified sorting format and the naming suffix name_suffix is not specified (that is, the naming format is <code>name_prefix[begin_number,bits]</code>), UniqueSuffix does not take effect, and the names are sorted only in the specified order.</p>
+     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/196048.html">Specify sequential instance names or hostnames</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -892,10 +892,10 @@ public class RunInstancesRequest extends TeaModel {
     public Boolean uniqueSuffix;
 
     /**
-     * <p>The instance user data. The data must be Base64-encoded, and the size of the user data before Base64 encoding cannot exceed 32 KB.</p>
+     * <p>The user data of the instance. The data must be encoded in Base64. The maximum size of the custom data before Base64 encoding is 32 KB.</p>
      * <p>For more information about the limits, format, and execution frequency of instance user data, see <a href="https://help.aliyun.com/document_detail/49121.html">Instance user data</a>.</p>
      * <blockquote>
-     * <p>To ensure the security of UserData during transmission, avoid transmitting sensitive data such as passwords and private keys in plaintext. If you need to transmit such information, we recommend that you encrypt the data first, encode it in Base64, and then decrypt it inside the instance to ensure information security.</p>
+     * <p>To ensure the security of UserData during transmission, avoid transmitting sensitive data such as passwords and private keys in plaintext. If you need to transmit such information, encrypt the data first, encode it in Base64, and then decrypt it inside the instance to ensure information security.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -905,12 +905,12 @@ public class RunInstancesRequest extends TeaModel {
     public String userData;
 
     /**
-     * <p>The vSwitch ID. If you create a VPC-type ECS instance, you must specify a vSwitch ID, and the security group and the vSwitch must belong to the same VPC. You can call <a href="https://help.aliyun.com/document_detail/35748.html">DescribeVSwitches</a> to query information about created vSwitches.</p>
+     * <p>The vSwitch ID. If you create a VPC-connected ECS instance, you must specify a vSwitch ID. The security group and the vSwitch must belong to the same VPC. You can call <a href="https://help.aliyun.com/document_detail/35748.html">DescribeVSwitches</a> to query information about created vSwitches.</p>
      * <p>Take note of the following items:</p>
      * <ul>
-     * <li><p>If you set the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter empty, and the system automatically selects the zone where the specified vSwitch resides.</p>
+     * <li><p>If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave ZoneId unspecified, and the system automatically selects the zone where the specified vSwitch resides.</p>
      * </li>
-     * <li><p>If NetworkInterface.N.InstanceType is set to Primary, you cannot set VSwitchId. You can only set NetworkInterface.N.VSwitchId.</p>
+     * <li><p>If NetworkInterface.N.InstanceType is set to Primary, you cannot specify VSwitchId. You can only specify NetworkInterface.N.VSwitchId.</p>
      * </li>
      * </ul>
      * 
@@ -923,7 +923,7 @@ public class RunInstancesRequest extends TeaModel {
     /**
      * <p>The zone ID of the instance. You can call <a href="https://help.aliyun.com/document_detail/25610.html">DescribeZones</a> to obtain the zone list.</p>
      * <blockquote>
-     * <p>If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter empty, and the system automatically selects the zone where the specified vSwitch resides.</p>
+     * <p>If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter unspecified, and the system automatically selects the zone where the specified vSwitch resides.</p>
      * </blockquote>
      * <p>Default value: automatically selected by the system.</p>
      * 
@@ -1591,11 +1591,11 @@ public class RunInstancesRequest extends TeaModel {
         public String numa;
 
         /**
-         * <p>The number of threads per core. The number of vCPUs of the ECS instance is calculated by using the following formula: Number of vCPUs = Value of <code>CpuOptions.Core</code> × Value of <code>CpuOptions.ThreadsPerCore</code>.</p>
+         * <p>The number of CPU threads. The number of vCPUs of the ECS instance is calculated by using the following formula: Number of vCPUs = Value of <code>CpuOptions.Core</code> × Value of <code>CpuOptions.ThreadsPerCore</code>.</p>
          * <ul>
-         * <li><p>A value of 1 for <code>CpuOptions.ThreadsPerCore</code> indicates that CPU hyper-threading is disabled.</p>
+         * <li><p><code>CpuOptions.ThreadsPerCore=1</code> indicates that CPU hyper-threading is disabled.</p>
          * </li>
-         * <li><p>Only specific instance types support the configuration of the number of threads per core.</p>
+         * <li><p>Only specific instance types support configuring the number of CPU threads.</p>
          * </li>
          * </ul>
          * <p>&lt;props=&quot;china&quot;&gt;Valid values and default value: For more information, see <a href="https://help.aliyun.com/document_detail/145895.html">Customize CPU options</a>.</p>
@@ -1609,10 +1609,10 @@ public class RunInstancesRequest extends TeaModel {
         /**
          * <p>The CPU topology type of the instance. Valid values:</p>
          * <ul>
-         * <li>ContinuousCoreToHTMapping: When ContinuousCoreToHTMapping is selected, the hyper-threads (HTs) of the same core in the CPU topology of the instance are continuous.</li>
-         * <li>DiscreteCoreToHTMapping: When DiscreteCoreToHTMapping is selected, the HTs of the same core in the instance are discrete.</li>
+         * <li>ContinuousCoreToHTMapping: The hyper-threads of the same core in the CPU topology of the instance are continuous.</li>
+         * <li>DiscreteCoreToHTMapping: The hyper-threads of the same core in the CPU topology of the instance are discrete.</li>
          * </ul>
-         * <p>Default value: none.</p>
+         * <p>Default value: None.</p>
          * <blockquote>
          * <p>Only specific instance families support this parameter. For more information about the supported instance families, see <a href="https://help.aliyun.com/document_detail/2636059.html">View and modify the CPU topology</a>.</p>
          * </blockquote>
@@ -1624,7 +1624,7 @@ public class RunInstancesRequest extends TeaModel {
         public String topologyType;
 
         /**
-         * <p>The list of allowed CPU platforms, such as CpuOptions.AllowedCpuPlatforms.1=intel.</p>
+         * <p>The list of allowed CPU platforms. Example: CpuOptions.AllowedCpuPlatforms.1=intel.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -1701,7 +1701,7 @@ public class RunInstancesRequest extends TeaModel {
     public static class RunInstancesRequestHibernationOptions extends TeaModel {
         /**
          * <blockquote>
-         * <p>This parameter is in invitational preview and is not yet available for use.</p>
+         * <p>This parameter is in invitational preview and is not available.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1736,17 +1736,17 @@ public class RunInstancesRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The private pool capacity option for instance startup. After an elasticity assurance or capacity reservation takes effect, a private pool capacity is generated for you to select when you start an instance. Valid values:</p>
+         * <p>The private pool capacity option for instance startup. After the elasticity assurance or capacity reservation service takes effect, private pool capacity is generated for you to select when starting an instance. Valid values:</p>
          * <ul>
-         * <li>Open: open mode. The system automatically matches an open private pool capacity. If no eligible private pool capacity is available, the instance is started by using public pool resources. In this mode, you do not need to specify the <code>PrivatePoolOptions.Id</code> parameter.</li>
-         * <li>Target: specified mode. The instance is started by using the specified private pool capacity. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means the <code>PrivatePoolOptions.Id</code> parameter is required.</li>
-         * <li>None: no private pool mode. The instance is started without using private pool capacity.</li>
+         * <li>Open: The system automatically matches open private pool capacity. If no eligible private pool capacity is available, public pool resources are used for startup. In this mode, you do not need to specify the <code>PrivatePoolOptions.Id</code> parameter.</li>
+         * <li>Target: The instance is started by using the specified private pool capacity. If the private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means the <code>PrivatePoolOptions.Id</code> parameter is required.</li>
+         * <li>None: The instance is started without using private pool capacity.</li>
          * </ul>
          * <p>Default value: None.</p>
-         * <p>In any of the following scenarios, the private pool capacity option for instance startup can only be set to <code>None</code> or left empty:</p>
+         * <p>In any of the following scenarios, the private pool capacity option for instance startup can only be set to <code>None</code> or left unspecified:</p>
          * <ul>
-         * <li>Creating a spot instance.</li>
-         * <li>Creating an ECS instance on a dedicated host (DDH).</li>
+         * <li>You create a spot instance.</li>
+         * <li>You create an ECS instance on a dedicated host.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1784,7 +1784,7 @@ public class RunInstancesRequest extends TeaModel {
          * <blockquote>
          * <p>This parameter takes effect only when <code>Tenancy</code> is set to <code>host</code>.</p>
          * </blockquote>
-         * <p>When you specify both a dedicated host (<code>DedicatedHostId</code>) and a dedicated host cluster (<code>SchedulerOptions.DedicatedHostClusterId</code>):</p>
+         * <p>If you specify both a dedicated host (<code>DedicatedHostId</code>) and a dedicated host cluster (<code>SchedulerOptions.DedicatedHostClusterId</code>):</p>
          * <ul>
          * <li>If the dedicated host belongs to the dedicated host cluster, the ECS instance is preferentially deployed on the specified dedicated host.</li>
          * <li>If the dedicated host does not belong to the dedicated host cluster, the ECS instance fails to be created.</li>
@@ -1816,17 +1816,17 @@ public class RunInstancesRequest extends TeaModel {
 
     public static class RunInstancesRequestSecurityOptions extends TeaModel {
         /**
-         * <p>The confidential computing mode. Set the value to Enclave.</p>
-         * <p>When this parameter is set to Enclave, the ECS instance uses Enclave to build a confidential computing environment. Currently, only the c7, g7, and r7 instance families support specifying this parameter to use Enclave-based confidential computing when you call RunInstances. Take note of the following items:</p>
+         * <p>The confidential computing mode. Valid value: Enclave.</p>
+         * <p>If this parameter is set to Enclave, the ECS instance uses Enclave to build a confidential computing environment. Currently, only the c7, g7, and r7 instance families support specifying this parameter when you call <code>RunInstances</code> to use Enclave confidential computing. Take note of the following items:</p>
          * <ul>
          * <li><p>The confidential computing feature is in invitational preview.</p>
          * </li>
-         * <li><p>To create an ECS instance with Enclave-based confidential computing by calling an API operation, you can only call RunInstances. CreateInstance does not support the SecurityOptions.ConfidentialComputingMode parameter.</p>
+         * <li><p>When you create an ECS instance with Enclave confidential computing by calling an API operation, you can only call <code>RunInstances</code>. <code>CreateInstance</code> does not support the <code>SecurityOptions.ConfidentialComputingMode</code> parameter.</p>
          * </li>
-         * <li><p>Enclave-based confidential computing relies on the trusted system (vTPM). When you specify that an ECS instance uses Enclave to build a confidential computing environment, the trusted system is also enabled for the instance. Therefore, when you call this operation and set SecurityOptions.ConfidentialComputingMode to Enclave, the created ECS instance will have both the Enclave-based confidential computing mode and the trusted system enabled, regardless of whether you set SecurityOptions.TrustedSystemMode to vTPM.</p>
+         * <li><p>Enclave confidential computing relies on the trusted system (vTPM). When you specify that an ECS instance uses Enclave to build a confidential computing environment, the trusted system is also enabled for the instance. Therefore, if you set <code>SecurityOptions.ConfidentialComputingMode=Enclave</code> when you call this operation, the created ECS instance will have both the Enclave confidential computing mode and the trusted system enabled, regardless of whether you set <code>SecurityOptions.TrustedSystemMode=vTPM</code>.</p>
          * </li>
          * </ul>
-         * <p>For more information about confidential computing, see <a href="https://help.aliyun.com/document_detail/203433.html">Build a confidential computing environment by using Enclave</a>.</p>
+         * <p>For more information about confidential computing, see <a href="https://help.aliyun.com/document_detail/203433.html">Use Enclave to build a confidential computing environment</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>Enclave</p>
@@ -1835,18 +1835,18 @@ public class RunInstancesRequest extends TeaModel {
         public String confidentialComputingMode;
 
         /**
-         * <p>The trusted system mode. Set the value to vTPM.</p>
+         * <p>The trusted system mode. Valid value: vTPM.</p>
          * <p>Currently, the trusted system mode supports the following instance families:</p>
          * <ul>
          * <li>g7, c7, and r7.</li>
          * <li>Security-enhanced instance families (g7t, c7t, and r7t).</li>
          * </ul>
-         * <p>When you create ECS instances of the preceding instance families, you must configure this parameter. Details:</p>
+         * <p>When you create an ECS instance of the preceding instance families, you must configure this parameter. Take note of the following items:</p>
          * <ul>
-         * <li>If you use the Alibaba Cloud trusted system, set this parameter to vTPM. The trusted verification is completed through the Alibaba Cloud trusted system when the instance starts.</li>
-         * <li>If you do not use the Alibaba Cloud trusted system, you can leave this parameter unspecified. However, note that if the ECS instance you create uses the Enclave-based confidential computing mode (SecurityOptions.ConfidentialComputingMode=Enclave), the trusted system is also enabled for the instance.</li>
-         * <li>To create a trusted ECS instance by calling an API operation, you can only call RunInstances. CreateInstance does not support the SecurityOptions.TrustedSystemMode parameter.<blockquote>
-         * <p>If you specify an instance as a trusted instance when you create it, you can only use images that support the trusted system when you replace the system disk.</p>
+         * <li>If you use the Alibaba Cloud trusted system, set this parameter to vTPM. This allows the instance to complete trusted verification through the Alibaba Cloud trusted system upon startup.</li>
+         * <li>If you do not use the Alibaba Cloud trusted system, you can leave this parameter unspecified. However, if the ECS instance you create uses the Enclave confidential computing mode (<code>SecurityOptions.ConfidentialComputingMode=Enclave</code>), the trusted system is also enabled for the instance.</li>
+         * <li>When you create a trusted ECS instance by calling an API operation, you can only call <code>RunInstances</code>. <code>CreateInstance</code> does not support the <code>SecurityOptions.TrustedSystemMode</code> parameter.<blockquote>
+         * <p>If you specify an instance as a trusted instance when you create it, you can only use an image that supports the trusted system when you replace the system disk.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -1859,7 +1859,7 @@ public class RunInstancesRequest extends TeaModel {
         public String trustedSystemMode;
 
         /**
-         * <p>Specifies whether UEFI Secure Boot is enabled. Valid values:</p>
+         * <p>Specifies whether to enable UEFI Secure Boot. Valid values:</p>
          * <ul>
          * <li>true: Enabled.</li>
          * <li>false: Disabled.</li>
@@ -1925,11 +1925,11 @@ public class RunInstancesRequest extends TeaModel {
          * </ul>
          * <p>Default value description:</p>
          * <ul>
-         * <li>If the instance type specified by <code>InstanceType</code> is a retired and non-I/O optimization instance type, the default value is <code>cloud</code>.</li>
-         * <li>In other cases, the default value is <code>cloud_efficiency</code>. &lt;props=&quot;china&quot;&gt;After January 30, 2026, for instance type that only support <code>cloud_essd</code>, the default value is changed from <code>cloud_efficiency</code> to <code>cloud_essd</code> PL0. For more details, see <a href="https://www.aliyun.com/notice/117844">Announcement</a>.</li>
+         * <li>If <code>InstanceType</code> is a retired and non-I/O optimization instance type, the default value is <code>cloud</code>.</li>
+         * <li>In other cases, the default value is <code>cloud_efficiency</code>.&lt;props=&quot;china&quot;&gt;After January 30, 2026, for instance types that only support <code>cloud_essd</code>, the default value will be changed from <code>cloud_efficiency</code> to <code>cloud_essd</code> PL0. For details, see <a href="https://www.aliyun.com/notice/117844">Announcement</a>.</li>
          * </ul>
          * <blockquote>
-         * <p>This parameter can be set to <code>cloud_essd_entry</code> only when <code>InstanceType</code> is set to <a href="https://help.aliyun.com/document_detail/457079.html">u1, universal instance family</a> (<code>ecs.u1</code>) or <a href="https://help.aliyun.com/document_detail/108489.html">e, economy instance family</a> (<code>ecs.e</code>).</p>
+         * <p>You can set this parameter to <code>cloud_essd_entry</code> only when <code>InstanceType</code> is set to <a href="https://help.aliyun.com/document_detail/457079.html">u1, universal instance family</a> (<code>ecs.u1</code>) or <a href="https://help.aliyun.com/document_detail/108489.html">e, economy instance family</a> (<code>ecs.e</code>).</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1939,7 +1939,7 @@ public class RunInstancesRequest extends TeaModel {
         public String category;
 
         /**
-         * <p>The system disk description. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</p>
+         * <p>The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>SystemDisk_Description</p>
@@ -1948,7 +1948,7 @@ public class RunInstancesRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The system disk name. The name must be 2 to 128 characters in length. It can contain letters (including English and Chinese letters) and digits in the Unicode letter category. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
+         * <p>The name of the system disk. The name must be 2 to 128 characters in length. It can contain letters and digits in the Unicode Letter category. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_ssdSystem</p>
@@ -1957,14 +1957,14 @@ public class RunInstancesRequest extends TeaModel {
         public String diskName;
 
         /**
-         * <p>The performance level settings for the enterprise SSD used as the system disk. Valid values:</p>
+         * <p>The performance level of the ESSD used as the system disk. Valid values:</p>
          * <ul>
-         * <li>PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.</li>
-         * <li>PL1 (default): A single enterprise SSD can deliver up to 50,000 random read/write IOPS.</li>
-         * <li>PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.</li>
-         * <li>PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.</li>
+         * <li>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</li>
+         * <li>PL1 (default): A single disk can deliver up to 50,000 random read/write IOPS.</li>
+         * <li>PL2: A single disk can deliver up to 100,000 random read/write IOPS.</li>
+         * <li>PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.</li>
          * </ul>
-         * <p>For more information about how to select an enterprise SSD performance level, see <a href="https://help.aliyun.com/document_detail/122389.html">enterprise SSDs</a>.</p>
+         * <p>For more information about how to select an ESSD performance level, see <a href="https://help.aliyun.com/document_detail/122389.html">enterprise SSD</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>PL0</p>
@@ -1976,7 +1976,7 @@ public class RunInstancesRequest extends TeaModel {
          * <p>The size of the system disk. Unit: GiB. Valid values:</p>
          * <ul>
          * <li>Basic disk: 20 to 500.</li>
-         * <li>enterprise SSD:<ul>
+         * <li>ESSD:<ul>
          * <li>PL0: 1 to 2048.</li>
          * <li>PL1: 20 to 2048.</li>
          * <li>PL2: 461 to 2048.</li>
@@ -1986,7 +1986,7 @@ public class RunInstancesRequest extends TeaModel {
          * <li>ESSD AutoPL disk: 1 to 2048.</li>
          * <li>Other disk categories: 20 to 2048.</li>
          * </ul>
-         * <p>The value of this parameter must be greater than or equal to max{1, ImageSize}.</p>
+         * <p>The value must be greater than or equal to max{1, ImageSize}.</p>
          * <p>Default value: max{40, the size of the image specified by the <code>ImageId</code> parameter}.</p>
          * 
          * <strong>example:</strong>
@@ -2013,7 +2013,7 @@ public class RunInstancesRequest extends TeaModel {
 
         /**
          * <blockquote>
-         * <p>This parameter is not yet available for use.</p>
+         * <p>This parameter is not available.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2035,7 +2035,7 @@ public class RunInstancesRequest extends TeaModel {
          * <p>System disk encryption during instance creation is not supported in Zone D of the China (Hong Kong) region and Zone A of the Singapore region.</p>
          * </blockquote>
          * <blockquote>
-         * <p>Notice: When you use a shared encrypted image to create a disk based on an encrypted snapshot, you must set the Encrypted request parameter of the disk to true. This ensures that the created disk uses the key of the shared image recipient.</p>
+         * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted of the cloud disk as true to ensure that the created cloud disk uses the key of the shared image recipient.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2047,12 +2047,24 @@ public class RunInstancesRequest extends TeaModel {
         /**
          * <p>The ID of the KMS key used to encrypt the system disk.</p>
          * <blockquote>
-         * <p>If you set Encrypted to true but do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+         * <p>If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
          * <ul>
-         * <li>If the disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
-         * <li>If the disk is created from a shared encrypted snapshot, the service key is used by default.</li>
-         * <li>If the disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
+         * <li><ul>
+         * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
+         * </ul>
+         * </li>
+         * <li><ul>
+         * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
+         * </ul>
+         * </li>
+         * <li><ul>
+         * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
+         * </ul>
+         * </li>
+         * <li><ul>
          * <li>In other cases, the service key is used by default.</li>
+         * </ul>
+         * </li>
          * </ul>
          * </blockquote>
          * 
@@ -2076,7 +2088,7 @@ public class RunInstancesRequest extends TeaModel {
         public Long provisionedIops;
 
         /**
-         * <p>The ID of the dedicated block storage cluster. If you want to use disks in a dedicated block storage cluster as the system disk when you create an ECS instance, specify this parameter.</p>
+         * <p>The ID of the dedicated block storage cluster. If you want to use cloud disk resources in a dedicated block storage cluster as the system disk when you create an ECS instance, specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>dbsc-j5e1sf2vaf5he8m2****</p>
@@ -2190,7 +2202,7 @@ public class RunInstancesRequest extends TeaModel {
     public static class RunInstancesRequestArn extends TeaModel {
         /**
          * <blockquote>
-         * <p>This parameter is not yet available for use.</p>
+         * <p>This parameter is not available.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2201,7 +2213,7 @@ public class RunInstancesRequest extends TeaModel {
 
         /**
          * <blockquote>
-         * <p>This parameter is not yet available for use.</p>
+         * <p>This parameter is not available.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2212,7 +2224,7 @@ public class RunInstancesRequest extends TeaModel {
 
         /**
          * <blockquote>
-         * <p>This parameter is not yet available for use.</p>
+         * <p>This parameter is not available.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2254,7 +2266,7 @@ public class RunInstancesRequest extends TeaModel {
 
     public static class RunInstancesRequestClockOptions extends TeaModel {
         /**
-         * <p>The Precision Time Protocol (PTP) status. Valid values:</p>
+         * <p>The PTP status. Valid values:</p>
          * <ul>
          * <li><p>enabled: Enables PTP.</p>
          * </li>
@@ -2311,26 +2323,26 @@ public class RunInstancesRequest extends TeaModel {
         public Boolean burstingEnabled;
 
         /**
-         * <p>Specifies the category of data disk N. Valid values:</p>
+         * <p>The category of data disk N. Valid values:</p>
          * <ul>
          * <li>cloud_efficiency: ultra disk.</li>
          * <li>cloud_ssd: standard SSD.</li>
          * <li>cloud_essd: ESSD.</li>
          * <li>cloud: basic disk.</li>
          * <li>cloud_auto: ESSD AutoPL disk.</li>
-         * <li>cloud_regional_disk_auto: regional Enterprise SSD (ESSD).</li>
+         * <li>cloud_regional_disk_auto: regional ESSD.</li>
          * <li>cloud_essd_entry: ESSD Entry disk.<blockquote>
-         * <p>This value is supported only when <code>InstanceType</code> is set to an instance type in the <code>ecs.u1</code> or <code>ecs.e</code> instance family.</p>
+         * <p>This value is supported only when <code>InstanceType</code> is specified as an instance type in the <code>ecs.u1</code> or <code>ecs.e</code> instance family.</p>
          * </blockquote>
          * </li>
-         * <li>elastic_ephemeral_disk_standard: standard elastic ephemeral disk.</li>
-         * <li>elastic_ephemeral_disk_premium: premium elastic ephemeral disk.</li>
+         * <li>elastic_ephemeral_disk_standard: Elastic Ephemeral Disk - Standard Edition.</li>
+         * <li>elastic_ephemeral_disk_premium: Elastic Ephemeral Disk - Premium Edition.</li>
          * </ul>
          * <p>For I/O optimized instances, the default value is cloud_efficiency. For non-I/O optimized instances, the default value is cloud.
-         * Default value description:</p>
+         * Default parameter description:</p>
          * <ul>
-         * <li>If the instance type specified by InstanceType is a retired and non-I/O optimized instance type, the default value is <code>cloud</code>.</li>
-         * <li>In other cases, the default value is <code>cloud_efficiency</code>.&lt;props=&quot;china&quot;&gt;After January 30, 2026, if the I/O optimized instance type does not support cloud_auto, the default value is cloud_efficiency. Otherwise, the default value is cloud_auto, and the performance burst feature is enabled by default (which incurs additional fees. For more information, see <a href="~~368372#p_75k_2hp_7gp~~">Billing examples</a>). For more information, see <a href="https://www.aliyun.com/notice/117844">Announcement</a>.</li>
+         * <li>If InstanceType is specified as a retired and non-I/O optimized instance type, the default value is <code>cloud</code>.</li>
+         * <li>In other cases, the default value is <code>cloud_efficiency</code>.&lt;props=&quot;china&quot;&gt;After January 30, 2026, if the I/O optimized instance type does not support cloud_auto, the default value is cloud_efficiency. Otherwise, the default value is cloud_auto, and the performance burst feature is enabled by default (which incurs additional fees. For details, see <a href="~~368372#p_75k_2hp_7gp~~">Billing examples</a>). For details, see <a href="https://www.aliyun.com/notice/117844">Announcement</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2384,7 +2396,7 @@ public class RunInstancesRequest extends TeaModel {
         public String device;
 
         /**
-         * <p>The name of the data disk. The name must be 2 to 128 characters in length and can contain Unicode letters (such as English and Chinese characters) and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
+         * <p>The name of the data disk. The name must be 2 to 128 characters in length and can contain characters in the Letter category of Unicode, including letters, digits, and characters from other languages. It can contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_ssdData</p>
@@ -2394,7 +2406,7 @@ public class RunInstancesRequest extends TeaModel {
 
         /**
          * <blockquote>
-         * <p>This parameter is not yet available for use.</p>
+         * <p>This parameter is not available.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2411,7 +2423,7 @@ public class RunInstancesRequest extends TeaModel {
          * </ul>
          * <p>Default value: false.</p>
          * <blockquote>
-         * <p>Notice: When you use a shared encrypted image to create a disk based on an encrypted snapshot, you must set the Encrypted request parameter of the disk to true. This ensures that the created disk uses the key of the shared image recipient.</p>
+         * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted of the cloud disk as true to ensure that the created cloud disk uses the key of the shared image recipient.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2421,14 +2433,26 @@ public class RunInstancesRequest extends TeaModel {
         public String encrypted;
 
         /**
-         * <p>The ID of the Key Management Service (KMS) key used to encrypt the data disk.</p>
+         * <p>The ID of the KMS key used to encrypt the data disk.</p>
          * <blockquote>
-         * <p>If you set Encrypted to true but do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+         * <p>If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
          * <ul>
-         * <li>If the disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
-         * <li>If the disk is created from a shared encrypted snapshot, the service key is used by default.</li>
-         * <li>If the disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
+         * <li><ul>
+         * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
+         * </ul>
+         * </li>
+         * <li><ul>
+         * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
+         * </ul>
+         * </li>
+         * <li><ul>
+         * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
+         * </ul>
+         * </li>
+         * <li><ul>
          * <li>In other cases, the service key is used by default.</li>
+         * </ul>
+         * </li>
          * </ul>
          * </blockquote>
          * 
@@ -2439,14 +2463,14 @@ public class RunInstancesRequest extends TeaModel {
         public String KMSKeyId;
 
         /**
-         * <p>Sets the performance level of the ESSD when it is used as a data disk. The value of N must be the same as the value of N in <code>DataDisk.N.Category=cloud_essd</code>. Valid values:</p>
+         * <p>When you create an ESSD as a data disk, specify the performance level of the disk. The value of N must be the same as the value of N in <code>DataDisk.N.Category=cloud_essd</code>. Valid values:</p>
          * <ul>
          * <li>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</li>
          * <li>PL1 (default): A single ESSD can deliver up to 50,000 random read/write IOPS.</li>
          * <li>PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.</li>
          * <li>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</li>
          * </ul>
-         * <p>For more information about how to select the performance level of an ESSD, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</p>
+         * <p>For more information about how to select an ESSD performance level, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>PL1</p>
@@ -2495,7 +2519,7 @@ public class RunInstancesRequest extends TeaModel {
 
         /**
          * <p>The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16.</p>
-         * <p>If you specify the <code>DataDisk.N.SnapshotId</code> parameter, the <code>DataDisk.N.Size</code> parameter is ignored. The size of the created disk is the same as the size of the specified snapshot. You cannot use snapshots created on or before July 15, 2013. Otherwise, the request is rejected and an error is returned.</p>
+         * <p>If you specify the <code>DataDisk.N.SnapshotId</code> parameter, the <code>DataDisk.N.Size</code> parameter is ignored. The size of the created cloud disk is the same as the size of the specified snapshot. You cannot use snapshots created on or before July 15, 2013. Otherwise, the request is rejected with an error.</p>
          * 
          * <strong>example:</strong>
          * <p>s-bp17441ohwka0yuh****</p>
@@ -2504,7 +2528,7 @@ public class RunInstancesRequest extends TeaModel {
         public String snapshotId;
 
         /**
-         * <p>The ID of the dedicated block storage cluster. If you want to use disks in a dedicated block storage cluster as data disks when you create an ECS instance, specify this parameter.</p>
+         * <p>The ID of the dedicated block storage cluster. If you want to use cloud disk resources in a dedicated block storage cluster as data disks when you create an ECS instance, specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>dbsc-j5e1sf2vaf5he8m2****</p>
@@ -2641,11 +2665,11 @@ public class RunInstancesRequest extends TeaModel {
 
     public static class RunInstancesRequestImageOptions extends TeaModel {
         /**
-         * <p>Specifies whether the instance that uses the image supports logons by using the ecs-user username. Valid values:</p>
+         * <p>Specifies whether the instance that uses this image supports logon as the ecs-user user. Valid values:</p>
          * <ul>
-         * <li><p>true: Supports logons by using the ecs-user username.</p>
+         * <li><p>true: Supports logon as the ecs-user user.</p>
          * </li>
-         * <li><p>false: Does not support logons by using the ecs-user username.</p>
+         * <li><p>false: Does not support logon as the ecs-user user.</p>
          * </li>
          * </ul>
          * 
@@ -2691,12 +2715,12 @@ public class RunInstancesRequest extends TeaModel {
         public Boolean deleteOnRelease;
 
         /**
-         * <p>The description of the Elastic Network Interface (ENI).</p>
-         * <p>Take note of the following items:</p>
+         * <p>The description of the ENI.</p>
+         * <p>Note:</p>
          * <ul>
-         * <li>The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of NICs supported by the target instance type.</li>
+         * <li>The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.</li>
          * <li>The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</li>
-         * <li>If <code>NetworkInterface.N.InstanceType</code> is set to <code>Primary</code>, you do not need to set this parameter.</li>
+         * <li>If <code>NetworkInterface.N.InstanceType</code> is specified as <code>Primary</code>, you do not need to specify this parameter.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2706,7 +2730,7 @@ public class RunInstancesRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The type of the Elastic Network Interface (ENI). The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of NICs supported by the target instance type.</p>
+         * <p>The ENI type. The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.</p>
          * <p>Valid values:</p>
          * <ul>
          * <li>Primary: primary ENI.</li>
@@ -2721,7 +2745,7 @@ public class RunInstancesRequest extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. That is, the valid values of the second N are 1 to 10.</p>
+         * <p>Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. Valid values of the second N: 1 to 10.</p>
          * <p>Example: <code>Ipv6Address.1=2001:db8:1234:1a00::***</code></p>
          * <p>Note:</p>
          * <ul>
@@ -2751,12 +2775,12 @@ public class RunInstancesRequest extends TeaModel {
         public Long ipv6AddressCount;
 
         /**
-         * <p>The index of the network card specified for the network interface controller (NIC).</p>
-         * <p>Take note of the following items:</p>
+         * <p>The index of the physical network card specified for the network interface controller (NIC).</p>
+         * <p>Note:</p>
          * <ul>
-         * <li>Only specific instance types support specifying the network card index.</li>
-         * <li>When NetworkInterface.N.InstanceType is set to Primary, for instance types that support network cards, if you set this parameter, you can only set it to 0.</li>
-         * <li>When NetworkInterface.N.InstanceType is set to Secondary or left empty, for instance types that support network cards, you can set this parameter based on the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a>.</li>
+         * <li>Only specific instance types support specifying the physical network card index.</li>
+         * <li>When NetworkInterface.N.InstanceType is specified as Primary, if the instance type supports physical network cards and you specify this parameter, you can only specify it as 0.</li>
+         * <li>When NetworkInterface.N.InstanceType is specified as Secondary or left empty, if the instance type supports physical network cards, you can specify this parameter based on the instance family. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2766,10 +2790,10 @@ public class RunInstancesRequest extends TeaModel {
         public Integer networkCardIndex;
 
         /**
-         * <p>The ID of the Elastic Network Interface (ENI) attached to the instance.</p>
-         * <p>After you set this parameter, you can only set <code>Amount</code> to 1.</p>
+         * <p>The ID of the ENI attached to the instance.</p>
+         * <p>After you specify this parameter, the value of <code>Amount</code> can only be 1.</p>
          * <blockquote>
-         * <p>This parameter takes effect only on secondary Elastic Network Interfaces (ENIs). After you specify an existing secondary ENI, you cannot configure other ENI creation parameters.</p>
+         * <p>This parameter takes effect only for secondary ENIs. After you specify an existing secondary ENI, you cannot configure other network interface controller (NIC) creation parameters.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2779,12 +2803,12 @@ public class RunInstancesRequest extends TeaModel {
         public String networkInterfaceId;
 
         /**
-         * <p>The name of the Elastic Network Interface (ENI). The name must be 2 to 128 characters in length and can contain characters in the Unicode letter categorization (including English, Chinese, and digits). It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
-         * <p>Take note of the following items:</p>
+         * <p>The name of the ENI. The name must be 2 to 128 characters in length and can contain characters in the Letter categorization of Unicode, including letters, digits, and characters from other languages. It can contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
+         * <p>Note:</p>
          * <ul>
-         * <li><p>The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of NICs supported by the target instance type.</p>
+         * <li><p>The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.</p>
          * </li>
-         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is set to <code>Primary</code>, you do not need to set this parameter.</p>
+         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is specified as <code>Primary</code>, you do not need to specify this parameter.</p>
          * </li>
          * </ul>
          * 
@@ -2797,12 +2821,12 @@ public class RunInstancesRequest extends TeaModel {
         /**
          * <p>The communication mode of the network interface controller (NIC). Valid values:</p>
          * <ul>
-         * <li>Standard: uses the TCP communication mode.</li>
-         * <li>HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.</li>
+         * <li>Standard: Uses the TCP communication mode.</li>
+         * <li>HighPerformance: Enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.</li>
          * </ul>
          * <p>Default value: Standard.</p>
          * <blockquote>
-         * <p>The number of Elastic Network Interfaces (ENIs) in RDMA mode cannot exceed the limit of the instance family. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a>.</p>
+         * <p>The number of ENIs in RDMA mode cannot exceed the limit of the instance family. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2812,18 +2836,18 @@ public class RunInstancesRequest extends TeaModel {
         public String networkInterfaceTrafficMode;
 
         /**
-         * <p>Adds an Elastic Network Interface (ENI) and sets the primary IP address.</p>
-         * <p>Take note of the following items:</p>
+         * <p>Adds an ENI and specifies a primary IP address for the ENI.</p>
+         * <p>Note:</p>
          * <ul>
-         * <li><p>The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of NICs supported by the target instance type.</p>
+         * <li><p>The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.</p>
          * <ul>
-         * <li>When you configure one ENI, you can configure one primary ENI or one secondary ENI. If the <code>Amount</code> parameter is set to a value greater than 1, and you configure a primary ENI and set this parameter, consecutive primary IP addresses starting from the specified primary IP address are allocated to multiple ECS instances created in a batch. Note that you cannot attach secondary ENIs to target instances in this case.</li>
-         * <li>Note that if the <code>Amount</code> parameter is set to a value greater than 1 and you have set this parameter for the primary ENI, you cannot configure secondary ENIs (that is, you cannot set <code>NetworkInterface.2.InstanceType</code> to <code>Secondary</code>).</li>
+         * <li>When you configure one ENI, you can configure one primary ENI or one secondary ENI. If the value of the <code>Amount</code> parameter is greater than 1, and you configure a primary ENI and specify this parameter, consecutive primary IP addresses starting from the specified primary IP address are allocated to multiple ECS instances when you batch create target instances. Note that you cannot attach secondary ENIs to the target instances in this case.</li>
+         * <li>Note that if the value of the <code>Amount</code> parameter is greater than 1 and you have specified this parameter for the primary ENI, you cannot configure secondary ENIs (that is, you cannot specify <code>NetworkInterface.2.InstanceType</code> as <code>Secondary</code>).</li>
          * </ul>
          * </li>
-         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is set to <code>Primary</code>, this parameter serves the same purpose as <code>PrivateIpAddress</code>, but you cannot set both <code>PrivateIpAddress</code> and this parameter at the same time.</p>
+         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is specified as <code>Primary</code>, this parameter serves the same purpose as <code>PrivateIpAddress</code>, but you cannot specify both <code>PrivateIpAddress</code> and this parameter.</p>
          * </li>
-         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is set to <code>Secondary</code> or left empty, this parameter specifies the primary IP address for the secondary ENI. By default, an IP address is randomly selected from the vSwitch CIDR block of the vSwitch to which the ENI belongs.</p>
+         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is specified as <code>Secondary</code> or left empty, this parameter specifies the primary IP address for the secondary ENI. By default, an IP address is randomly selected from the vSwitch CIDR block of the vSwitch to which the ENI belongs.</p>
          * </li>
          * </ul>
          * <blockquote>
@@ -2840,16 +2864,16 @@ public class RunInstancesRequest extends TeaModel {
         public String primaryIpAddress;
 
         /**
-         * <p>The number of queues for the Elastic Network Interface (ENI).</p>
-         * <p>Take note of the following items:</p>
+         * <p>The number of ENI queues.</p>
+         * <p>Note:</p>
          * <ul>
-         * <li><p>The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of NICs supported by the target instance type.</p>
+         * <li><p>The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.</p>
          * </li>
-         * <li><p>The value cannot exceed the maximum number of queues per NIC allowed by the target instance type.</p>
+         * <li><p>The value cannot exceed the maximum number of queues per ENI allowed by the instance type.</p>
          * </li>
-         * <li><p>The total number of queues for all NICs of the target instance cannot exceed the total queue quota allowed by the target instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the <code>MaximumQueueNumberPerEni</code> and <code>TotalEniQueueQuantity</code> fields for the maximum number of queues per NIC and the total quota of the target instance type.</p>
+         * <li><p>The total number of queues for all ENIs of the instance cannot exceed the total queue quota allowed by the instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the <code>MaximumQueueNumberPerEni</code> and <code>TotalEniQueueQuantity</code> fields for the maximum number of queues per ENI and the total quota of the instance type.</p>
          * </li>
-         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is set to <code>Primary</code> and you set this parameter, you cannot set the <code>NetworkInterfaceQueueNumber</code> parameter.</p>
+         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is specified as <code>Primary</code> and you specify this parameter, you cannot specify the <code>NetworkInterfaceQueueNumber</code> parameter.</p>
          * </li>
          * </ul>
          * 
@@ -2860,10 +2884,10 @@ public class RunInstancesRequest extends TeaModel {
         public Integer queueNumber;
 
         /**
-         * <p>The number of queues for the RDMA ENI.</p>
-         * <p>If you want to attach multiple RDMA ENIs to the instance, we recommend that you manually specify QueuePairNumber for each ENI based on the upper limit of <code>QueuePairNumber</code> for RDMA ENIs supported by the instance type and the number of ENIs you plan to use. Make sure that the total number of QueuePairNumber for all ENIs does not exceed the maximum value allowed for the instance type. Call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the upper limit for the instance type.</p>
+         * <p>The number of RDMA ENI queues.</p>
+         * <p>If you want to attach multiple RDMA ENIs to the instance, we recommend that you manually specify the QueuePairNumber for each ENI based on the upper limit of QueuePairNumber for RDMA ENIs supported by the instance type and the planned number of ENIs. Make sure that the total number of QueuePairNumber for all ENIs does not exceed the maximum value allowed by the instance type. Call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the upper limit of the instance type.</p>
          * <blockquote>
-         * <p>Notice: If you do not specify QueuePairNumber for an RDMA ENI, the upper limit of QueuePairNumber for all RDMA ENIs supported by the instance type is used by default. Therefore, after you attach an RDMA ENI for which QueuePairNumber is not specified, you cannot attach more RDMA ENIs (regular ENIs are not subject to this limit).</notice></p>
+         * <p>Notice: If QueuePairNumber is not specified for an RDMA ENI, the upper limit of QueuePairNumber for all RDMA ENIs supported by the instance type is used by default. Therefore, after you attach an RDMA ENI for which QueuePairNumber is not specified, you cannot attach more RDMA ENIs (regular ENIs are not subject to this limit).</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2873,20 +2897,20 @@ public class RunInstancesRequest extends TeaModel {
         public Long queuePairNumber;
 
         /**
-         * <p>The inbound queue depth of the Elastic Network Interface (ENI).</p>
+         * <p>The inbound queue depth of the network interface controller (NIC).</p>
          * <p>&lt;props=&quot;china&quot;&gt;</p>
          * <blockquote>
-         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://selfservice.console.aliyun.com/ticket/createIndex">submit a ticket</a> to apply for whitelist access.</p>
+         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://selfservice.console.aliyun.com/ticket/createIndex">submit a ticket</a> to commit a whitelist application.</p>
          * </blockquote>
          * <p>&lt;props=&quot;intl&quot;&gt;</p>
          * <blockquote>
-         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://smartservice.console.aliyun.com/service/create-ticket-intl">submit a ticket</a> to apply for whitelist access.</p>
+         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://smartservice.console.aliyun.com/service/create-ticket-intl">submit a ticket</a> to commit a whitelist application.</p>
          * </blockquote>
-         * <p>When you use this parameter, take note of the following items:</p>
+         * <p>When you use this parameter, note the following items:</p>
          * <ul>
-         * <li><p>This parameter applies only to ECS instance types of Generation 7 and later.</p>
+         * <li><p>This parameter is applicable only to ECS instance types of Generation 7 and later.</p>
          * </li>
-         * <li><p>This parameter applies only to Linux images.</p>
+         * <li><p>This parameter is applicable only to Linux images.</p>
          * </li>
          * <li><p>A larger inbound queue depth can improve inbound throughput and reduce the packet loss rate, but it consumes more memory.</p>
          * </li>
@@ -2901,8 +2925,8 @@ public class RunInstancesRequest extends TeaModel {
         /**
          * <p>The number of secondary private IPv4 addresses to allocate to the network interface controller (NIC). Valid values: 1 to 49.</p>
          * <ul>
-         * <li>The value cannot exceed the limit on the number of IP addresses for the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a>.</li>
-         * <li><code>NetworkInterface.N.SecondaryPrivateIpAddressCount</code> specifies the number of secondary private IPv4 addresses to allocate to the network interface controller (NIC) (excluding the primary private IP address of the NIC). The system randomly allocates the addresses from the active CIDR block of the vSwitch (<code>NetworkInterface.N.VSwitchId</code>) to which the NIC belongs.</li>
+         * <li>The value cannot exceed the limit on the number of IP addresses for the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</li>
+         * <li><code>NetworkInterface.N.SecondaryPrivateIpAddressCount</code> is used to allocate the number of secondary private IPv4 addresses to the network interface controller (NIC) (excluding the primary private IP address of the network interface controller (NIC)). The system randomly allocates the addresses from the available CIDR block of the vSwitch (<code>NetworkInterface.N.VSwitchId</code>) to which the network interface controller (NIC) belongs.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2912,14 +2936,14 @@ public class RunInstancesRequest extends TeaModel {
         public Integer secondaryPrivateIpAddressCount;
 
         /**
-         * <p>The ID of the security group to which the Elastic Network Interface (ENI) belongs.</p>
-         * <p>Take note of the following items:</p>
+         * <p>The ID of the security group to which the ENI belongs.</p>
+         * <p>Note:</p>
          * <ul>
-         * <li><p>The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of NICs supported by the target instance type.</p>
+         * <li><p>The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.</p>
          * </li>
-         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is set to <code>Primary</code>, you must set this parameter. In this case, this parameter serves the same purpose as <code>SecurityGroupId</code>, but you cannot set <code>SecurityGroupId</code>, <code>SecurityGroupIds.N</code>, or <code>NetworkInterface.N.SecurityGroupIds.N</code> at the same time.</p>
+         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is specified as <code>Primary</code>, you must specify this parameter. In this case, this parameter serves the same purpose as <code>SecurityGroupId</code>, but you cannot specify <code>SecurityGroupId</code>, <code>SecurityGroupIds.N</code>, or <code>NetworkInterface.N.SecurityGroupIds.N</code>.</p>
          * </li>
-         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is set to <code>Secondary</code> or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.</p>
+         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is specified as <code>Secondary</code> or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.</p>
          * </li>
          * </ul>
          * 
@@ -2930,16 +2954,16 @@ public class RunInstancesRequest extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The IDs of one or more security groups to which the Elastic Network Interface (ENI) belongs.</p>
+         * <p>The IDs of one or more security groups to which the ENI belongs.</p>
          * <ul>
-         * <li>The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of NICs supported by the target instance type.</li>
-         * <li>The second N indicates that you can specify one or more security group IDs. The value range of N depends on the quota of security groups that the target instance can join. For more information, see <a href="~~25412#SecurityGroupQuota1~~">Security group limits</a>.</li>
+         * <li>The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.</li>
+         * <li>The second N indicates that you can specify one or more security group IDs. The valid values of N depend on the quota of security groups that the instance can join. For more information, see <a href="~~25412#SecurityGroupQuota1~~">Security group limits</a>.</li>
          * </ul>
-         * <p>Take note of the following items:</p>
+         * <p>Note:</p>
          * <ul>
-         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is set to <code>Primary</code>, you must set this parameter or <code>NetworkInterface.N.SecurityGroupId</code>. In this case, this parameter serves the same purpose as <code>SecurityGroupIds.N</code>, but you cannot set <code>SecurityGroupId</code>, <code>SecurityGroupIds.N</code>, or <code>NetworkInterface.N.SecurityGroupId</code> at the same time.</p>
+         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is specified as <code>Primary</code>, you must specify this parameter or <code>NetworkInterface.N.SecurityGroupId</code>. In this case, this parameter serves the same purpose as <code>SecurityGroupIds.N</code>, but you cannot specify <code>SecurityGroupId</code>, <code>SecurityGroupIds.N</code>, or <code>NetworkInterface.N.SecurityGroupId</code>.</p>
          * </li>
-         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is set to <code>Secondary</code> or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.</p>
+         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is specified as <code>Secondary</code> or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.</p>
          * </li>
          * </ul>
          */
@@ -2966,20 +2990,20 @@ public class RunInstancesRequest extends TeaModel {
         public Boolean sourceDestCheck;
 
         /**
-         * <p>The outbound queue depth of the Elastic Network Interface (ENI).</p>
+         * <p>The outbound queue depth of the network interface controller (NIC).</p>
          * <p>&lt;props=&quot;china&quot;&gt;</p>
          * <blockquote>
-         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://selfservice.console.aliyun.com/ticket/createIndex">submit a ticket</a> to apply for whitelist access.</p>
+         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://selfservice.console.aliyun.com/ticket/createIndex">submit a ticket</a> to commit a whitelist application.</p>
          * </blockquote>
          * <p>&lt;props=&quot;intl&quot;&gt;</p>
          * <blockquote>
-         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://smartservice.console.aliyun.com/service/create-ticket-intl">submit a ticket</a> to apply for whitelist access.</p>
+         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://smartservice.console.aliyun.com/service/create-ticket-intl">submit a ticket</a> to commit a whitelist application.</p>
          * </blockquote>
-         * <p>When you use this parameter, take note of the following items:</p>
+         * <p>When you use this parameter, note the following items:</p>
          * <ul>
-         * <li><p>This parameter applies only to ECS instance types of Generation 7 and later.</p>
+         * <li><p>This parameter is applicable only to ECS instance types of Generation 7 and later.</p>
          * </li>
-         * <li><p>This parameter applies only to Linux images.</p>
+         * <li><p>This parameter is applicable only to Linux images.</p>
          * </li>
          * <li><p>A larger outbound queue depth can improve outbound throughput and reduce the packet loss rate, but it consumes more memory.</p>
          * </li>
@@ -2992,14 +3016,14 @@ public class RunInstancesRequest extends TeaModel {
         public Integer txQueueSize;
 
         /**
-         * <p>The ID of the vSwitch to which the Elastic Network Interface (ENI) belongs.</p>
-         * <p>Take note of the following items:</p>
+         * <p>The ID of the vSwitch to which the ENI belongs.</p>
+         * <p>Note:</p>
          * <ul>
-         * <li><p>The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of NICs supported by the target instance type.  </p>
+         * <li><p>The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a> or call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.  </p>
          * </li>
-         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is set to <code>Primary</code>, you must set this parameter. In this case, this parameter serves the same purpose as <code>VSwitchId</code>, but you cannot set both <code>VSwitchId</code> and this parameter at the same time.</p>
+         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is specified as <code>Primary</code>, you must specify this parameter. In this case, this parameter serves the same purpose as <code>VSwitchId</code>, but you cannot specify both <code>VSwitchId</code> and this parameter.</p>
          * </li>
-         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is set to <code>Secondary</code> or left empty, this parameter is optional. The default value is the vSwitch to which the ECS instance belongs.</p>
+         * <li><p>If <code>NetworkInterface.N.InstanceType</code> is specified as <code>Secondary</code> or left empty, this parameter is optional. The default value is the vSwitch to which the ECS instance belongs.</p>
          * </li>
          * </ul>
          * 
@@ -3170,7 +3194,7 @@ public class RunInstancesRequest extends TeaModel {
 
     public static class RunInstancesRequestNetworkOptions extends TeaModel {
         /**
-         * <p>The bandwidth weight of the instance. The valid values vary based on the instance type. You can call the DescribeInstanceTypes operation to query the valid values for a specific instance type. The BandwidthWeighting field in the response indicates the supported bandwidth weight levels. You can use the name field in the response as the dictionary value, such as Vpc-L1 and Ebs-L1.</p>
+         * <p>The bandwidth weight of the instance. The valid values vary based on the instance type. You can call the DescribeInstanceTypes operation to query the valid values supported by a specific instance type. The BandwidthWeighting field in the response indicates the bandwidth weight levels supported by the instance type. You can use the name field in the response as the dictionary value, such as Vpc-L1 and Ebs-L1.</p>
          * 
          * <strong>example:</strong>
          * <p>Default</p>
@@ -3181,14 +3205,14 @@ public class RunInstancesRequest extends TeaModel {
         /**
          * <p>Specifies whether to enable the Jumbo Frame feature for the instance. Valid values:</p>
          * <ul>
-         * <li><p>false: Disables the Jumbo Frame feature. The maximum transmission unit (MTU) of all ENIs (including the primary ENI and secondary ENIs) of the instance is set to 1500.</p>
+         * <li><p>false: Disables the Jumbo Frame feature. The MTU value of all ENIs (including the primary ENI and secondary ENIs) of the instance is set to 1500.</p>
          * </li>
-         * <li><p>true: Enables the Jumbo Frame feature. The MTU of all ENIs (including the primary ENI and secondary ENIs) of the instance is set to 8500.</p>
+         * <li><p>true: Enables the Jumbo Frame feature. The MTU value of all ENIs (including the primary ENI and secondary ENIs) of the instance is set to 8500.</p>
          * </li>
          * </ul>
          * <p>Default value: true.</p>
          * <blockquote>
-         * <p>Only specific instance types of the eighth generation and later support the Jumbo Frame feature. For more information, see <a href="https://help.aliyun.com/document_detail/200512.html">ECS instance MTU</a>.</p>
+         * <p>Only specific instance types of Generation 8 and later support the Jumbo Frame feature. For more information, see <a href="https://help.aliyun.com/document_detail/200512.html">ECS instance MTU</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -3284,7 +3308,7 @@ public class RunInstancesRequest extends TeaModel {
         public Boolean enableIpDnsARecord;
 
         /**
-         * <p>Specifies whether to enable or disable the reverse DNS resolution from IPv4 addresses to IP-based domain names. Valid values:</p>
+         * <p>Specifies whether to enable or disable the resolution of IPv4 addresses to IP-based domain names. Valid values:</p>
          * <ul>
          * <li>true: Enables the resolution.</li>
          * <li>false: Disables the resolution.</li>
@@ -3361,7 +3385,7 @@ public class RunInstancesRequest extends TeaModel {
 
     public static class RunInstancesRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the instance, disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the instance, cloud disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:, or contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -3370,7 +3394,7 @@ public class RunInstancesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the instance, disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the instance, cloud disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>
