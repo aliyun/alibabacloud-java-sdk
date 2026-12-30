@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetEgressProxyRuleGroupAttributeRequest extends TeaModel {
     /**
+     * <p>The ID of the egress proxy rule group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

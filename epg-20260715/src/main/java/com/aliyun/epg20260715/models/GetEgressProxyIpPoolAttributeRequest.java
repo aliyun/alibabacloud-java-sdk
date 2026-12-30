@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetEgressProxyIpPoolAttributeRequest extends TeaModel {
     /**
+     * <p>The ID of the egress proxy IP pool.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

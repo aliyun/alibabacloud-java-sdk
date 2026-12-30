@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class DeleteEgressProxyConfigurationRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can generate the value of this parameter on the client side. The value must be unique across different requests. The client token can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</p>
+     * <p><strong>Note</strong>: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,11 +18,11 @@ public class DeleteEgressProxyConfigurationRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform only a dry run on the request. Valid values:</p>
+     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: sends a check request and does not delete the configuration. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, an error is returned. If the check succeeds, the DryRunOperation error code is returned.</p>
+     * <li><p><strong>true</strong>: The system sends a dry run request and does not delete the configuration. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the check, an error is returned. If the request passes the check, the DryRunOperation error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): sends a regular request. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed.</p>
+     * <li><p><strong>false</strong> (default): The system sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.</p>
      * </li>
      * </ul>
      * 
@@ -33,7 +33,7 @@ public class DeleteEgressProxyConfigurationRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The ID of the egress proxy configuration.</p>
+     * <p>The ID of the egress configuration.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

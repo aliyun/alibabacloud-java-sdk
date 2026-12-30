@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class UpdateEgressProxyConfigurationAttributeResponseBody extends TeaModel {
     /**
+     * <p>The ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>019F3A67-2D1B-537B-B08D-B2DEB69E8E8B</p>
      */

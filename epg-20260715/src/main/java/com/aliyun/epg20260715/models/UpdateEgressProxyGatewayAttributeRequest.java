@@ -4,17 +4,29 @@ package com.aliyun.epg20260715.models;
 import com.aliyun.tea.*;
 
 public class UpdateEgressProxyGatewayAttributeRequest extends TeaModel {
+    /**
+     * <p>The listeners to add.</p>
+     * <p>Listeners in the same gateway instance cannot use the same port.</p>
+     */
     @NameInMap("AddListenerProperties")
     public java.util.List<UpdateEgressProxyGatewayAttributeRequestAddListenerProperties> addListenerProperties;
 
     /**
+     * <p>The client token that is used to ensure the idempotence of the request.</p>
+     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <blockquote>
+     * <p>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
-     * <p>123e4567-e89b-12d3-a456-426614174000</p>
+     * <p>5A2CFF0E-5718-45B5-9D4D-70B******</p>
      */
     @NameInMap("ClientToken")
     public String clientToken;
 
     /**
+     * <p>The ID of the default egress IP pool.</p>
+     * 
      * <strong>example:</strong>
      * <p>eppool-gw80d96a96ca0b00****</p>
      */
@@ -22,6 +34,9 @@ public class UpdateEgressProxyGatewayAttributeRequest extends TeaModel {
     public String defaultEgressProxyIpPoolId;
 
     /**
+     * <p>The description of the egress proxy gateway instance.</p>
+     * <p>The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).</p>
+     * 
      * <strong>example:</strong>
      * <p>testEpg</p>
      */
@@ -29,6 +44,14 @@ public class UpdateEgressProxyGatewayAttributeRequest extends TeaModel {
     public String description;
 
     /**
+     * <p>Specifies whether to perform a dry run. Valid values:</p>
+     * <ul>
+     * <li><p><strong>true</strong>: performs a dry run without updating the gateway information. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</p>
+     * </li>
+     * <li><p><strong>false</strong> (default): performs a dry run and sends the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</p>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>false</p>
      */
@@ -36,6 +59,7 @@ public class UpdateEgressProxyGatewayAttributeRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
+     * <p>The ID of the egress proxy gateway instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,15 +69,24 @@ public class UpdateEgressProxyGatewayAttributeRequest extends TeaModel {
     public String egressProxyGatewayId;
 
     /**
+     * <p>The name of the egress proxy gateway instance.</p>
+     * <p>The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain Chinese characters, letters, digits, periods (.), underscores (_), and hyphens (-).</p>
+     * 
      * <strong>example:</strong>
      * <p>testEpg</p>
      */
     @NameInMap("EgressProxyGatewayName")
     public String egressProxyGatewayName;
 
+    /**
+     * <p>The listeners to remove.</p>
+     */
     @NameInMap("RemoveListenerProperties")
     public java.util.List<UpdateEgressProxyGatewayAttributeRequestRemoveListenerProperties> removeListenerProperties;
 
+    /**
+     * <p>The TLS interception configuration of the egress proxy gateway instance.</p>
+     */
     @NameInMap("TlsInterceptProperties")
     public UpdateEgressProxyGatewayAttributeRequestTlsInterceptProperties tlsInterceptProperties;
 
@@ -136,15 +169,24 @@ public class UpdateEgressProxyGatewayAttributeRequest extends TeaModel {
 
     public static class UpdateEgressProxyGatewayAttributeRequestAddListenerProperties extends TeaModel {
         /**
+         * <p>The listener port number.</p>
+         * <p>Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>17486</p>
+         * <p>80</p>
          */
         @NameInMap("Port")
         public Integer port;
 
         /**
+         * <p>The protocol type of the listener. Valid values:</p>
+         * <ul>
+         * <li><p><strong>HTTP</strong>: HTTP.</p>
+         * </li>
+         * <li><p><strong>HTTPS</strong>: HTTPS.</p>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -178,19 +220,28 @@ public class UpdateEgressProxyGatewayAttributeRequest extends TeaModel {
 
     public static class UpdateEgressProxyGatewayAttributeRequestRemoveListenerProperties extends TeaModel {
         /**
+         * <p>The listener port number.</p>
+         * <p>Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>32720</p>
+         * <p>8080</p>
          */
         @NameInMap("Port")
         public Integer port;
 
         /**
+         * <p>The protocol type of the listener. Valid values:</p>
+         * <ul>
+         * <li><p><strong>HTTP</strong>: HTTP.</p>
+         * </li>
+         * <li><p><strong>HTTPS</strong>: HTTPS.</p>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>HTTP</p>
+         * <p>HTTPS</p>
          */
         @NameInMap("Protocol")
         public String protocol;
@@ -220,6 +271,12 @@ public class UpdateEgressProxyGatewayAttributeRequest extends TeaModel {
 
     public static class UpdateEgressProxyGatewayAttributeRequestTlsInterceptProperties extends TeaModel {
         /**
+         * <p>The ID of the private CA certificate.</p>
+         * <ul>
+         * <li>This parameter is required when <strong>TlsInterceptMode</strong> is set to <strong>enable</strong>.</li>
+         * <li>Do not specify this parameter when <strong>TlsInterceptMode</strong> is set to <strong>disable</strong>.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>1f01a6f9-a0e7-64e5-9d3c-29c056****</p>
          */
@@ -227,6 +284,13 @@ public class UpdateEgressProxyGatewayAttributeRequest extends TeaModel {
         public String privateCaCertificateId;
 
         /**
+         * <p>Specifies whether to enable TLS interception. Valid values:</p>
+         * <ul>
+         * <li><p><strong>enable</strong>: enables TLS interception.</p>
+         * </li>
+         * <li><p><strong>disable</strong>: disables TLS interception.</p>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

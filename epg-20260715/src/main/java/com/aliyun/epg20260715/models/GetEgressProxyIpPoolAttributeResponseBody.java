@@ -5,6 +5,14 @@ import com.aliyun.tea.*;
 
 public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
     /**
+     * <p>The address type of the egress proxy IP pool. Valid values:</p>
+     * <ul>
+     * <li><p><strong>Intranet</strong>: private IP address. Only private IPv4 addresses (PrivateIpv4Address) within a vSwitch can be added.</p>
+     * </li>
+     * <li><p><strong>Internet</strong>: public IP address. Only elastic IP addresses (EipAllocationId) can be added.</p>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>Intranet</p>
      */
@@ -12,6 +20,8 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
     public String addressType;
 
     /**
+     * <p>The time when the egress proxy IP pool was created. The time is displayed in UTC in the <code>YYYY-MM-DDThh:mm:ssZ</code> format.</p>
+     * 
      * <strong>example:</strong>
      * <p>2022-07-02T02:49:05Z</p>
      */
@@ -19,6 +29,8 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
     public String createTime;
 
     /**
+     * <p>The description of the egress proxy IP pool. The description must be 2 to 256 characters in length and can contain Chinese characters and letters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).</p>
+     * 
      * <strong>example:</strong>
      * <p>testEpg</p>
      */
@@ -26,6 +38,8 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
     public String description;
 
     /**
+     * <p>The ID of the egress proxy gateway to which the egress proxy IP pool belongs.</p>
+     * 
      * <strong>example:</strong>
      * <p>epg-gw80bb6a94f835db****</p>
      */
@@ -33,6 +47,8 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
     public String egressProxyGatewayId;
 
     /**
+     * <p>The ID of the egress proxy IP pool.</p>
+     * 
      * <strong>example:</strong>
      * <p>eppool-gw80d96a96ca0b00****</p>
      */
@@ -40,6 +56,8 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
     public String egressProxyIpPoolId;
 
     /**
+     * <p>The name of the egress proxy IP pool. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
+     * 
      * <strong>example:</strong>
      * <p>testEpg</p>
      */
@@ -47,6 +65,16 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
     public String egressProxyIpPoolName;
 
     /**
+     * <p>The hash factor used for consistent hashing scheduling. This parameter is returned only when the Scheduler parameter is set to ConsistentHash. Valid values:</p>
+     * <ul>
+     * <li><p><strong>SourceIP</strong>: source IP address.</p>
+     * </li>
+     * <li><p><strong>FiveTuple</strong>: 5-tuple.</p>
+     * </li>
+     * <li><p><strong>HttpHeader</strong>: HTTP request header.</p>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>SourceIP</p>
      */
@@ -54,6 +82,8 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
     public String hashFactor;
 
     /**
+     * <p>The name of the custom hash request header. This parameter is returned only when the HashFactor parameter is set to HttpHeader.</p>
+     * 
      * <strong>example:</strong>
      * <p>X-Forwarded-For</p>
      */
@@ -61,6 +91,8 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
     public String hashHeaderName;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>01A05AB8-D4FC-5B68-B645-5BA513A94F36</p>
      */
@@ -68,6 +100,14 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The scheduling algorithm for egress IP addresses, which determines how an egress IP address is selected from the IP pool. Valid values:</p>
+     * <ul>
+     * <li><p><strong>Random</strong>: random scheduling.</p>
+     * </li>
+     * <li><p><strong>ConsistentHash</strong>: consistent hashing. If this value is used, the hash factor HashFactor is also returned.</p>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>Random</p>
      */
@@ -75,15 +115,31 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
     public String scheduler;
 
     /**
+     * <p>The status of the egress proxy IP pool. Valid values:</p>
+     * <ul>
+     * <li><p><strong>Provisioning</strong>: The pool is being created.</p>
+     * </li>
+     * <li><p><strong>Available</strong>: The pool is available.</p>
+     * </li>
+     * <li><p><strong>Configuring</strong>: The pool is being reconfigured.</p>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
-     * <p>Active</p>
+     * <p>Available</p>
      */
     @NameInMap("Status")
     public String status;
 
+    /**
+     * <p>The list of tags.</p>
+     */
     @NameInMap("Tags")
     public java.util.List<GetEgressProxyIpPoolAttributeResponseBodyTags> tags;
 
+    /**
+     * <p>The list of zone and vSwitch mappings for the egress proxy IP pool, including the IP addresses in each zone.</p>
+     */
     @NameInMap("ZoneMappings")
     public java.util.List<GetEgressProxyIpPoolAttributeResponseBodyZoneMappings> zoneMappings;
 
@@ -198,15 +254,19 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
 
     public static class GetEgressProxyIpPoolAttributeResponseBodyTags extends TeaModel {
         /**
+         * <p>The tag key. The key can be up to 128 characters in length, cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * 
          * <strong>example:</strong>
-         * <p>epg</p>
+         * <p>testKey</p>
          */
         @NameInMap("Key")
         public String key;
 
         /**
+         * <p>The tag value. The value can be up to 256 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>testValue</p>
          */
         @NameInMap("Value")
         public String value;
@@ -236,6 +296,8 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
 
     public static class GetEgressProxyIpPoolAttributeResponseBodyZoneMappingsIpAddresses extends TeaModel {
         /**
+         * <p>The ID of the elastic IP address (EIP) instance. This parameter is returned when the AddressType parameter is set to Internet.</p>
+         * 
          * <strong>example:</strong>
          * <p>eip-2zep1zbmxnvoyt1vsj****</p>
          */
@@ -243,6 +305,8 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
         public String eipAllocationId;
 
         /**
+         * <p>The private IPv4 address. When the AddressType parameter is set to Intranet, this is a private IPv4 address within the vSwitch CIDR block.</p>
+         * 
          * <strong>example:</strong>
          * <p>192.168.10.1</p>
          */
@@ -250,6 +314,8 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
         public String privateIpv4Address;
 
         /**
+         * <p>The public IPv4 address. When the AddressType parameter is set to Internet, this is the public IPv4 address that corresponds to the elastic IP address (EIP).</p>
+         * 
          * <strong>example:</strong>
          * <p>48.101.2.1</p>
          */
@@ -288,10 +354,15 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
     }
 
     public static class GetEgressProxyIpPoolAttributeResponseBodyZoneMappings extends TeaModel {
+        /**
+         * <p>The list of IP addresses in the zone.</p>
+         */
         @NameInMap("IpAddresses")
         public java.util.List<GetEgressProxyIpPoolAttributeResponseBodyZoneMappingsIpAddresses> ipAddresses;
 
         /**
+         * <p>The ID of the vSwitch that corresponds to the zone. Private IPv4 addresses are allocated from the CIDR block of this vSwitch.</p>
+         * 
          * <strong>example:</strong>
          * <p>vsw-uf64h3tjn2xsd94mb****</p>
          */
@@ -299,6 +370,8 @@ public class GetEgressProxyIpPoolAttributeResponseBody extends TeaModel {
         public String vSwitchId;
 
         /**
+         * <p>The zone ID. You can call the DescribeZones operation to query information about zones in a region.</p>
+         * 
          * <strong>example:</strong>
          * <p>cn-guangzhou-b</p>
          */

@@ -17,7 +17,7 @@ public class ListEgressProxyConfigurationsRequest extends TeaModel {
     public java.util.List<String> egressProxyConfigurationNames;
 
     /**
-     * <p>The maximum number of entries to return per page during paging in a paged query. Valid values: 0 to 1000. Default value: 20.</p>
+     * <p>The maximum number of entries to return per page for paging. Valid values: 0 to 1000. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -26,10 +26,10 @@ public class ListEgressProxyConfigurationsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query. Valid values:</p>
+     * <p>The token used to query the next page of results. Valid values:</p>
      * <ul>
-     * <li>Leave this parameter empty for the first query or when no next query is required.</li>
-     * <li>If a next query is required, set this parameter to the value of NextToken returned from the previous API call.</li>
+     * <li>Leave this parameter empty for the first query or when no subsequent query is required.</li>
+     * <li>If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,7 @@ public class ListEgressProxyConfigurationsRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The number of entries to skip during paging in a paged query. The value must be greater than or equal to 0. Default value: 0.</p>
+     * <p>The number of entries to skip for paging. The value must be greater than or equal to 0. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -63,7 +63,7 @@ public class ListEgressProxyConfigurationsRequest extends TeaModel {
      * </li>
      * <li><p><strong>Available</strong>: The egress proxy configuration is available.</p>
      * </li>
-     * <li><p><strong>Configuring</strong>: The specifications of the egress proxy configuration are being changed.</p>
+     * <li><p><strong>Configuring</strong>: The egress proxy configuration is being modified.</p>
      * </li>
      * </ul>
      * 

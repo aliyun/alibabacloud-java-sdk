@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AttachEgressProxyRuleGroupsToConfigurationResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>11E669F9-B301-575C-AB02-C54E41ADFA4B</p>

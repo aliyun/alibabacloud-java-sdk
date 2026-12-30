@@ -11,7 +11,7 @@ public class ListEgressProxyConfigurationsResponseBody extends TeaModel {
     public java.util.List<ListEgressProxyConfigurationsResponseBodyEgressProxyConfigurations> egressProxyConfigurations;
 
     /**
-     * <p>The maximum number of entries returned for the current request.</p>
+     * <p>The maximum number of entries returned for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -20,10 +20,10 @@ public class ListEgressProxyConfigurationsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query. Valid values:</p>
+     * <p>The token used to query the next page of results. Valid values:</p>
      * <ul>
-     * <li>If NextToken is empty, no next query is required.</li>
-     * <li>If NextToken is returned, the value indicates the token for the next query.</li>
+     * <li>If NextToken is empty, no subsequent query is required.</li>
+     * <li>If NextToken has a value, the value is the token used to start the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -148,7 +148,7 @@ public class ListEgressProxyConfigurationsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The description of the egress proxy configuration. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
+         * <p>The description of the egress proxy configuration. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
          * 
          * <strong>example:</strong>
          * <p>testEpg</p>
@@ -166,7 +166,7 @@ public class ListEgressProxyConfigurationsResponseBody extends TeaModel {
         public String egressProxyConfigurationId;
 
         /**
-         * <p>The name of the egress proxy configuration. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
+         * <p>The name of the egress proxy configuration. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>testEpg</p>
@@ -190,7 +190,7 @@ public class ListEgressProxyConfigurationsResponseBody extends TeaModel {
          * </li>
          * <li><p><strong>Available</strong>: The egress proxy configuration is available.</p>
          * </li>
-         * <li><p><strong>Configuring</strong>: The specifications of the egress proxy configuration are being changed.</p>
+         * <li><p><strong>Configuring</strong>: The egress proxy configuration is being modified.</p>
          * </li>
          * </ul>
          * 

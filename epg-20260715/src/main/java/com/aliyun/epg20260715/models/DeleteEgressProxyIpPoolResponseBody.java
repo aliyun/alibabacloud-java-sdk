@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteEgressProxyIpPoolResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>01A05ABB-C838-53FE-A5BB-D8475117BE6D</p>

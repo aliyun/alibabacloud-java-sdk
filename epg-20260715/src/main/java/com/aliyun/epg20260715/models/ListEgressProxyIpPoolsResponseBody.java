@@ -4,10 +4,15 @@ package com.aliyun.epg20260715.models;
 import com.aliyun.tea.*;
 
 public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
+    /**
+     * <p>The list of egress proxy IP pools.</p>
+     */
     @NameInMap("EgressProxyIpPools")
     public java.util.List<ListEgressProxyIpPoolsResponseBodyEgressProxyIpPools> egressProxyIpPools;
 
     /**
+     * <p>The maximum number of entries returned per page in the current query.</p>
+     * 
      * <strong>example:</strong>
      * <p>10</p>
      */
@@ -15,13 +20,21 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
+     * <p>The token for the next query. Valid values:</p>
+     * <ul>
+     * <li>If NextToken is empty, no next query is required.</li>
+     * <li>If NextToken has a value, the value is the token for the next query.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
-     * <p>FFydY8mmse+9oiDWdR7XiKw/GLUmEZbYNsGL0evBky1i+FT5KS4q2RSGRQDNmuSWlq6KV1PiloZen3lB3ZXwB0vA==</p>
+     * <p>caeba0bbb2be03f8****</p>
      */
     @NameInMap("NextToken")
     public String nextToken;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>C79118A9-CA6D-5359-B53E-111BE8A03DCF</p>
      */
@@ -29,6 +42,8 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The total number of egress proxy IP pools that meet the conditions.</p>
+     * 
      * <strong>example:</strong>
      * <p>3</p>
      */
@@ -82,15 +97,19 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
 
     public static class ListEgressProxyIpPoolsResponseBodyEgressProxyIpPoolsTags extends TeaModel {
         /**
+         * <p>The tag key. The key can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * 
          * <strong>example:</strong>
-         * <p>Physical_QPS,Thread_Detail,Logic_RT,Physical_RT,Slow_RequestCount</p>
+         * <p>testKey</p>
          */
         @NameInMap("Key")
         public String key;
 
         /**
+         * <p>The tag value. The value can be up to 256 characters in length, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * 
          * <strong>example:</strong>
-         * <p>1770104466</p>
+         * <p>testValue</p>
          */
         @NameInMap("Value")
         public String value;
@@ -120,6 +139,14 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
 
     public static class ListEgressProxyIpPoolsResponseBodyEgressProxyIpPools extends TeaModel {
         /**
+         * <p>The address type of the egress proxy IP pool. Valid values:</p>
+         * <ul>
+         * <li><p><strong>Intranet</strong>: Private network address. Only private network IPv4 addresses (PrivateIpv4Address) in a vSwitch can be added.</p>
+         * </li>
+         * <li><p><strong>Internet</strong>: Public IP address. Only elastic IP addresses (EipAllocationId) can be added.</p>
+         * </li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>Intranet</p>
          */
@@ -127,20 +154,26 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
         public String addressType;
 
         /**
+         * <p>The time when the egress proxy IP pool was created. The time is displayed in UTC in the <code>YYYY-MM-DDThh:mm:ssZ</code> format.</p>
+         * 
          * <strong>example:</strong>
-         * <p>2026-03-11T11:18:35</p>
+         * <p>2022-07-02T02:49:05Z</p>
          */
         @NameInMap("CreateTime")
         public String createTime;
 
         /**
+         * <p>The description of the egress proxy IP pool. The description must be 2 to 256 characters in length and can contain letters and Chinese characters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).</p>
+         * 
          * <strong>example:</strong>
-         * <p>{\&quot;Type\&quot;: \&quot;text\&quot;, \&quot;Value\&quot;: \&quot;Ensures that assets are protected by Cloud Firewall. Requirement: Enable the Internet Firewall feature.\&quot;}</p>
+         * <p>testEpg</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The ID of the egress proxy gateway to which the egress proxy IP pool belongs.</p>
+         * 
          * <strong>example:</strong>
          * <p>epg-gw80bb6a94f835db****</p>
          */
@@ -148,6 +181,8 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
         public String egressProxyGatewayId;
 
         /**
+         * <p>The ID of the egress proxy IP pool.</p>
+         * 
          * <strong>example:</strong>
          * <p>eppool-gw80d96a96ca0b00****</p>
          */
@@ -155,6 +190,8 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
         public String egressProxyIpPoolId;
 
         /**
+         * <p>The name of the egress proxy IP pool. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
+         * 
          * <strong>example:</strong>
          * <p>testEpg</p>
          */
@@ -162,6 +199,16 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
         public String egressProxyIpPoolName;
 
         /**
+         * <p>The hash factor used for consistent hashing scheduling. This parameter is returned only when the Scheduler parameter is set to ConsistentHash. Valid values:</p>
+         * <ul>
+         * <li><p><strong>SourceIP</strong>: Source IP address.</p>
+         * </li>
+         * <li><p><strong>FiveTuple</strong>: 5-tuple.</p>
+         * </li>
+         * <li><p><strong>HttpHeader</strong>: HTTP request header.</p>
+         * </li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>SourceIP</p>
          */
@@ -169,6 +216,8 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
         public String hashFactor;
 
         /**
+         * <p>The name of the custom hash request header. This parameter is returned only when the HashFactor parameter is set to HttpHeader.</p>
+         * 
          * <strong>example:</strong>
          * <p>X-Forwarded-For</p>
          */
@@ -176,6 +225,14 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
         public String hashHeaderName;
 
         /**
+         * <p>The scheduling algorithm for egress IP addresses, which determines how an egress IP address is selected from the IP pool. Valid values:</p>
+         * <ul>
+         * <li><p><strong>Random</strong>: Random scheduling.</p>
+         * </li>
+         * <li><p><strong>ConsistentHash</strong>: Consistent hashing. If this value is used, the HashFactor parameter is also returned.</p>
+         * </li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>Random</p>
          */
@@ -183,12 +240,25 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
         public String scheduler;
 
         /**
+         * <p>The status of the egress proxy IP pool. Valid values:</p>
+         * <ul>
+         * <li><p><strong>Provisioning</strong>: The IP pool is being created.</p>
+         * </li>
+         * <li><p><strong>Available</strong>: The IP pool is available.</p>
+         * </li>
+         * <li><p><strong>Configuring</strong>: The IP pool is being modified.</p>
+         * </li>
+         * </ul>
+         * 
          * <strong>example:</strong>
-         * <p>Active</p>
+         * <p>Available</p>
          */
         @NameInMap("Status")
         public String status;
 
+        /**
+         * <p>The list of tags.</p>
+         */
         @NameInMap("Tags")
         public java.util.List<ListEgressProxyIpPoolsResponseBodyEgressProxyIpPoolsTags> tags;
 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetEgressProxyConfigurationAttributeResponseBody extends TeaModel {
     /**
-     * <p>The creation time of the egress proxy configuration. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+     * <p>The time when the egress proxy configuration was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-02-02T02:20:24Z</p>
@@ -180,7 +180,7 @@ public class GetEgressProxyConfigurationAttributeResponseBody extends TeaModel {
 
     public static class GetEgressProxyConfigurationAttributeResponseBodyDefaultRulePhaseActions extends TeaModel {
         /**
-         * <p>The default action executed in the PostResponse phase (after a response is returned) when traffic does not match any rules. This phase only supports the value <strong>Allow</strong> (default), which indicates that the traffic is allowed.</p>
+         * <p>The default action executed in the PostResponse phase (after the response is returned) when traffic does not match any rules. This phase only supports the <strong>Allow</strong> value, which allows the traffic. This is the default value.</p>
          * 
          * <strong>example:</strong>
          * <p>Allow</p>
@@ -191,9 +191,9 @@ public class GetEgressProxyConfigurationAttributeResponseBody extends TeaModel {
         /**
          * <p>The default action executed in the PreDns phase (before DNS resolution) when traffic does not match any rules. Valid values:</p>
          * <ul>
-         * <li><p><strong>Allow</strong> (default): allows the traffic.</p>
+         * <li><p><strong>Allow</strong>: Allows the traffic. This is the default value.</p>
          * </li>
-         * <li><p><strong>Deny</strong>: denies the traffic.</p>
+         * <li><p><strong>Deny</strong>: Denies the traffic.</p>
          * </li>
          * </ul>
          * 
@@ -204,11 +204,11 @@ public class GetEgressProxyConfigurationAttributeResponseBody extends TeaModel {
         public String preDns;
 
         /**
-         * <p>The default action executed in the PreRequest phase (before a request is forwarded) when traffic does not match any rules. Valid values:</p>
+         * <p>The default action executed in the PreRequest phase (before request forwarding) when traffic does not match any rules. Valid values:</p>
          * <ul>
-         * <li><p><strong>Allow</strong> (default): allows the traffic.</p>
+         * <li><p><strong>Allow</strong>: Allows the traffic. This is the default value.</p>
          * </li>
-         * <li><p><strong>Deny</strong>: denies the traffic.</p>
+         * <li><p><strong>Deny</strong>: Denies the traffic.</p>
          * </li>
          * </ul>
          * 
@@ -293,7 +293,7 @@ public class GetEgressProxyConfigurationAttributeResponseBody extends TeaModel {
 
     public static class GetEgressProxyConfigurationAttributeResponseBodyTags extends TeaModel {
         /**
-         * <p>The tag key. The key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key. The key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>testKey</p>

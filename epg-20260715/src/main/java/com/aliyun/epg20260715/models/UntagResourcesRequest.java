@@ -19,9 +19,9 @@ public class UntagResourcesRequest extends TeaModel {
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can generate the client token on the client side. Make sure that the client token is unique across different requests. The client token can only contain ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</p>
+     * <p>Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -33,9 +33,9 @@ public class UntagResourcesRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Performs a dry run. The system checks the request without removing the resource tags. Check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</p>
+     * <li><p><strong>true</strong>: Performs a dry run without removing resource tags. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): Performs a normal request. If the check succeeds, an HTTP 2xx status code is returned and the operation is directly executed.</p>
+     * <li><p><strong>false</strong> (default): Sends a normal request. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed.</p>
      * </li>
      * </ul>
      * 
@@ -55,10 +55,10 @@ public class UntagResourcesRequest extends TeaModel {
     /**
      * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li><strong>EgressProxyGateway</strong>: egress proxy gateway instance</li>
-     * <li><strong>EgressProxyIpPool</strong>: egress proxy IP address pool</li>
-     * <li><strong>EgressProxyConfiguration</strong>: egress proxy configuration</li>
-     * <li><strong>EgressProxyRuleGroup</strong>: egress proxy rule group</li>
+     * <li><strong>EgressProxyGateway</strong>: Egress proxy gateway instance.</li>
+     * <li><strong>EgressProxyIpPool</strong>: Egress proxy IP address pool.</li>
+     * <li><strong>EgressProxyConfiguration</strong>: Egress configuration.</li>
+     * <li><strong>EgressProxyRuleGroup</strong>: Egress rule group.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

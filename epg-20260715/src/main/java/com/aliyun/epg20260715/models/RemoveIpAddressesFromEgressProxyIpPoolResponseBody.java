@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class RemoveIpAddressesFromEgressProxyIpPoolResponseBody extends TeaModel {
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>017E7009-8930-5511-BAE6-BFFDFA21A48A</p>
      */

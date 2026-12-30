@@ -4,16 +4,27 @@ package com.aliyun.epg20260715.models;
 import com.aliyun.tea.*;
 
 public class ListEgressProxyIpPoolsRequest extends TeaModel {
+    /**
+     * <p>Filters by egress proxy gateway ID.</p>
+     */
     @NameInMap("EgressProxyGatewayIds")
     public java.util.List<String> egressProxyGatewayIds;
 
+    /**
+     * <p>Filters by egress proxy IP pool ID.</p>
+     */
     @NameInMap("EgressProxyIpPoolIds")
     public java.util.List<String> egressProxyIpPoolIds;
 
+    /**
+     * <p>Filters by egress proxy IP pool name.</p>
+     */
     @NameInMap("EgressProxyIpPoolNames")
     public java.util.List<String> egressProxyIpPoolNames;
 
     /**
+     * <p>The maximum number of entries to return per page during paging. Valid values: 1 to 1000. Default value: 20.</p>
+     * 
      * <strong>example:</strong>
      * <p>12</p>
      */
@@ -21,13 +32,21 @@ public class ListEgressProxyIpPoolsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
+     * <p>The token for the next query. Valid values:</p>
+     * <ul>
+     * <li>For the first query or when no next query is required, leave this parameter empty.</li>
+     * <li>If a next query is required, set this parameter to the NextToken value returned from the previous API call.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
-     * <p>a8cfe419acc68a35e0b5e8707e68181f</p>
+     * <p>FFmyTO70tTpLG6I3FmYAXG****</p>
      */
     @NameInMap("NextToken")
     public String nextToken;
 
     /**
+     * <p>The number of entries to skip during paging. Default value: 0.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -35,12 +54,17 @@ public class ListEgressProxyIpPoolsRequest extends TeaModel {
     public Integer skip;
 
     /**
+     * <p>Filters by the status of the egress proxy IP pool.</p>
+     * 
      * <strong>example:</strong>
-     * <p>Active</p>
+     * <p>Available</p>
      */
     @NameInMap("Status")
     public String status;
 
+    /**
+     * <p>Filters by tag.</p>
+     */
     @NameInMap("Tag")
     public java.util.List<ListEgressProxyIpPoolsRequestTag> tag;
 
@@ -115,15 +139,19 @@ public class ListEgressProxyIpPoolsRequest extends TeaModel {
 
     public static class ListEgressProxyIpPoolsRequestTag extends TeaModel {
         /**
+         * <p>The tag key. The key can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * 
          * <strong>example:</strong>
-         * <p>apitest_msgkey_20260529101130_key_1780020691018</p>
+         * <p>testKey</p>
          */
         @NameInMap("Key")
         public String key;
 
         /**
+         * <p>The tag value. The value can be up to 256 characters in length, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * 
          * <strong>example:</strong>
-         * <p>1770104466</p>
+         * <p>testValue</p>
          */
         @NameInMap("Value")
         public String value;

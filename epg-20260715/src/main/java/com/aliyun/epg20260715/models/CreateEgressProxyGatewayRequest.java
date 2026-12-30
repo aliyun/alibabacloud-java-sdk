@@ -28,11 +28,11 @@ public class CreateEgressProxyGatewayRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to only precheck the request. Valid values:</p>
+     * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: prechecks the request without creating the egress proxy gateway instance. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.</p>
+     * <li><p><strong>true</strong>: performs a dry run and does not create the egress proxy gateway instance. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): sends the request. If the request passes the precheck, the HTTP 2xx status code is returned and the operation is performed.</p>
+     * <li><p><strong>false</strong> (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</p>
      * </li>
      * </ul>
      * 
@@ -43,7 +43,7 @@ public class CreateEgressProxyGatewayRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The ID of the egress proxy configuration that is associated with the egress proxy gateway instance.</p>
+     * <p>The ID of the egress proxy configuration associated with the egress proxy gateway instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -65,14 +65,14 @@ public class CreateEgressProxyGatewayRequest extends TeaModel {
 
     /**
      * <p>The listener configurations of the egress proxy gateway instance.</p>
-     * <p>Listeners in the same gateway instance cannot use the same port.</p>
+     * <p>Listeners in the same gateway instance cannot use duplicate ports.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ListenerProperties")
     public java.util.List<CreateEgressProxyGatewayRequestListenerProperties> listenerProperties;
 
     /**
-     * <p>The ID of the resource group.</p>
+     * <p>The resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-gw80bb6a94f835db****</p>

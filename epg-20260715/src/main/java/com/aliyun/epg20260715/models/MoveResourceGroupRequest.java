@@ -8,7 +8,7 @@ public class MoveResourceGroupRequest extends TeaModel {
      * <p>The client token that is used to ensure the idempotence of the request.</p>
      * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.</p>
+     * <p>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -20,9 +20,9 @@ public class MoveResourceGroupRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: performs a dry run. The system checks the request for potential issues, including missing required parameters, incorrect request format, and service limits. The resource group is not modified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</p>
+     * <li><p><strong>true</strong>: performs a dry run without modifying the resource group. The system checks whether required parameters are specified, and validates the request format and service limits. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.</p>
+     * <li><p><strong>false</strong> (default): sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and the operation is directly performed.</p>
      * </li>
      * </ul>
      * 
@@ -43,7 +43,7 @@ public class MoveResourceGroupRequest extends TeaModel {
     public String newResourceGroupId;
 
     /**
-     * <p>The resource ID.</p>
+     * <p>The ID of the resource.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -56,8 +56,8 @@ public class MoveResourceGroupRequest extends TeaModel {
      * <p>The resource type. Valid values:</p>
      * <ul>
      * <li><strong>EgressProxyGateway</strong>: egress proxy gateway instance.</li>
-     * <li><strong>EgressProxyConfiguration</strong>: egress configuration.</li>
-     * <li><strong>EgressProxyRuleGroup</strong>: egress rule group.</li>
+     * <li><strong>EgressProxyConfiguration</strong>: egress proxy configuration.</li>
+     * <li><strong>EgressProxyRuleGroup</strong>: egress proxy rule group.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

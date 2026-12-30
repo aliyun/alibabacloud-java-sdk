@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreateEgressProxyIpPoolResponseBody extends TeaModel {
     /**
+     * <p>The ID of the created egress proxy IP pool.</p>
+     * 
      * <strong>example:</strong>
      * <p>eppool-gw80d96a96ca0b00****</p>
      */
@@ -12,6 +14,8 @@ public class CreateEgressProxyIpPoolResponseBody extends TeaModel {
     public String egressProxyIpPoolId;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>01A05AB7-6C14-5A12-94E7-F20F9F69AE3D</p>
      */
