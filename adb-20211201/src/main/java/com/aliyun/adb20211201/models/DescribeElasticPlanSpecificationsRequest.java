@@ -21,7 +21,7 @@ public class DescribeElasticPlanSpecificationsRequest extends TeaModel {
      * <p>The name of the resource group.</p>
      * <blockquote>
      * <ul>
-     * <li>To query the specifications supported by the elastic plan of an Interactive resource group (compute resource type), you must specify the resource group name. To query the specifications supported by the elastic plan of the storage acceleration service (EIU), you do not need to specify the resource group name.</li>
+     * <li>To query the specifications supported by the elastic plan of an Interactive resource group (compute resource type), you must specify the resource group name. To query the specifications supported by the elastic plan of a storage acceleration service (EIU), you do not need to specify the resource group name.</li>
      * </ul>
      * </blockquote>
      * <ul>
@@ -38,7 +38,7 @@ public class DescribeElasticPlanSpecificationsRequest extends TeaModel {
      * <p>The type of the elastic plan. Valid values:</p>
      * <ul>
      * <li>EXECUTOR: Interactive resource group, which is the compute resource type.</li>
-     * <li>WORKER: storage acceleration service (EIU).</li>
+     * <li>WORKER: Storage acceleration service (EIU).</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

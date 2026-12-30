@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ItemsMetricValuesValue extends TeaModel {
     /**
-     * <p>The primary metric code, which matches the key in <code>MetricValues</code> and the <code>MetricType</code> request parameter. Valid values:</p>
+     * <p>The primary metric code, which is consistent with the key of MetricValues and the MetricType request parameter. Valid values:</p>
      * <ul>
-     * <li><code>QUERY_COUNT</code>: the number of query executions.</li>
-     * <li><code>CPU_COST</code>: the CPU consumption.</li>
-     * <li><code>SHUFFLE_SIZE</code>: the shuffle data volume.</li>
-     * <li><code>PEAK_MEMORY</code>: the peak memory consumption.</li>
-     * <li><code>SCAN_SIZE</code>: the scan data volume.</li>
+     * <li>QUERY_COUNT: The number of query executions.</li>
+     * <li>CPU_COST: The CPU consumption.</li>
+     * <li>SHUFFLE_SIZE: The shuffle data volume.</li>
+     * <li>PEAK_MEMORY: The peak memory consumption.</li>
+     * <li>SCAN_SIZE: The scan data volume.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -21,13 +21,13 @@ public class ItemsMetricValuesValue extends TeaModel {
     public String metricCode;
 
     /**
-     * <p>The primary metric name. The mapping is as follows:</p>
+     * <p>The primary metric name. The mappings are as follows:</p>
      * <ul>
-     * <li><code>QUERY_COUNT</code>: <code>QueryCount</code>.</li>
-     * <li><code>CPU_COST</code>: <code>OperatorCost</code>.</li>
-     * <li><code>SHUFFLE_SIZE</code>: <code>ShuffleSize</code>.</li>
-     * <li><code>PEAK_MEMORY</code>: <code>PeakMemory</code>.</li>
-     * <li><code>SCAN_SIZE</code>: <code>ScanSize</code>.</li>
+     * <li>QUERY_COUNT: QueryCount.</li>
+     * <li>CPU_COST: OperatorCost.</li>
+     * <li>SHUFFLE_SIZE: ShuffleSize.</li>
+     * <li>PEAK_MEMORY: PeakMemory.</li>
+     * <li>SCAN_SIZE: ScanSize.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class ItemsMetricValuesValue extends TeaModel {
     public String metricName;
 
     /**
-     * <p>Indicates whether this is the primary metric for the current analysis dimension. The current value is true.</p>
+     * <p>Indicates whether the metric is the primary metric for the current analysis dimension. Currently, true is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -46,25 +46,25 @@ public class ItemsMetricValuesValue extends TeaModel {
     public Boolean primary;
 
     /**
-     * <p>The aggregated result for Time 2 in the NEW report. This field is returned only for NEW reports.</p>
+     * <p>The Time 2 aggregation result for NEW reports. Returned only in NEW reports.</p>
      */
     @NameInMap("Time2")
     public ItemsMetricValuesValueTime2 time2;
 
     /**
-     * <p>The dual-window comparison of the average value across active query minute buckets for the CHANGED report. This field is returned only for CHANGED reports.</p>
+     * <p>The dual-window comparison of the average value of valid query minute buckets for CHANGED reports. Returned only in CHANGED reports.</p>
      */
     @NameInMap("Avg")
     public ItemsMetricValuesValueAvg avg;
 
     /**
-     * <p>The dual-window comparison of the sum of metric values across active query minute buckets for the CHANGED report. This field is returned only for CHANGED reports.</p>
+     * <p>The dual-window comparison of the sum of metric values for valid query minute buckets for CHANGED reports. Returned only in CHANGED reports.</p>
      */
     @NameInMap("Sum")
     public ItemsMetricValuesValueSum sum;
 
     /**
-     * <p>The dual-window comparison of the peak value in a single minute bucket for the CHANGED report. This field is returned only for CHANGED reports.</p>
+     * <p>The dual-window comparison of the peak value of a single minute bucket for CHANGED reports. Returned only in CHANGED reports.</p>
      */
     @NameInMap("Max")
     public ItemsMetricValuesValueMax max;
@@ -132,7 +132,7 @@ public class ItemsMetricValuesValue extends TeaModel {
 
     public static class ItemsMetricValuesValueTime2 extends TeaModel {
         /**
-         * <p>The sum of metric values across active query minute buckets for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</p>
+         * <p>The sum of metric values for valid query minute buckets in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</p>
          * 
          * <strong>example:</strong>
          * <p>180</p>
@@ -141,7 +141,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double sumValue;
 
         /**
-         * <p>The display string of the total sum for Time 2, with the unit included.</p>
+         * <p>The display string for the Time 2 sum, including the unit.</p>
          * 
          * <strong>example:</strong>
          * <p>180s</p>
@@ -150,7 +150,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public String sumDisplayValue;
 
         /**
-         * <p>The average value across active query minute buckets for Time 2, calculated as the total sum divided by the number of minute buckets that contain queries for this Pattern. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</p>
+         * <p>The average value of valid query minute buckets in Time 2, calculated by dividing the sum by the number of minute buckets that contain queries for this pattern. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -159,7 +159,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double avgValue;
 
         /**
-         * <p>The display string of the average value across active query minute buckets for Time 2, with the unit included.</p>
+         * <p>The display string for the average value of valid query minute buckets in Time 2, including the unit.</p>
          * 
          * <strong>example:</strong>
          * <p>3s</p>
@@ -168,7 +168,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public String avgDisplayValue;
 
         /**
-         * <p>The maximum metric value in a single minute bucket for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</p>
+         * <p>The maximum metric value of a single minute bucket in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -177,7 +177,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double maxValue;
 
         /**
-         * <p>The display string of the peak value in a single minute bucket for Time 2, with the unit included.</p>
+         * <p>The display string for the peak value of a single minute bucket in Time 2, including the unit.</p>
          * 
          * <strong>example:</strong>
          * <p>9s</p>
@@ -186,7 +186,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public String maxDisplayValue;
 
         /**
-         * <p>The percentage of this Pattern&quot;s Time 2 total sum relative to the total sum of all results before dimension filtering in the current report. A value of 10 indicates 10%.</p>
+         * <p>The percentage of the Time 2 sum for this pattern in the total sum of the unfiltered result set for the current report and dimension. A value of 10 indicates 10%.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -195,7 +195,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double sumRatioPercent;
 
         /**
-         * <p>The percentage of this Pattern&quot;s Time 2 average value relative to the sum of average values across all Patterns before dimension filtering in the current report. A value of 10 indicates 10%.</p>
+         * <p>The percentage of the Time 2 average value for this pattern in the sum of the average values of all patterns before filtering for the current report and dimension. A value of 10 indicates 10%.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -276,7 +276,7 @@ public class ItemsMetricValuesValue extends TeaModel {
 
     public static class ItemsMetricValuesValueAvg extends TeaModel {
         /**
-         * <p>The change rate of the average value across active query minute buckets, calculated as (Time 2 value − Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. When the Time 1 value is 0, a finite change rate cannot be calculated. This field may not be returned and must not be treated as 0%.</p>
+         * <p>The change rate of the average value of valid query minute buckets, calculated as (Time 2 value - Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. If the Time 1 value is 0, a finite change rate cannot be calculated. In this case, this field may not be returned and should not be considered as 0%.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -285,7 +285,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double changeRatePercent;
 
         /**
-         * <p>The average value across active query minute buckets for Time 1. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</p>
+         * <p>The average value of valid query minute buckets in Time 1. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -294,7 +294,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double time1Value;
 
         /**
-         * <p>The display string of the average value across active query minute buckets for Time 1, with the unit included.</p>
+         * <p>The display string for the average value of valid query minute buckets in Time 1, including the unit.</p>
          * 
          * <strong>example:</strong>
          * <p>1s</p>
@@ -303,7 +303,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public String time1DisplayValue;
 
         /**
-         * <p>The percentage of this Pattern&quot;s Time 1 average value across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.</p>
+         * <p>The percentage of the Time 1 average value of valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -312,7 +312,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double time1RatioPercent;
 
         /**
-         * <p>The average value across active query minute buckets for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</p>
+         * <p>The average value of valid query minute buckets in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -321,7 +321,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double time2Value;
 
         /**
-         * <p>The display string of the average value across active query minute buckets for Time 2, with the unit included.</p>
+         * <p>The display string for the average value of valid query minute buckets in Time 2, including the unit.</p>
          * 
          * <strong>example:</strong>
          * <p>3s</p>
@@ -330,7 +330,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public String time2DisplayValue;
 
         /**
-         * <p>The percentage of this Pattern&quot;s Time 2 average value across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.</p>
+         * <p>The percentage of the Time 2 average value of valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -403,7 +403,7 @@ public class ItemsMetricValuesValue extends TeaModel {
 
     public static class ItemsMetricValuesValueSum extends TeaModel {
         /**
-         * <p>The change rate of the sum of metric values across active query minute buckets, calculated as (Time 2 value − Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. When the Time 1 value is 0, a finite change rate cannot be calculated. This field may not be returned and must not be treated as 0%.</p>
+         * <p>The change rate of the sum of metric values for valid query minute buckets, calculated as (Time 2 value - Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. If the Time 1 value is 0, a finite change rate cannot be calculated. In this case, this field may not be returned and should not be considered as 0%.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -412,7 +412,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double changeRatePercent;
 
         /**
-         * <p>The sum of metric values across active query minute buckets for Time 1. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</p>
+         * <p>The sum of metric values for valid query minute buckets in Time 1. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -421,7 +421,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double time1Value;
 
         /**
-         * <p>The display string of the sum of metric values across active query minute buckets for Time 1, with the unit included.</p>
+         * <p>The display string for the sum of metric values for valid query minute buckets in Time 1, including the unit.</p>
          * 
          * <strong>example:</strong>
          * <p>60s</p>
@@ -430,7 +430,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public String time1DisplayValue;
 
         /**
-         * <p>The percentage of this Pattern&quot;s Time 1 sum of metric values across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.</p>
+         * <p>The percentage of the Time 1 sum of metric values for valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -439,7 +439,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double time1RatioPercent;
 
         /**
-         * <p>The sum of metric values across active query minute buckets for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</p>
+         * <p>The sum of metric values for valid query minute buckets in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</p>
          * 
          * <strong>example:</strong>
          * <p>180</p>
@@ -448,7 +448,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double time2Value;
 
         /**
-         * <p>The display string of the sum of metric values across active query minute buckets for Time 2, with the unit included.</p>
+         * <p>The display string for the sum of metric values for valid query minute buckets in Time 2, including the unit.</p>
          * 
          * <strong>example:</strong>
          * <p>180s</p>
@@ -457,7 +457,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public String time2DisplayValue;
 
         /**
-         * <p>The percentage of this Pattern&quot;s Time 2 sum of metric values across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.</p>
+         * <p>The percentage of the Time 2 sum of metric values for valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -530,7 +530,7 @@ public class ItemsMetricValuesValue extends TeaModel {
 
     public static class ItemsMetricValuesValueMax extends TeaModel {
         /**
-         * <p>The change rate of the peak value in a single minute bucket, calculated as (Time 2 value − Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. When the Time 1 value is 0, a finite change rate cannot be calculated. This field may not be returned and must not be treated as 0%.</p>
+         * <p>The change rate of the peak value of a single minute bucket, calculated as (Time 2 value - Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. If the Time 1 value is 0, a finite change rate cannot be calculated. In this case, this field may not be returned and should not be considered as 0%.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -539,7 +539,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double changeRatePercent;
 
         /**
-         * <p>The peak value in a single minute bucket for Time 1. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</p>
+         * <p>The peak value of a single minute bucket in Time 1. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -548,7 +548,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double time1Value;
 
         /**
-         * <p>The display string of the peak value in a single minute bucket for Time 1, with the unit included.</p>
+         * <p>The display string for the peak value of a single minute bucket in Time 1, including the unit.</p>
          * 
          * <strong>example:</strong>
          * <p>3s</p>
@@ -557,7 +557,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public String time1DisplayValue;
 
         /**
-         * <p>The peak value in a single minute bucket for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</p>
+         * <p>The peak value of a single minute bucket in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -566,7 +566,7 @@ public class ItemsMetricValuesValue extends TeaModel {
         public Double time2Value;
 
         /**
-         * <p>The display string of the peak value in a single minute bucket for Time 2, with the unit included.</p>
+         * <p>The display string for the peak value of a single minute bucket in Time 2, including the unit.</p>
          * 
          * <strong>example:</strong>
          * <p>9s</p>

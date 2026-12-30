@@ -36,7 +36,7 @@ public class CreateFormationCrawlerRequest extends TeaModel {
     public String crawlerInfo;
 
     /**
-     * <p>The ID of the ADB instance. This parameter specifies the resource-level scope of the operation.</p>
+     * <p>The ID of the AnalyticDB for MySQL instance. This parameter specifies the resource-level scope of the operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

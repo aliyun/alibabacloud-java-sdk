@@ -23,9 +23,9 @@ public class ModifyDBClusterRequest extends TeaModel {
     public String AINodeSpec;
 
     /**
-     * <p>The reserved compute resources. Valid values: 0 ACU to 4096 ACU. Step: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.</p>
+     * <p>The reserved computing resources. Valid values: 0 ACU to 4096 ACU. Step size: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.</p>
      * <blockquote>
-     * <p>Include the unit when you specify this parameter.</p>
+     * <p>Specify the unit when you set this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,7 @@ public class ModifyDBClusterRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>Specifies whether to allocate all reserved compute resources to the default resource group (user_default). Valid values:</p>
+     * <p>Specifies whether to allocate all reserved computing resources to the default resource group (user_default). Valid values:</p>
      * <ul>
      * <li>true (default): Yes.</li>
      * <li>false: No.</li>
@@ -74,7 +74,7 @@ public class ModifyDBClusterRequest extends TeaModel {
     public String productForm;
 
     /**
-     * <p>The target product version. When you switch from LegacyForm to IntegrationForm Enterprise Edition in-place, set this parameter to enterprise_version and specify ProductForm, ReservedNodeSize, and ReservedNodeCount at the same time.</p>
+     * <p>The target product edition. When you switch from LegacyForm to IntegrationForm Enterprise Edition in-place, set this parameter to enterprise_version, and specify ProductForm, ReservedNodeSize, and ReservedNodeCount at the same time.</p>
      * 
      * <strong>example:</strong>
      * <p>enterprise_version</p>
@@ -97,9 +97,9 @@ public class ModifyDBClusterRequest extends TeaModel {
     /**
      * <p>The number of reserved nodes. </p>
      * <ul>
-     * <li>For Enterprise Edition, the default value is 3 and the step is 3.</li>
+     * <li>For Enterprise Edition, the default value is 3, and the step size is 3.</li>
      * <li>For Basic Edition, the default value is 1.<blockquote>
-     * <p>Specify this parameter only when ProductForm is set to IntegrationForm.</p>
+     * <p>This parameter is required only when ProductForm is set to IntegrationForm.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -113,7 +113,7 @@ public class ModifyDBClusterRequest extends TeaModel {
     /**
      * <p>The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.</p>
      * <blockquote>
-     * <p>Include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to IntegrationForm.</p>
+     * <p>Specify the unit when you set this parameter. This parameter is required only when ProductForm is set to IntegrationForm.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -123,9 +123,27 @@ public class ModifyDBClusterRequest extends TeaModel {
     public String reservedNodeSize;
 
     /**
-     * <p>The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory.</p>
+     * <p>The total number of paid routing controller (RC) nodes after the specification change. Valid values: 0 to 128. The actual available quantity is subject to instance limits. You can set this parameter to 0 when applicable, and free nodes are calculated separately. You can omit this parameter if you do not want to change the quantity. When you migrate a Data Warehouse Edition cluster to Enterprise Edition, you must purchase at least one paid routing controller node and specify this parameter together with RoutingControllerNodeSize.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2</p>
+     */
+    @NameInMap("RoutingControllerNodeCountPaid")
+    public Integer routingControllerNodeCountPaid;
+
+    /**
+     * <p>The target specification of a single routing controller (RC) node after the specification change, in ACUs. Pass a pure numeric string. For example, <code>4</code> indicates 4 ACUs. The available specifications are subject to the sales configurations in the region where the instance resides. You can omit this parameter if you do not want to change the specification. When you migrate a Data Warehouse Edition cluster to Enterprise Edition, you must specify this parameter together with RoutingControllerNodeCountPaid.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4</p>
+     */
+    @NameInMap("RoutingControllerNodeSize")
+    public String routingControllerNodeSize;
+
+    /**
+     * <p>The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step size: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory.</p>
      * <blockquote>
-     * <p>Include the unit when you specify this parameter.</p>
+     * <p>Specify the unit when you set this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -217,6 +235,22 @@ public class ModifyDBClusterRequest extends TeaModel {
     }
     public String getReservedNodeSize() {
         return this.reservedNodeSize;
+    }
+
+    public ModifyDBClusterRequest setRoutingControllerNodeCountPaid(Integer routingControllerNodeCountPaid) {
+        this.routingControllerNodeCountPaid = routingControllerNodeCountPaid;
+        return this;
+    }
+    public Integer getRoutingControllerNodeCountPaid() {
+        return this.routingControllerNodeCountPaid;
+    }
+
+    public ModifyDBClusterRequest setRoutingControllerNodeSize(String routingControllerNodeSize) {
+        this.routingControllerNodeSize = routingControllerNodeSize;
+        return this;
+    }
+    public String getRoutingControllerNodeSize() {
+        return this.routingControllerNodeSize;
     }
 
     public ModifyDBClusterRequest setStorageResource(String storageResource) {

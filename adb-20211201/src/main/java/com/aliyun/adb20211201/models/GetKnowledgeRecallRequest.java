@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class GetKnowledgeRecallRequest extends TeaModel {
     /**
+     * <p>The query configuration for retrieval. Use the k1=v1;k2=v2 format and separate configuration items with semicolons.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>max_chunks_per_file=2;max_bytes_per_file=4096</p>
+     */
+    @NameInMap("Config")
+    public String config;
+
+    /**
      * <p>The ID of the AnalyticDB for MySQL cluster.</p>
      * <p>This parameter is required.</p>
      * 
@@ -15,7 +24,7 @@ public class GetKnowledgeRecallRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The array of images to search for image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image and the mime_type key to the image format. For more information, see the examples.</p>
+     * <p>The array of images to search for during image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image result and the mime_type key to the image format. For more information, see the examples.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;base64&quot;: &quot;/9j/4AAQSkZJRgABAQ...&quot;, &quot;mime_type&quot;: &quot;image/jpeg&quot;}]</p>
@@ -81,6 +90,14 @@ public class GetKnowledgeRecallRequest extends TeaModel {
     public static GetKnowledgeRecallRequest build(java.util.Map<String, ?> map) throws Exception {
         GetKnowledgeRecallRequest self = new GetKnowledgeRecallRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetKnowledgeRecallRequest setConfig(String config) {
+        this.config = config;
+        return this;
+    }
+    public String getConfig() {
+        return this.config;
     }
 
     public GetKnowledgeRecallRequest setDBClusterId(String DBClusterId) {

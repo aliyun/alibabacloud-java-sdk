@@ -16,7 +16,7 @@ public class CheckSampleDataSetResponseBody extends TeaModel {
     /**
      * <p>The status of the built-in dataset. Valid values:</p>
      * <ul>
-     * <li><p><strong>SUCCEED</strong>: Loaded successfully.</p>
+     * <li><p><strong>SUCCEED</strong>: Loaded.</p>
      * </li>
      * <li><p><strong>INIT</strong>: Loading.</p>
      * </li>

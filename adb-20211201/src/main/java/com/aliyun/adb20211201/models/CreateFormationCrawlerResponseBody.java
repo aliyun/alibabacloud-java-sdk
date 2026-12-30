@@ -14,7 +14,7 @@ public class CreateFormationCrawlerResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Indicates whether the request was processed successfully.</p>
+     * <p>Indicates whether the request is processed successfully.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -41,7 +41,7 @@ public class CreateFormationCrawlerResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request tracking ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019F3BE7-E8FA-3DC5-8EE7-501A90B5A54D</p>
@@ -50,10 +50,10 @@ public class CreateFormationCrawlerResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <p>Indicates whether the call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
-     * <li><strong>false</strong>: The call failed.</li>
+     * <li><strong>true</strong>: The call is successful.</li>
+     * <li><strong>false</strong>: The call fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

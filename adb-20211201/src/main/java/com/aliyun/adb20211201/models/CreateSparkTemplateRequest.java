@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class CreateSparkTemplateRequest extends TeaModel {
     /**
-     * <p>The templatetype of the application. Valid values:</p>
+     * <p>The type of the application. Valid values:</p>
      * <ul>
      * <li><strong>SQL</strong>: SQL application</li>
      * <li><strong>STREAMING</strong>: streaming application</li>
      * <li><strong>BATCH</strong>: batch application</li>
      * </ul>
      * <blockquote>
-     * <p>You do not need to configure this parameter when the application template type is folder.</p>
+     * <p>When the application templatetype is folder, this parameter is not required.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -56,7 +56,7 @@ public class CreateSparkTemplateRequest extends TeaModel {
     public Long parentId;
 
     /**
-     * <p>The templatetype of the application template. Valid values:</p>
+     * <p>The application templatetype. Valid values:</p>
      * <ul>
      * <li><strong>folder</strong>: folder</li>
      * <li><strong>file</strong>: application</li>

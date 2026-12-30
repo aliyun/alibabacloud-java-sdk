@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ExecuteSparkWarehouseBatchSQLResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

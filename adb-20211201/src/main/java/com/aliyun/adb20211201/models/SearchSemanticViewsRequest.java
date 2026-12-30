@@ -18,7 +18,7 @@ public class SearchSemanticViewsRequest extends TeaModel {
      * <p>The text content to search.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sales revenue</p>
+     * <p>Sales</p>
      */
     @NameInMap("QueryText")
     public String queryText;

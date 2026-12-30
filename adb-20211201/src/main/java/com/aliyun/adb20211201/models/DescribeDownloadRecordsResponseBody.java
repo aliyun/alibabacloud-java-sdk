@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDownloadRecordsResponseBody extends TeaModel {
     /**
-     * <p>The authentication failure message.</p>
+     * <p>The authentication failure information.</p>
      * 
      * <strong>example:</strong>
      * <p>Authentication failed.</p>
@@ -14,7 +14,7 @@ public class DescribeDownloadRecordsResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>A list of download tasks.</p>
+     * <p>The details.</p>
      */
     @NameInMap("Records")
     public java.util.List<DescribeDownloadRecordsResponseBodyRecords> records;
@@ -59,7 +59,7 @@ public class DescribeDownloadRecordsResponseBody extends TeaModel {
 
     public static class DescribeDownloadRecordsResponseBodyRecords extends TeaModel {
         /**
-         * <p>The ID of the download task.</p>
+         * <p>The download task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>636890</p>
@@ -68,7 +68,7 @@ public class DescribeDownloadRecordsResponseBody extends TeaModel {
         public Long downloadId;
 
         /**
-         * <p>The exception message returned if the download task fails.</p>
+         * <p>The exception message returned when the download task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The query result is empty.</p>
@@ -88,12 +88,9 @@ public class DescribeDownloadRecordsResponseBody extends TeaModel {
         /**
          * <p>The task status. Valid values:</p>
          * <ul>
-         * <li><p><strong>running</strong>: The task is in progress.</p>
-         * </li>
-         * <li><p><strong>finished</strong>: The task is complete.</p>
-         * </li>
-         * <li><p><strong>failed</strong>: The task failed.</p>
-         * </li>
+         * <li><strong>running</strong>: Downloading.</li>
+         * <li><strong>finished</strong>: Completed.</li>
+         * <li><strong>failed</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -103,7 +100,7 @@ public class DescribeDownloadRecordsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The download URL of the result file.</p>
+         * <p>The file download URL.</p>
          */
         @NameInMap("Url")
         public String url;

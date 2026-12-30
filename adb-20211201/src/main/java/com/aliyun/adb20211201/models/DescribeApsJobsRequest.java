@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeApsJobsRequest extends TeaModel {
     /**
-     * <p>The name of the task.</p>
+     * <p>The name of the APS task.</p>
      * 
      * <strong>example:</strong>
      * <p>aps-xxxxx</p>

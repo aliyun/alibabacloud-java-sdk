@@ -14,12 +14,10 @@ public class CreateApsCopyWorkloadResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The deleted application information.</p>
+     * <p>The information about the deleted application.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</p>
      */
     @NameInMap("Data")
     public java.util.Map<String, ?> data;
@@ -36,8 +34,8 @@ public class CreateApsCopyWorkloadResponseBody extends TeaModel {
     /**
      * <p>The additional information about the call result. Valid values:</p>
      * <ul>
-     * <li>If the request is normal, Success is returned.</li>
-     * <li>If the request is abnormal, a specific error code is returned.</li>
+     * <li>Success: The request is normal.</li>
+     * <li>Specific error code: The request is abnormal.</li>
      * </ul>
      * 
      * <strong>example:</strong>

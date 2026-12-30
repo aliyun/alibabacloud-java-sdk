@@ -7,7 +7,7 @@ public class DescribeDownloadRecordsRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL Lakehouse Edition (3.0) clusters in a specific region, including the cluster ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the specified region, including the cluster ID.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,16 +18,12 @@ public class DescribeDownloadRecordsRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language configuration. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Simplified Chinese (default).</p>
-     * </li>
-     * <li><p><strong>en</strong>: English.</p>
-     * </li>
-     * <li><p><strong>ja</strong>: Japanese.</p>
-     * </li>
-     * <li><p><strong>zh-tw</strong>: Traditional Chinese.</p>
-     * </li>
+     * <li><strong>zh</strong>: Simplified Chinese (default).</li>
+     * <li><strong>en</strong>: English.</li>
+     * <li><strong>ja</strong>: Japanese.</li>
+     * <li><strong>zh-tw</strong>: Traditional Chinese.</li>
      * </ul>
      * 
      * <strong>example:</strong>

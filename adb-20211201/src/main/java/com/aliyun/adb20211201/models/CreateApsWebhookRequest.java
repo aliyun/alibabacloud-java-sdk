@@ -17,7 +17,7 @@ public class CreateApsWebhookRequest extends TeaModel {
     /**
      * <p>The node type. Valid values:</p>
      * <ul>
-     * <li>ResultExport: SLS or OSS export task.</li>
+     * <li>ResultExport: SLS/OSS export task.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -15,7 +15,7 @@ public class ListApsWebhookRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p><strong>JobType</strong><br>The task type. Set this parameter to ResultExport for SLS or OSS export tasks.</p>
+     * <p><strong>JobType</strong><br>The task type. Valid value for SLS or OSS export tasks: ResultExport.</p>
      * 
      * <strong>example:</strong>
      * <p>ResultExport</p>

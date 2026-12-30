@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListKnowledgeTagsRequest extends TeaModel {
     /**
-     * <p>The ADB instance ID.</p>
+     * <p>The ID of the ADB instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListKnowledgeTagsRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The file ID.</p>
+     * <p>The ID of the file.</p>
      * 
      * <strong>example:</strong>
      * <p>2112314</p>
@@ -24,7 +24,7 @@ public class ListKnowledgeTagsRequest extends TeaModel {
     public String fileId;
 
     /**
-     * <p>The location of the knowledge base document.</p>
+     * <p>The address of the knowledge base document.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://bucket/doc.pdf</p>

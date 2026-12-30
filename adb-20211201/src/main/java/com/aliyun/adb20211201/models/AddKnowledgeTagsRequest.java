@@ -15,7 +15,7 @@ public class AddKnowledgeTagsRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The ID of the file.</p>
+     * <p>The file ID.</p>
      * 
      * <strong>example:</strong>
      * <p>21321</p>

@@ -72,7 +72,7 @@ public class DescribeApsJobDetailResponseBody extends TeaModel {
         public String destinationEndpointRegion;
 
         /**
-         * <p>The partition list.</p>
+         * <p>The list of partitions.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>

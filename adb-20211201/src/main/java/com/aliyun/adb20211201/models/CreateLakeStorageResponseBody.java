@@ -23,7 +23,7 @@ public class CreateLakeStorageResponseBody extends TeaModel {
     public String data;
 
     /**
-     * <p>The HTTP status code returned. 200 indicates that the request was successful.</p>
+     * <p>The HTTP status code returned. A status code of 200 indicates that the request was sent successfully.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -32,7 +32,7 @@ public class CreateLakeStorageResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The explicit job ID returned if the creation operation is asynchronous.</p>
+     * <p>The job ID returned if the creation operation is implemented asynchronously.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>

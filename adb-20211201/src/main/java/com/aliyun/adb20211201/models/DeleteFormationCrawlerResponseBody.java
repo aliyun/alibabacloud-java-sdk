@@ -14,7 +14,7 @@ public class DeleteFormationCrawlerResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Indicates whether the deletion is successful. Valid values: - true: The deletion is successful. - false: The deletion fails.</p>
+     * <p>Indicates whether the task is deleted. Valid values: - true: Deleted. - false: Deletion failed.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListKnowledgeUploadUserResponseBody extends TeaModel {
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public ListKnowledgeUploadUserResponseBodyData data;

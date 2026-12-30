@@ -14,7 +14,7 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The HTTP status code returned. A status code of 200 indicates that the request was successful.</p>
+     * <p>The HTTP status code. A status code of 200 indicates that the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -32,7 +32,7 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
      * <p>The additional information about the call result. Valid values:</p>
      * <ul>
      * <li><strong>Ok</strong>: The request is normal.                                </li>
-     * <li>Specific error code: An exception occurred.</li>
+     * <li>Specific error code: The request is abnormal.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The page number, which is the same as the value passed in the request.</p>
+     * <p>The page number, which is the same as the value of the request parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -169,7 +169,7 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
 
     public static class ListResultExportJobHistoryResponseBodyItems extends TeaModel {
         /**
-         * <p>The ID of the Resource Access Management (RAM) user.</p>
+         * <p>The ID of the Resource Access Management (RAM) users.</p>
          * 
          * <strong>example:</strong>
          * <p>120010511678****</p>
@@ -178,7 +178,7 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
         public String aliUid;
 
         /**
-         * <p>The time when the result set export task was created. Specify the time in the <i>yyyy-mm-ddThh:mm:ssZ</i> format. The time must be in UTC.</p>
+         * <p>The time when the result set export node was created. Specify the time in the <i>yyyy-mm-ddThh:mm:ssZ</i> format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-04-01T09:50:18Z</p>
@@ -226,7 +226,7 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
         public String engine;
 
         /**
-         * <p>The unique identifier of the result set export task.</p>
+         * <p>The unique identifier of the result set export node.</p>
          * 
          * <strong>example:</strong>
          * <p>export_2024051319271219802100800401300****</p>
@@ -235,13 +235,13 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
         public String exportJobId;
 
         /**
-         * <p>The complete address of the result set.</p>
+         * <p>The full path of the result set.</p>
          */
         @NameInMap("ExportPath")
         public String exportPath;
 
         /**
-         * <p>The number of exported rows. This parameter is returned only when the operation call is successful.</p>
+         * <p>The number of exported rows. This parameter is returned only when the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -259,17 +259,17 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
         public String exportType;
 
         /**
-         * <p>Indicates whether the task has expired. Valid values:</p>
+         * <p>Indicates whether the job has expired. Valid values:</p>
          * <ul>
-         * <li><strong>false</strong>: The task has not expired.</li>
-         * <li><strong>true</strong>: The task has expired.</li>
+         * <li><strong>false</strong>: The job has not expired.</li>
+         * <li><strong>true</strong>: The job has expired.</li>
          * </ul>
          */
         @NameInMap("IsExpired")
         public Boolean isExpired;
 
         /**
-         * <p>The error message of the SQL execution for the result set export. This message is returned only when the task fails.</p>
+         * <p>The error message of the SQL execution for the result set export. This parameter is returned only when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>Failed to execute SQL</p>
@@ -278,7 +278,7 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The SQL query ID returned for diagnostics.</p>
+         * <p>The ID of the SQL query, which is returned for diagnostics.</p>
          * <blockquote>
          * <p>You can call the <a href="https://help.aliyun.com/document_detail/612495.html">DescribeDiagnosisSQLInfo</a> operation to diagnose the query.</p>
          * </blockquote>
@@ -290,7 +290,7 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
         public String processId;
 
         /**
-         * <p>The export progress. Unit: percentage (%). Valid values: 0 to 100.</p>
+         * <p>The export progress. Unit: %. Valid values: 0 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -317,7 +317,7 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
         public String schema;
 
         /**
-         * <p>The details of the SQL statement used in the result set export task.</p>
+         * <p>The details of the SQL statement used in the result set export node.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECT * FROM <code>ADB_SampleData_TPCH</code>.<code>supplier</code> LIMIT 20</p>
@@ -335,12 +335,12 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The execution status of the export task. Valid values:</p>
+         * <p>The execution status of the export job. Valid values:</p>
          * <ol>
-         * <li><strong>SUBMITTED</strong>: The task is submitted.</li>
-         * <li><strong>RUNNING</strong>: The task is running.</li>
-         * <li><strong>SUCCEEDED</strong>: The task succeeded.</li>
-         * <li><strong>FAILED</strong>: The task failed.</li>
+         * <li><strong>SUBMITTED</strong>: Export task is submitted.</li>
+         * <li><strong>RUNNING</strong>: Export task is running.</li>
+         * <li><strong>SUCCEEDED</strong>: Export task succeeded.</li>
+         * <li><strong>FAILED</strong>: Export task failed.</li>
          * </ol>
          * 
          * <strong>example:</strong>
@@ -350,9 +350,9 @@ public class ListResultExportJobHistoryResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The time consumed for data export, in milliseconds.</p>
+         * <p>The duration of the data export, in milliseconds.</p>
          * <blockquote>
-         * <p>The time is calculated from the start of the data export task to the end of the export.</p>
+         * <p>The duration is calculated from the start of the data export node to the end of the export.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

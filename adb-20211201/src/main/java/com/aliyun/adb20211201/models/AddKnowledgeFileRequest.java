@@ -15,7 +15,7 @@ public class AddKnowledgeFileRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The file location. Only OSS paths are supported.</p>
+     * <p>The file location. Currently, only OSS paths are supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class AddKnowledgeFileRequest extends TeaModel {
     public String fileType;
 
     /**
-     * <p>Specifies whether the object is a directory.</p>
+     * <p>Specifies whether it is a directory.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -61,7 +61,7 @@ public class AddKnowledgeFileRequest extends TeaModel {
     public String tags;
 
     /**
-     * <p>The user who uploads the file to the knowledge base.</p>
+     * <p>The user who uploaded the knowledge base.</p>
      * 
      * <strong>example:</strong>
      * <p>user1</p>

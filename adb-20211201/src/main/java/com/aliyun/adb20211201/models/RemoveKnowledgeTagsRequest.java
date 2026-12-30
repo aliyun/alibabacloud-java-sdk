@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveKnowledgeTagsRequest extends TeaModel {
     /**
-     * <p>The ID of the database cluster.</p>
+     * <p>The database cluster ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class RemoveKnowledgeTagsRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The ID of the file.</p>
+     * <p>The file ID.</p>
      * 
      * <strong>example:</strong>
      * <p>2131234</p>

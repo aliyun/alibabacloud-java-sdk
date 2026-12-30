@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ReplaceSemanticViewRequest extends TeaModel {
     /**
-     * <p>The ID of the ADB cluster.</p>
+     * <p>The ID of the ADB cluster. You can call the <a href="https://help.aliyun.com/document_detail/454250.html">DescribeDBClusters</a> operation to query the cluster ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

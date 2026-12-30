@@ -84,7 +84,7 @@ public class ListKnowledgeTagsResponseBody extends TeaModel {
 
     public static class ListKnowledgeTagsResponseBodyData extends TeaModel {
         /**
-         * <p>The location of the knowledge base file.</p>
+         * <p>The address of the knowledge base file.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://bucket/doc.pdf</p>
@@ -102,10 +102,10 @@ public class ListKnowledgeTagsResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Successful.</li>
-         * <li><strong>false</strong>: Failed.</li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class ListKnowledgeTagsResponseBody extends TeaModel {
         public Boolean success;
 
         /**
-         * <p>The details of the list.</p>
+         * <p>The list details.</p>
          */
         @NameInMap("Tags")
         public java.util.List<ListKnowledgeTagsResponseBodyDataTags> tags;

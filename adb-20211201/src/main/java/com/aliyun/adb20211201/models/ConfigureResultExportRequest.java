@@ -7,7 +7,7 @@ public class ConfigureResultExportRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to view the cluster IDs of all AnalyticDB for MySQL clusters in the destination region.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL clusters in the specified region.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -20,8 +20,8 @@ public class ConfigureResultExportRequest extends TeaModel {
     /**
      * <p>The export type. Valid values:</p>
      * <ul>
-     * <li>SLS: Exports data to SLS.</li>
-     * <li>OSS: Exports data to OSS.</li>
+     * <li>SLS: Exports data to Simple Log Service (SLS).</li>
+     * <li>OSS: Exports data to Object Storage Service (OSS).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class ConfigureResultExportRequest extends TeaModel {
     public String exportType;
 
     /**
-     * <p>The OSS configuration information when the export destination is OSS.</p>
+     * <p>The OSS configuration information when the export type is OSS.</p>
      */
     @NameInMap("OssInfo")
     public ConfigureResultExportRequestOssInfo ossInfo;
@@ -47,7 +47,7 @@ public class ConfigureResultExportRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The SLS configuration information when the export destination is SLS.</p>
+     * <p>The SLS configuration information when the export type is SLS.</p>
      */
     @NameInMap("SlsInfo")
     public ConfigureResultExportRequestSlsInfo slsInfo;
@@ -117,7 +117,7 @@ public class ConfigureResultExportRequest extends TeaModel {
         public String resourceGroup;
 
         /**
-         * <p>The expiration time of the OSS file. Unit: days. The minimum value is 1 day and the maximum value is 30 days. An error is returned if the value is out of range.</p>
+         * <p>The expiration time of the OSS file. Unit: days. Valid values: 1 to 30. An error is returned if the value is out of range.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -158,7 +158,7 @@ public class ConfigureResultExportRequest extends TeaModel {
 
     public static class ConfigureResultExportRequestSlsInfo extends TeaModel {
         /**
-         * <p>The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after expiration. The minimum value is 1 day and the maximum value is 30 days. An error is returned if the value is out of range.</p>
+         * <p>The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after it expires. Valid values: 1 to 30. An error is returned if the value is out of range.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

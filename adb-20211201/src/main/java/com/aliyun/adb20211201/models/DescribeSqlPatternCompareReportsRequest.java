@@ -15,13 +15,13 @@ public class DescribeSqlPatternCompareReportsRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The number of rows per page for token-based pagination. Valid values: 1 to 100.</p>
+     * <p>The number of entries per page for token pagination. Valid values: 1 to 100.</p>
      * <p>Default value: 50.</p>
      * <blockquote>
      * <ul>
-     * <li>When you use <code>NextToken</code> for pagination, keep this parameter unchanged.</li>
-     * <li>This parameter does not take effect when you use <code>PageNumber</code> and <code>PageSize</code> for pagination.</li>
-     * <li>We recommend that you use <code>PageNumber</code> and <code>PageSize</code> for pagination.</li>
+     * <li>When you use NextToken to turn pages, this parameter must remain unchanged.</li>
+     * <li>When you use PageNumber and PageSize for pagination, this parameter does not take effect.</li>
+     * <li>Use PageNumber and PageSize for pagination.</li>
      * </ul>
      * </blockquote>
      * 
@@ -35,9 +35,9 @@ public class DescribeSqlPatternCompareReportsRequest extends TeaModel {
      * <p>The token for the next page.</p>
      * <blockquote>
      * <ul>
-     * <li>Do not specify this parameter for the first query. For subsequent queries, pass in the <code>NextToken</code> value returned by the previous query.</li>
-     * <li>Do not use this parameter together with <code>PageNumber</code> or <code>PageSize</code>.</li>
-     * <li>Use <code>PageNumber</code> and <code>PageSize</code> for pagination.</li>
+     * <li>Do not specify this parameter for the first query. For subsequent queries, pass the NextToken value returned in the previous response.</li>
+     * <li>Do not use this parameter together with PageNumber or PageSize.</li>
+     * <li>Use PageNumber and PageSize for pagination.</li>
      * </ul>
      * </blockquote>
      * 
@@ -48,22 +48,22 @@ public class DescribeSqlPatternCompareReportsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>Sorts the query results by a specified field. The value is a JSON array string, for example, <code>[{&quot;Field&quot;:&quot;CreatedAt&quot;,&quot;Type&quot;:&quot;Desc&quot;}]</code>. The array can contain only one object. Fields:</p>
+     * <p>Sorts the query results by a specified field. The value is a JSON array string, such as <code>[{&quot;Field&quot;:&quot;CreatedAt&quot;,&quot;Type&quot;:&quot;Desc&quot;}]</code>. The array can contain only one object. Parameters:</p>
      * <ul>
-     * <li><code>Field</code>: the field by which to sort. Valid values:<ul>
-     * <li><code>CreatedAt</code>: the time when the report was created.</li>
-     * <li><code>StartTime</code>: the start time of time range 1.</li>
-     * <li><code>CompareStartTime</code>: the start time of time range 2.</li>
+     * <li>Field: the field by which to sort. Valid values:<ul>
+     * <li>CreatedAt: the time when the report was created.</li>
+     * <li>StartTime: the start time of Time 1.</li>
+     * <li>CompareStartTime: the start time of Time 2.</li>
      * </ul>
      * </li>
-     * <li><code>Type</code>: the sort order. This value is case-insensitive. Valid values:<ul>
-     * <li><code>Asc</code>: ascending order.</li>
-     * <li><code>Desc</code>: descending order.</li>
+     * <li>Type: the sort order. The value is not case-sensitive. Valid values:<ul>
+     * <li>Asc: ascending order.</li>
+     * <li>Desc: descending order.</li>
      * </ul>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>If you do not specify this parameter, the results are sorted by <code>CreatedAt</code> in descending order by default.</p>
+     * <p>If you do not specify this parameter, the results are sorted in descending order of the CreatedAt field by default.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -76,7 +76,7 @@ public class DescribeSqlPatternCompareReportsRequest extends TeaModel {
      * <p>The page number. Pages start from 1.</p>
      * <p>Default value: 1.</p>
      * <blockquote>
-     * <p>Use this parameter together with <code>PageSize</code>. If you specify this parameter, <code>NextToken</code> must be empty.</p>
+     * <p>This parameter is used together with PageSize. When you specify this parameter, NextToken must be empty.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -86,10 +86,10 @@ public class DescribeSqlPatternCompareReportsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of rows per page. Valid values: 1 to 100.</p>
+     * <p>The number of entries per page. Valid values: 1 to 100.</p>
      * <p>Default value: 50.</p>
      * <blockquote>
-     * <p>Use this parameter together with <code>PageNumber</code>. If you specify this parameter, <code>NextToken</code> must be empty.</p>
+     * <p>This parameter is used together with PageNumber. When you specify this parameter, NextToken must be empty.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

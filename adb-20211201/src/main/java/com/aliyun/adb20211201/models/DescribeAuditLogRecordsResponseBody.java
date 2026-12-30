@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class DescribeAuditLogRecordsResponseBody extends TeaModel {
     /**
-     * <p>&lt;props=&quot;china&quot;&gt;The cluster ID of an Enterprise Edition, Basic Edition, or Lakehouse Edition cluster.
-     * &lt;props=&quot;intl&quot;&gt;The cluster ID of a Lakehouse Edition cluster.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;The ID of the cluster. The cluster is of Enterprise Edition, Basic Edition, or Data Lakehouse Edition.
+     * &lt;props=&quot;intl&quot;&gt;The ID of the Data Lakehouse Edition cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>amv-t4nj8619bz2w3****</p>
@@ -48,7 +48,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>6974</p>
@@ -120,7 +120,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
         public String connId;
 
         /**
-         * <p>The name of the database on which the target SQL statement is executed.</p>
+         * <p>The name of the database in which the target SQL statement is executed.</p>
          * 
          * <strong>example:</strong>
          * <p>adb_demo</p>
@@ -129,7 +129,31 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
         public String DBName;
 
         /**
-         * <p>The start time of the target SQL statement execution. The time is displayed in local time and in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <ul>
+         * <li>For Serverless SQL execution, this field is returned and indicates the error code if an exception occurs.</li>
+         * <li>For data warehouse instance SQL execution, this field is not returned if an exception occurs.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>XX_ERROR</p>
+         */
+        @NameInMap("ErrorCode")
+        public String errorCode;
+
+        /**
+         * <ul>
+         * <li>For Serverless SQL execution, this field is returned and indicates the error message if an exception occurs.</li>
+         * <li>For data warehouse instance SQL execution, this field is not returned if an exception occurs.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>line 1:8: Column &quot;xxx&quot; cannot be resolved. Did you mean &quot;xxx&quot; or &quot;xxxx&quot;?</p>
+         */
+        @NameInMap("ErrorMessage")
+        public String errorMessage;
+
+        /**
+         * <p>The start time when the target SQL statement is executed. The time is displayed in the local time zone and in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-12 10:10:00</p>
@@ -138,7 +162,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
         public String executeTime;
 
         /**
-         * <p>The start time of the target SQL statement execution, represented as a millisecond timestamp.</p>
+         * <p>The start time when the target SQL statement is executed. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1774600396584</p>
@@ -195,10 +219,10 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
         public String SQLType;
 
         /**
-         * <p>Indicates whether the target SQL statement is executed successfully. Valid values:</p>
+         * <p>Indicates whether the target SQL statement is successfully executed. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The SQL statement is executed successfully.</li>
-         * <li><strong>false</strong>: The SQL statement fails to be executed.</li>
+         * <li><strong>true</strong>: The execution is successful.</li>
+         * <li><strong>false</strong>: The execution fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,7 +232,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
         public String succeed;
 
         /**
-         * <p>The execution duration of the target SQL statement. Unit: milliseconds (ms).</p>
+         * <p>The execution duration of the target SQL statement. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>216</p>
@@ -217,7 +241,7 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
         public String totalTime;
 
         /**
-         * <p>The username that executes the target SQL statement.</p>
+         * <p>The username of the user who executes the target SQL statement.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -244,6 +268,22 @@ public class DescribeAuditLogRecordsResponseBody extends TeaModel {
         }
         public String getDBName() {
             return this.DBName;
+        }
+
+        public DescribeAuditLogRecordsResponseBodyItems setErrorCode(String errorCode) {
+            this.errorCode = errorCode;
+            return this;
+        }
+        public String getErrorCode() {
+            return this.errorCode;
+        }
+
+        public DescribeAuditLogRecordsResponseBodyItems setErrorMessage(String errorMessage) {
+            this.errorMessage = errorMessage;
+            return this;
+        }
+        public String getErrorMessage() {
+            return this.errorMessage;
         }
 
         public DescribeAuditLogRecordsResponseBodyItems setExecuteTime(String executeTime) {

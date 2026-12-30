@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddKnowledgeFileResponseBody extends TeaModel {
     /**
-     * <p>The ID of the imported file.</p>
+     * <p>The ID of the ingested file.</p>
      * 
      * <strong>example:</strong>
      * <p>2059412857631539200</p>
@@ -14,7 +14,7 @@ public class AddKnowledgeFileResponseBody extends TeaModel {
     public Long id;
 
     /**
-     * <p>The location of the imported file.</p>
+     * <p>The location of the ingested file.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://bucket_name/path/to/file</p>

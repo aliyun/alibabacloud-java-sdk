@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
     /**
-     * <p>The Pattern details on the current page. An empty array is returned if no results match the conditions.</p>
+     * <p>The pattern details on the current page. An empty array is returned if no matching results are found.</p>
      */
     @NameInMap("Items")
     public java.util.List<DescribeSqlPatternCompareReportResponseBodyItems> items;
 
     /**
-     * <p>The analysis metric. Valid values:</p>
+     * <p>The analysis dimension. Valid values:</p>
      * <ul>
-     * <li><code>QUERY_COUNT</code>: the number of query executions.</li>
-     * <li><code>CPU_COST</code>: the CPU consumption.</li>
-     * <li><code>SHUFFLE_SIZE</code>: the amount of shuffle data.</li>
-     * <li><code>PEAK_MEMORY</code>: the peak memory consumption.</li>
-     * <li><code>SCAN_SIZE</code>: the amount of scanned data.</li>
+     * <li><code>QUERY_COUNT</code>: The number of query executions.</li>
+     * <li><code>CPU_COST</code>: The CPU consumption.</li>
+     * <li><code>SHUFFLE_SIZE</code>: The shuffle data volume.</li>
+     * <li><code>PEAK_MEMORY</code>: The peak memory consumption.</li>
+     * <li><code>SCAN_SIZE</code>: The scanned data volume.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
     public String metricType;
 
     /**
-     * <p>The page number of the returned page, starting from 1.</p>
+     * <p>The current page number, starting from 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -45,7 +45,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the SQL Pattern comparison report.</p>
+     * <p>The ID of the SQL pattern comparison report.</p>
      * 
      * <strong>example:</strong>
      * <p>1001</p>
@@ -63,7 +63,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of Patterns that match the current report, analysis dimension, and change rate filter conditions. This is not the number of entries on the current page.</p>
+     * <p>The total number of patterns that match the current report, analysis dimension, and change rate filter conditions. This is not the number of entries on the current page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -134,7 +134,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
 
     public static class DescribeSqlPatternCompareReportResponseBodyItems extends TeaModel {
         /**
-         * <p>The display string of the average execution duration for Time 2, in seconds. This field is returned only for the CPU_COST dimension.</p>
+         * <p>The display string for the average execution duration in Time 2, in seconds. Returned only in the CPU_COST dimension.</p>
          * 
          * <strong>example:</strong>
          * <p>0.4s</p>
@@ -143,7 +143,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public String avgExecutionTime;
 
         /**
-         * <p>The display string of the average planning duration for Time 2, in seconds. This field is returned only for the CPU_COST dimension.</p>
+         * <p>The display string for the average planning duration in Time 2, in seconds. Returned only in the CPU_COST dimension.</p>
          * 
          * <strong>example:</strong>
          * <p>0.1s</p>
@@ -152,7 +152,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public String avgPlanningTime;
 
         /**
-         * <p>The display string of the average query response time for Time 2, in seconds. This field is returned for all analysis dimensions.</p>
+         * <p>The display string for the average query response time in Time 2, in seconds. Returned in all analysis dimensions.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5s</p>
@@ -161,7 +161,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public String avgRt;
 
         /**
-         * <p>The display string of the maximum execution duration for Time 2, in seconds. This field is returned only for the CPU_COST dimension.</p>
+         * <p>The display string for the maximum execution duration in Time 2, in seconds. Returned only in the CPU_COST dimension.</p>
          * 
          * <strong>example:</strong>
          * <p>1.8s</p>
@@ -170,7 +170,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public String maxExecutionTime;
 
         /**
-         * <p>The display string of the maximum planning duration for Time 2, in seconds. This field is returned only for the CPU_COST dimension.</p>
+         * <p>The display string for the maximum planning duration in Time 2, in seconds. Returned only in the CPU_COST dimension.</p>
          * 
          * <strong>example:</strong>
          * <p>0.2s</p>
@@ -179,7 +179,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public String maxPlanningTime;
 
         /**
-         * <p>The display string of the maximum query response time for Time 2, in seconds. This field is returned for all analysis dimensions.</p>
+         * <p>The display string for the maximum query response time in Time 2, in seconds. Returned in all analysis dimensions.</p>
          * 
          * <strong>example:</strong>
          * <p>2s</p>
@@ -188,16 +188,16 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public String maxRt;
 
         /**
-         * <p>The primary metric mapping for the current analysis dimension. Valid keys:</p>
+         * <p>The primary metric mapping of the current analysis dimension. Valid values for the key:</p>
          * <ul>
-         * <li><code>QUERY_COUNT</code>: the number of query executions.</li>
-         * <li><code>CPU_COST</code>: the CPU consumption.</li>
-         * <li><code>SHUFFLE_SIZE</code>: the shuffle data volume.</li>
-         * <li><code>PEAK_MEMORY</code>: the peak memory consumption.</li>
-         * <li><code>SCAN_SIZE</code>: the scan data volume.</li>
+         * <li>QUERY_COUNT: The number of query executions.</li>
+         * <li>CPU_COST: The CPU consumption.</li>
+         * <li>SHUFFLE_SIZE: The shuffle data volume.</li>
+         * <li>PEAK_MEMORY: The peak memory consumption.</li>
+         * <li>SCAN_SIZE: The scan data volume.</li>
          * </ul>
          * <blockquote>
-         * <p>Each result contains only one key that matches the <code>MetricType</code> request parameter.</p>
+         * <p>Each result contains only one key that matches the MetricType request parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -207,7 +207,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public java.util.Map<String, ItemsMetricValuesValue> metricValues;
 
         /**
-         * <p>The parameterized SQL Pattern text. This field is empty or not returned when IncludePattern is set to false. When the text is unavailable, a prompt containing a hash identifier may be returned.</p>
+         * <p>The parameterized SQL pattern text. If IncludePattern is false, this field is empty or not returned. If the text is unavailable, a prompt containing the hash identifier may be returned.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECT * FROM orders WHERE order_id = ?</p>
@@ -216,7 +216,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public String pattern;
 
         /**
-         * <p>The number of query executions for Time 2, in count. This field is returned for the CPU_COST, SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE dimensions.</p>
+         * <p>The number of query executions in Time 2, in times. Returned in the CPU_COST, SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE dimensions.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -225,7 +225,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public Long queryCount;
 
         /**
-         * <p>The display string of the number of query executions for Time 2. The applicable scope is the same as QueryCount.</p>
+         * <p>The display string for the number of query executions in Time 2. The applicable scope is the same as that of QueryCount.</p>
          * 
          * <strong>example:</strong>
          * <p>120 times</p>
@@ -234,7 +234,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public String queryCountDisplayValue;
 
         /**
-         * <p>The global sequence number in the current filtered and sorted results, starting from 1 and numbered continuously across pages.</p>
+         * <p>The global serial number in the current filtered and sorted results. The number starts from 1 and is continuous across pages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -243,16 +243,16 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public Long rank;
 
         /**
-         * <p>The change level for the current analysis dimension. Valid values:</p>
+         * <p>The change level of the current analysis dimension. Valid values:</p>
          * <ul>
-         * <li><code>NEW</code>: A new Pattern. Returned only for NEW reports.</li>
-         * <li><code>SLIGHT</code>: A slight change. The average change rate is in the range of (0%, 20%].</li>
-         * <li><code>MODERATE</code>: A moderate change. The average change rate is in the range of (20%, 50%].</li>
-         * <li><code>HIGH</code>: A high change. The average change rate is in the range of (50%, 100%].</li>
-         * <li><code>SEVERE</code>: A severe change. The average change rate is greater than 100%, or the change represents zero-baseline growth.</li>
+         * <li>NEW: New pattern. Returned only in NEW reports.</li>
+         * <li>SLIGHT: Slight change. The average change rate is (0%, 20%].</li>
+         * <li>MODERATE: Moderate change. The average change rate is (20%, 50%].</li>
+         * <li>HIGH: High change. The average change rate is (50%, 100%].</li>
+         * <li>SEVERE: Severe change. The average change rate is greater than 100%, or it belongs to zero-baseline growth.</li>
          * </ul>
          * <blockquote>
-         * <p>The change level only indicates the magnitude of metric growth and cannot be used alone to determine the cause of a fault.</p>
+         * <p>The change level only indicates the metric growth amplitude and cannot be used alone to determine the cause of a fault.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -262,7 +262,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public String riskLevel;
 
         /**
-         * <p>The hash identifier of the SQL Pattern, returned as a string. Store and pass this value as a string to avoid precision loss caused by numeric conversion.</p>
+         * <p>The hash identifier of the SQL pattern, returned as a string. Save and pass it as a string to avoid precision loss caused by converting it to a number.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456789</p>
@@ -271,7 +271,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public String sqlPatternHash;
 
         /**
-         * <p>The display string of the total query duration for Time 2, in seconds. This field is returned only for the QUERY_COUNT dimension.</p>
+         * <p>The display string for the total query duration in Time 2, in seconds. Returned only in the QUERY_COUNT dimension.</p>
          * 
          * <strong>example:</strong>
          * <p>60s</p>
@@ -280,7 +280,7 @@ public class DescribeSqlPatternCompareReportResponseBody extends TeaModel {
         public String totalQueryTime;
 
         /**
-         * <p>The display string of the total scan duration for Time 2, in seconds. This field is returned only for the SCAN_SIZE dimension.</p>
+         * <p>The display string for the total scan duration in Time 2, in seconds. Returned only in the SCAN_SIZE dimension.</p>
          * 
          * <strong>example:</strong>
          * <p>12s</p>

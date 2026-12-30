@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBackupPolicyResponseBody extends TeaModel {
     /**
-     * <p>The number of days to retain data backups.</p>
+     * <p>The data backup retention period in days.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>
@@ -14,12 +14,10 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public Integer backupRetentionPeriod;
 
     /**
-     * <p>Indicates whether real-time log backup is enabled. Valid values:</p>
+     * <p>Specifies whether to enable log (real-time) backup. Valid values:</p>
      * <ul>
-     * <li><p><strong>Enable</strong>: enabled.</p>
-     * </li>
-     * <li><p><strong>Disable</strong>: disabled.</p>
-     * </li>
+     * <li><strong>Enable</strong>: Enabled.</li>
+     * <li><strong>Disable</strong>: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,7 +27,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public String enableBackupLog;
 
     /**
-     * <p>The number of days to retain log backups.</p>
+     * <p>The log backup retention period in days.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>
@@ -40,20 +38,13 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     /**
      * <p>The data backup cycle. Separate multiple values with commas (,). Valid values:</p>
      * <ul>
-     * <li><p>Monday</p>
-     * </li>
-     * <li><p>Tuesday</p>
-     * </li>
-     * <li><p>Wednesday</p>
-     * </li>
-     * <li><p>Thursday</p>
-     * </li>
-     * <li><p>Friday</p>
-     * </li>
-     * <li><p>Saturday</p>
-     * </li>
-     * <li><p>Sunday</p>
-     * </li>
+     * <li>Monday: Monday.</li>
+     * <li>Tuesday: Tuesday.</li>
+     * <li>Wednesday: Wednesday.</li>
+     * <li>Thursday: Thursday.</li>
+     * <li>Friday: Friday.</li>
+     * <li>Saturday: Saturday.</li>
+     * <li>Sunday: Sunday.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,7 +54,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public String preferredBackupPeriod;
 
     /**
-     * <p>The data backup time. The time is in the HH:mmZ-HH:mmZ format.</p>
+     * <p>The data backup time. Format: HH:mmZ-HH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>15:00Z-16:00Z</p>

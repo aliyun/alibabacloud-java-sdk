@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class DescribeSqlPatternCompareReportRequest extends TeaModel {
     /**
-     * <p>The average change rate filter range for CHANGED reports. The format is <code>left~right</code>, where values are expressed as percentages and the interval is left-exclusive and right-inclusive. Examples:</p>
+     * <p>The filtering interval of the average change rate for CHANGED reports. The format is <code>left~right</code>. The unit is percentage. The interval is left-open and right-closed. Examples:</p>
      * <ul>
-     * <li><code>100~500</code>: greater than 100% and less than or equal to 500%.</li>
-     * <li><code>100~</code>: greater than 100% with no upper limit.</li>
+     * <li><code>100~500</code>: Greater than 100% and less than or equal to 500%.</li>
+     * <li><code>100~</code>: Greater than 100%, with no upper limit.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>The left boundary is required and must be no less than 0. The right boundary must be no less than the left boundary.</li>
+     * <li>The left boundary is required and cannot be less than 0. The right boundary cannot be less than the left boundary.</li>
      * <li>This parameter is ignored for NEW reports.</li>
-     * <li>When the time window 1 metric value is 0 and the time window 2 value is greater than 0, the Pattern is classified as zero-baseline growth and is categorized as <code>SEVERE</code> (significant change). To exclude such Patterns, set an upper limit for the change rate.</li>
+     * <li>If the metric value at Time 1 is 0 and the metric value at Time 2 is greater than 0, the pattern is considered a zero-baseline growth and is classified as <code>SEVERE</code> (severe change). To exclude such patterns, set an upper limit for the change rate.</li>
      * </ul>
      * </blockquote>
      * 
@@ -35,10 +35,10 @@ public class DescribeSqlPatternCompareReportRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>Specifies whether to return the parameterized SQL Pattern text. Valid values:</p>
+     * <p>Specifies whether to return the parameterized SQL pattern text. Valid values:</p>
      * <ul>
-     * <li><code>true</code>: Returns the Pattern text.</li>
-     * <li><code>false</code>: Does not return the Pattern text, which reduces the response size.</li>
+     * <li><code>true</code>: Returns the pattern text.</li>
+     * <li><code>false</code>: Does not return the pattern text, which reduces the response size.</li>
      * </ul>
      * <p>Default value: <code>true</code>.</p>
      * 
@@ -49,13 +49,13 @@ public class DescribeSqlPatternCompareReportRequest extends TeaModel {
     public Boolean includePattern;
 
     /**
-     * <p>The analysis metric. Valid values:</p>
+     * <p>The analysis dimension. Valid values:</p>
      * <ul>
-     * <li><code>QUERY_COUNT</code>: the number of query executions.</li>
-     * <li><code>CPU_COST</code>: the CPU consumption.</li>
-     * <li><code>SHUFFLE_SIZE</code>: the amount of shuffle data.</li>
-     * <li><code>PEAK_MEMORY</code>: the peak memory consumption.</li>
-     * <li><code>SCAN_SIZE</code>: the amount of scanned data.</li>
+     * <li><code>QUERY_COUNT</code>: The number of query executions.</li>
+     * <li><code>CPU_COST</code>: The CPU consumption.</li>
+     * <li><code>SHUFFLE_SIZE</code>: The shuffle data volume.</li>
+     * <li><code>PEAK_MEMORY</code>: The peak memory consumption.</li>
+     * <li><code>SCAN_SIZE</code>: The scanned data volume.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -68,27 +68,27 @@ public class DescribeSqlPatternCompareReportRequest extends TeaModel {
     /**
      * <p>Sorts the query results by a specified field. The value is a JSON array string, such as <code>[{&quot;Field&quot;:&quot;Time2SumValue&quot;,&quot;Type&quot;:&quot;Desc&quot;}]</code>. The array can contain only one object. Parameters:</p>
      * <ul>
-     * <li><code>Field</code>: the sort field. This parameter is case-sensitive. Valid values:<ul>
-     * <li>NEW report: <code>Time2SumValue</code>, <code>Time2AvgValue</code>, <code>Time2MaxValue</code>.</li>
-     * <li>CHANGED report: <code>AvgChangeRatePercent</code>, <code>AvgTime1Value</code>, <code>AvgTime2Value</code>, <code>SumChangeRatePercent</code>, <code>SumTime1Value</code>, <code>SumTime2Value</code>, <code>MaxChangeRatePercent</code>, <code>MaxTime1Value</code>, <code>MaxTime2Value</code>.</li>
-     * <li>All report types and analysis metrics: <code>AvgRt</code>, <code>MaxRt</code>.</li>
+     * <li><code>Field</code>: The sort field. Case-sensitive. Valid values:<ul>
+     * <li>NEW reports: <code>Time2SumValue</code>, <code>Time2AvgValue</code>, and <code>Time2MaxValue</code>.</li>
+     * <li>CHANGED reports: <code>AvgChangeRatePercent</code>, <code>AvgTime1Value</code>, <code>AvgTime2Value</code>, <code>SumChangeRatePercent</code>, <code>SumTime1Value</code>, <code>SumTime2Value</code>, <code>MaxChangeRatePercent</code>, <code>MaxTime1Value</code>, and <code>MaxTime2Value</code>.</li>
+     * <li>All report types and analysis dimensions: <code>AvgRt</code> and <code>MaxRt</code>.</li>
      * <li><code>QUERY_COUNT</code>: <code>TotalQueryTime</code>.</li>
-     * <li><code>CPU_COST</code>: <code>QueryCount</code>, <code>AvgPlanningTime</code>, <code>MaxPlanningTime</code>, <code>AvgExecutionTime</code>, <code>MaxExecutionTime</code>.</li>
-     * <li><code>SHUFFLE_SIZE</code>, <code>PEAK_MEMORY</code>: <code>QueryCount</code>.</li>
-     * <li><code>SCAN_SIZE</code>: <code>QueryCount</code>, <code>TotalScanCost</code>.</li>
+     * <li><code>CPU_COST</code>: <code>QueryCount</code>, <code>AvgPlanningTime</code>, <code>MaxPlanningTime</code>, <code>AvgExecutionTime</code>, and <code>MaxExecutionTime</code>.</li>
+     * <li><code>SHUFFLE_SIZE</code> and <code>PEAK_MEMORY</code>: <code>QueryCount</code>.</li>
+     * <li><code>SCAN_SIZE</code>: <code>QueryCount</code> and <code>TotalScanCost</code>.</li>
      * </ul>
      * </li>
-     * <li><code>Type</code>: the sort order. This parameter is case-insensitive. Valid values:<ul>
-     * <li><code>Asc</code>: ascending order.</li>
-     * <li><code>Desc</code>: descending order.</li>
+     * <li><code>Type</code>: The sort order. Case-insensitive. Valid values:<ul>
+     * <li><code>Asc</code>: Ascending order.</li>
+     * <li><code>Desc</code>: Descending order.</li>
      * </ul>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>NEW reports are sorted by <code>Time2SumValue</code> in descending order by default.</li>
-     * <li>CHANGED reports are sorted by <code>AvgChangeRatePercent</code> in descending order by default.</li>
-     * <li>The value of <code>Field</code> must be applicable to the current report type and <code>MetricType</code>.</li>
+     * <li>NEW reports are sorted by the <code>Time2SumValue</code> field in descending order by default.</li>
+     * <li>CHANGED reports are sorted by the <code>AvgChangeRatePercent</code> field in descending order by default.</li>
+     * <li>The <code>Field</code> must be applicable to the current report type and <code>MetricType</code>.</li>
      * </ul>
      * </blockquote>
      * 
@@ -99,7 +99,7 @@ public class DescribeSqlPatternCompareReportRequest extends TeaModel {
     public String order;
 
     /**
-     * <p>The page number. Pages start from page 1.</p>
+     * <p>The page number. Pages start from 1.</p>
      * <p>Default value: 1.</p>
      * 
      * <strong>example:</strong>
@@ -129,7 +129,7 @@ public class DescribeSqlPatternCompareReportRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the SQL Pattern comparison report.</p>
+     * <p>The ID of the SQL pattern comparison report.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

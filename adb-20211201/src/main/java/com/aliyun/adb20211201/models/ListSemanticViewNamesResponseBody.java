@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSemanticViewNamesResponseBody extends TeaModel {
     /**
-     * <p>The returned result data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public java.util.List<ListSemanticViewNamesResponseBodyData> data;
@@ -42,10 +42,10 @@ public class ListSemanticViewNamesResponseBody extends TeaModel {
 
     public static class ListSemanticViewNamesResponseBodyData extends TeaModel {
         /**
-         * <p>The annotation of the semantic view.</p>
+         * <p>The comment of the semantic view.</p>
          * 
          * <strong>example:</strong>
-         * <p>这是一个定义销售额相关指标的视图</p>
+         * <p>This is a view that defines metrics related to sales</p>
          */
         @NameInMap("Comment")
         public String comment;
@@ -60,7 +60,7 @@ public class ListSemanticViewNamesResponseBody extends TeaModel {
         public String viewName;
 
         /**
-         * <p>The schema in which the semantic view resides.</p>
+         * <p>The schema where the semantic view is located.</p>
          * 
          * <strong>example:</strong>
          * <p>sales_db</p>

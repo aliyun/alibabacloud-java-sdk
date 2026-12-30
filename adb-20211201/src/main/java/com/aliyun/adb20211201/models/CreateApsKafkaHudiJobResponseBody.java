@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateApsKafkaHudiJobResponseBody extends TeaModel {
     /**
-     * <p>The code, which is the same as the HTTP status code.</p>
+     * <p>The status code. The value is the same as the HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -50,11 +50,9 @@ public class CreateApsKafkaHudiJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values:</p>
-     * <ul>
-     * <li>True: successful.</li>
-     * <li>False: unsuccessful.</li>
-     * </ul>
+     * <p>Indicates whether the request is successful. Valid values:
+     * true: The request is successful.
+     * false: The request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

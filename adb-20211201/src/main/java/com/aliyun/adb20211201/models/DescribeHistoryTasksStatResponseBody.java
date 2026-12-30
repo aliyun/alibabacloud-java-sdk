@@ -29,7 +29,7 @@ public class DescribeHistoryTasksStatResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The list of tasks.</p>
+     * <p>The list of task information.</p>
      */
     @NameInMap("Items")
     public java.util.List<DescribeHistoryTasksStatResponseBodyItems> items;
@@ -59,8 +59,8 @@ public class DescribeHistoryTasksStatResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
-     * <li><strong>false</strong>: The call failed.</li>
+     * <li><strong>true</strong>: Successful.</li>
+     * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -179,7 +179,7 @@ public class DescribeHistoryTasksStatResponseBody extends TeaModel {
         /**
          * <p>The type of the access policy denial. Valid values:</p>
          * <ul>
-         * <li><strong>ImplicitDeny</strong>: The resource owner has not configured a relevant access policy for the current user, and unauthorized operations are denied by default.</li>
+         * <li><strong>ImplicitDeny</strong>: The resource owner has not configured a relevant access policy for the current user. Unauthorized operations are denied by default.</li>
          * <li><strong>ExplicitDeny</strong>: The RAM policy configured by the resource owner explicitly denies the current user access to the corresponding resource.</li>
          * </ul>
          * 
@@ -193,7 +193,7 @@ public class DescribeHistoryTasksStatResponseBody extends TeaModel {
          * <p>The type of the policy that caused the permission denial. Valid values:</p>
          * <ul>
          * <li><strong>ControlPolicy</strong>: Control policy.</li>
-         * <li><strong>SessionPolicy</strong>: An additional permission policy added to the temporary token.</li>
+         * <li><strong>SessionPolicy</strong>: An additional permission policy attached to the temporary token.</li>
          * <li><strong>AssumeRolePolicy</strong>: The trust policy of the RAM role.</li>
          * <li><strong>AccountLevelIdentityBasedPolicy</strong>: The identity-access policy at the account level, including custom policies and system policies.</li>
          * <li><strong>ResourceGroupLevelIdentityBasedPolicy</strong>: The identity-access policy at the resource group level, including custom policies and system policies.</li>
@@ -280,7 +280,7 @@ public class DescribeHistoryTasksStatResponseBody extends TeaModel {
          * </li>
          * <li><p><strong>Failed</strong>: Failed.</p>
          * </li>
-         * <li><p><strong>Cancelling</strong>: Cancelling.</p>
+         * <li><p><strong>Cancelling</strong>: Canceling.</p>
          * </li>
          * <li><p><strong>Canceled</strong>: Canceled.</p>
          * </li>

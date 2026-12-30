@@ -23,12 +23,10 @@ public class CreateApsSlsADBJobRequest extends TeaModel {
     public String acrossUid;
 
     /**
-     * <p>The advanced configuration.</p>
+     * <p>The advanced configurations.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>test.adv.config=value</p>
      */
     @NameInMap("AdvancedConfig")
     public String advancedConfig;
@@ -92,7 +90,7 @@ public class CreateApsSlsADBJobRequest extends TeaModel {
     public String dirtyDataProcessPattern;
 
     /**
-     * <p>Specifies whether exactly-once semantics is enabled.</p>
+     * <p>Specifies whether exactly-once consistency is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -110,12 +108,10 @@ public class CreateApsSlsADBJobRequest extends TeaModel {
     public String fullComputeUnit;
 
     /**
-     * <p>The Hudi advanced configuration.</p>
+     * <p>The Hudi advanced configurations.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>hoodie.keep.min.commits=20</p>
      */
     @NameInMap("HudiAdvancedConfig")
     public String hudiAdvancedConfig;
@@ -148,7 +144,7 @@ public class CreateApsSlsADBJobRequest extends TeaModel {
     public Long maxOffsetsPerTrigger;
 
     /**
-     * <p>The OSS location.</p>
+     * <p>The OSS endpoint.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://test*</p>
@@ -160,9 +156,7 @@ public class CreateApsSlsADBJobRequest extends TeaModel {
      * <p>The output format.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>HUDI</p>
      */
     @NameInMap("OutputFormat")
     public String outputFormat;
@@ -190,9 +184,7 @@ public class CreateApsSlsADBJobRequest extends TeaModel {
      * <p>The primary key definition.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>{&quot;Strategy&quot;:&quot;uuid&quot;}</p>
      */
     @NameInMap("PrimaryKeyDefinition")
     public String primaryKeyDefinition;
@@ -245,7 +237,7 @@ public class CreateApsSlsADBJobRequest extends TeaModel {
     public String startingOffsets;
 
     /**
-     * <p>The SLS store.</p>
+     * <p>The SLS Logstore name.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -264,7 +256,7 @@ public class CreateApsSlsADBJobRequest extends TeaModel {
     public String tableName;
 
     /**
-     * <p>The destination generation rule.</p>
+     * <p><strong>[Deprecated]</strong> The destination generation rule. The backend no longer uses this parameter. The system processes it based on default rules. You do not need to pass this parameter.</p>
      * 
      * <strong>example:</strong>
      * <ul>
@@ -602,7 +594,7 @@ public class CreateApsSlsADBJobRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The data type of the column.</p>
+         * <p>The column data type.</p>
          * 
          * <strong>example:</strong>
          * <p>bigint</p>
@@ -669,7 +661,7 @@ public class CreateApsSlsADBJobRequest extends TeaModel {
         public String format;
 
         /**
-         * <p>Specifies whether to enable the conversion.</p>
+         * <p>Specifies whether the conversion is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

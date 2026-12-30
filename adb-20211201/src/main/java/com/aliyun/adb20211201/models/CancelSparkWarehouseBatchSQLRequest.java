@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CancelSparkWarehouseBatchSQLRequest extends TeaModel {
     /**
-     * <p>The client name used for logging purposes. The value is a meaningful string up to 16 characters in length.</p>
+     * <p>The client name used for logging purposes. The value is a meaningful string of up to 16 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>DMS</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateApsSlsADBJobResponseBody extends TeaModel {
     /**
-     * <p>The operation status code or POP error code.</p>
+     * <p>The API status or POP error code.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidInput</p>
@@ -23,7 +23,7 @@ public class CreateApsSlsADBJobResponseBody extends TeaModel {
     public String data;
 
     /**
-     * <p>The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.</p>
+     * <p>The HTTP status code. A value of 200 indicates that the request succeeded.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -32,10 +32,10 @@ public class CreateApsSlsADBJobResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The message returned for the call result. Valid values:</p>
+     * <p>The message about the call result.</p>
      * <ul>
      * <li>If the request is normal, <strong>Success</strong> is returned. </li>
-     * <li>If the request is abnormal, the specific error message is returned.</li>
+     * <li>If the request is abnormal, specific exception information is returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>

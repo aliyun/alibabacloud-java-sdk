@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteBackupsRequest extends TeaModel {
     /**
-     * <p>The ID of the backup set that you want to delete. Separate multiple backup set IDs with commas (,).</p>
+     * <p>The IDs of the backup sets to delete. Separate multiple IDs with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class DeleteBackupsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the cluster.</p>
+     * <p>The region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

@@ -8,7 +8,7 @@ public class DescribeApsDatasourcesResponseBody extends TeaModel {
      * <p>The array of data sources.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{&quot;CreateTime&quot;:&quot;2024-01-10 14:44:33&quot;,&quot;DatasourceDescription&quot;:&quot;Sample data source&quot;,&quot;DatasourceId&quot;:1,&quot;DatasourceName&quot;:&quot;example-source&quot;,&quot;DatasourceType&quot;:&quot;SLS&quot;,&quot;HasJob&quot;:false}]</p>
+     * <p>[{&quot;CreateTime&quot;:&quot;2024-01-10 14:44:33&quot;,&quot;DatasourceDescription&quot;:&quot;Example data source&quot;,&quot;DatasourceId&quot;:1,&quot;DatasourceName&quot;:&quot;example-source&quot;,&quot;DatasourceType&quot;:&quot;SLS&quot;,&quot;HasJob&quot;:false}]</p>
      */
     @NameInMap("ApsDatasources")
     public java.util.List<DescribeApsDatasourcesResponseBodyApsDatasources> apsDatasources;

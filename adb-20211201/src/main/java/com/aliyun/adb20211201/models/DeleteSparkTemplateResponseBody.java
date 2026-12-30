@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteSparkTemplateResponseBody extends TeaModel {
     /**
-     * <p>The returned result.</p>
+     * <p>The deletion result.</p>
      */
     @NameInMap("Data")
     public DeleteSparkTemplateResponseBodyData data;
@@ -42,10 +42,10 @@ public class DeleteSparkTemplateResponseBody extends TeaModel {
 
     public static class DeleteSparkTemplateResponseBodyData extends TeaModel {
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the deletion is successful. Valid values:</p>
          * <ul>
-         * <li><strong>True</strong></li>
-         * <li><strong>False</strong></li>
+         * <li><strong>True</strong>: The deletion is successful.</li>
+         * <li><strong>False</strong>: The deletion failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -14,7 +14,7 @@ public class DescribeDBClusterStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The cluster status list.</p>
+     * <p>The list of cluster statuses.</p>
      */
     @NameInMap("Status")
     public java.util.List<String> status;

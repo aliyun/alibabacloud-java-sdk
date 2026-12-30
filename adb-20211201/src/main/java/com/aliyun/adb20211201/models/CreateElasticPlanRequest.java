@@ -5,17 +5,16 @@ import com.aliyun.tea.*;
 
 public class CreateElasticPlanRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable <strong>Default Proportional Scaling for EIUs</strong>. Valid values:</p>
+     * <p>Specifies whether to enable <strong>proportional elastic scaling for Elastic IO Units (EIUs)</strong>.
+     * Valid values:</p>
      * <ul>
-     * <li>true. In this case, storage resources are scaled along with computing resources, and the TargetSize and CronExpression parameters are not supported.</li>
-     * <li>false</li>
+     * <li>true: Enables the feature. After this feature is enabled, storage resources scale along with compute resources. You cannot specify the target specifications or cron expression.</li>
+     * <li>false: Disables the feature.<blockquote>
+     * <ul>
+     * <li>This parameter is required when Type is set to WORKER. Do not specify this parameter when Type is set to EXECUTOR.</li>
+     * <li>Each cluster supports only one storage elastic plan with proportional elastic scaling for EIUs enabled. After you enable this type of elastic plan, you cannot enable other storage elastic plans.</li>
      * </ul>
-     * <blockquote>
      * </blockquote>
-     * <ul>
-     * <li><p>This parameter must be specified when Type is set to WORKER. This parameter is not required when Type is set to EXECUTOR.</p>
-     * </li>
-     * <li><p>You can enable Default Proportional Scaling for EIUs for only a single scaling plan of a cluster.</p>
      * </li>
      * </ul>
      * 
@@ -26,7 +25,10 @@ public class CreateElasticPlanRequest extends TeaModel {
     public Boolean autoScale;
 
     /**
-     * <p>A CORN expression that specifies the scaling cycle and time for the scaling plan.</p>
+     * <p>The cron expression that specifies the scaling cycle and scaling time of the elastic plan.</p>
+     * <blockquote>
+     * <p>This parameter is required when the Type parameter is set to EXECUTOR.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>0 20 14 * * ?</p>
@@ -37,7 +39,7 @@ public class CreateElasticPlanRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/454250.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL clusters within a region.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/454250.html">DescribeDBClusters</a> operation to query the cluster ID.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -48,9 +50,9 @@ public class CreateElasticPlanRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The name of the scaling plan.</p>
+     * <p>The name of the elastic plan.</p>
      * <blockquote>
-     * <p> The name must be 2 to 30 characters in length and can contain letters, digits, and underscores (_). The name must start with a letter.</p>
+     * <p>The name must be 2 to 30 characters in length. It must start with a letter and can contain only letters, digits, and underscores (_).</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -61,10 +63,11 @@ public class CreateElasticPlanRequest extends TeaModel {
     public String elasticPlanName;
 
     /**
-     * <p>Specifies whether to immediately enable the scaling plan after the plan is created. Valid values:</p>
+     * <p>Specifies whether to enable the elastic plan immediately after it is created.
+     * Valid values:</p>
      * <ul>
-     * <li>true</li>
-     * <li>false</li>
+     * <li>true: Enables the elastic plan immediately.</li>
+     * <li>false: Does not enable the elastic plan.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -75,9 +78,9 @@ public class CreateElasticPlanRequest extends TeaModel {
     public Boolean enabled;
 
     /**
-     * <p>The end time of the scaling plan.</p>
+     * <p>The end time.</p>
      * <blockquote>
-     * <p> Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>Specify the time in the yyyy-MM-ddTHH:mm:ssZ format.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -89,12 +92,12 @@ public class CreateElasticPlanRequest extends TeaModel {
     /**
      * <p>The name of the resource group.</p>
      * <blockquote>
+     * <ul>
+     * <li>If you want to create an elastic plan for an Interactive resource group (that is, an elastic plan for compute resources), you must specify the resource group name. If you want to create an elastic plan for Elastic IO Units (EIUs), you do not need to specify the resource group name.</li>
+     * </ul>
      * </blockquote>
      * <ul>
-     * <li><p>If you want to create a scaling plan that uses interactive resource groups, you must specify this parameter. If you want to create a scaling plan that uses elastic I/O units (EIUs), you do not need to specify this parameter.</p>
-     * </li>
-     * <li><p>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to query the resource group name for a cluster.</p>
-     * </li>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to query the resource group name of a specified cluster.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -104,9 +107,9 @@ public class CreateElasticPlanRequest extends TeaModel {
     public String resourceGroupName;
 
     /**
-     * <p>The start time of the scaling plan.</p>
+     * <p>The start time.</p>
      * <blockquote>
-     * <p> Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>Specify the time in the yyyy-MM-ddTHH:mm:ssZ format.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -116,15 +119,13 @@ public class CreateElasticPlanRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The desired specifications of elastic resources after scaling.</p>
+     * <p>The target specifications.</p>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li><p>If the scaling plan uses <strong>EIUs</strong> and <strong>Default Proportional Scaling for EIUs</strong> is enabled, you do not need to specify this parameter. In other cases, you must specify this parameter.</p>
-     * </li>
-     * <li><p>You can call the <a href="https://help.aliyun.com/document_detail/601278.html">DescribeElasticPlanSpecifications</a> operation to query the specifications that are supported for scaling plans.</p>
-     * </li>
+     * <li>This parameter is required unless the elastic resource type is <strong>Elastic IO Unit (EIU) elastic plan</strong> and <strong>proportional default scaling for EIUs</strong> is enabled.</li>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/601278.html">DescribeElasticPlanSpecifications</a> operation to query the supported scaling specifications for elastic plans.</li>
      * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>32ACU</p>
@@ -133,10 +134,11 @@ public class CreateElasticPlanRequest extends TeaModel {
     public String targetSize;
 
     /**
-     * <p>The type of the scaling plan. Valid values:</p>
+     * <p>The type of the elastic plan.
+     * Valid values:</p>
      * <ul>
-     * <li>EXECUTOR: the interactive resource group type, which indicates the computing resource type.</li>
-     * <li>WORKER: the EIU type.</li>
+     * <li>EXECUTOR: Interactive resource group, which indicates compute resources.</li>
+     * <li>WORKER: Elastic IO Units (EIUs).</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

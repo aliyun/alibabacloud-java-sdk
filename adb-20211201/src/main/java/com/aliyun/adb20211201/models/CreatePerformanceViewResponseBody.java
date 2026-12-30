@@ -24,8 +24,8 @@ public class CreatePerformanceViewResponseBody extends TeaModel {
     /**
      * <p>The creation result. Valid values:</p>
      * <ul>
-     * <li><strong>SUCCESS</strong>: succeeded.</li>
-     * <li><strong>FAILED</strong>: failed.</li>
+     * <li><strong>SUCCESS</strong>: success</li>
+     * <li><strong>FAILED</strong>: failed</li>
      * </ul>
      * 
      * <strong>example:</strong>

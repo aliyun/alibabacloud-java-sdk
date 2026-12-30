@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeApsJobsResponseBody extends TeaModel {
     /**
-     * <p>The list of tasks.</p>
+     * <p>The list of APS tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;ApsJobId&quot;:&quot;aps-example&quot;,&quot;ApsJobName&quot;:&quot;example-job&quot;,&quot;CreateTime&quot;:&quot;2022-06-28 15:00:04&quot;}]</p>
@@ -26,7 +26,7 @@ public class DescribeApsJobsResponseBody extends TeaModel {
      * <p>The HTTP status code. A status code of 200 indicates that the request was successful.</p>
      * 
      * <strong>example:</strong>
-     * <p>ok</p>
+     * <p>200</p>
      */
     @NameInMap("HttpStatusCode")
     public Integer httpStatusCode;
@@ -34,8 +34,8 @@ public class DescribeApsJobsResponseBody extends TeaModel {
     /**
      * <p>The additional information about the call result. Valid values:</p>
      * <ul>
-     * <li>If the request is normal, <strong>Success</strong> is returned. </li>
-     * <li>If the request is abnormal, a specific error code is returned.</li>
+     * <li>If the request is successful, <strong>Success</strong> is returned. </li>
+     * <li>If the request fails, a specific error code is returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -172,7 +172,7 @@ public class DescribeApsJobsResponseBody extends TeaModel {
 
     public static class DescribeApsJobsResponseBodyAPSJobs extends TeaModel {
         /**
-         * <p>The ID of the task.</p>
+         * <p>The ID of the APS task.</p>
          * 
          * <strong>example:</strong>
          * <p>aps-******</p>
@@ -181,7 +181,7 @@ public class DescribeApsJobsResponseBody extends TeaModel {
         public String apsJobId;
 
         /**
-         * <p>The name of the task.</p>
+         * <p>The name of the APS task.</p>
          * 
          * <strong>example:</strong>
          * <p>data-sync-******</p>
@@ -190,7 +190,7 @@ public class DescribeApsJobsResponseBody extends TeaModel {
         public String apsJobName;
 
         /**
-         * <p>The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The creation time. The format is yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-06-28 15:00:04</p>

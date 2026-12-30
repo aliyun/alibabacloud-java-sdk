@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ExecuteSparkWarehouseBatchSQLRequest extends TeaModel {
     /**
-     * <p>The name of the client.</p>
+     * <p>The client type specified by the customer for the submission. It can be any valid English string, such as Aliyun Dataworks.</p>
      * 
      * <strong>example:</strong>
-     * <p>DataWorks</p>
+     * <p>Dataworks。</p>
      */
     @NameInMap("Agency")
     public String agency;
@@ -24,7 +24,7 @@ public class ExecuteSparkWarehouseBatchSQLRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The maximum amount of execution result data that can be written to Object Storage Service (OSS). Unit: MB. Default value: 4096. The size of compressed objects is difficult to estimate. The data that is actually written to OSS is smaller than the specified value.</p>
+     * <p>The maximum amount of sampled data to be written to OSS. Unit: MB. Default value: 4096. Because the size of compressed files is difficult to estimate accurately, the actual amount of data written to OSS will be less than the configured value.</p>
      * 
      * <strong>example:</strong>
      * <p>4096</p>
@@ -33,7 +33,7 @@ public class ExecuteSparkWarehouseBatchSQLRequest extends TeaModel {
     public Long executeResultLimit;
 
     /**
-     * <p>The maximum execution duration. Unit: seconds. If a set of SQL statements fail to be executed for the specified period of time after submission, they are marked as a timeout error. The default value is 360000 seconds, which is equivalent to 100 hours.</p>
+     * <p>The maximum allowed execution duration. Unit: seconds. If a batch of SQL statements fails to be executed successfully for a long time after submission, it is marked as a timeout failure. Default value: 360000, which is equivalent to 100 hours.</p>
      * 
      * <strong>example:</strong>
      * <p>3600000</p>
@@ -42,7 +42,7 @@ public class ExecuteSparkWarehouseBatchSQLRequest extends TeaModel {
     public Long executeTimeLimitInSeconds;
 
     /**
-     * <p>The SQL statements that you want to execute in batches. Separate multiple SQL statements with semicolons (;). The execution engine executes the SQL statements in sequence in the same session.</p>
+     * <p>The SQL statements to be executed in batches. Separate multiple SQL statements with semicolons (;). The execution engine executes these SQL statements sequentially in the same session.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class ExecuteSparkWarehouseBatchSQLRequest extends TeaModel {
     public String query;
 
     /**
-     * <p>The name of the resource group.</p>
+     * <p>The resource group name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,13 @@ public class ExecuteSparkWarehouseBatchSQLRequest extends TeaModel {
     public String resourceGroupName;
 
     /**
-     * <p>The additional runtime parameter. Specify the parameter in the JSON format.</p>
+     * <p>The additional runtime parameters for SQL execution. The input must be a JSON string.</p>
+     * <p>You can specify all runtime SQL configurations documented in the official Apache Spark documentation.</p>
+     * <p>This parameter also includes control parameters for the current API to control the behavior of writing data to OSS. The descriptions are as follows:</p>
+     * <p>‒ <code>spark.adb.sqlOutputFormat</code>: the file format of the data written to OSS. Default value: <code>CSV</code>. Valid values: <code>CSV</code> and <code>JSON</code>.</p>
+     * <p>‒ <code>spark.adb.sqlOutputPartitions</code>: the number of partitions for the SQL results written to OSS. Default value: 1.</p>
+     * <p>‒ <code>spark.adb.sqlOutputLocation</code>: the OSS path to which the data is written. The sampled SQL execution results are written to this path. If this parameter is left empty, the sampled SQL execution results are not written to OSS.</p>
+     * <p>‒ <code>spark.adb.sqlIgnorePersistError</code>: specifies whether to ignore errors that occur when writing sampled results. Default value: <code>false</code>. If this parameter is set to <code>true</code>, the execution process is not interrupted when the SQL statement is executed successfully but the sampled results fail to be written to OSS.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -75,7 +81,7 @@ public class ExecuteSparkWarehouseBatchSQLRequest extends TeaModel {
     public String runtimeConfig;
 
     /**
-     * <p>The name of the database.</p>
+     * <p>The database name.</p>
      * 
      * <strong>example:</strong>
      * <p>adb_demo</p>

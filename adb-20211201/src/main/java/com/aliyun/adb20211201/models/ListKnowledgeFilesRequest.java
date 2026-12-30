@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListKnowledgeFilesRequest extends TeaModel {
     /**
-     * <p>The ID of the ADB instance.</p>
+     * <p>The ADB instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListKnowledgeFilesRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The JSON string of the file ID array, which contains up to 200 positive integers.</p>
+     * <p>The JSON string of the file ID array. A maximum of 200 positive integers are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>[1001,1002,1003]</p>
@@ -33,7 +33,7 @@ public class ListKnowledgeFilesRequest extends TeaModel {
     public String fileLocation;
 
     /**
-     * <p>The page number. Pages start from 1. If you do not specify this parameter, the default value is 1.</p>
+     * <p>The page number. Pages start from 1. If this parameter is not specified, the default value is 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -42,7 +42,7 @@ public class ListKnowledgeFilesRequest extends TeaModel {
     public String page;
 
     /**
-     * <p>The number of entries per page. Valid values: 1 to 100. If you do not specify this parameter, the default value is 20.</p>
+     * <p>The number of entries per page. Valid values: 1 to 100. If this parameter is not specified, the default value is 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -60,7 +60,7 @@ public class ListKnowledgeFilesRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The stable ID of the authorized user. If you do not specify this parameter, all files in the knowledge base can be queried.</p>
+     * <p>The stable ID of the authorized user. If this parameter is not specified, all files in the knowledge base can be queried.</p>
      * 
      * <strong>example:</strong>
      * <p>u123</p>

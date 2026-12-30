@@ -244,10 +244,10 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
          * <p>The type of the policy that causes the permission denial. Valid values:</p>
          * <ul>
          * <li><strong>ControlPolicy</strong>: Control policy.</li>
-         * <li><strong>SessionPolicy</strong>: Session policy, which is an additional permission policy added to a temporary token.</li>
-         * <li><strong>AssumeRolePolicy</strong>: Assume role policy, which is the trust policy of a RAM role.</li>
-         * <li><strong>AccountLevelIdentityBasedPolicy</strong>: Account-level identity-access policy, which includes custom policies and system policies.</li>
-         * <li><strong>ResourceGroupLevelIdentityBasedPolicy</strong>: Resource group-level identity-access policy, which includes custom policies and system policies.</li>
+         * <li><strong>SessionPolicy</strong>: Session policy that is temporarily added to a token.</li>
+         * <li><strong>AssumeRolePolicy</strong>: Trust policy of a RAM role.</li>
+         * <li><strong>AccountLevelIdentityBasedPolicy</strong>: Identity-access policy at the account level, including custom policies and system policies.</li>
+         * <li><strong>ResourceGroupLevelIdentityBasedPolicy</strong>: Identity-access policy at the resource group level, including custom policies and system policies.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -321,7 +321,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
 
     public static class DescribeHistoryTasksResponseBodyItems extends TeaModel {
         /**
-         * <p>The allowed operation information. When you use this parameter, the system matches the operation action based on the currentStepName and status in this information. If no action is matched, the current task status does not support the operation.</p>
+         * <p>The information about allowed operations. When you use this field, the operation action is matched based on currentStepName and status. If no action is matched, the operation is not supported in the current task status.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;steps&quot;:[{&quot;action_info&quot;:{&quot;Waiting&quot;:[&quot;modifySwitchTime&quot;]},&quot;step_name&quot;:&quot;exec_task&quot;}]}</p>
@@ -330,7 +330,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
         public String actionInfo;
 
         /**
-         * <p>The ID of the requesting user. If callerSource is User, it represents the user UID.</p>
+         * <p>The ID of the requesting user. If callerSource is User, this field represents the user UID.</p>
          * 
          * <strong>example:</strong>
          * <p>141345906006****</p>
@@ -354,7 +354,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
         public String callerUid;
 
         /**
-         * <p>The name of the current step. If this parameter is empty, the task has not started.</p>
+         * <p>The name of the current step. If this field is empty, the task has not started.</p>
          * 
          * <strong>example:</strong>
          * <p>exec_task</p>
@@ -372,7 +372,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
         public String dbType;
 
         /**
-         * <p>The end time of the task. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.</p>
+         * <p>The end time of the task, in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-02-03T12:06:17Z</p>
@@ -453,7 +453,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
         public Integer remainTime;
 
         /**
-         * <p>The start time of the task. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.</p>
+         * <p>The start time of the task, in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-02-03T11:31:03Z</p>
@@ -462,7 +462,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The task status. Valid values:</p>
+         * <p>The task status.</p>
          * <ul>
          * <li><p><strong>Scheduled</strong>: Pending execution.</p>
          * </li>
@@ -472,11 +472,11 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
          * </li>
          * <li><p><strong>Failed</strong>: Failed.</p>
          * </li>
-         * <li><p><strong>Cancelling</strong>: Being canceled.</p>
+         * <li><p><strong>Cancelling</strong>: Canceling.</p>
          * </li>
          * <li><p><strong>Canceled</strong>: Canceled.</p>
          * </li>
-         * <li><p><strong>Waiting</strong>: Waiting for the scheduled time.</p>
+         * <li><p><strong>Waiting</strong>: Waiting for the preset time.</p>
          * </li>
          * </ul>
          * 

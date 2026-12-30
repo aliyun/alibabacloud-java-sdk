@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class DeleteSparkTemplateRequest extends TeaModel {
     /**
-     * <p>The ID of the AnalyticDB for MySQL Data Lakehouse Edition cluster.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
+     * &lt;props=&quot;intl&quot;&gt;The ID of the Data Lakehouse Edition cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,14 +16,14 @@ public class DeleteSparkTemplateRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The directory ID or application ID of the template files that you want to delete.</p>
+     * <p>The directory ID or application ID of the template file to delete.</p>
      * <blockquote>
+     * <ul>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/612467.html">GetSparkTemplateFullTree</a> operation to query the directory ID or application ID.</li>
+     * </ul>
      * </blockquote>
      * <ul>
-     * <li><p>You can call the <a href="https://help.aliyun.com/document_detail/612467.html">GetSparkTemplateFullTree</a> operation to query the directory ID or application ID.</p>
-     * </li>
-     * <li><p>When you specify a directory ID, the directory and all template files that are included in the directory are deleted.</p>
-     * </li>
+     * <li>If you specify a directory ID, the directory and all application template files in the directory are deleted.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

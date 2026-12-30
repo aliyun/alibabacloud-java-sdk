@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteApsWebhookResponseBody extends TeaModel {
     /**
-     * <p>API status or POP error code.</p>
+     * <p>The API status or POP error code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class DeleteApsWebhookResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The cluster ID.</p>
+     * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>amv-uf63i4ij56b***</p>
@@ -50,7 +50,7 @@ public class DeleteApsWebhookResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleRequestId</p>
@@ -59,7 +59,7 @@ public class DeleteApsWebhookResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the operation is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -33,7 +33,7 @@ public class RemoveKnowledgeUploadUserRequest extends TeaModel {
     public String fileLocation;
 
     /**
-     * <p>The JSON string of the array of authorized users to delete.</p>
+     * <p>The JSON string of the authorized users to remove.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

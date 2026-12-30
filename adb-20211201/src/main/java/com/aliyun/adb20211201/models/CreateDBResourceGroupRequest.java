@@ -35,7 +35,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
     public String classification;
 
     /**
-     * <p>The reserved parameter. This parameter is not applicable.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>AutoScale</p>
@@ -44,7 +44,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
     public String clusterMode;
 
     /**
-     * <p>The reserved parameter. This parameter is not applicable.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>24ACU</p>
@@ -136,7 +136,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
     public String groupType;
 
     /**
-     * <p>The reserved parameter. This parameter is not applicable.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -167,7 +167,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
     public Integer maxGpuQuantity;
 
     /**
-     * <p>The reserved parameter. This parameter is not applicable.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -219,17 +219,17 @@ public class CreateDBResourceGroupRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The job routing rules.</p>
+     * <p>The job delivery rules.</p>
      */
     @NameInMap("Rules")
     public java.util.List<CreateDBResourceGroupRequestRules> rules;
 
     /**
-     * <p>The scale-out policy for the resource group. Valid values:</p>
+     * <p>The scale-out policy of the resource group. Valid values:</p>
      * <ul>
-     * <li>AutoScaling: enables the AutoScaling policy for auto scaling.</li>
-     * <li>Disable: disables auto scaling.</li>
-     * <li>MultiCluster: enables the MultiCluster policy for auto scaling.</li>
+     * <li>AutoScaling: enables the AutoScaling auto-elastic policy.</li>
+     * <li>Disable: disables auto-elasticity.</li>
+     * <li>MultiCluster: enables the MultiCluster auto-elastic policy.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -248,7 +248,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
     public String specName;
 
     /**
-     * <p>The name of the target resource group.</p>
+     * <p>The name of the destination resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -491,7 +491,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
         public String insertNodeSpec;
 
         /**
-         * <p>The cache size of the query node, in GB.</p>
+         * <p>The cache size of the query node (GB).</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -527,7 +527,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
         public Integer storageNodeDiskSize;
 
         /**
-         * <p>The disk type of the storage node (essd_pl1 or essd_pl2).</p>
+         * <p>The disk type of the storage node (essd_pl1, essd_pl2).</p>
          * 
          * <strong>example:</strong>
          * <p>essd_pl1</p>
@@ -545,7 +545,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
         public Integer storageNodeNum;
 
         /**
-         * <p>The storage node specifications ([0-9+] ACUs).</p>
+         * <p>The node specifications of the storage node ([0-9+] ACUs).</p>
          * 
          * <strong>example:</strong>
          * <p>8ACU</p>
@@ -650,7 +650,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
 
     public static class CreateDBResourceGroupRequestGpuElasticPlanRules extends TeaModel {
         /**
-         * <p>The end time, specified as a cron expression. The interval must be no less than 1 hour.</p>
+         * <p>The end time, which is a cron expression. The interval must be no less than 1 hour.</p>
          * 
          * <strong>example:</strong>
          * <p>0 0 3 * * ?</p>
@@ -659,7 +659,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
         public String endCronExpression;
 
         /**
-         * <p>The start time, specified as a cron expression. The interval must be no less than 1 hour.</p>
+         * <p>The start time, which is a cron expression. The interval must be no less than 1 hour.</p>
          * 
          * <strong>example:</strong>
          * <p>0 0 2 * * ?</p>
@@ -735,7 +735,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
 
     public static class CreateDBResourceGroupRequestRayConfigStorageMounts extends TeaModel {
         /**
-         * <p>The storage mount path.</p>
+         * <p>The mount path of the storage.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/data01</p>
@@ -744,7 +744,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The ID of the storage resource to mount.</p>
+         * <p>The ID of the storage to mount.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -753,7 +753,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
         public Long storageId;
 
         /**
-         * <p>The name of the storage resource to mount. This parameter and StorageId are mutually exclusive.</p>
+         * <p>The name of the storage to mount. This parameter and StorageId are mutually exclusive.</p>
          * 
          * <strong>example:</strong>
          * <p>training-data</p>
@@ -987,13 +987,13 @@ public class CreateDBResourceGroupRequest extends TeaModel {
         public String headSpecType;
 
         /**
-         * <p>The list of storage resources to mount.</p>
+         * <p>The list of storage to mount.</p>
          */
         @NameInMap("StorageMounts")
         public java.util.List<CreateDBResourceGroupRequestRayConfigStorageMounts> storageMounts;
 
         /**
-         * <p>The custom Python dependencies for RayCluster. Specify the content in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are allowed, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported. Shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.</p>
+         * <p>The custom Python dependencies for RayCluster. The content must be in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are allowed, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported, but shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.</p>
          * 
          * <strong>example:</strong>
          * <p>numpy==1.24.0</p>
@@ -1119,7 +1119,7 @@ public class CreateDBResourceGroupRequest extends TeaModel {
         public String queryTime;
 
         /**
-         * <p>The name of the target resource group.</p>
+         * <p>The name of the destination resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>job</p>

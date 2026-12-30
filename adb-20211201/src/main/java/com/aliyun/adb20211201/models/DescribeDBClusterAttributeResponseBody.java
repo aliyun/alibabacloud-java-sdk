@@ -304,6 +304,12 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
         @NameInMap("MaintainTime")
         public String maintainTime;
 
+        /**
+         * <p>部署在 ASI 上的普通实例返回 MCP 访问开关。true 表示已开启，false 表示已关闭。</p>
+         */
+        @NameInMap("McpAccessEnabled")
+        public Boolean mcpAccessEnabled;
+
         @NameInMap("Mode")
         public String mode;
 
@@ -367,6 +373,9 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
         @NameInMap("StorageResourceTotal")
         public String storageResourceTotal;
 
+        /**
+         * <p>实例支持的功能。McpAccess 与 AutoMC、ClickhouseEngine 取值格式相同。true 表示该普通实例部署在 ASI 上，支持 MCP；false 表示不支持。当前开关状态见 McpAccessEnabled。</p>
+         */
         @NameInMap("SupportedFeatures")
         public java.util.Map<String, String> supportedFeatures;
 
@@ -592,6 +601,14 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
         }
         public String getMaintainTime() {
             return this.maintainTime;
+        }
+
+        public DescribeDBClusterAttributeResponseBodyItemsDBCluster setMcpAccessEnabled(Boolean mcpAccessEnabled) {
+            this.mcpAccessEnabled = mcpAccessEnabled;
+            return this;
+        }
+        public Boolean getMcpAccessEnabled() {
+            return this.mcpAccessEnabled;
         }
 
         public DescribeDBClusterAttributeResponseBodyItemsDBCluster setMode(String mode) {

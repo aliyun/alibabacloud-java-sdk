@@ -54,13 +54,13 @@ public class TriggerKnowledgeFileParseResponseBody extends TeaModel {
          * <p>The description of the operation result. If the operation fails, this parameter indicates the cause or the security error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Submitted for reparsing</p>
+         * <p>Reparse task submitted</p>
          */
         @NameInMap("Message")
         public String message;
 
         /**
-         * <p>The status before the submission. Valid values: PENDING, COMPLETED, FAILED, SKIPPED, and DUPLICATED. This parameter is returned only when the operation is successful.</p>
+         * <p>The status before submission. Valid values: PENDING, COMPLETED, FAILED, SKIPPED, or DUPLICATED. This parameter is returned only when the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>COMPLETED</p>
@@ -69,7 +69,7 @@ public class TriggerKnowledgeFileParseResponseBody extends TeaModel {
         public String previousStatus;
 
         /**
-         * <p>The status after the submission. The value is fixed to PENDING. This parameter is returned only when the operation is successful.</p>
+         * <p>The status after submission. The value is fixed to PENDING. This parameter is returned only when the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>PENDING</p>
@@ -78,7 +78,7 @@ public class TriggerKnowledgeFileParseResponseBody extends TeaModel {
         public String processStatus;
 
         /**
-         * <p>Indicates whether the operation is successful. If the operation fails, the Data parameter contains only the Success and Message parameters.</p>
+         * <p>Indicates whether the operation was successful. If the operation fails, Data contains only Success and Message.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

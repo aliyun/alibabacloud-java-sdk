@@ -7,7 +7,7 @@ public class DescribeElasticPlansRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/612397.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL clusters within a region.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/612397.html">DescribeDBClusters</a> operation to view the cluster ID.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,9 +18,9 @@ public class DescribeElasticPlansRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The name of the scaling plan.</p>
+     * <p>The name of the elastic plan.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, all scaling plans are queried.</p>
+     * <p>If you leave this parameter empty, all elastic plans are queried.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -30,10 +30,10 @@ public class DescribeElasticPlansRequest extends TeaModel {
     public String elasticPlanName;
 
     /**
-     * <p>Specifies whether to query the scaling plans that are immediately enabled after the plans are created. Valid values:</p>
+     * <p>Specifies whether to enable the elastic plan after it is created. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: Enabled.</li>
+     * <li><strong>false</strong>: Not enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -66,8 +66,8 @@ public class DescribeElasticPlansRequest extends TeaModel {
      * <p>The name of the resource group.</p>
      * <blockquote>
      * <ul>
-     * <li>If you do not specify this parameter, the scaling plans of all resource groups are queried, covering the interactive resource group type and the elastic I/O unit (EIU) type.</li>
-     * <li>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to query the name of a resource group within a cluster.</li>
+     * <li>If you leave this parameter empty, elastic plans of all resource groups are queried, including Interactive resource groups and storage acceleration services (EIUs).</li>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to view the resource group name of the cluster.</li>
      * </ul>
      * </blockquote>
      * 
@@ -78,10 +78,10 @@ public class DescribeElasticPlansRequest extends TeaModel {
     public String resourceGroupName;
 
     /**
-     * <p>The type of the scaling plan. Valid values:</p>
+     * <p>The type of the elastic plan. Valid values:</p>
      * <ul>
-     * <li><strong>EXECUTOR</strong>: the interactive resource group type, which specifies the computing resource type.</li>
-     * <li><strong>WORKER</strong>: the EIU type.</li>
+     * <li><strong>EXECUTOR</strong>: Interactive resource group, which is a compute resource type.</li>
+     * <li><strong>WORKER</strong>: Storage acceleration service (EIU).</li>
      * </ul>
      * 
      * <strong>example:</strong>

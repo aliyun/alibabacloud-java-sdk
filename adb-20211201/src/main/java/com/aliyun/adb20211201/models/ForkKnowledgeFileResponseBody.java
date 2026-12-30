@@ -42,7 +42,7 @@ public class ForkKnowledgeFileResponseBody extends TeaModel {
 
     public static class ForkKnowledgeFileResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the newly created reference record, represented as a decimal string. Use this ID for subsequent management of the record. This parameter is returned only when the operation is successful.</p>
+         * <p>The ID of the newly created reference record, which is a decimal string. Use this ID for subsequent management of the record. This parameter is returned only when the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>456</p>
@@ -51,7 +51,7 @@ public class ForkKnowledgeFileResponseBody extends TeaModel {
         public String fileId;
 
         /**
-         * <p>The address of the new reference record, in the format of fork://<source file ID>/<new file ID>. This parameter is returned only when the operation is successful.</p>
+         * <p>The location of the new reference record, in the format of fork://<source file ID>/<new file ID>. This parameter is returned only when the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>fork://123/456</p>
@@ -69,7 +69,7 @@ public class ForkKnowledgeFileResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The ID of the content host file, represented as a decimal string. Currently, this value is the same as the source file ID. This parameter is returned only when the operation is successful.</p>
+         * <p>The ID of the content host file, which is a decimal string. Currently, this value is the same as the source file ID. This parameter is returned only when the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -78,7 +78,7 @@ public class ForkKnowledgeFileResponseBody extends TeaModel {
         public String ownerFileId;
 
         /**
-         * <p>The status of the new reference record. The value is fixed to DUPLICATED. This parameter is returned only when the operation is successful.</p>
+         * <p>The status of the new reference record, which is fixed to DUPLICATED. This parameter is returned only when the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>DUPLICATED</p>
@@ -87,7 +87,7 @@ public class ForkKnowledgeFileResponseBody extends TeaModel {
         public String processStatus;
 
         /**
-         * <p>The ID of the source file, represented as a decimal string. This parameter is returned only when the operation is successful.</p>
+         * <p>The ID of the source file, which is a decimal string. This parameter is returned only when the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -96,7 +96,7 @@ public class ForkKnowledgeFileResponseBody extends TeaModel {
         public String sourceFileId;
 
         /**
-         * <p>Indicates whether the business operation is successful. If the operation fails, the Data parameter contains only Success and Message.</p>
+         * <p>Indicates whether the business operation is successful. If the operation fails, Data contains only Success and Message.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

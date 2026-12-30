@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchSemanticViewsResponseBody extends TeaModel {
     /**
-     * <p>The response data body.</p>
+     * <p>The response body.</p>
      */
     @NameInMap("Data")
     public java.util.List<SemanticViewModel> data;

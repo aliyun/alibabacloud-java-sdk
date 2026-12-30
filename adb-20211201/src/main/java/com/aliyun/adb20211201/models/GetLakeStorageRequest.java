@@ -17,9 +17,7 @@ public class GetLakeStorageRequest extends TeaModel {
      * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>adb-lake-cn-hangzhou-1a1aaaa11a</p>
      */
     @NameInMap("LakeStorageId")
     public String lakeStorageId;

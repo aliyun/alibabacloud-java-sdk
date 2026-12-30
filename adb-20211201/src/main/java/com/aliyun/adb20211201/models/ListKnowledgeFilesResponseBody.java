@@ -42,7 +42,7 @@ public class ListKnowledgeFilesResponseBody extends TeaModel {
 
     public static class ListKnowledgeFilesResponseBodyDataFiles extends TeaModel {
         /**
-         * <p>The time when the file was added to the knowledge base. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The time when the file was added to the knowledge base. The format is yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-06-09 10:27:35</p>
@@ -78,7 +78,7 @@ public class ListKnowledgeFilesResponseBody extends TeaModel {
         public String fileUrl;
 
         /**
-         * <p>The format of the file.</p>
+         * <p>The format.</p>
          * 
          * <strong>example:</strong>
          * <p>mp4</p>
@@ -125,9 +125,9 @@ public class ListKnowledgeFilesResponseBody extends TeaModel {
         /**
          * <p>The status of the file in the knowledge base. Valid values:</p>
          * <ul>
-         * <li><p>Processing: The file is being processed.</p>
+         * <li><p>Processing: In progress.</p>
          * </li>
-         * <li><p>Finished: The file has been processed.</p>
+         * <li><p>Finished: Completed.</p>
          * </li>
          * </ul>
          * 
@@ -138,7 +138,7 @@ public class ListKnowledgeFilesResponseBody extends TeaModel {
         public String processStatus;
 
         /**
-         * <p>The time when the file was updated. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The update time. The format is yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-06-10 10:23:46</p>
@@ -267,7 +267,7 @@ public class ListKnowledgeFilesResponseBody extends TeaModel {
         public Integer page;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of records per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -278,8 +278,8 @@ public class ListKnowledgeFilesResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request is successful.</li>
-         * <li><strong>false</strong>: The request fails.</li>
+         * <li><strong>true</strong>: Successful.</li>
+         * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -289,7 +289,7 @@ public class ListKnowledgeFilesResponseBody extends TeaModel {
         public Boolean success;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

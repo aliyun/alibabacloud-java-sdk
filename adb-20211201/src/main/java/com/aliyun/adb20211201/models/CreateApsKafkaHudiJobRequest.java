@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreateApsKafkaHudiJobRequest extends TeaModel {
     /**
-     * <p>The RAM role whose trusted entity is an Alibaba Cloud account. For more information about how to create a RAM role, see Create a RAM role for a trusted Alibaba Cloud account. In the RAM role, the Alibaba Cloud account to which AnalyticDB for MySQL belongs is configured as a trusted account for the Alibaba Cloud account to which Kafka belongs.</p>
+     * <p>The RAM role whose trusted entity is an Alibaba Cloud account. For more information about how to create a RAM role, see Create a RAM role for a trusted Alibaba Cloud account.
+     * The Alibaba Cloud account to which AnalyticDB for MySQL belongs must be configured as a trusted account for the Alibaba Cloud account to which the Kafka instance belongs in the RAM role.</p>
      * 
      * <strong>example:</strong>
      * <p>aps</p>
@@ -26,9 +27,7 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
      * <p>The advanced configurations.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>test.adv.config=value</p>
      */
     @NameInMap("AdvancedConfig")
     public String advancedConfig;
@@ -43,7 +42,7 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to view the IDs of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the target region.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the specified region.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -63,11 +62,9 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
     public String dataFormatType;
 
     /**
-     * <p>The data output format. Valid values:</p>
-     * <ul>
-     * <li>Single: the source is a single-line JSON record.</li>
-     * <li>Multi: the source is a JSON array. A single JSON record must be output.</li>
-     * </ul>
+     * <p>The data output format. Valid values:
+     * Single: The source data is a single-line JSON record.
+     * Multi: The source data is a JSON array. A single JSON record must be output.</p>
      * 
      * <strong>example:</strong>
      * <p>Single</p>
@@ -95,7 +92,7 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
     public String dbName;
 
     /**
-     * <p>The full data synchronization configurations.</p>
+     * <p>The full synchronization configurations.</p>
      * 
      * <strong>example:</strong>
      * <p>2ACU</p>
@@ -104,7 +101,7 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
     public String fullComputeUnit;
 
     /**
-     * <p>The advanced HUDI configurations for the target.</p>
+     * <p>The advanced Hudi configurations for the destination.</p>
      * 
      * <strong>example:</strong>
      * <p>hoodie.keep.min.commits=20</p>
@@ -113,7 +110,7 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
     public String hudiAdvancedConfig;
 
     /**
-     * <p>The incremental data synchronization configurations.</p>
+     * <p>The incremental synchronization configurations.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -123,15 +120,13 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
     public String incrementalComputeUnit;
 
     /**
-     * <p>Specifies the JSON nesting parse level. Valid values:</p>
-     * <ul>
-     * <li>0: does not parse JSON.</li>
-     * <li>1: parses one level.</li>
-     * <li>2: parses two levels.</li>
-     * <li>3: parses three levels.</li>
-     * <li>4: parses four levels.
-     * Default value: 1. For more information about the JSON nesting parse strategy, see JSON parsing levels and schema field inference examples.</li>
-     * </ul>
+     * <p>The JSON nesting parse level. Valid values:
+     * 0: does not parse the JSON data.
+     * 1: parses one level.
+     * 2: parses two levels.
+     * 3: parses three levels.
+     * 4: parses four levels.
+     * Default value: 1. For more information about the JSON nesting parse strategy, see JSON parse levels and schema field inference examples.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -167,7 +162,7 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
     public Long lakehouseId;
 
     /**
-     * <p>The maximum number of messages to consume per trigger.</p>
+     * <p>The maximum number of messages consumed per trigger.</p>
      * 
      * <strong>example:</strong>
      * <p>50000</p>
@@ -176,7 +171,7 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
     public Long maxOffsetsPerTrigger;
 
     /**
-     * <p>The destination data lakehouse address, which is the complete OSS path.</p>
+     * <p>The destination data lakehouse address, which is a complete OSS path.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://test-xx-zzz/yyy/</p>
@@ -203,7 +198,7 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
     public java.util.List<java.util.Map<String, ?>> partitionSpecs;
 
     /**
-     * <p>The primary key settings, including the UUID strategy and the mapping strategy. Details:
+     * <p>The primary key settings, including the UUID strategy and the mapping strategy.
      * UUID strategy: &quot;Strategy&quot;: &quot;uuid&quot;.
      * Mapping strategy:
      * &quot;Strategy&quot;: &quot;mapping&quot;,
@@ -211,8 +206,8 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
      *  &quot;f1&quot;,
      *  &quot;f2&quot;
      * ],
-     * &quot;RecordVersionField&quot;:&quot;xxx&quot;
-     * RecordVersionField specifies the HUDI record version.</p>
+     * &quot;RecordVersionField&quot;: &quot;xxx&quot;
+     * RecordVersionField specifies the Hudi record version.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;Strategy&quot;: &quot;mapping&quot;</p>
@@ -250,12 +245,10 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
     public String sourceRegionId;
 
     /**
-     * <p>The starting consumption offset for Kafka. Valid values:</p>
-     * <ul>
-     * <li>begin_cursor: the earliest offset.</li>
-     * <li>end_cursor: the latest offset.</li>
-     * <li>timestamp: a specified timestamp.</li>
-     * </ul>
+     * <p>The starting consumption offset for Kafka. Valid values:
+     * begin_cursor: the earliest offset.
+     * end_cursor: the latest offset.
+     * timestamp: a specified timestamp.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -275,16 +268,16 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
     public String tableName;
 
     /**
-     * <p>The target generation rule.</p>
+     * <p>The destination generation rule.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>NEW</p>
      */
     @NameInMap("TargetGenerateRule")
     public String targetGenerateRule;
 
     /**
-     * <p>The target type.</p>
+     * <p>The destination type.</p>
      * 
      * <strong>example:</strong>
      * <p>OSS</p>
@@ -541,7 +534,7 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
 
     public static class CreateApsKafkaHudiJobRequestColumns extends TeaModel {
         /**
-         * <p>The name of the target field.</p>
+         * <p>The name of the destination field.</p>
          * 
          * <strong>example:</strong>
          * <p>b</p>
@@ -550,7 +543,7 @@ public class CreateApsKafkaHudiJobRequest extends TeaModel {
         public String mapName;
 
         /**
-         * <p>The data type of the target field.</p>
+         * <p>The data type of the destination field.</p>
          * 
          * <strong>example:</strong>
          * <p>string</p>

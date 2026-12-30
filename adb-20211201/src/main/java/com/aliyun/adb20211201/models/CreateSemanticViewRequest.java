@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSemanticViewRequest extends TeaModel {
     /**
-     * <p>The ID of the ADB cluster.</p>
+     * <p>The AnalyticDB for MySQL cluster ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class CreateSemanticViewRequest extends TeaModel {
     public String definition;
 
     /**
-     * <p>The name of the schema.</p>
+     * <p>The schema name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

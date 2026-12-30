@@ -14,7 +14,7 @@ public class CancelSqlPatternCompareReportResponseBody extends TeaModel {
     public String cancelTime;
 
     /**
-     * <p>Indicates whether the report is canceled. true is returned if the cancellation is successful or if the report is repeatedly canceled.</p>
+     * <p>Indicates whether the report is canceled. Returns true upon successful or repeated cancellation.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

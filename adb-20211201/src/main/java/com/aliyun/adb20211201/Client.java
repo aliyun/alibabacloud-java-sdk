@@ -257,10 +257,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Applies for a public endpoint for a cluster.</p>
+     * <p>Applies for a public network connection endpoint for a cluster.</p>
      * 
      * @param request AllocateClusterPublicConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -304,10 +304,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Applies for a public endpoint for a cluster.</p>
+     * <p>Applies for a public network connection endpoint for a cluster.</p>
      * 
      * @param request AllocateClusterPublicConnectionRequest
      * @return AllocateClusterPublicConnectionResponse
@@ -319,7 +319,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Applies one of the optimization suggestions.</p>
@@ -374,7 +374,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Applies one of the optimization suggestions.</p>
@@ -392,7 +392,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a VPC and an elastic network interface controller (NIC) for a cluster.</p>
+     * <p>Creates a VPC elastic network interface (ENI) for a cluster.</p>
      * 
      * @param request AttachUserENIRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -427,7 +427,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a VPC and an elastic network interface controller (NIC) for a cluster.</p>
+     * <p>Creates a VPC elastic network interface (ENI) for a cluster.</p>
      * 
      * @param request AttachUserENIRequest
      * @return AttachUserENIResponse
@@ -509,7 +509,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Attaches a Resource Access Management (RAM) user to a standard database account of a cluster.</p>
@@ -562,7 +562,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Attaches a Resource Access Management (RAM) user to a standard database account of a cluster.</p>
@@ -577,10 +577,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Associates a resource group.</p>
+     * <p>Binds a resource group.</p>
      * 
      * @param request BindDBResourceGroupWithUserRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -620,10 +620,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Associates a resource group.</p>
+     * <p>Binds a resource group.</p>
      * 
      * @param request BindDBResourceGroupWithUserRequest
      * @return BindDBResourceGroupWithUserResponse
@@ -631,6 +631,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public BindDBResourceGroupWithUserResponse bindDBResourceGroupWithUser(BindDBResourceGroupWithUserRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.bindDBResourceGroupWithUserWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Cancels operator items that have not entered the publishing phase. Returns CANCELLED, TOO_LATE, or ALREADY_TERMINAL for each item. The CANCELLED status guarantees that no data is written to the customer\&quot;s OSS, and items that have already acquired publishing rights are not forcibly interrupted.</p>
+     * 
+     * @param request CancelOperatorTaskRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CancelOperatorTaskResponse
+     */
+    public CancelOperatorTaskResponse cancelOperatorTaskWithOptions(CancelOperatorTaskRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.itemIds)) {
+            query.put("ItemIds", request.itemIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            query.put("TaskId", request.taskId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CancelOperatorTask"),
+            new TeaPair("version", "2021-12-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CancelOperatorTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Cancels operator items that have not entered the publishing phase. Returns CANCELLED, TOO_LATE, or ALREADY_TERMINAL for each item. The CANCELLED status guarantees that no data is written to the customer\&quot;s OSS, and items that have already acquired publishing rights are not forcibly interrupted.</p>
+     * 
+     * @param request CancelOperatorTaskRequest
+     * @return CancelOperatorTaskResponse
+     */
+    public CancelOperatorTaskResponse cancelOperatorTask(CancelOperatorTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.cancelOperatorTaskWithOptions(request, runtime);
     }
 
     /**
@@ -690,13 +742,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>The public endpoint for the region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
      * <li>The VPC endpoint for the region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
-     * <p>If you encounter a 409 fault when initiating requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
+     * <p>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Cancels the execution of Spark SQL.</p>
+     * <p>Cancels the execution of a Spark SQL statement.</p>
      * 
      * @param request CancelSparkWarehouseBatchSQLRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -739,13 +791,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>The public endpoint for the region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
      * <li>The VPC endpoint for the region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
-     * <p>If you encounter a 409 fault when initiating requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
+     * <p>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Cancels the execution of Spark SQL.</p>
+     * <p>Cancels the execution of a Spark SQL statement.</p>
      * 
      * @param request CancelSparkWarehouseBatchSQLRequest
      * @return CancelSparkWarehouseBatchSQLResponse
@@ -764,7 +816,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Only reports with <code>CancelAvailable</code> set to <code>true</code> can be canceled.</li>
      * <li>Completed, failed, or expired reports cannot be canceled.</li>
-     * <li>If you repeatedly cancel an already canceled report, <code>Canceled</code> still returns <code>true</code>, and <code>CancelTime</code> remains the time of the first cancellation.</li>
+     * <li>If you cancel an already canceled report again, <code>Canceled</code> still returns <code>true</code>, and <code>CancelTime</code> remains the time of the first cancellation.</li>
      * <li>Reports are isolated by instance and Alibaba Cloud account.</li>
      * </ul>
      * </blockquote>
@@ -819,7 +871,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Only reports with <code>CancelAvailable</code> set to <code>true</code> can be canceled.</li>
      * <li>Completed, failed, or expired reports cannot be canceled.</li>
-     * <li>If you repeatedly cancel an already canceled report, <code>Canceled</code> still returns <code>true</code>, and <code>CancelTime</code> remains the time of the first cancellation.</li>
+     * <li>If you cancel an already canceled report again, <code>Canceled</code> still returns <code>true</code>, and <code>CancelTime</code> remains the time of the first cancellation.</li>
      * <li>Reports are isolated by instance and Alibaba Cloud account.</li>
      * </ul>
      * </blockquote>
@@ -949,7 +1001,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Checks the status of the built-in dataset.</p>
@@ -984,7 +1036,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Checks the status of the built-in dataset.</p>
@@ -1000,13 +1052,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Central public endpoint: <code>adb.aliyuncs.com</code>.</li>
-     * <li>Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
-     * <li>Regional VPC endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The public endpoint for the center: <code>adb.aliyuncs.com</code>.</li>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Disables log synchronization to Simple Log Service.</p>
+     * <p>Disables log synchronization to Simple Log Service (SLS).</p>
      * 
      * @param request CloseLogSyncToSLSRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1047,13 +1099,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Central public endpoint: <code>adb.aliyuncs.com</code>.</li>
-     * <li>Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
-     * <li>Regional VPC endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The public endpoint for the center: <code>adb.aliyuncs.com</code>.</li>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Disables log synchronization to Simple Log Service.</p>
+     * <p>Disables log synchronization to Simple Log Service (SLS).</p>
      * 
      * @param request CloseLogSyncToSLSRequest
      * @return CloseLogSyncToSLSResponse
@@ -1065,7 +1117,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be configured once and used multiple times.</p>
+     * <p>Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be reused across multiple operations.</p>
      * 
      * @param tmpReq ConfigureResultExportRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1123,7 +1175,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be configured once and used multiple times.</p>
+     * <p>Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be reused across multiple operations.</p>
      * 
      * @param request ConfigureResultExportRequest
      * @return ConfigureResultExportResponse
@@ -1229,7 +1281,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</p>
+     * <p>For the access address of the current service registration, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a database account for a cluster.</p>
@@ -1318,7 +1370,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</p>
+     * <p>For the access address of the current service registration, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a database account for a cluster.</p>
@@ -1401,7 +1453,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an APS data source.</p>
@@ -1514,7 +1566,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an APS data source.</p>
@@ -1529,7 +1581,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the service registration of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an APS Hive task.</p>
@@ -1612,7 +1664,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the service registration of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an APS Hive task.</p>
@@ -1793,7 +1845,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an APS pipeline from SLS to an ADB data warehouse.</p>
+     * <p>Creates an APS link from SLS to an ADB data warehouse.</p>
      * 
      * @param tmpReq CreateApsSlsADBJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1963,7 +2015,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an APS pipeline from SLS to an ADB data warehouse.</p>
+     * <p>Creates an APS link from SLS to an ADB data warehouse.</p>
      * 
      * @param request CreateApsSlsADBJobRequest
      * @return CreateApsSlsADBJobResponse
@@ -2037,9 +2089,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before using this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
      * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/zh/pricing-calculator?_p_lc=1#/">pricing</a> of AnalyticDB for MySQL.</em>* 
-     * Temporary backups and regular backups have the same pricing and backup set retention period.</p>
+     * Temporary backups and regular backups have the same pricing and backup set retention periods.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a backup set immediately.</p>
@@ -2094,9 +2146,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before using this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
      * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/zh/pricing-calculator?_p_lc=1#/">pricing</a> of AnalyticDB for MySQL.</em>* 
-     * Temporary backups and regular backups have the same pricing and backup set retention period.</p>
+     * Temporary backups and regular backups have the same pricing and backup set retention periods.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a backup set immediately.</p>
@@ -2111,7 +2163,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a Data Lakehouse Edition cluster.</p>
@@ -2211,6 +2263,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RestoreType", request.restoreType);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.routingControllerNodeCountPaid)) {
+            query.put("RoutingControllerNodeCountPaid", request.routingControllerNodeCountPaid);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.routingControllerNodeSize)) {
+            query.put("RoutingControllerNodeSize", request.routingControllerNodeSize);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.secondaryVSwitchId)) {
             query.put("SecondaryVSwitchId", request.secondaryVSwitchId);
         }
@@ -2266,7 +2326,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a Data Lakehouse Edition cluster.</p>
@@ -2281,7 +2341,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a resource group for a specified Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.</p>
@@ -2430,7 +2490,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a resource group for a specified Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.</p>
@@ -2445,10 +2505,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a scaling plan for an AnalyticDB for MySQL cluster.</p>
+     * <p>Creates an elastic plan for a cluster.</p>
      * 
      * @param request CreateElasticPlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2516,10 +2576,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a scaling plan for an AnalyticDB for MySQL cluster.</p>
+     * <p>Creates an elastic plan for a cluster.</p>
      * 
      * @param request CreateElasticPlanRequest
      * @return CreateElasticPlanResponse
@@ -2531,21 +2591,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
+     * <h2>Operation description</h2>
      * <ul>
      * <li>This operation creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</li>
-     * <li>The created task configuration is not executed immediately. You must call <code>StartFormationCrawler</code> to start the task.</li>
-     * <li>The <code>CrawlerInfo</code> field is a JSON string that contains the core configuration information of the task, such as the target database name and data source type.</li>
-     * <li>Note that some parameters, such as <code>classifiers</code> and <code>frequency</code>, require double JSON encoding.</li>
-     * <li>The database name <code>dbName</code> is automatically converted to lowercase by the server.</li>
-     * <li><code>schemaChangePolicy</code> is required. You must provide both <code>updateRule</code> and <code>deleteRule</code>.</li>
-     * <li>Use the <code>RUN_ON_DEMAND</code> scheduling mode to avoid unnecessary repeated scans.</li>
-     * <li>Make sure that the product name is <code>adb</code> and the domain name format is <code>adb.{regionId}.aliyuncs.com</code>.</li>
-     * <li>After the task is created, you must manually call <code>StartFormationCrawler</code> to trigger the first metadata discovery.</li>
+     * <li>The created task configuration is not executed immediately. You must call StartFormationCrawler to start the task.</li>
+     * <li>The CrawlerInfo field is a JSON string that contains the core configuration information of the task, such as the destination database name and data source type.</li>
+     * <li>Note that some parameters, such as classifiers and frequency, require double JSON encoding.</li>
+     * <li>The database name specified by dbName is automatically converted to lowercase by the server.</li>
+     * <li>schemaChangePolicy is required. You must specify both updateRule and deleteRule.</li>
+     * <li>Use the RUN_ON_DEMAND scheduling mode to avoid unnecessary repeated scans.</li>
+     * <li>Make sure that the product name is adb and the domain name format is adb.{regionId}.aliyuncs.com.</li>
+     * <li>After the task is created, you must manually call StartFormationCrawler to trigger the first metadata discovery.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a Formation Crawler metadata discovery task in an ADB instance.</p>
+     * <p>Creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</p>
      * 
      * @param request CreateFormationCrawlerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2585,21 +2645,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
+     * <h2>Operation description</h2>
      * <ul>
      * <li>This operation creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</li>
-     * <li>The created task configuration is not executed immediately. You must call <code>StartFormationCrawler</code> to start the task.</li>
-     * <li>The <code>CrawlerInfo</code> field is a JSON string that contains the core configuration information of the task, such as the target database name and data source type.</li>
-     * <li>Note that some parameters, such as <code>classifiers</code> and <code>frequency</code>, require double JSON encoding.</li>
-     * <li>The database name <code>dbName</code> is automatically converted to lowercase by the server.</li>
-     * <li><code>schemaChangePolicy</code> is required. You must provide both <code>updateRule</code> and <code>deleteRule</code>.</li>
-     * <li>Use the <code>RUN_ON_DEMAND</code> scheduling mode to avoid unnecessary repeated scans.</li>
-     * <li>Make sure that the product name is <code>adb</code> and the domain name format is <code>adb.{regionId}.aliyuncs.com</code>.</li>
-     * <li>After the task is created, you must manually call <code>StartFormationCrawler</code> to trigger the first metadata discovery.</li>
+     * <li>The created task configuration is not executed immediately. You must call StartFormationCrawler to start the task.</li>
+     * <li>The CrawlerInfo field is a JSON string that contains the core configuration information of the task, such as the destination database name and data source type.</li>
+     * <li>Note that some parameters, such as classifiers and frequency, require double JSON encoding.</li>
+     * <li>The database name specified by dbName is automatically converted to lowercase by the server.</li>
+     * <li>schemaChangePolicy is required. You must specify both updateRule and deleteRule.</li>
+     * <li>Use the RUN_ON_DEMAND scheduling mode to avoid unnecessary repeated scans.</li>
+     * <li>Make sure that the product name is adb and the domain name format is adb.{regionId}.aliyuncs.com.</li>
+     * <li>After the task is created, you must manually call StartFormationCrawler to trigger the first metadata discovery.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a Formation Crawler metadata discovery task in an ADB instance.</p>
+     * <p>Creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</p>
      * 
      * @param request CreateFormationCrawlerRequest
      * @return CreateFormationCrawlerResponse
@@ -2679,7 +2739,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an automatic materialized view recommendation task.</p>
+     * <p>Creates an automatic recommendation task for materialized views.</p>
      * 
      * @param request CreateMaterializedViewRecommendRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2767,7 +2827,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an automatic materialized view recommendation task.</p>
+     * <p>Creates an automatic recommendation task for materialized views.</p>
      * 
      * @param request CreateMaterializedViewRecommendRequest
      * @return CreateMaterializedViewRecommendResponse
@@ -2780,13 +2840,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Central public endpoint: <code>adb.aliyuncs.com</code>.</li>
-     * <li>Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.ap-southeast-1.aliyuncs.com</code>.</li>
-     * <li>Regional VPC endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.ap-southeast-1.aliyuncs.com</code>.</li>
+     * <li>Public endpoint for the center: <code>adb.aliyuncs.com</code>.</li>
+     * <li>Public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a subdirectory in Object Storage Service (OSS).</p>
+     * <p>Creates a subdirectory in OSS.</p>
      * 
      * @param request CreateOssSubDirectoryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2823,13 +2883,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Central public endpoint: <code>adb.aliyuncs.com</code>.</li>
-     * <li>Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.ap-southeast-1.aliyuncs.com</code>.</li>
-     * <li>Regional VPC endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.ap-southeast-1.aliyuncs.com</code>.</li>
+     * <li>Public endpoint for the center: <code>adb.aliyuncs.com</code>.</li>
+     * <li>Public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a subdirectory in Object Storage Service (OSS).</p>
+     * <p>Creates a subdirectory in OSS.</p>
      * 
      * @param request CreateOssSubDirectoryRequest
      * @return CreateOssSubDirectoryResponse
@@ -2841,7 +2901,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a custom monitoring dashboard.</p>
+     * <p>Creates a custom monitoring view.</p>
      * 
      * @param tmpReq CreatePerformanceViewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2915,7 +2975,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a custom monitoring dashboard.</p>
+     * <p>Creates a custom monitoring view.</p>
      * 
      * @param request CreatePerformanceViewRequest
      * @return CreatePerformanceViewResponse
@@ -2927,12 +2987,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a semantic view. Before calling this operation, ensure that the following conditions are met:</p>
+     * <p>Creates a semantic view. Before you call this operation, ensure that the following conditions are met:</p>
      * <ol>
-     * <li>An ADB cluster is created. You can call DescribeDBClusters to obtain the cluster ID (DBClusterId).</li>
-     * <li>A Super database account exists in the cluster. You can call CreateAccount to create one.</li>
-     * <li>The current RAM user is bound to the database account. BindAccount only supports binding regular database accounts. If the target account is a Super account, bind the RAM user by using the RamUserList parameter of CreateAccount.</li>
-     * <li>The database specified by SchemaName already exists.</li>
+     * <li>An AnalyticDB for MySQL cluster is created. You can call the DescribeDBClusters operation to obtain the cluster ID (DBClusterId).</li>
+     * <li>A Super database account exists in the cluster. You can call the CreateAccount operation to create one.</li>
+     * <li>The current Resource Access Management (RAM) user is bound to the database account. The BindAccount operation only supports binding regular database accounts. If the target account is a Super account, use the RamUserList parameter of the CreateAccount operation to bind the RAM user.</li>
+     * <li>The database specified by SchemaName exists.</li>
      * </ol>
      * 
      * <b>summary</b> : 
@@ -2980,12 +3040,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a semantic view. Before calling this operation, ensure that the following conditions are met:</p>
+     * <p>Creates a semantic view. Before you call this operation, ensure that the following conditions are met:</p>
      * <ol>
-     * <li>An ADB cluster is created. You can call DescribeDBClusters to obtain the cluster ID (DBClusterId).</li>
-     * <li>A Super database account exists in the cluster. You can call CreateAccount to create one.</li>
-     * <li>The current RAM user is bound to the database account. BindAccount only supports binding regular database accounts. If the target account is a Super account, bind the RAM user by using the RamUserList parameter of CreateAccount.</li>
-     * <li>The database specified by SchemaName already exists.</li>
+     * <li>An AnalyticDB for MySQL cluster is created. You can call the DescribeDBClusters operation to obtain the cluster ID (DBClusterId).</li>
+     * <li>A Super database account exists in the cluster. You can call the CreateAccount operation to create one.</li>
+     * <li>The current Resource Access Management (RAM) user is bound to the database account. The BindAccount operation only supports binding regular database accounts. If the target account is a Super account, use the RamUserList parameter of the CreateAccount operation to bind the RAM user.</li>
+     * <li>The database specified by SchemaName exists.</li>
      * </ol>
      * 
      * <b>summary</b> : 
@@ -3002,9 +3062,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Public endpoint of a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.ap-southeast-1.aliyuncs.com</code>.</li>
-     * <li>VPC endpoint of a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.ap-southeast-1.aliyuncs.com</code>.<blockquote>
-     * <p>If you encounter a 409 fault when sending requests from Hong Kong (China), contact technical support.</p>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
+     * <p>If you encounter a 409 fault when initiating a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -3059,9 +3119,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Public endpoint of a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.ap-southeast-1.aliyuncs.com</code>.</li>
-     * <li>VPC endpoint of a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.ap-southeast-1.aliyuncs.com</code>.<blockquote>
-     * <p>If you encounter a 409 fault when sending requests from Hong Kong (China), contact technical support.</p>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
+     * <p>If you encounter a 409 fault when initiating a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -3079,18 +3139,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Compares two time windows and asynchronously generates an SQL pattern comparison report.</p>
+     * <p>Compares two time windows and asynchronously generates a SQL pattern comparison report.</p>
      * <blockquote>
      * <ul>
      * <li>The start time of each window must be earlier than the end time, and the duration must not exceed 24 hours. Select windows with the same duration and similar business cycles.</li>
      * <li>The returned <code>ReportId</code> only indicates that the request is accepted. Call <code>DescribeSqlPatternCompareReports</code> to query the report status, and query the details when <code>DetailEnabled</code> is <code>true</code>.</li>
-     * <li>Only one report can be generated for the same instance at a time.</li>
+     * <li>Only one report can be generated for an instance at a time.</li>
      * <li>The report is valid for 7 days and is isolated by instance and Alibaba Cloud account.</li>
      * </ul>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Creates an SQL pattern comparison report.</p>
+     * <p>Creates a SQL pattern comparison report.</p>
      * 
      * @param request CreateSqlPatternCompareReportRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3146,18 +3206,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Compares two time windows and asynchronously generates an SQL pattern comparison report.</p>
+     * <p>Compares two time windows and asynchronously generates a SQL pattern comparison report.</p>
      * <blockquote>
      * <ul>
      * <li>The start time of each window must be earlier than the end time, and the duration must not exceed 24 hours. Select windows with the same duration and similar business cycles.</li>
      * <li>The returned <code>ReportId</code> only indicates that the request is accepted. Call <code>DescribeSqlPatternCompareReports</code> to query the report status, and query the details when <code>DetailEnabled</code> is <code>true</code>.</li>
-     * <li>Only one report can be generated for the same instance at a time.</li>
+     * <li>Only one report can be generated for an instance at a time.</li>
      * <li>The report is valid for 7 days and is isolated by instance and Alibaba Cloud account.</li>
      * </ul>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Creates an SQL pattern comparison report.</p>
+     * <p>Creates a SQL pattern comparison report.</p>
      * 
      * @param request CreateSqlPatternCompareReportRequest
      * @return CreateSqlPatternCompareReportResponse
@@ -3169,7 +3229,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a database account of a cluster.</p>
@@ -3216,7 +3276,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a database account of a cluster.</p>
@@ -3231,10 +3291,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an AnalyticDB Pipeline Service (APS) data source.</p>
+     * <p>Deletes an APS data source.</p>
      * 
      * @param request DeleteApsDatasoureRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3274,10 +3334,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an AnalyticDB Pipeline Service (APS) data source.</p>
+     * <p>Deletes an APS data source.</p>
      * 
      * @param request DeleteApsDatasoureRequest
      * @return DeleteApsDatasoureResponse
@@ -3289,14 +3349,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Deleting backup sets is an asynchronous operation and may require 10 to 20 minutes to complete.</p>
      * <ul>
-     * <li>You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</li>
-     * <li>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</li>
+     * <li>Deleting a backup set is an asynchronous operation. The frontend display may be delayed, and it takes about 10 to 20 minutes to take effect.</li>
+     * <li>You can delete a maximum of 100 backup sets at a time. To delete more than 100 backup sets, make multiple calls.</li>
+     * <li>To ensure data security, the system forcibly retains one valid backup set. If you attempt to delete the only remaining backup set, the API rejects the request.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an AnalyticDB Pipeline Service (APS) job.</p>
+     * <p>Deletes an APS task.</p>
      * 
      * @param request DeleteApsJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3332,14 +3392,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Deleting backup sets is an asynchronous operation and may require 10 to 20 minutes to complete.</p>
      * <ul>
-     * <li>You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</li>
-     * <li>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</li>
+     * <li>Deleting a backup set is an asynchronous operation. The frontend display may be delayed, and it takes about 10 to 20 minutes to take effect.</li>
+     * <li>You can delete a maximum of 100 backup sets at a time. To delete more than 100 backup sets, make multiple calls.</li>
+     * <li>To ensure data security, the system forcibly retains one valid backup set. If you attempt to delete the only remaining backup set, the API rejects the request.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an AnalyticDB Pipeline Service (APS) job.</p>
+     * <p>Deletes an APS task.</p>
      * 
      * @param request DeleteApsJobRequest
      * @return DeleteApsJobResponse
@@ -3351,10 +3411,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API allows users to delete an existing webhook configuration by providing <code>RegionId</code>, <code>DBClusterId</code>, and <code>WebhookId</code>. Make sure that the provided parameter values are accurate to avoid deleting important settings by mistake.</p>
+     * <p>This operation deletes an existing webhook configuration by specifying the region ID, cluster ID, and webhook ID. Ensure that the parameter values are accurate to prevent accidental deletion of important settings.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a specific webhook in a specified cluster.</p>
+     * <p>Deletes a specific webhook in a specified database cluster.</p>
      * 
      * @param request DeleteApsWebhookRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3394,10 +3454,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API allows users to delete an existing webhook configuration by providing <code>RegionId</code>, <code>DBClusterId</code>, and <code>WebhookId</code>. Make sure that the provided parameter values are accurate to avoid deleting important settings by mistake.</p>
+     * <p>This operation deletes an existing webhook configuration by specifying the region ID, cluster ID, and webhook ID. Ensure that the parameter values are accurate to prevent accidental deletion of important settings.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a specific webhook in a specified cluster.</p>
+     * <p>Deletes a specific webhook in a specified database cluster.</p>
      * 
      * @param request DeleteApsWebhookRequest
      * @return DeleteApsWebhookResponse
@@ -3409,13 +3469,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</p>
      * <ul>
-     * <li>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</li>
+     * <li>You can delete up to 100 backup sets in a single call. To delete more than 100 backup sets, make multiple calls.</li>
+     * <li>To ensure data security, the system forcibly retains one valid backup set. The API rejects requests to delete the only remaining backup set.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Manually deletes backup sets.</p>
+     * <p>Deletes backup sets manually.</p>
      * 
      * @param request DeleteBackupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3471,13 +3531,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</p>
      * <ul>
-     * <li>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</li>
+     * <li>You can delete up to 100 backup sets in a single call. To delete more than 100 backup sets, make multiple calls.</li>
+     * <li>To ensure data security, the system forcibly retains one valid backup set. The API rejects requests to delete the only remaining backup set.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Manually deletes backup sets.</p>
+     * <p>Deletes backup sets manually.</p>
      * 
      * @param request DeleteBackupsRequest
      * @return DeleteBackupsResponse
@@ -3489,15 +3549,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a></h3>
+     * <h3>Precautions</h3>
      * <ul>
-     * <li>You can delete only pay-as-you-go clusters.</li>
-     * <li>The cluster that you want to delete must be in the Running state.</li>
-     * <li>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
+     * <li>Only pay-as-you-go clusters can be deleted.</li>
+     * <li>The cluster must be in the Running state.</li>
+     * <li>For the current service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an AnalyticDB for MySQL cluster.</p>
+     * <p>Deletes a cluster.</p>
      * 
      * @param request DeleteDBClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3529,15 +3589,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a></h3>
+     * <h3>Precautions</h3>
      * <ul>
-     * <li>You can delete only pay-as-you-go clusters.</li>
-     * <li>The cluster that you want to delete must be in the Running state.</li>
-     * <li>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
+     * <li>Only pay-as-you-go clusters can be deleted.</li>
+     * <li>The cluster must be in the Running state.</li>
+     * <li>For the current service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an AnalyticDB for MySQL cluster.</p>
+     * <p>Deletes a cluster.</p>
      * 
      * @param request DeleteDBClusterRequest
      * @return DeleteDBClusterResponse
@@ -3549,10 +3609,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a resource group from an AnalyticDB for MySQL cluster.</p>
+     * <p>Deletes a resource group in a specified cluster.</p>
      * 
      * @param request DeleteDBResourceGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3588,10 +3648,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a resource group from an AnalyticDB for MySQL cluster.</p>
+     * <p>Deletes a resource group in a specified cluster.</p>
      * 
      * @param request DeleteDBResourceGroupRequest
      * @return DeleteDBResourceGroupResponse
@@ -3603,10 +3663,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <ul>
+     * <li>Before you delete an elastic plan, disable it.</li>
+     * <li>For the service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a scaling plan from an AnalyticDB for MySQL cluster.</p>
+     * <p>Deletes the elastic plan of a cluster.</p>
      * 
      * @param request DeleteElasticPlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3642,10 +3705,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <ul>
+     * <li>Before you delete an elastic plan, disable it.</li>
+     * <li>For the service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a scaling plan from an AnalyticDB for MySQL cluster.</p>
+     * <p>Deletes the elastic plan of a cluster.</p>
      * 
      * @param request DeleteElasticPlanRequest
      * @return DeleteElasticPlanResponse
@@ -3765,7 +3831,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes lake storage.</p>
@@ -3810,7 +3876,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes lake storage.</p>
@@ -3825,7 +3891,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a materialized view recommendation task.</p>
+     * <p>Deletes an automatic recommendation task for materialized views.</p>
      * 
      * @param request DeleteMaterializedViewRecommendRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3881,7 +3947,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a materialized view recommendation task.</p>
+     * <p>Deletes an automatic recommendation task for materialized views.</p>
      * 
      * @param request DeleteMaterializedViewRecommendRequest
      * @return DeleteMaterializedViewRecommendResponse
@@ -4013,16 +4079,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</p>
      * <ul>
-     * <li>Regional Virtual Private Cloud (VPC) endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
-     * <p> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</p>
+     * <li>Public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
+     * <p>If you encounter a 409 fault when sending a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes Spark template files.</p>
+     * <p>Deletes a Spark template file.</p>
      * 
      * @param request DeleteSparkTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4058,16 +4124,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</p>
      * <ul>
-     * <li>Regional Virtual Private Cloud (VPC) endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
-     * <p> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</p>
+     * <li>Public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
+     * <p>If you encounter a 409 fault when sending a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes Spark template files.</p>
+     * <p>Deletes a Spark template file.</p>
      * 
      * @param request DeleteSparkTemplateRequest
      * @return DeleteSparkTemplateResponse
@@ -4079,16 +4145,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</p>
      * <ul>
-     * <li>Regional Virtual Private Cloud (VPC) endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
-     * <p> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</p>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
+     * <p>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes Spark template files.</p>
+     * <p>Deletes a Spark template file.</p>
      * 
      * @param request DeleteSparkTemplateFileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4124,16 +4190,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</p>
      * <ul>
-     * <li>Regional Virtual Private Cloud (VPC) endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
-     * <p> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</p>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
+     * <p>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes Spark template files.</p>
+     * <p>Deletes a Spark template file.</p>
      * 
      * @param request DeleteSparkTemplateFileRequest
      * @return DeleteSparkTemplateFileResponse
@@ -4145,10 +4211,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring content such as SQL query duration, number of scanned rows, and scanned data volume.</p>
+     * <p>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. You can query slow SQL statements and view monitoring metrics such as SQL query duration, number of scanned rows, and amount of scanned data.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of AnalyticDB for MySQL instances for APS federated analytics.</p>
+     * <p>Retrieves the list of AnalyticDB instances for APS federated analytics.</p>
      * 
      * @param request DescribeAPSADBInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4176,10 +4242,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring content such as SQL query duration, number of scanned rows, and scanned data volume.</p>
+     * <p>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. You can query slow SQL statements and view monitoring metrics such as SQL query duration, number of scanned rows, and amount of scanned data.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of AnalyticDB for MySQL instances for APS federated analytics.</p>
+     * <p>Retrieves the list of AnalyticDB instances for APS federated analytics.</p>
      * 
      * @param request DescribeAPSADBInstancesRequest
      * @return DescribeAPSADBInstancesResponse
@@ -5415,7 +5481,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries APS tasks.</p>
+     * <p>Queries the list of APS tasks.</p>
      * 
      * @param request DescribeApsJobsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5467,7 +5533,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries APS tasks.</p>
+     * <p>Queries the list of APS tasks.</p>
      * 
      * @param request DescribeApsJobsRequest
      * @return DescribeApsJobsResponse
@@ -5479,7 +5545,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of workloads for an APS migration task.</p>
+     * <p>Queries the list of workloads for APS migration tasks.</p>
      * 
      * @param request DescribeApsMigrationWorkloadsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5535,7 +5601,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of workloads for an APS migration task.</p>
+     * <p>Queries the list of workloads for APS migration tasks.</p>
      * 
      * @param request DescribeApsMigrationWorkloadsRequest
      * @return DescribeApsMigrationWorkloadsResponse
@@ -5605,7 +5671,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves details about the resource groups used for data synchronization.</p>
+     * <p>Queries the details of the resource groups used for data synchronization.</p>
      * 
      * @param request DescribeApsResourceGroupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5651,7 +5717,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves details about the resource groups used for data synchronization.</p>
+     * <p>Queries the details of the resource groups used for data synchronization.</p>
      * 
      * @param request DescribeApsResourceGroupsRequest
      * @return DescribeApsResourceGroupsResponse
@@ -5664,8 +5730,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried. SQL audit logs do not record <strong>INSERT INTO VALUES</strong>, <strong>REPLACE INTO VALUES</strong>, or <strong>UPSERT INTO VALUES</strong> operations.</li>
-     * <li>For the current service endpoint, see <a href="https://help.aliyun.com/document_detail/612373.html">Service endpoints</a>.</li>
+     * <li>You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you shutdown the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled. SQL audit logs do not record <strong>INSERT INTO VALUES</strong>, <strong>REPLACE INTO VALUES</strong>, and <strong>UPSERT INTO VALUES</strong> operations.</li>
+     * <li>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5782,8 +5848,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried. SQL audit logs do not record <strong>INSERT INTO VALUES</strong>, <strong>REPLACE INTO VALUES</strong>, or <strong>UPSERT INTO VALUES</strong> operations.</li>
-     * <li>For the current service endpoint, see <a href="https://help.aliyun.com/document_detail/612373.html">Service endpoints</a>.</li>
+     * <li>You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you shutdown the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled. SQL audit logs do not record <strong>INSERT INTO VALUES</strong>, <strong>REPLACE INTO VALUES</strong>, and <strong>UPSERT INTO VALUES</strong> operations.</li>
+     * <li>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5961,7 +6027,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the backup settings of a cluster.</p>
@@ -6012,7 +6078,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the backup settings of a cluster.</p>
@@ -6027,7 +6093,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the backup sets of an instance.</p>
@@ -6102,7 +6168,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the backup sets of an instance.</p>
@@ -6309,10 +6375,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about resource usage of an AnalyticDB for MySQL cluster.</p>
+     * <p>Queries the detailed usage of cluster resources.</p>
      * 
      * @param request DescribeClusterResourceDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6344,10 +6410,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about resource usage of an AnalyticDB for MySQL cluster.</p>
+     * <p>Queries the detailed usage of cluster resources.</p>
      * 
      * @param request DescribeClusterResourceDetailRequest
      * @return DescribeClusterResourceDetailResponse
@@ -6359,10 +6425,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the resource usage of an AnalyticDB for MySQL cluster.</p>
+     * <p>Queries the resource usage of a cluster.</p>
      * 
      * @param request DescribeClusterResourceUsageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6390,10 +6456,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the resource usage of an AnalyticDB for MySQL cluster.</p>
+     * <p>Queries the resource usage of a cluster.</p>
      * 
      * @param request DescribeClusterResourceUsageRequest
      * @return DescribeClusterResourceUsageResponse
@@ -6405,13 +6471,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</p>
      * <ul>
-     * <li>Regional Virtual Private Cloud (VPC) endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The public endpoint of the region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint of the region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of columns in a table.</p>
+     * <p>Queries the list of columns for a specified table.</p>
      * 
      * @param request DescribeColumnsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6455,13 +6521,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</p>
      * <ul>
-     * <li>Regional Virtual Private Cloud (VPC) endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The public endpoint of the region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint of the region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of columns in a table.</p>
+     * <p>Queries the list of columns for a specified table.</p>
      * 
      * @param request DescribeColumnsRequest
      * @return DescribeColumnsResponse
@@ -6521,10 +6587,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the computing resource usage of a resource group in an AnalyticDB for MySQL cluster.</p>
+     * <p>Queries the compute resource usage of a cluster resource group.</p>
      * 
      * @param request DescribeComputeResourceUsageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6568,10 +6634,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the computing resource usage of a resource group in an AnalyticDB for MySQL cluster.</p>
+     * <p>Queries the compute resource usage of a cluster resource group.</p>
      * 
      * @param request DescribeComputeResourceUsageRequest
      * @return DescribeComputeResourceUsageResponse
@@ -6659,7 +6725,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</p>
+     * <p>For the service registration addresses of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a specified cluster.</p>
@@ -6694,7 +6760,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</p>
+     * <p>For the service registration addresses of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a specified cluster.</p>
@@ -6834,11 +6900,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Warning: 目前该功能处于内测阶段，控制台界面展示及API调用接口尚未稳定，可能持续变化。</p>
+     * <p>Warning: This feature is in the invitational preview stage. The console interface and API operations are not yet stable and may be subject to change.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the SSL configurations of a cluster.</p>
+     * <p>Queries the SSL configuration of a cluster.</p>
      * 
      * @param request DescribeDBClusterSSLRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6875,11 +6941,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Warning: 目前该功能处于内测阶段，控制台界面展示及API调用接口尚未稳定，可能持续变化。</p>
+     * <p>Warning: This feature is in the invitational preview stage. The console interface and API operations are not yet stable and may be subject to change.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the SSL configurations of a cluster.</p>
+     * <p>Queries the SSL configuration of a cluster.</p>
      * 
      * @param request DescribeDBClusterSSLRequest
      * @return DescribeDBClusterSSLResponse
@@ -6961,7 +7027,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration information of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the status list of a cluster.</p>
@@ -6996,7 +7062,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration information of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the status list of a cluster.</p>
@@ -7429,10 +7495,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For a list of service endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Service Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the five most recent download tasks for SQL query results in a specified AnalyticDB for MySQL Lakehouse Edition (3.0) cluster.</p>
+     * <p>Retrieves the list of the last five SQL query download tasks in the specified AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.</p>
      * 
      * @param request DescribeDownloadRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7472,10 +7538,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For a list of service endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Service Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the five most recent download tasks for SQL query results in a specified AnalyticDB for MySQL Lakehouse Edition (3.0) cluster.</p>
+     * <p>Retrieves the list of the last five SQL query download tasks in the specified AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.</p>
      * 
      * @param request DescribeDownloadRecordsRequest
      * @return DescribeDownloadRecordsResponse
@@ -7487,10 +7553,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of the elastic plan for a cluster.</p>
+     * <p>Queries the details of an elastic plan for a cluster.</p>
      * 
      * @param request DescribeElasticPlanAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7526,10 +7592,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of the elastic plan for a cluster.</p>
+     * <p>Queries the details of an elastic plan for a cluster.</p>
      * 
      * @param request DescribeElasticPlanAttributeRequest
      * @return DescribeElasticPlanAttributeResponse
@@ -7541,10 +7607,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see Endpoints.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of scaling plan jobs for an AnalyticDB for MySQL cluster.</p>
+     * <p>Queries the elastic plan jobs of a cluster.</p>
      * 
      * @param request DescribeElasticPlanJobsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7600,10 +7666,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see Endpoints.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of scaling plan jobs for an AnalyticDB for MySQL cluster.</p>
+     * <p>Queries the elastic plan jobs of a cluster.</p>
      * 
      * @param request DescribeElasticPlanJobsRequest
      * @return DescribeElasticPlanJobsResponse
@@ -7615,7 +7681,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list of specifications supported by different types of elastic plans for a cluster.</p>
@@ -7658,7 +7724,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list of specifications supported by different types of elastic plans for a cluster.</p>
@@ -7673,10 +7739,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries scaling plans of an AnalyticDB for MySQL cluster.</p>
+     * <p>Queries the elastic plans of a cluster by using a conditional query.</p>
      * 
      * @param request DescribeElasticPlansRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7732,10 +7798,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries scaling plans of an AnalyticDB for MySQL cluster.</p>
+     * <p>Queries the elastic plans of a cluster by using a conditional query.</p>
      * 
      * @param request DescribeElasticPlansRequest
      * @return DescribeElasticPlansResponse
@@ -8013,10 +8079,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can view only tasks from the last 30 days.</p>
+     * <p>Only tasks from the last 30 days can be viewed.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves historical task records.</p>
+     * <p>Queries historical task records.</p>
      * 
      * @param request DescribeHistoryTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8096,10 +8162,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can view only tasks from the last 30 days.</p>
+     * <p>Only tasks from the last 30 days can be viewed.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves historical task records.</p>
+     * <p>Queries historical task records.</p>
      * 
      * @param request DescribeHistoryTasksRequest
      * @return DescribeHistoryTasksResponse
@@ -8407,7 +8473,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the kernel version information of a specified cluster.</p>
+     * <p>Calls the DescrbeKernelVersion operation to query the kernel version information of the target cluster.</p>
      * 
      * @param request DescribeKernelVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8459,7 +8525,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the kernel version information of a specified cluster.</p>
+     * <p>Calls the DescrbeKernelVersion operation to query the kernel version information of the target cluster.</p>
      * 
      * @param request DescribeKernelVersionRequest
      * @return DescribeKernelVersionResponse
@@ -9253,8 +9319,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a></h3>
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the information about resource group specifications.</p>
@@ -9297,8 +9362,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a></h3>
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the information about resource group specifications.</p>
@@ -10221,21 +10285,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of SQL Pattern comparison report details based on <code>MetricType</code> by using paging. Report type descriptions:</p>
+     * <p>Queries the details of an SQL pattern comparison report by using paging based on <code>MetricType</code>. Report types:</p>
      * <ul>
-     * <li>NEW: Returns Patterns that are new in time window 2. <code>MetricValues</code> returns <code>Time2</code>.</li>
-     * <li>CHANGED: Returns Patterns that exist in both time windows and have increased average values for the current metric. <code>MetricValues</code> returns <code>Avg</code>, <code>Sum</code>, and <code>Max</code>.
+     * <li>NEW: Returns patterns added at Time 2. <code>MetricValues</code> returns <code>Time2</code>.</li>
+     * <li>CHANGED: Returns patterns that exist in both time windows and have an increased average value in the current dimension. <code>MetricValues</code> returns <code>Avg</code>, <code>Sum</code>, and <code>Max</code>.
      * Metric calculation methods:</li>
-     * <li><code>Sum</code>: The sum of metric values across valid query minute buckets.</li>
-     * <li><code>Avg</code>: The average of metric values across valid query minute buckets.</li>
-     * <li><code>Max</code>: The peak metric value within a single minute bucket.
+     * <li><code>Sum</code>: The sum of metric values in valid query minute buckets.</li>
+     * <li><code>Avg</code>: The average of metric values in valid query minute buckets.</li>
+     * <li><code>Max</code>: The peak metric value in a single minute bucket.
      * Metric units:</li>
-     * <li><code>QUERY_COUNT</code>: count.</li>
-     * <li><code>CPU_COST</code>: seconds.</li>
-     * <li><code>SHUFFLE_SIZE</code>, <code>PEAK_MEMORY</code>, <code>SCAN_SIZE</code>: GB.<blockquote>
+     * <li><code>QUERY_COUNT</code>: Count.</li>
+     * <li><code>CPU_COST</code>: Seconds.</li>
+     * <li><code>SHUFFLE_SIZE</code>, <code>PEAK_MEMORY</code>, and <code>SCAN_SIZE</code>: GB.<blockquote>
      * <ul>
-     * <li>Only reports with <code>DetailEnabled</code> set to <code>true</code> can be queried for details. Reports that are incomplete, canceled, or expired cannot be queried.</li>
-     * <li>Fields ending with <code>Percent</code> are already expressed as percentages. When the time window 1 metric value is 0, <code>ChangeRatePercent</code> may not be returned and should not be treated as 0%.</li>
+     * <li>You can query the details of only reports whose <code>DetailEnabled</code> is set to <code>true</code>. You cannot query reports that are incomplete, canceled, or expired.</li>
+     * <li>Fields ending with <code>Percent</code> are already percentages. If the metric value at Time 1 is 0, <code>ChangeRatePercent</code> may not be returned and should not be considered as 0%.</li>
      * <li>Reports are isolated by instance and Alibaba Cloud account.</li>
      * </ul>
      * </blockquote>
@@ -10243,7 +10307,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of an SQL Pattern comparison report.</p>
+     * <p>Queries the details of an SQL pattern comparison report.</p>
      * 
      * @param request DescribeSqlPatternCompareReportRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10307,21 +10371,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of SQL Pattern comparison report details based on <code>MetricType</code> by using paging. Report type descriptions:</p>
+     * <p>Queries the details of an SQL pattern comparison report by using paging based on <code>MetricType</code>. Report types:</p>
      * <ul>
-     * <li>NEW: Returns Patterns that are new in time window 2. <code>MetricValues</code> returns <code>Time2</code>.</li>
-     * <li>CHANGED: Returns Patterns that exist in both time windows and have increased average values for the current metric. <code>MetricValues</code> returns <code>Avg</code>, <code>Sum</code>, and <code>Max</code>.
+     * <li>NEW: Returns patterns added at Time 2. <code>MetricValues</code> returns <code>Time2</code>.</li>
+     * <li>CHANGED: Returns patterns that exist in both time windows and have an increased average value in the current dimension. <code>MetricValues</code> returns <code>Avg</code>, <code>Sum</code>, and <code>Max</code>.
      * Metric calculation methods:</li>
-     * <li><code>Sum</code>: The sum of metric values across valid query minute buckets.</li>
-     * <li><code>Avg</code>: The average of metric values across valid query minute buckets.</li>
-     * <li><code>Max</code>: The peak metric value within a single minute bucket.
+     * <li><code>Sum</code>: The sum of metric values in valid query minute buckets.</li>
+     * <li><code>Avg</code>: The average of metric values in valid query minute buckets.</li>
+     * <li><code>Max</code>: The peak metric value in a single minute bucket.
      * Metric units:</li>
-     * <li><code>QUERY_COUNT</code>: count.</li>
-     * <li><code>CPU_COST</code>: seconds.</li>
-     * <li><code>SHUFFLE_SIZE</code>, <code>PEAK_MEMORY</code>, <code>SCAN_SIZE</code>: GB.<blockquote>
+     * <li><code>QUERY_COUNT</code>: Count.</li>
+     * <li><code>CPU_COST</code>: Seconds.</li>
+     * <li><code>SHUFFLE_SIZE</code>, <code>PEAK_MEMORY</code>, and <code>SCAN_SIZE</code>: GB.<blockquote>
      * <ul>
-     * <li>Only reports with <code>DetailEnabled</code> set to <code>true</code> can be queried for details. Reports that are incomplete, canceled, or expired cannot be queried.</li>
-     * <li>Fields ending with <code>Percent</code> are already expressed as percentages. When the time window 1 metric value is 0, <code>ChangeRatePercent</code> may not be returned and should not be treated as 0%.</li>
+     * <li>You can query the details of only reports whose <code>DetailEnabled</code> is set to <code>true</code>. You cannot query reports that are incomplete, canceled, or expired.</li>
+     * <li>Fields ending with <code>Percent</code> are already percentages. If the metric value at Time 1 is 0, <code>ChangeRatePercent</code> may not be returned and should not be considered as 0%.</li>
      * <li>Reports are isolated by instance and Alibaba Cloud account.</li>
      * </ul>
      * </blockquote>
@@ -10329,7 +10393,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of an SQL Pattern comparison report.</p>
+     * <p>Queries the details of an SQL pattern comparison report.</p>
      * 
      * @param request DescribeSqlPatternCompareReportRequest
      * @return DescribeSqlPatternCompareReportResponse
@@ -10341,15 +10405,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the SQL Pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their parent Alibaba Cloud account.
+     * <p>Queries SQL pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their Alibaba Cloud account.
      * The following pagination methods are supported:</p>
      * <ul>
-     * <li>Page number-based pagination (recommended): Use <code>PageNumber</code> and <code>PageSize</code>.</li>
-     * <li>Token-based pagination: Use <code>MaxResults</code> and <code>NextToken</code>.<blockquote>
+     * <li>Page number pagination (recommended): Use PageNumber and PageSize.</li>
+     * <li>Token pagination: Use MaxResults and NextToken.<blockquote>
      * <ul>
-     * <li>The two pagination methods cannot be used together. When you use page number-based pagination, the <code>MaxResults</code> parameter that is automatically included by the platform does not take effect.</li>
-     * <li>The list returns only unexpired reports in the <code>PENDING</code>, <code>RUNNING</code>, or <code>SUCCESS</code> state.</li>
-     * <li>Use <code>DetailEnabled</code> to determine whether report details can be queried. Use <code>CancelAvailable</code> to determine whether a report can be canceled.</li>
+     * <li>You cannot mix the two pagination methods. When you use page number pagination, the MaxResults parameter automatically added by the platform does not take effect.</li>
+     * <li>The list returns only unexpired reports in the PENDING, RUNNING, or SUCCESS state.</li>
+     * <li>You can use DetailEnabled to check whether details can be queried, and CancelAvailable to check whether the report can be canceled.</li>
      * <li>Reports are valid for 7 days and are isolated by instance and Alibaba Cloud account.</li>
      * </ul>
      * </blockquote>
@@ -10357,7 +10421,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of SQL Pattern comparison reports.</p>
+     * <p>Queries SQL pattern comparison reports.</p>
      * 
      * @param request DescribeSqlPatternCompareReportsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10413,15 +10477,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the SQL Pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their parent Alibaba Cloud account.
+     * <p>Queries SQL pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their Alibaba Cloud account.
      * The following pagination methods are supported:</p>
      * <ul>
-     * <li>Page number-based pagination (recommended): Use <code>PageNumber</code> and <code>PageSize</code>.</li>
-     * <li>Token-based pagination: Use <code>MaxResults</code> and <code>NextToken</code>.<blockquote>
+     * <li>Page number pagination (recommended): Use PageNumber and PageSize.</li>
+     * <li>Token pagination: Use MaxResults and NextToken.<blockquote>
      * <ul>
-     * <li>The two pagination methods cannot be used together. When you use page number-based pagination, the <code>MaxResults</code> parameter that is automatically included by the platform does not take effect.</li>
-     * <li>The list returns only unexpired reports in the <code>PENDING</code>, <code>RUNNING</code>, or <code>SUCCESS</code> state.</li>
-     * <li>Use <code>DetailEnabled</code> to determine whether report details can be queried. Use <code>CancelAvailable</code> to determine whether a report can be canceled.</li>
+     * <li>You cannot mix the two pagination methods. When you use page number pagination, the MaxResults parameter automatically added by the platform does not take effect.</li>
+     * <li>The list returns only unexpired reports in the PENDING, RUNNING, or SUCCESS state.</li>
+     * <li>You can use DetailEnabled to check whether details can be queried, and CancelAvailable to check whether the report can be canceled.</li>
      * <li>Reports are valid for 7 days and are isolated by instance and Alibaba Cloud account.</li>
      * </ul>
      * </blockquote>
@@ -10429,7 +10493,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of SQL Pattern comparison reports.</p>
+     * <p>Queries SQL pattern comparison reports.</p>
      * 
      * @param request DescribeSqlPatternCompareReportsRequest
      * @return DescribeSqlPatternCompareReportsResponse
@@ -10825,7 +10889,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the available quotas.</p>
@@ -10856,7 +10920,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the available quotas.</p>
@@ -10871,7 +10935,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves view tasks.</p>
+     * <p>Queries view tasks.</p>
      * 
      * @param request DescribeViewJobsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10935,7 +10999,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves view tasks.</p>
+     * <p>Queries view tasks.</p>
      * 
      * @param request DescribeViewJobsRequest
      * @return DescribeViewJobsResponse
@@ -11496,9 +11560,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>地域的公网接入地址：<code>adb.&lt;region-id&gt;.aliyuncs.com</code>。示例：<code>adb.cn-hangzhou.aliyuncs.com</code>。</li>
-     * <li>地域的VPC接入地址：<code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>。示例：<code>adb-vpc.cn-hangzhou.aliyuncs.com</code>。<blockquote>
-     * <p>如果华北1（青岛）、华南1（深圳）、华南3（广州）、中国香港发起请求时，遇到409错误，请联系技术支持。</p>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
+     * <p>If you encounter a 409 error when sending requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -11565,9 +11629,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>地域的公网接入地址：<code>adb.&lt;region-id&gt;.aliyuncs.com</code>。示例：<code>adb.cn-hangzhou.aliyuncs.com</code>。</li>
-     * <li>地域的VPC接入地址：<code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>。示例：<code>adb-vpc.cn-hangzhou.aliyuncs.com</code>。<blockquote>
-     * <p>如果华北1（青岛）、华南1（深圳）、华南3（广州）、中国香港发起请求时，遇到409错误，请联系技术支持。</p>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
+     * <p>If you encounter a 409 error when sending requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -11659,10 +11723,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>创建知识库文件引用记录。调用前需确保当前 RAM 用户已绑定到该 ADB 实例的数据库账号，可通过 CreateAccount 的 RamUserList 参数或 BindAccount 完成绑定；未绑定时接口返回错误码 119。</p>
+     * <p>Creates a knowledge base file reference record. Before calling this operation, make sure that the current RAM user is bound to a database account of the ADB instance. You can bind the RAM user by using the RamUserList parameter of CreateAccount or by calling BindAccount. If the RAM user is not bound, the operation returns error code 119.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a reference record for a knowledge base file.</p>
+     * <p>Creates a knowledge base file reference record.</p>
      * 
      * @param request ForkKnowledgeFileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11710,10 +11774,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>创建知识库文件引用记录。调用前需确保当前 RAM 用户已绑定到该 ADB 实例的数据库账号，可通过 CreateAccount 的 RamUserList 参数或 BindAccount 完成绑定；未绑定时接口返回错误码 119。</p>
+     * <p>Creates a knowledge base file reference record. Before calling this operation, make sure that the current RAM user is bound to a database account of the ADB instance. You can bind the RAM user by using the RamUserList parameter of CreateAccount or by calling BindAccount. If the RAM user is not bound, the operation returns error code 119.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a reference record for a knowledge base file.</p>
+     * <p>Creates a knowledge base file reference record.</p>
      * 
      * @param request ForkKnowledgeFileRequest
      * @return ForkKnowledgeFileResponse
@@ -11725,7 +11789,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Generates an executable SQL statement from a semantic SQL statement.</p>
+     * <p>Generates executable SQL from semantic SQL.</p>
      * 
      * @param request GenerateSqlBySemanticSqlRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11765,7 +11829,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Generates an executable SQL statement from a semantic SQL statement.</p>
+     * <p>Generates executable SQL from semantic SQL.</p>
      * 
      * @param request GenerateSqlBySemanticSqlRequest
      * @return GenerateSqlBySemanticSqlResponse
@@ -12035,7 +12099,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a document to the knowledge base.</p>
+     * <p>Adds a document to a knowledge base.</p>
      * 
      * @param request GetKnowledgeRecallRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12044,6 +12108,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetKnowledgeRecallResponse getKnowledgeRecallWithOptions(GetKnowledgeRecallRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.config)) {
+            query.put("Config", request.config);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
             query.put("DBClusterId", request.DBClusterId);
         }
@@ -12097,7 +12165,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a document to the knowledge base.</p>
+     * <p>Adds a document to a knowledge base.</p>
      * 
      * @param request GetKnowledgeRecallRequest
      * @return GetKnowledgeRecallResponse
@@ -12162,11 +12230,239 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the direct upstream and downstream relationships of a specified object. You can filter the results by direction and the time range of recent lineage events. This operation returns only one level of relationships.</p>
+     * 
+     * @param request GetLineageEdgesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetLineageEdgesResponse
+     */
+    public GetLineageEdgesResponse getLineageEdgesWithOptions(GetLineageEdgesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.direction)) {
+            query.put("Direction", request.direction);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.objectName)) {
+            query.put("ObjectName", request.objectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.recentSeconds)) {
+            query.put("RecentSeconds", request.recentSeconds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetLineageEdges"),
+            new TeaPair("version", "2021-12-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetLineageEdgesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the direct upstream and downstream relationships of a specified object. You can filter the results by direction and the time range of recent lineage events. This operation returns only one level of relationships.</p>
+     * 
+     * @param request GetLineageEdgesRequest
+     * @return GetLineageEdgesResponse
+     */
+    public GetLineageEdgesResponse getLineageEdges(GetLineageEdgesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getLineageEdgesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the raw SQL of specified lineage evidence based on the process ID. If the evidence originates from Spark, the returned RawSql is an empty string.</p>
+     * 
+     * @param request GetLineageEvidenceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetLineageEvidenceResponse
+     */
+    public GetLineageEvidenceResponse getLineageEvidenceWithOptions(GetLineageEvidenceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.processId)) {
+            query.put("ProcessId", request.processId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetLineageEvidence"),
+            new TeaPair("version", "2021-12-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetLineageEvidenceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the raw SQL of specified lineage evidence based on the process ID. If the evidence originates from Spark, the returned RawSql is an empty string.</p>
+     * 
+     * @param request GetLineageEvidenceRequest
+     * @return GetLineageEvidenceResponse
+     */
+    public GetLineageEvidenceResponse getLineageEvidence(GetLineageEvidenceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getLineageEvidenceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the current catalog name, database name, table or view name, and column name of a lineage object based on its canonical physical identifier.</p>
+     * 
+     * @param request GetLineageLogicalObjectRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetLineageLogicalObjectResponse
+     */
+    public GetLineageLogicalObjectResponse getLineageLogicalObjectWithOptions(GetLineageLogicalObjectRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.objectName)) {
+            query.put("ObjectName", request.objectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetLineageLogicalObject"),
+            new TeaPair("version", "2021-12-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetLineageLogicalObjectResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the current catalog name, database name, table or view name, and column name of a lineage object based on its canonical physical identifier.</p>
+     * 
+     * @param request GetLineageLogicalObjectRequest
+     * @return GetLineageLogicalObjectResponse
+     */
+    public GetLineageLogicalObjectResponse getLineageLogicalObject(GetLineageLogicalObjectRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getLineageLogicalObjectWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the canonical physical identifier of a lineage object based on the database name, table or view name, and an optional column name. You can use the returned ObjectName to query the upstream and downstream relationships of the object.</p>
+     * 
+     * @param request GetLineageObjectNameRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetLineageObjectNameResponse
+     */
+    public GetLineageObjectNameResponse getLineageObjectNameWithOptions(GetLineageObjectNameRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.catalog)) {
+            query.put("Catalog", request.catalog);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.column)) {
+            query.put("Column", request.column);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.schema)) {
+            query.put("Schema", request.schema);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.table)) {
+            query.put("Table", request.table);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetLineageObjectName"),
+            new TeaPair("version", "2021-12-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetLineageObjectNameResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the canonical physical identifier of a lineage object based on the database name, table or view name, and an optional column name. You can use the returned ObjectName to query the upstream and downstream relationships of the object.</p>
+     * 
+     * @param request GetLineageObjectNameRequest
+     * @return GetLineageObjectNameResponse
+     */
+    public GetLineageObjectNameResponse getLineageObjectName(GetLineageObjectNameRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getLineageObjectNameWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <ul>
-     * <li>Central public endpoint: <code>adb.aliyuncs.com</code>.</li>
-     * <li>Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
-     * <li>Regional VPC endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The central public endpoint: <code>adb.aliyuncs.com</code>.</li>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -12211,9 +12507,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Central public endpoint: <code>adb.aliyuncs.com</code>.</li>
-     * <li>Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
-     * <li>Regional VPC endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The central public endpoint: <code>adb.aliyuncs.com</code>.</li>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -12229,7 +12525,63 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a semantic view.</p>
+     * <p>查询在线算子任务进度与逐条结果。按不透明任务 ID 索引查询，响应结构与 InvokeOperator 完全一致，终态为 SUCCEEDED、PARTIAL、FAILED、CANCELLED。</p>
+     * 
+     * @param request GetOperatorTaskRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetOperatorTaskResponse
+     */
+    public GetOperatorTaskResponse getOperatorTaskWithOptions(GetOperatorTaskRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeData)) {
+            query.put("IncludeData", request.includeData);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.itemIds)) {
+            query.put("ItemIds", request.itemIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            query.put("TaskId", request.taskId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetOperatorTask"),
+            new TeaPair("version", "2021-12-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetOperatorTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询在线算子任务进度与逐条结果。按不透明任务 ID 索引查询，响应结构与 InvokeOperator 完全一致，终态为 SUCCEEDED、PARTIAL、FAILED、CANCELLED。</p>
+     * 
+     * @param request GetOperatorTaskRequest
+     * @return GetOperatorTaskResponse
+     */
+    public GetOperatorTaskResponse getOperatorTask(GetOperatorTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getOperatorTaskWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries a semantic view.</p>
      * 
      * @param request GetSemanticViewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12269,7 +12621,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a semantic view.</p>
+     * <p>Queries a semantic view.</p>
      * 
      * @param request GetSemanticViewRequest
      * @return GetSemanticViewResponse
@@ -14045,11 +14397,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of configured webhooks for a specified database cluster based on RegionId, DBClusterId, and the optional JobType parameter. The JobType parameter specifies the task type, such as SLS or OSS export tasks. If JobType is specified, only webhooks associated with the specified task type are returned. If JobType is not specified, webhooks of all types are returned.
-     * Note: Ensure that the RegionId and DBClusterId values you provide are correct. Otherwise, the webhook information may not be retrieved.</p>
+     * <p>Retrieves a list of configured webhooks based on <code>RegionId</code>, <code>DBClusterId</code>, and the optional <code>JobType</code>. The <code>JobType</code> parameter specifies the task type, such as an SLS or OSS export task. If this parameter is provided, webhooks related to the specified task type are returned. If this parameter is not provided, webhooks of all types are returned.
+     * Note: Ensure that the <code>RegionId</code> and <code>DBClusterId</code> you provide are correct. Otherwise, the webhook information may not be retrieved correctly.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the webhook configurations for a specified database cluster.</p>
+     * <p>Queries the webhook configuration information for a specified database cluster.</p>
      * 
      * @param request ListApsWebhookRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14089,11 +14441,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of configured webhooks for a specified database cluster based on RegionId, DBClusterId, and the optional JobType parameter. The JobType parameter specifies the task type, such as SLS or OSS export tasks. If JobType is specified, only webhooks associated with the specified task type are returned. If JobType is not specified, webhooks of all types are returned.
-     * Note: Ensure that the RegionId and DBClusterId values you provide are correct. Otherwise, the webhook information may not be retrieved.</p>
+     * <p>Retrieves a list of configured webhooks based on <code>RegionId</code>, <code>DBClusterId</code>, and the optional <code>JobType</code>. The <code>JobType</code> parameter specifies the task type, such as an SLS or OSS export task. If this parameter is provided, webhooks related to the specified task type are returned. If this parameter is not provided, webhooks of all types are returned.
+     * Note: Ensure that the <code>RegionId</code> and <code>DBClusterId</code> you provide are correct. Otherwise, the webhook information may not be retrieved correctly.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the webhook configurations for a specified database cluster.</p>
+     * <p>Queries the webhook configuration information for a specified database cluster.</p>
      * 
      * @param request ListApsWebhookRequest
      * @return ListApsWebhookResponse
@@ -14101,6 +14453,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListApsWebhookResponse listApsWebhook(ListApsWebhookRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listApsWebhookWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query for the lineage evidence between a source object and a target object based on their canonical physical identity. Use the returned ProcessId to call GetLineageEvidence to query the evidence details.</p>
+     * 
+     * @param request ListEdgeEvidenceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListEdgeEvidenceResponse
+     */
+    public ListEdgeEvidenceResponse listEdgeEvidenceWithOptions(ListEdgeEvidenceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.afterProcessId)) {
+            query.put("AfterProcessId", request.afterProcessId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceObjectName)) {
+            query.put("SourceObjectName", request.sourceObjectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetObjectName)) {
+            query.put("TargetObjectName", request.targetObjectName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListEdgeEvidence"),
+            new TeaPair("version", "2021-12-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListEdgeEvidenceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query for the lineage evidence between a source object and a target object based on their canonical physical identity. Use the returned ProcessId to call GetLineageEvidence to query the evidence details.</p>
+     * 
+     * @param request ListEdgeEvidenceRequest
+     * @return ListEdgeEvidenceResponse
+     */
+    public ListEdgeEvidenceResponse listEdgeEvidence(ListEdgeEvidenceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listEdgeEvidenceWithOptions(request, runtime);
     }
 
     /**
@@ -14277,7 +14693,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of lake storages.</p>
+     * <p>Lists lake storage instances.</p>
      * 
      * @param request ListLakeStoragesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14305,7 +14721,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of lake storages.</p>
+     * <p>Lists lake storage instances.</p>
      * 
      * @param request ListLakeStoragesRequest
      * @return ListLakeStoragesResponse
@@ -14317,7 +14733,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution history of result set export jobs for the current Resource Access Management (RAM) user.</p>
+     * <p>Invokes the ListResultExportJobHistory operation to query the list of history records of result set export tasks executed by the current Resource Access Management (RAM) user.</p>
      * 
      * @param tmpReq ListResultExportJobHistoryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14395,7 +14811,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution history of result set export jobs for the current Resource Access Management (RAM) user.</p>
+     * <p>Invokes the ListResultExportJobHistory operation to query the list of history records of result set export tasks executed by the current Resource Access Management (RAM) user.</p>
      * 
      * @param request ListResultExportJobHistoryRequest
      * @return ListResultExportJobHistoryResponse
@@ -14407,10 +14823,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the endpoints of the service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Query the list of semantic views</p>
+     * <p>Queries a list of semantic views.</p>
      * 
      * @param request ListSemanticViewNamesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14446,10 +14862,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the endpoints of the service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Query the list of semantic views</p>
+     * <p>Queries a list of semantic views.</p>
      * 
      * @param request ListSemanticViewNamesRequest
      * @return ListSemanticViewNamesResponse
@@ -15869,16 +16285,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Precautions</h3>
      * <ul>
-     * <li>During scaling, the <code>submit job</code> command for submitting asynchronous tasks is disabled. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</li>
-     * <li>Scaling operations redistribute and migrate data. The migration duration is proportional to the data volume, and services are not interrupted during scaling. When you scale down a cluster from large specifications to small specifications, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with large data volumes.</li>
-     * <li>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources when you scale down the cluster. Otherwise, the built-in datasets become unavailable.</li>
-     * <li>Transient connections may occur when the scaling operation is about to complete. Execute scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</li>
+     * <li>During scale-out or scale-in, the <code>submit job</code> operation for submitting asynchronous tasks is prohibited. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</li>
+     * <li>Scaling operations trigger data redistribution and migration. The migration duration is proportional to the data volume, and services are not interrupted during the scaling process. When you scale down a cluster from a large specification to a small specification, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with a large amount of data.</li>
+     * <li>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources during scale-in. Otherwise, the built-in datasets become unavailable.</li>
+     * <li>Transient disconnections may occur when the scaling operation is about to complete. Perform scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</li>
      * <li>You cannot change a Data Lakehouse Edition cluster to a Data Warehouse Edition cluster. You can change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster. For more information, see Change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster.</li>
      * <li>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades or downgrades the specifications of a Data Lakehouse Edition cluster.</p>
+     * <p>Upgrades or downgrades a Data Lakehouse Edition cluster.</p>
      * 
      * @param request ModifyDBClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15927,6 +16343,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ReservedNodeSize", request.reservedNodeSize);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.routingControllerNodeCountPaid)) {
+            query.put("RoutingControllerNodeCountPaid", request.routingControllerNodeCountPaid);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.routingControllerNodeSize)) {
+            query.put("RoutingControllerNodeSize", request.routingControllerNodeSize);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.storageResource)) {
             query.put("StorageResource", request.storageResource);
         }
@@ -15952,16 +16376,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Precautions</h3>
      * <ul>
-     * <li>During scaling, the <code>submit job</code> command for submitting asynchronous tasks is disabled. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</li>
-     * <li>Scaling operations redistribute and migrate data. The migration duration is proportional to the data volume, and services are not interrupted during scaling. When you scale down a cluster from large specifications to small specifications, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with large data volumes.</li>
-     * <li>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources when you scale down the cluster. Otherwise, the built-in datasets become unavailable.</li>
-     * <li>Transient connections may occur when the scaling operation is about to complete. Execute scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</li>
+     * <li>During scale-out or scale-in, the <code>submit job</code> operation for submitting asynchronous tasks is prohibited. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</li>
+     * <li>Scaling operations trigger data redistribution and migration. The migration duration is proportional to the data volume, and services are not interrupted during the scaling process. When you scale down a cluster from a large specification to a small specification, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with a large amount of data.</li>
+     * <li>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources during scale-in. Otherwise, the built-in datasets become unavailable.</li>
+     * <li>Transient disconnections may occur when the scaling operation is about to complete. Perform scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</li>
      * <li>You cannot change a Data Lakehouse Edition cluster to a Data Warehouse Edition cluster. You can change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster. For more information, see Change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster.</li>
      * <li>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades or downgrades the specifications of a Data Lakehouse Edition cluster.</p>
+     * <p>Upgrades or downgrades a Data Lakehouse Edition cluster.</p>
      * 
      * @param request ModifyDBClusterRequest
      * @return ModifyDBClusterResponse
@@ -16994,13 +17418,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Central public endpoint: <code>adb.aliyuncs.com</code>.</li>
-     * <li>Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
-     * <li>Regional VPC endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The central public endpoint: <code>adb.aliyuncs.com</code>.</li>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables log synchronization to Simple Log Service (SLS).</p>
+     * <p>Enables log synchronization to Simple Log Service.</p>
      * 
      * @param request OpenLogSyncToSLSRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17049,13 +17473,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Central public endpoint: <code>adb.aliyuncs.com</code>.</li>
-     * <li>Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
-     * <li>Regional VPC endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The central public endpoint: <code>adb.aliyuncs.com</code>.</li>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables log synchronization to Simple Log Service (SLS).</p>
+     * <p>Enables log synchronization to Simple Log Service.</p>
      * 
      * @param request OpenLogSyncToSLSRequest
      * @return OpenLogSyncToSLSResponse
@@ -18220,6 +18644,74 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Performs an asynchronous commit of 1 to 50 online operator nodes and immediately returns the node ID. If a request with the same idempotency key is resubmitted, the latest snapshot of the existing node is returned directly without duplicate processing.</p>
+     * 
+     * @param request SubmitOperatorTaskRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SubmitOperatorTaskResponse
+     */
+    public SubmitOperatorTaskResponse submitOperatorTaskWithOptions(SubmitOperatorTaskRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.idempotencyKey)) {
+            query.put("IdempotencyKey", request.idempotencyKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.inputs)) {
+            query.put("Inputs", request.inputs);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operator)) {
+            query.put("Operator", request.operator);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.output)) {
+            query.put("Output", request.output);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.parameters)) {
+            query.put("Parameters", request.parameters);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.version)) {
+            query.put("Version", request.version);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SubmitOperatorTask"),
+            new TeaPair("version", "2021-12-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitOperatorTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs an asynchronous commit of 1 to 50 online operator nodes and immediately returns the node ID. If a request with the same idempotency key is resubmitted, the latest snapshot of the existing node is returned directly without duplicate processing.</p>
+     * 
+     * @param request SubmitOperatorTaskRequest
+     * @return SubmitOperatorTaskResponse
+     */
+    public SubmitOperatorTaskResponse submitOperatorTask(SubmitOperatorTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.submitOperatorTaskWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>提交结果集导出任务。调用前须先调用 ConfigureResultExport 配置导出目标（SLS 或 OSS），否则接口返回 APS.NotExists 错误。</p>
      * 
@@ -18829,6 +19321,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateFormationCrawlerScheduleStateResponse updateFormationCrawlerScheduleState(UpdateFormationCrawlerScheduleStateRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateFormationCrawlerScheduleStateWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies or restores the title of a knowledge base document.</p>
+     * 
+     * @param request UpdateKnowledgeFileTitleRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateKnowledgeFileTitleResponse
+     */
+    public UpdateKnowledgeFileTitleResponse updateKnowledgeFileTitleWithOptions(UpdateKnowledgeFileTitleRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.fileId)) {
+            query.put("FileId", request.fileId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.fileLocation)) {
+            query.put("FileLocation", request.fileLocation);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
+            query.put("Title", request.title);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateKnowledgeFileTitle"),
+            new TeaPair("version", "2021-12-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateKnowledgeFileTitleResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies or restores the title of a knowledge base document.</p>
+     * 
+     * @param request UpdateKnowledgeFileTitleRequest
+     * @return UpdateKnowledgeFileTitleResponse
+     */
+    public UpdateKnowledgeFileTitleResponse updateKnowledgeFileTitle(UpdateKnowledgeFileTitleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateKnowledgeFileTitleWithOptions(request, runtime);
     }
 
     /**

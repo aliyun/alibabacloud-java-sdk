@@ -39,11 +39,11 @@ public class ListResultExportJobHistoryShrinkRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The sorting conditions for SQL statements based on specified fields. The value is in JSON format and is an ordered JSON array that specifies composite sorting based on the sequence of the input array. The array contains the <code>Field</code> and <code>Type</code> fields. Example: <code>[{&quot;Field&quot;:&quot;CreateTimee&quot;, &quot;Type&quot;: &quot;desc&quot; }]</code>. Details:</p>
+     * <p>The sorting rules for SQL statements based on specified fields. The value is a JSON array that specifies composite sorting in the order of the input array. The array contains the <code>Field</code> and <code>Type</code> fields. Example: <code>[{&quot;Field&quot;:&quot;CreateTimee&quot;, &quot;Type&quot;: &quot;desc&quot; }]</code>.</p>
      * <ul>
-     * <li><p><code>Field</code>: the name of the field by which to sort the statements. Valid values:</p>
+     * <li><p><code>Field</code>: the name of the field by which to sort. Valid values:</p>
      * <ul>
-     * <li><code>CreateTime</code>: the execution start time.</li>
+     * <li><code>CreateTime</code>: the start time of the execution.</li>
      * <li><code>Status</code>: the execution status.</li>
      * <li><code>DatabaseUser</code>: the username.</li>
      * <li><code>TimeCost</code>: the execution duration.</li>
@@ -64,7 +64,7 @@ public class ListResultExportJobHistoryShrinkRequest extends TeaModel {
     public String orderShrink;
 
     /**
-     * <p>The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type.</p>
+     * <p>The page number. The value must be an integer greater than 0 and less than or equal to the maximum integer value.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

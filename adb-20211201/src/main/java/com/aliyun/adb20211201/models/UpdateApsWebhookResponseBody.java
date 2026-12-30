@@ -26,9 +26,7 @@ public class UpdateApsWebhookResponseBody extends TeaModel {
      * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>[]</p>
      */
     @NameInMap("Data")
     public String data;

@@ -17,15 +17,13 @@ public class GetLakeStorageResponseBody extends TeaModel {
      * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>{&quot;Description&quot;:&quot;Sample lake storage&quot;,&quot;RowCount&quot;:1000,&quot;TableCount&quot;:1,&quot;PartitionCount&quot;:&quot;1&quot;}</p>
      */
     @NameInMap("Data")
     public GetLakeStorageResponseBodyData data;
 
     /**
-     * <p>The HTTP status code returned for the request. A value of 200 indicates that the request was successful.</p>
+     * <p>The HTTP status code. A value of 200 indicates that the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -36,8 +34,8 @@ public class GetLakeStorageResponseBody extends TeaModel {
     /**
      * <p>The additional information about the call result. Valid values:</p>
      * <ul>
-     * <li>If the request is normal, <strong>Ok</strong> is returned.                                </li>
-     * <li>If the request is abnormal, a specific error code is returned.</li>
+     * <li><strong>Ok</strong>: The request was successful.                                </li>
+     * <li>Specific error code: An exception occurred.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -56,7 +54,7 @@ public class GetLakeStorageResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <p>Specifies whether the call was successful. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: The call was successful.</li>
      * <li><strong>false</strong>: The call failed.</li>
@@ -126,7 +124,7 @@ public class GetLakeStorageResponseBody extends TeaModel {
          * <p>The account ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>1234567890123456</p>
          */
         @NameInMap("Account")
         public String account;
@@ -144,9 +142,7 @@ public class GetLakeStorageResponseBody extends TeaModel {
          * <p>The account type.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>CUSTOMER</p>
          */
         @NameInMap("Type")
         public String type;
@@ -201,7 +197,7 @@ public class GetLakeStorageResponseBody extends TeaModel {
 
     public static class GetLakeStorageResponseBodyData extends TeaModel {
         /**
-         * <p>The creation time.</p>
+         * <p>The creation time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ (ISO 8601).</p>
          * 
          * <strong>example:</strong>
          * <p>2023-05-15T07:24:58Z</p>
@@ -249,9 +245,7 @@ public class GetLakeStorageResponseBody extends TeaModel {
          * <p>The unique identifier of the lake storage.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>adb-lake-cn-hangzhou-1a1aaaa11a</p>
          */
         @NameInMap("LakeStorageId")
         public String lakeStorageId;
@@ -278,9 +272,7 @@ public class GetLakeStorageResponseBody extends TeaModel {
          * <p>The number of partitions.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>1</p>
          */
         @NameInMap("PartitionCount")
         public String partitionCount;
@@ -289,9 +281,7 @@ public class GetLakeStorageResponseBody extends TeaModel {
          * <p>The permissions of the lake storage.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>[{&quot;Account&quot;:&quot;1234567890123456&quot;,&quot;Read&quot;:true,&quot;Write&quot;:true}]</p>
          */
         @NameInMap("Permissions")
         public java.util.List<GetLakeStorageResponseBodyDataPermissions> permissions;
@@ -309,9 +299,7 @@ public class GetLakeStorageResponseBody extends TeaModel {
          * <p>The total number of data rows.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>1000</p>
          */
         @NameInMap("RowCount")
         public Long rowCount;
@@ -320,15 +308,13 @@ public class GetLakeStorageResponseBody extends TeaModel {
          * <p>The number of databases and tables.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>1</p>
          */
         @NameInMap("TableCount")
         public Integer tableCount;
 
         /**
-         * <p>The update time.</p>
+         * <p>The update time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ (ISO 8601).</p>
          * 
          * <strong>example:</strong>
          * <p>2024-10-14T02:28:41Z</p>

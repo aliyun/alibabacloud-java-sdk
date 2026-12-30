@@ -1,3 +1,24 @@
+2026-12-30 Version: 6.0.0
+- Support API CancelOperatorTask.
+- Support API GetLineageEdges.
+- Support API GetLineageEvidence.
+- Support API GetLineageLogicalObject.
+- Support API GetLineageObjectName.
+- Support API GetOperatorTask.
+- Support API ListEdgeEvidence.
+- Support API SubmitOperatorTask.
+- Support API UpdateKnowledgeFileTitle.
+- Update API CreateDBCluster: add request parameters RoutingControllerNodeCountPaid.
+- Update API CreateDBCluster: add request parameters RoutingControllerNodeSize.
+- Update API DescribeAuditLogRecords: add response parameters Body.Items.$.ErrorCode.
+- Update API DescribeAuditLogRecords: add response parameters Body.Items.$.ErrorMessage.
+- Update API DescribeDBClusterAttribute: add response parameters Body.Items.$.McpAccessEnabled.
+- Update API DescribeUserQuota: delete request parameters DBClusterId.
+- Update API GetKnowledgeRecall: add request parameters Config.
+- Update API ModifyDBCluster: add request parameters RoutingControllerNodeCountPaid.
+- Update API ModifyDBCluster: add request parameters RoutingControllerNodeSize.
+
+
 2026-11-27 Version: 5.6.2
 - Update API DescribeDBClusterAttribute: add response parameters Body.Items.$.RoutingControllerNodeCountFree.
 - Update API DescribeDBClusterAttribute: add response parameters Body.Items.$.RoutingControllerNodeCountPaid.

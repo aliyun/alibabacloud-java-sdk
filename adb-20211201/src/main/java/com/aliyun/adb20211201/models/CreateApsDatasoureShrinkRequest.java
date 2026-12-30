@@ -18,9 +18,7 @@ public class CreateApsDatasoureShrinkRequest extends TeaModel {
      * <p>The Databricks data source information.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>{&quot;WorkspaceURL&quot;:&quot;<a href="https://workspace.example.com%22%7D">https://workspace.example.com&quot;}</a></p>
      */
     @NameInMap("DatabricksInfo")
     public String databricksInfoShrink;
@@ -91,12 +89,7 @@ public class CreateApsDatasoureShrinkRequest extends TeaModel {
     public String polarDBMysqlInfoShrink;
 
     /**
-     * <p>The PolarDB-X data source information.</p>
-     * 
-     * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p><strong>[Deprecated]</strong> The PolarDB-X data source information. This parameter is not required.</p>
      */
     @NameInMap("PolarDBXInfo")
     public String polarDBXInfoShrink;

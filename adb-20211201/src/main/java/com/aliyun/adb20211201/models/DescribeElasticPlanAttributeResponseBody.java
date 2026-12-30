@@ -11,7 +11,7 @@ public class DescribeElasticPlanAttributeResponseBody extends TeaModel {
     public DescribeElasticPlanAttributeResponseBodyElasticPlan elasticPlan;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>A5C433C2-001F-58E3-99F5-3274C14DF8BD</p>
@@ -42,12 +42,12 @@ public class DescribeElasticPlanAttributeResponseBody extends TeaModel {
 
     public static class DescribeElasticPlanAttributeResponseBodyElasticPlan extends TeaModel {
         /**
-         * <p>Indicates whether <strong>proportional default elastic scaling for the storage acceleration service (EIU)</strong> is enabled.
+         * <p>Indicates whether <strong>Elastic IO Unit (EIU) proportional elastic scaling</strong> is enabled.
          * Valid values:</p>
          * <ul>
-         * <li>true: Enabled. After this feature is enabled, storage resources scale in or out along with the elastic scaling of compute resources.</li>
+         * <li>true: Enabled. After this feature is enabled, storage resources scale along with compute resources.</li>
          * <li>false: Disabled.<blockquote>
-         * <p>Only one storage elastic plan with proportional default elastic scaling for the storage acceleration service (EIU) can be enabled for the entire cluster. After this type of elastic plan is enabled, no other storage elastic plans can be enabled.</p>
+         * <p>Only one storage elastic plan with EIU proportional elastic scaling can be enabled for a cluster. After this type of elastic plan is enabled, no other storage elastic plans can be enabled.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -59,7 +59,7 @@ public class DescribeElasticPlanAttributeResponseBody extends TeaModel {
         public Boolean autoScale;
 
         /**
-         * <p>The cron expression, which indicates the scaling cycle and scaling time of the elastic plan.</p>
+         * <p>The cron expression, which specifies the scaling cycle and time of the elastic plan.</p>
          * 
          * <strong>example:</strong>
          * <p>0 20 14 * * ?</p>

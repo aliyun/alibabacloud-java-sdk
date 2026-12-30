@@ -20,7 +20,7 @@ public class ConfigureResultExportResponseBody extends TeaModel {
     public ConfigureResultExportResponseBodyData data;
 
     /**
-     * <p>The HTTP status code. A status code of 200 indicates that the request was successful.</p>
+     * <p>The HTTP status code returned. A status code of 200 indicates that the request was sent successfully.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -136,7 +136,7 @@ public class ConfigureResultExportResponseBody extends TeaModel {
         public String resourceGroup;
 
         /**
-         * <p>The expiration time of the OSS file. Unit: days. The minimum value is 1 day and the maximum value is 30 days.</p>
+         * <p>The expiration time of the OSS file. Unit: days. Valid values: 1 to 30.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -177,7 +177,7 @@ public class ConfigureResultExportResponseBody extends TeaModel {
 
     public static class ConfigureResultExportResponseBodyDataSlsInfo extends TeaModel {
         /**
-         * <p>The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after expiration. The minimum value is 1 day and the maximum value is 30 days.</p>
+         * <p>The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after it expires. Valid values: 1 to 30.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -238,8 +238,8 @@ public class ConfigureResultExportResponseBody extends TeaModel {
         /**
          * <p>The export type. Valid values:</p>
          * <ul>
-         * <li>SLS: Exports data to SLS.</li>
-         * <li>OSS: Exports data to OSS.</li>
+         * <li>SLS: The export destination is SLS.</li>
+         * <li>OSS: The export destination is OSS.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -249,13 +249,13 @@ public class ConfigureResultExportResponseBody extends TeaModel {
         public String exportType;
 
         /**
-         * <p>The OSS export information configured when the export destination is OSS.</p>
+         * <p>The configured OSS export information when the export type is OSS.</p>
          */
         @NameInMap("OssInfo")
         public ConfigureResultExportResponseBodyDataOssInfo ossInfo;
 
         /**
-         * <p>The SLS configuration information when the export destination is SLS.</p>
+         * <p>The SLS configuration information when the export type is SLS.</p>
          */
         @NameInMap("SlsInfo")
         public ConfigureResultExportResponseBodyDataSlsInfo slsInfo;

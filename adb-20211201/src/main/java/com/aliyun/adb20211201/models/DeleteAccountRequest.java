@@ -31,8 +31,8 @@ public class DeleteAccountRequest extends TeaModel {
     /**
      * <p>The database engine. Valid values:</p>
      * <ul>
-     * <li><strong>AnalyticDB</strong> (default): AnalyticDB for MySQL.</li>
-     * <li><strong>Clickhouse</strong>: wide table engine.</li>
+     * <li><strong>AnalyticDB</strong> (default): the AnalyticDB for MySQL engine.</li>
+     * <li><strong>Clickhouse</strong>: the wide-table engine.</li>
      * </ul>
      * 
      * <strong>example:</strong>

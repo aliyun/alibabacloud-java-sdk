@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSemanticViewResponseBody extends TeaModel {
     /**
-     * <p>The details of the semantic view.</p>
+     * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>69</p>
@@ -14,7 +14,7 @@ public class GetSemanticViewResponseBody extends TeaModel {
     public SemanticViewModel data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>Id of the request</p>
      * 
      * <strong>example:</strong>
      * <p>1AD222E9-E606-4A42-BF6D-8A4442913CEF</p>

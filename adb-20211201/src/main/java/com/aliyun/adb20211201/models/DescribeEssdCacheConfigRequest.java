@@ -15,7 +15,7 @@ public class DescribeEssdCacheConfigRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The ID of the region where the instance resides. The value must be the same as the region of the instance specified by DBClusterId.</p>
+     * <p>The ID of the region where the instance resides. The value must match the region of the instance specified by DBClusterId.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>

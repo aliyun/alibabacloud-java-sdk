@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CancelSqlPatternCompareReportRequest extends TeaModel {
     /**
-     * <p>The ID of the AnalyticDB for MySQL cluster.</p>
+     * <p>The ID of the AnalyticDB for MySQL instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class DeleteDBResourceGroupRequest extends TeaModel {
     /**
-     * <p>The ID of the AnalyticDB for MySQL Data Lakehouse Edition cluster.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;The cluster ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition.
+     * &lt;props=&quot;intl&quot;&gt;The cluster ID of the Data Lakehouse Edition.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,7 +18,7 @@ public class DeleteDBResourceGroupRequest extends TeaModel {
     /**
      * <p>The name of the resource group.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/612410.html">DescribeDBResourceGroup</a> operation to query the information about resource groups of an AnalyticDB for MySQL cluster, including resource group names.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/612410.html">DescribeDBResourceGroup</a> operation to query the resource group information of a specified cluster, including the resource group name.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

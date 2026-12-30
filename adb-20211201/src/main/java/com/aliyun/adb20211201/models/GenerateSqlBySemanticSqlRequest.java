@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GenerateSqlBySemanticSqlRequest extends TeaModel {
     /**
-     * <p>The ID of the ADB cluster.</p>
+     * <p>The ADB cluster ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class GenerateSqlBySemanticSqlRequest extends TeaModel {
     public String schemaName;
 
     /**
-     * <p>The SQL statement that queries the semantic view.</p>
+     * <p>The SQL statement for querying semantic views.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

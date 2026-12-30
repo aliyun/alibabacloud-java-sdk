@@ -94,7 +94,7 @@ public class CancelSparkReplStatementResponseBody extends TeaModel {
         public java.util.List<String> columns;
 
         /**
-         * <p>The end time of the execution, in milliseconds.</p>
+         * <p>The end time of the execution. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1730968056000</p>
@@ -123,8 +123,8 @@ public class CancelSparkReplStatementResponseBody extends TeaModel {
         /**
          * <p>The serialization format of the execution result. The structure is a JSON object. Valid values:</p>
          * <ul>
-         * <li>TEXT: The output is text content that complies with the Apache Livy standard.</li>
-         * <li>TABLE: The output is table content that complies with the Apache Livy standard.</li>
+         * <li>TEXT: The output is text content based on the Apache Livy standard.</li>
+         * <li>TABLE: The output is table content based on the Apache Livy standard.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -134,7 +134,7 @@ public class CancelSparkReplStatementResponseBody extends TeaModel {
         public String outputType;
 
         /**
-         * <p>The start time of the execution, in milliseconds.</p>
+         * <p>The start time of the execution. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1730968056000</p>

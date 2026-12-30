@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeElasticPlanJobsResponseBody extends TeaModel {
     /**
-     * <p>The queried scaling plan jobs.</p>
+     * <p>The list of jobs.</p>
      */
     @NameInMap("Jobs")
     public java.util.List<DescribeElasticPlanJobsResponseBodyJobs> jobs;
@@ -38,7 +38,7 @@ public class DescribeElasticPlanJobsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of scaling plan jobs.</p>
+     * <p>The total number of jobs.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>
@@ -93,15 +93,13 @@ public class DescribeElasticPlanJobsResponseBody extends TeaModel {
 
     public static class DescribeElasticPlanJobsResponseBodyJobs extends TeaModel {
         /**
-         * <p>The amount of elastic resources.</p>
+         * <p>The elastic resources.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>If Type is set to EXECUTOR, ElasticAcu indicates the amount of elastic resources in the current resource group.</p>
-         * </li>
-         * <li><p>If Type is set to WORKER, ElasticAcu indicates the total amount of elastic storage resources in the current cluster.</p>
-         * </li>
+         * <li>If Type is set to EXECUTOR, this parameter indicates the elastic resources of the current resource group.</li>
+         * <li>If Type is set to WORKER, this parameter indicates the total elastic storage resources of the current cluster.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>16ACU</p>
@@ -110,7 +108,7 @@ public class DescribeElasticPlanJobsResponseBody extends TeaModel {
         public String elasticAcu;
 
         /**
-         * <p>The name of the scaling plan.</p>
+         * <p>The name of the elastic plan.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -119,9 +117,9 @@ public class DescribeElasticPlanJobsResponseBody extends TeaModel {
         public String elasticPlanName;
 
         /**
-         * <p>The end time of the scaling plan job.</p>
+         * <p>The end time of the job.</p>
          * <blockquote>
-         * <p> The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
+         * <p>The time is in the yyyy-MM-ddTHH:mm:ssZ format.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -131,15 +129,13 @@ public class DescribeElasticPlanJobsResponseBody extends TeaModel {
         public String endTime;
 
         /**
-         * <p>The number of compute nodes or storage replica sets.</p>
+         * <p>The number of instances.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>If Type is set to EXECUTOR, InstanceSize indicates the number of compute nodes in the cluster.</p>
-         * </li>
-         * <li><p>If Type is set to EXECUTOR, InstanceSize indicates the number of storage replica sets in the cluster.</p>
-         * </li>
+         * <li>If Type is set to EXECUTOR, this parameter indicates the current number of compute nodes.</li>
+         * <li>If Type is set to WORKER, this parameter indicates the number of storage replica sets in the current cluster.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -148,15 +144,13 @@ public class DescribeElasticPlanJobsResponseBody extends TeaModel {
         public Integer instanceSize;
 
         /**
-         * <p>The amount of reserved resources.</p>
+         * <p>The reserved resources.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>If Type is set to EXECUTOR, ReserveAcu indicates the amount of reserved resources in the current resource group.</p>
-         * </li>
-         * <li><p>If Type is set to WORKER, ReserveAcu indicates the total amount of reserved storage resources in the current cluster.</p>
-         * </li>
+         * <li>If Type is set to EXECUTOR, this parameter indicates the reserved resources of the current resource group.</li>
+         * <li>If Type is set to WORKER, this parameter indicates the total reserved storage resources of the current cluster.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>16ACU</p>
@@ -174,9 +168,9 @@ public class DescribeElasticPlanJobsResponseBody extends TeaModel {
         public String resourceGroupName;
 
         /**
-         * <p>The start time of the scaling plan job.</p>
+         * <p>The start time of the job.</p>
          * <blockquote>
-         * <p> The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
+         * <p>The time is in the yyyy-MM-ddTHH:mm:ssZ format.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -186,11 +180,11 @@ public class DescribeElasticPlanJobsResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The state of the scaling plan job. Valid values:</p>
+         * <p>The job status. Valid values:</p>
          * <ul>
-         * <li>RUNNING</li>
-         * <li>SUCCESSFUL</li>
-         * <li>FAILED</li>
+         * <li>RUNNING: The job is running.</li>
+         * <li>SUCCESSFUL: The job succeeded.</li>
+         * <li>FAILED: The job failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -200,7 +194,7 @@ public class DescribeElasticPlanJobsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The desired specifications of elastic resources after scaling.</p>
+         * <p>The target specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>32ACU</p>
@@ -209,15 +203,13 @@ public class DescribeElasticPlanJobsResponseBody extends TeaModel {
         public String targetSize;
 
         /**
-         * <p>The total amount of resources.</p>
+         * <p>The total resources.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>If Type is set to EXECUTOR, TotalAcu indicates the total amount of computing resources in the current resource group.</p>
-         * </li>
-         * <li><p>If Type is set to WORKER, TotalAcu indicates the total amount of storage resources in the cluster.</p>
-         * </li>
+         * <li>If Type is set to EXECUTOR, this parameter indicates the total compute resources of the resource group.</li>
+         * <li>If Type is set to WORKER, this parameter indicates the total storage resources of the cluster.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>32ACU</p>
@@ -226,10 +218,10 @@ public class DescribeElasticPlanJobsResponseBody extends TeaModel {
         public String totalAcu;
 
         /**
-         * <p>The type of the scaling plan job. Valid values:</p>
+         * <p>The elastic plan job type. Valid values:</p>
          * <ul>
-         * <li>EXECUTOR: the interactive resource group type, which indicates the computing resource type.</li>
-         * <li>WORKER: the EIU type.</li>
+         * <li>EXECUTORE: The Interactive resource group type, which is the compute resource type.</li>
+         * <li>WORKER: The storage acceleration service (EIU).</li>
          * </ul>
          * 
          * <strong>example:</strong>

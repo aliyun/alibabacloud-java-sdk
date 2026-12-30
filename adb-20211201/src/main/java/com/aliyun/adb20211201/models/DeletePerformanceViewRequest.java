@@ -48,7 +48,7 @@ public class DeletePerformanceViewRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>自定义-全部指标-2列-联动</p>
+     * <p>Custom-All metrics-2 columns-linked</p>
      */
     @NameInMap("ViewName")
     public String viewName;

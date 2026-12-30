@@ -7,7 +7,7 @@ public class DescribeElasticPlanJobsRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL clusters within a region.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to view the cluster ID.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,14 +18,14 @@ public class DescribeElasticPlanJobsRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The name of the scaling plan.</p>
+     * <p>The name of the elastic plan.</p>
      * <blockquote>
+     * <ul>
+     * <li>If you do not specify the elastic plan name, all elastic plans are queried.</li>
+     * </ul>
      * </blockquote>
      * <ul>
-     * <li><p>If you do not specify this parameter, all scaling plans of the cluster are queried.</p>
-     * </li>
-     * <li><p>You can call the <a href="https://help.aliyun.com/document_detail/601334.html">DescribeElasticPlans</a> operation to query the names of scaling plans.</p>
-     * </li>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/601334.html">DescribeElasticPlans</a> operation to view the elastic plan names of the cluster.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -57,12 +57,12 @@ public class DescribeElasticPlanJobsRequest extends TeaModel {
     /**
      * <p>The name of the resource group.</p>
      * <blockquote>
+     * <ul>
+     * <li>If you do not specify this parameter, elastic plans of all resource groups are queried, including the Interactive resource group type and the storage acceleration service (EIU).</li>
+     * </ul>
      * </blockquote>
      * <ul>
-     * <li><p>If you do not specify this parameter, the scaling plans of all resource groups are queried, including the interactive resource group and elastic I/O unit (EIU) types.</p>
-     * </li>
-     * <li><p>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to query the resource group name for a cluster.</p>
-     * </li>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to view the resource group names of the cluster.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -72,7 +72,7 @@ public class DescribeElasticPlanJobsRequest extends TeaModel {
     public String resourceGroupName;
 
     /**
-     * <p>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>The start time. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-01-01T12:01:00Z</p>
@@ -81,15 +81,15 @@ public class DescribeElasticPlanJobsRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The state of the scaling plan job. Valid values:</p>
+     * <p>The job status. Valid values:</p>
      * <ul>
-     * <li>RUNNING</li>
-     * <li>SUCCESSFUL</li>
-     * <li>FAILED</li>
-     * </ul>
-     * <blockquote>
-     * <p> If you do not specify this parameter, the scaling plans in all states are queried.</p>
+     * <li>RUNNING: The job is running.</li>
+     * <li>SUCCESSFUL: The job succeeded.</li>
+     * <li>FAILED: The job failed.<blockquote>
+     * <p>If you do not specify this parameter, elastic plans in all statuses are queried.</p>
      * </blockquote>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>SUCCESSFUL</p>

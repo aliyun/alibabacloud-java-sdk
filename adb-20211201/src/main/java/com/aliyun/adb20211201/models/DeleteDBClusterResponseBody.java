@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class DeleteDBClusterResponseBody extends TeaModel {
     /**
-     * <p>The ID of the AnalyticDB for MySQL Data Lakehouse Edition (V3.0) cluster.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
+     * &lt;props=&quot;intl&quot;&gt;The ID of the Data Lakehouse Edition cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>amv-bp1r053byu48p****</p>

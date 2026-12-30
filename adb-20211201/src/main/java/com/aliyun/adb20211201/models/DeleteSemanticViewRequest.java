@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteSemanticViewRequest extends TeaModel {
     /**
-     * <p>The ADB cluster ID.</p>
+     * <p>The ID of the ADB cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class DeleteSemanticViewRequest extends TeaModel {
     public String schemaName;
 
     /**
-     * <p>The semantic view name.</p>
+     * <p>The name of the semantic view.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

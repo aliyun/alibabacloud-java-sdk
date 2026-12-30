@@ -35,7 +35,7 @@ public class CreateDBResourceGroupShrinkRequest extends TeaModel {
     public String classification;
 
     /**
-     * <p>The reserved parameter. This parameter is not applicable.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>AutoScale</p>
@@ -44,7 +44,7 @@ public class CreateDBResourceGroupShrinkRequest extends TeaModel {
     public String clusterMode;
 
     /**
-     * <p>The reserved parameter. This parameter is not applicable.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>24ACU</p>
@@ -136,7 +136,7 @@ public class CreateDBResourceGroupShrinkRequest extends TeaModel {
     public String groupType;
 
     /**
-     * <p>The reserved parameter. This parameter is not applicable.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -167,7 +167,7 @@ public class CreateDBResourceGroupShrinkRequest extends TeaModel {
     public Integer maxGpuQuantity;
 
     /**
-     * <p>The reserved parameter. This parameter is not applicable.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -219,17 +219,17 @@ public class CreateDBResourceGroupShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The job routing rules.</p>
+     * <p>The job delivery rules.</p>
      */
     @NameInMap("Rules")
     public String rulesShrink;
 
     /**
-     * <p>The scale-out policy for the resource group. Valid values:</p>
+     * <p>The scale-out policy of the resource group. Valid values:</p>
      * <ul>
-     * <li>AutoScaling: enables the AutoScaling policy for auto scaling.</li>
-     * <li>Disable: disables auto scaling.</li>
-     * <li>MultiCluster: enables the MultiCluster policy for auto scaling.</li>
+     * <li>AutoScaling: enables the AutoScaling auto-elastic policy.</li>
+     * <li>Disable: disables auto-elasticity.</li>
+     * <li>MultiCluster: enables the MultiCluster auto-elastic policy.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -248,7 +248,7 @@ public class CreateDBResourceGroupShrinkRequest extends TeaModel {
     public String specName;
 
     /**
-     * <p>The name of the target resource group.</p>
+     * <p>The name of the destination resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>

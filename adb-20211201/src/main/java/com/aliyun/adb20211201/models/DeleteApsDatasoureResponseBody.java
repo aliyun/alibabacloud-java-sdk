@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteApsDatasoureResponseBody extends TeaModel {
     /**
-     * <p>The response code.</p>
+     * <p>The return code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -32,10 +32,10 @@ public class DeleteApsDatasoureResponseBody extends TeaModel {
     public String httpStatusCode;
 
     /**
-     * <p>The returned message. Valid values:</p>
+     * <p>The message about the call result. Valid values:</p>
      * <ul>
-     * <li>If the request was successful, a success message is returned.****</li>
-     * <li>If the request failed, an error message is returned.</li>
+     * <li>If the request is normal, <strong>Success</strong> is returned. </li>
+     * <li>If the request is abnormal, specific error information is returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class DeleteApsDatasoureResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>FAE98A4F-<strong><strong>-</strong></strong>-BF6D-67EEAC9C39DE</p>
@@ -54,10 +54,10 @@ public class DeleteApsDatasoureResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>True</strong></li>
-     * <li><strong>False</strong></li>
+     * <li><strong>True</strong>: Successful.</li>
+     * <li><strong>False</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

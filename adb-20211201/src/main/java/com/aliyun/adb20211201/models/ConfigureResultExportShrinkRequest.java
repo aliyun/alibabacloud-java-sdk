@@ -7,7 +7,7 @@ public class ConfigureResultExportShrinkRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to view the cluster IDs of all AnalyticDB for MySQL clusters in the destination region.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL clusters in the specified region.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -20,8 +20,8 @@ public class ConfigureResultExportShrinkRequest extends TeaModel {
     /**
      * <p>The export type. Valid values:</p>
      * <ul>
-     * <li>SLS: Exports data to SLS.</li>
-     * <li>OSS: Exports data to OSS.</li>
+     * <li>SLS: Exports data to Simple Log Service (SLS).</li>
+     * <li>OSS: Exports data to Object Storage Service (OSS).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class ConfigureResultExportShrinkRequest extends TeaModel {
     public String exportType;
 
     /**
-     * <p>The OSS configuration information when the export destination is OSS.</p>
+     * <p>The OSS configuration information when the export type is OSS.</p>
      */
     @NameInMap("OssInfo")
     public String ossInfoShrink;
@@ -47,7 +47,7 @@ public class ConfigureResultExportShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The SLS configuration information when the export destination is SLS.</p>
+     * <p>The SLS configuration information when the export type is SLS.</p>
      */
     @NameInMap("SlsInfo")
     public String slsInfoShrink;

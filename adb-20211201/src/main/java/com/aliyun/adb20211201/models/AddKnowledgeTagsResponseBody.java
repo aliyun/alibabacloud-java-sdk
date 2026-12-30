@@ -119,7 +119,7 @@ public class AddKnowledgeTagsResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The number of tags that are successfully modified.</p>
+         * <p>The number of tags that are successfully updated.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -136,8 +136,8 @@ public class AddKnowledgeTagsResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request is successful.</li>
-         * <li><strong>false</strong>: The request fails.</li>
+         * <li><strong>true</strong>: Successful.</li>
+         * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeElasticPlansResponseBody extends TeaModel {
     /**
-     * <p>The queried scaling plans.</p>
+     * <p>The list of elastic plans.</p>
      */
     @NameInMap("ElasticPlans")
     public java.util.List<DescribeElasticPlansResponseBodyElasticPlans> elasticPlans;
@@ -38,7 +38,7 @@ public class DescribeElasticPlansResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of elastic plans.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>
@@ -93,10 +93,10 @@ public class DescribeElasticPlansResponseBody extends TeaModel {
 
     public static class DescribeElasticPlansResponseBodyElasticPlans extends TeaModel {
         /**
-         * <p>Indicates whether <strong>Proportional Default Scaling for EIUs</strong> is enabled. Valid values:</p>
+         * <p>Specifies whether to <strong>enable default proportional elastic scaling for the storage acceleration service (EIU)</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: Enabled.</li>
+         * <li><strong>false</strong>: Not enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,7 +106,7 @@ public class DescribeElasticPlansResponseBody extends TeaModel {
         public Boolean autoScale;
 
         /**
-         * <p>The name of the scaling plan.</p>
+         * <p>The name of the elastic plan.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -115,10 +115,10 @@ public class DescribeElasticPlansResponseBody extends TeaModel {
         public String elasticPlanName;
 
         /**
-         * <p>Indicates whether the scaling plan is immediately enabled after the plan is created. Valid values:</p>
+         * <p>Specifies whether to immediately enable the elastic plan after it is created. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: Immediately enabled.</li>
+         * <li><strong>false</strong>: Not enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -128,9 +128,9 @@ public class DescribeElasticPlansResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The time when the next scheduling is performed.</p>
+         * <p>The next scheduling time.</p>
          * <blockquote>
-         * <p>The time is in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+         * <p>The time follows the yyyy-MM-ddTHH:mm:ssZ format.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -142,7 +142,7 @@ public class DescribeElasticPlansResponseBody extends TeaModel {
         /**
          * <p>The name of the resource group.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to query the name of a resource group within a cluster.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to view the resource group name of the cluster.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -152,7 +152,7 @@ public class DescribeElasticPlansResponseBody extends TeaModel {
         public String resourceGroupName;
 
         /**
-         * <p>The amount of elastic resources after scaling.</p>
+         * <p>The target specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>32ACU</p>
@@ -161,10 +161,10 @@ public class DescribeElasticPlansResponseBody extends TeaModel {
         public String targetSize;
 
         /**
-         * <p>The type of the scaling plan. Valid values:</p>
+         * <p>The type of the elastic plan. Valid values:</p>
          * <ul>
-         * <li><strong>EXECUTOR</strong>: the interactive resource group type, which specifies the computing resource type.</li>
-         * <li><strong>WORKER</strong>: the EIU type.</li>
+         * <li><strong>EXECUTORE</strong>: Interactive resource group type, which is a compute resource type.</li>
+         * <li><strong>WORKER</strong>: Storage acceleration service (EIU).</li>
          * </ul>
          * 
          * <strong>example:</strong>

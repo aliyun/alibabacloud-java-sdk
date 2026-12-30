@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeHistoryTasksStatRequest extends TeaModel {
     /**
-     * <p>The minimum execution duration of the task, in seconds. This parameter is used to filter tasks whose execution duration is greater than the specified value. Default value: 0, which indicates no limit.</p>
+     * <p>The minimum execution duration of the task, in seconds. This parameter is used to filter tasks whose execution duration is greater than this value. Default value: 0, which indicates no limit.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -69,14 +69,14 @@ public class DescribeHistoryTasksStatRequest extends TeaModel {
      * </li>
      * <li><p><strong>Failed</strong>: Failed.</p>
      * </li>
-     * <li><p><strong>Cancelling</strong>: Cancelling.</p>
+     * <li><p><strong>Cancelling</strong>: Canceling.</p>
      * </li>
      * <li><p><strong>Canceled</strong>: Canceled.</p>
      * </li>
      * <li><p><strong>Waiting</strong>: Waiting for the scheduled time.</p>
      * </li>
      * </ul>
-     * <p>Separate multiple values with commas (,). By default, this parameter is left empty, which indicates that all statuses are queried.</p>
+     * <p>Separate multiple values with commas (,). If this parameter is left empty, all statuses are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>Scheduled</p>
@@ -103,7 +103,7 @@ public class DescribeHistoryTasksStatRequest extends TeaModel {
     public String taskType;
 
     /**
-     * <p>The maximum execution duration of the task, in seconds. This parameter is used to filter tasks whose execution duration is less than or equal to the specified value. Default value: 0, which indicates no limit.</p>
+     * <p>The maximum execution duration of the task, in seconds. This parameter is used to filter tasks whose execution duration is less than or equal to this value. Default value: 0, which indicates no limit.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -112,7 +112,7 @@ public class DescribeHistoryTasksStatRequest extends TeaModel {
     public Integer toExecTime;
 
     /**
-     * <p>The end time of the query. Only tasks whose start time is earlier than the specified end time are returned. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>The end time of the query. Only tasks whose start time is earlier than this time are returned. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

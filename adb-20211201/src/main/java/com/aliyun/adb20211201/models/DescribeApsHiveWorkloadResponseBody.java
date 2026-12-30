@@ -45,7 +45,7 @@ public class DescribeApsHiveWorkloadResponseBody extends TeaModel {
 
     public static class DescribeApsHiveWorkloadResponseBodyApsWorkload extends TeaModel {
         /**
-         * <p>The advanced configuration.</p>
+         * <p>The advanced configurations.</p>
          * 
          * <strong>example:</strong>
          * <p>test.adv.config=value</p>
@@ -54,7 +54,7 @@ public class DescribeApsHiveWorkloadResponseBody extends TeaModel {
         public String advancedConfig;
 
         /**
-         * <p>The handling strategy for databases or tables with the same name in the destination.</p>
+         * <p>The handling strategy for databases or tables with the same name at the destination.</p>
          * 
          * <strong>example:</strong>
          * <p>Intercept</p>
@@ -122,9 +122,7 @@ public class DescribeApsHiveWorkloadResponseBody extends TeaModel {
          * <p>The Hive metastore URL.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>thrift://metastore.example.com:9083</p>
          */
         @NameInMap("MetaStoreUri")
         public String metaStoreUri;

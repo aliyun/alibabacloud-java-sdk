@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ForkKnowledgeFileRequest extends TeaModel {
     /**
-     * <p>The ADB instance ID.</p>
+     * <p>The ID of the ADB instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ForkKnowledgeFileRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The ID of the knowledge base file. You must specify either this parameter or FileLocation, but not both. Use a decimal positive integer string without leading zeros. Valid values: 1 to 9223372036854775807.</p>
+     * <p>The ID of the knowledge base file. You must specify either FileId or FileLocation, but not both. The value must be a decimal positive integer string without leading zeros, ranging from 1 to 9223372036854775807.</p>
      * 
      * <strong>example:</strong>
      * <p>123</p>
@@ -24,7 +24,7 @@ public class ForkKnowledgeFileRequest extends TeaModel {
     public String fileId;
 
     /**
-     * <p>The address of a single file in the knowledge base. You must specify either this parameter or FileId, but not both. You cannot specify a directory. The address must uniquely locate an active file.</p>
+     * <p>The location of a single file in the knowledge base. You must specify either FileLocation or FileId, but not both. You cannot specify a directory. The location must uniquely identify an existing file.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://bucket/doc.pdf</p>
@@ -33,7 +33,7 @@ public class ForkKnowledgeFileRequest extends TeaModel {
     public String fileLocation;
 
     /**
-     * <p>The initial business tags for the new record. Use a JSON string of a JSON object or an array of tag_key/tag_value objects. If omitted, the source tags are not inherited.</p>
+     * <p>The initial business tags for the new record. Use a JSON object or a JSON string of an array of tag_key/tag_value objects. If this parameter is omitted, the source tags are not inherited.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;biz.game&quot;:&quot;yys&quot;}</p>
@@ -42,7 +42,7 @@ public class ForkKnowledgeFileRequest extends TeaModel {
     public String tags;
 
     /**
-     * <p>The initial authorized user for the new record. You can pass a JSON string of a single user identifier or a user array. If omitted, no initial user authorization is applied, and the source authorization is not inherited.</p>
+     * <p>The initial authorized user for the new record. You can pass a single user identifier or a JSON string of a user array. If this parameter is omitted, no initial user authorization is granted, and the source authorization is not inherited.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;alice&quot;,&quot;bob&quot;]</p>

@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class SemanticViewModel extends TeaModel {
     /**
-     * <p>The annotation for the semantic view</p>
+     * <p>The comment for the semantic view.</p>
      * 
      * <strong>example:</strong>
-     * <p>这是一个定义销售额相关指标的视图</p>
+     * <p>This is a view that defines sales-related metrics</p>
      */
     @NameInMap("Comment")
     public String comment;
 
     /**
-     * <p>The YAML definition of the semantic view</p>
+     * <p>The YAML definition of the semantic view.</p>
      * 
      * <strong>example:</strong>
      * <p>name: revenue_analysis
@@ -96,7 +96,7 @@ public class SemanticViewModel extends TeaModel {
     public String definition;
 
     /**
-     * <p>The vector retrieval match score (defaults to 1; during retrieval queries, it is a decimal between 0 and 1 representing vector similarity)</p>
+     * <p>The AISearch match score. The default value is 1. When you retrieve, the value is a decimal between 0 and 1 indicating the vector match score.</p>
      * 
      * <strong>example:</strong>
      * <p>0.81</p>
@@ -105,7 +105,7 @@ public class SemanticViewModel extends TeaModel {
     public Double score;
 
     /**
-     * <p>The name of the semantic view</p>
+     * <p>The name of the semantic view.</p>
      * 
      * <strong>example:</strong>
      * <p>revenue_analysis</p>
@@ -114,7 +114,7 @@ public class SemanticViewModel extends TeaModel {
     public String viewName;
 
     /**
-     * <p>The schema where the semantic view resides</p>
+     * <p>The schema that contains the semantic view.</p>
      * 
      * <strong>example:</strong>
      * <p>sales_db</p>

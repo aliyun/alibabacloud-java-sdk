@@ -44,8 +44,8 @@ public class DeleteSparkTemplateFileResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the template file is deleted. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: The deletion succeeded.</li>
+         * <li><strong>false</strong>: The deletion failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

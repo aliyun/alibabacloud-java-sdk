@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreatePerformanceViewShrinkRequest extends TeaModel {
     /**
-     * <p>The type of the original monitoring dashboard from which the current monitoring dashboard is copied. Valid values:</p>
+     * <p>The type of the original monitoring view from which the current monitoring view is copied. Valid values:</p>
      * <ul>
-     * <li><strong>Basic</strong>: basic dashboard.</li>
-     * <li><strong>Advanced</strong>: advanced dashboard.</li>
+     * <li><strong>Basic</strong>: basic view</li>
+     * <li><strong>Advanced</strong>: advanced view</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -32,10 +32,10 @@ public class CreatePerformanceViewShrinkRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>Specifies whether to populate the keys from the original monitoring dashboard when viewing the monitoring dashboard. Valid values:</p>
+     * <p>Specifies whether to populate the keys completed in the original monitoring view when viewing the monitoring view. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class CreatePerformanceViewShrinkRequest extends TeaModel {
     /**
      * <p>The region ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the supported regions and zones, including region IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query information about supported regions and zones, including region IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -70,18 +70,18 @@ public class CreatePerformanceViewShrinkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The details of the monitoring dashboard.</p>
+     * <p>The details of the monitoring view.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ViewDetail")
     public String viewDetailShrink;
 
     /**
-     * <p>The name of the monitoring dashboard.</p>
+     * <p>The name of the monitoring view.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>自定义-全部指标-2列-联动</p>
+     * <p>Custom-all metrics-2 columns-linked</p>
      */
     @NameInMap("ViewName")
     public String viewName;

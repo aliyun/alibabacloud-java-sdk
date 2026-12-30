@@ -15,8 +15,8 @@ public class BindAccountRequest extends TeaModel {
     public String accountName;
 
     /**
-     * <p>&lt;props=&quot;china&quot;&gt;The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
-     * &lt;props=&quot;intl&quot;&gt;The ID of the Data Lakehouse Edition cluster.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;The cluster ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition.
+     * &lt;props=&quot;intl&quot;&gt;The cluster ID of the Data Lakehouse Edition.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -26,7 +26,7 @@ public class BindAccountRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The ID of the Alibaba Cloud RAM user to bind.</p>
+     * <p>The ID of the Alibaba Cloud RAM user to associate.</p>
      * 
      * <strong>example:</strong>
      * <p>1444832459****</p>
@@ -35,7 +35,7 @@ public class BindAccountRequest extends TeaModel {
     public String ramUser;
 
     /**
-     * <p>The list of IDs of the Alibaba Cloud RAM users to bind. Currently, only one RAM user can be bound. If you specify this parameter, the RamUser parameter does not take effect.</p>
+     * <p>The list of IDs of the Alibaba Cloud RAM users to associate. Currently, only one RAM user can be associated. If you specify this parameter, the RamUser parameter does not take effect.</p>
      */
     @NameInMap("RamUserList")
     public java.util.List<String> ramUserList;

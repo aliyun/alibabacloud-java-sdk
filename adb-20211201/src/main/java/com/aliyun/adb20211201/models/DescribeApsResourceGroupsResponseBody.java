@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeApsResourceGroupsResponseBody extends TeaModel {
     /**
-     * <p>The information about the resource groups.</p>
+     * <p>The list of resource group information.</p>
      */
     @NameInMap("Data")
     public DescribeApsResourceGroupsResponseBodyData data;
@@ -20,12 +20,10 @@ public class DescribeApsResourceGroupsResponseBody extends TeaModel {
     public Long httpStatusCode;
 
     /**
-     * <p>Additional information about the call. Valid values:</p>
+     * <p>The additional information about the call result. Valid values:</p>
      * <ul>
-     * <li><p>Success is returned if the request is successful.</p>
-     * </li>
-     * <li><p>An error code is returned if the request fails.</p>
-     * </li>
+     * <li>Success: The request is successful.</li>
+     * <li>Specific error code: An exception occurred during the request.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,12 +42,10 @@ public class DescribeApsResourceGroupsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>True</strong></p>
-     * </li>
-     * <li><p><strong>False</strong></p>
-     * </li>
+     * <li><strong>True</strong>: Successful.</li>
+     * <li><strong>False</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -107,10 +103,8 @@ public class DescribeApsResourceGroupsResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the resource group is available. Valid values:</p>
          * <ul>
-         * <li><p><strong>True</strong></p>
-         * </li>
-         * <li><p><strong>False</strong></p>
-         * </li>
+         * <li><strong>True</strong>: Available.</li>
+         * <li><strong>False</strong>: Unavailable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -120,7 +114,7 @@ public class DescribeApsResourceGroupsResponseBody extends TeaModel {
         public Boolean available;
 
         /**
-         * <p>The resource gradient values.</p>
+         * <p>The list of resource gradient values.</p>
          */
         @NameInMap("CuOptions")
         public java.util.List<Long> cuOptions;
@@ -137,14 +131,12 @@ public class DescribeApsResourceGroupsResponseBody extends TeaModel {
         /**
          * <p>The type of the resource group. Valid values:</p>
          * <ul>
-         * <li><p><strong>Interactive</strong></p>
-         * </li>
-         * <li><p><strong>Job</strong></p>
+         * <li><strong>Interactive</strong></li>
+         * <li><strong>Job</strong><blockquote>
+         * <p>For more information about Data Lakehouse Edition resource groups, see <a href="https://help.aliyun.com/document_detail/428610.html">Resource group overview</a>.</p>
+         * </blockquote>
          * </li>
          * </ul>
-         * <blockquote>
-         * <p>For more information about resource groups in Data Lakehouse Edition, see <a href="https://help.aliyun.com/document_detail/428610.html">Resource groups</a>.</p>
-         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>Job</p>
@@ -153,7 +145,7 @@ public class DescribeApsResourceGroupsResponseBody extends TeaModel {
         public String groupType;
 
         /**
-         * <p>The remaining computing resources, in ACU.</p>
+         * <p>The remaining compute resource. Unit: ACU.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -162,12 +154,10 @@ public class DescribeApsResourceGroupsResponseBody extends TeaModel {
         public Integer leftComputeResource;
 
         /**
-         * <p>The maximum reserved computing resources, in ACU.</p>
+         * <p>The maximum reserved compute resource. Unit: ACU.</p>
          * <ul>
-         * <li><p>If GroupType is <strong>Interactive</strong>, the maximum reserved computing resources are the current unallocated resources of the cluster, and the step size is 16 ACU.</p>
-         * </li>
-         * <li><p>If GroupType is <strong>Job</strong>, the maximum reserved computing resources are the current unallocated resources of the cluster, and the step size is 8 ACU.</p>
-         * </li>
+         * <li>When GroupType is <strong>Interactive</strong>, the maximum reserved compute resource is the current unallocated resource of the cluster, and the step size is 16 ACU.</li>
+         * <li>When GroupType is <strong>Job</strong>, the maximum reserved compute resource is the current unallocated resource of the cluster, and the step size is 8 ACU.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -177,12 +167,10 @@ public class DescribeApsResourceGroupsResponseBody extends TeaModel {
         public Integer maxComputeResource;
 
         /**
-         * <p>The minimum reserved computing resources, in ACU.</p>
+         * <p>The minimum reserved compute resource. Unit: ACU.</p>
          * <ul>
-         * <li><p>If GroupType is <strong>Interactive</strong>, the minimum reserved computing resources are 16 ACU.</p>
-         * </li>
-         * <li><p>If GroupType is <strong>Job</strong>, the minimum reserved computing resources are 0 ACU.</p>
-         * </li>
+         * <li>When GroupType is <strong>Interactive</strong>, the minimum reserved compute resource is 16 ACU.</li>
+         * <li>When GroupType is <strong>Job</strong>, the minimum reserved compute resource is 0 ACU.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -256,18 +244,16 @@ public class DescribeApsResourceGroupsResponseBody extends TeaModel {
 
     public static class DescribeApsResourceGroupsResponseBodyData extends TeaModel {
         /**
-         * <p>The resource groups.</p>
+         * <p>The list of resource groups.</p>
          */
         @NameInMap("ResourceGroups")
         public java.util.List<DescribeApsResourceGroupsResponseBodyDataResourceGroups> resourceGroups;
 
         /**
-         * <p>The step size of the resource group, in ACU.</p>
+         * <p>The step size of the resource group. Unit: ACU.</p>
          * <ul>
-         * <li><p>If GroupType is <strong>Interactive</strong>, the step size is 16 ACU.</p>
-         * </li>
-         * <li><p>If GroupType is <strong>Job</strong>, the step size is 8 ACU.</p>
-         * </li>
+         * <li>When GroupType is <strong>Interactive</strong>, the step size is 16 ACU.</li>
+         * <li>When GroupType is <strong>Job</strong>, the step size is 8 ACU.</li>
          * </ul>
          * 
          * <strong>example:</strong>
