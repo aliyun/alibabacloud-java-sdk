@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class DlfTable extends TeaModel {
     /**
-     * <p>The table description.</p>
-     * 
      * <strong>example:</strong>
      * <p>Test table</p>
      */
@@ -14,8 +12,6 @@ public class DlfTable extends TeaModel {
     public String description;
 
     /**
-     * <p>The table storage location.</p>
-     * 
      * <strong>example:</strong>
      * <p>oss://bucket/path</p>
      */
@@ -23,8 +19,6 @@ public class DlfTable extends TeaModel {
     public String location;
 
     /**
-     * <p>The table format.</p>
-     * 
      * <strong>example:</strong>
      * <p>PAIMON</p>
      */
@@ -32,8 +26,6 @@ public class DlfTable extends TeaModel {
     public String tableFormat;
 
     /**
-     * <p>The table name.</p>
-     * 
      * <strong>example:</strong>
      * <p>my_table</p>
      */
@@ -41,8 +33,6 @@ public class DlfTable extends TeaModel {
     public String tableName;
 
     /**
-     * <p>The table type.</p>
-     * 
      * <strong>example:</strong>
      * <p>MANAGED</p>
      */

@@ -28,7 +28,7 @@ public class ModifyInstanceConfigShrinkRequest extends TeaModel {
      * <p>The custom configuration.</p>
      * 
      * <strong>example:</strong>
-     * <p>dataCoord:\n  segment:\n    maxSize: 1024</p>
+     * <p>dataCoord:\\n  segment:\\n    maxSize: 1024</p>
      */
     @NameInMap("UserConfig")
     public String userConfig;

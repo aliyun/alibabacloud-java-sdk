@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class DlfDatabase extends TeaModel {
     /**
-     * <p>The database name.</p>
-     * 
      * <strong>example:</strong>
      * <p>my_database</p>
      */
@@ -14,8 +12,6 @@ public class DlfDatabase extends TeaModel {
     public String databaseName;
 
     /**
-     * <p>The database description.</p>
-     * 
      * <strong>example:</strong>
      * <p>Test database</p>
      */
@@ -23,8 +19,6 @@ public class DlfDatabase extends TeaModel {
     public String description;
 
     /**
-     * <p>The number of tables.</p>
-     * 
      * <strong>example:</strong>
      * <p>10</p>
      */

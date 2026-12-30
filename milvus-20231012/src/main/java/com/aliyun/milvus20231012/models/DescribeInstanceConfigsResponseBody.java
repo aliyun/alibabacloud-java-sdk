@@ -17,7 +17,7 @@ public class DescribeInstanceConfigsResponseBody extends TeaModel {
      * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
-     * <p>dataCoord:\n  enableCompaction: true</p>
+     * <p>dataCoord:\\n  enableCompaction: true</p>
      */
     @NameInMap("Data")
     public byte[] data;

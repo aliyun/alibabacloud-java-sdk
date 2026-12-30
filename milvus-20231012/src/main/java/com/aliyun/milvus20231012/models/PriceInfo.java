@@ -4,66 +4,99 @@ package com.aliyun.milvus20231012.models;
 import com.aliyun.tea.*;
 
 public class PriceInfo extends TeaModel {
-    /**
-     * <p>The currency of the price.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>CNY</p>
-     */
     @NameInMap("currency")
     public String currency;
 
-    /**
-     * <p>The discount amount.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>20.0000</p>
-     */
     @NameInMap("discountAmount")
     public String discountAmount;
 
     /**
-     * <p>The list of optional promotions.</p>
+     * <strong>example:</strong>
+     * <p>52</p>
      */
+    @NameInMap("maxCu")
+    public Integer maxCu;
+
+    /**
+     * <strong>example:</strong>
+     * <p>0.0000</p>
+     */
+    @NameInMap("maxDiscountAmount")
+    public String maxDiscountAmount;
+
+    /**
+     * <strong>example:</strong>
+     * <p>17.0144</p>
+     */
+    @NameInMap("maxOriginalAmount")
+    public String maxOriginalAmount;
+
+    @NameInMap("maxPriceModules")
+    public java.util.List<PriceInfoMaxPriceModules> maxPriceModules;
+
+    /**
+     * <strong>example:</strong>
+     * <p>0.0000</p>
+     */
+    @NameInMap("maxTaxAmount")
+    public String maxTaxAmount;
+
+    /**
+     * <strong>example:</strong>
+     * <p>17.0144</p>
+     */
+    @NameInMap("maxTradeAmount")
+    public String maxTradeAmount;
+
+    /**
+     * <strong>example:</strong>
+     * <p>24</p>
+     */
+    @NameInMap("minCu")
+    public Integer minCu;
+
     @NameInMap("optionalPromotions")
     public java.util.List<PromotionInfo> optionalPromotions;
 
-    /**
-     * <p>The original amount.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>100.0000</p>
-     */
     @NameInMap("originalAmount")
     public String originalAmount;
 
-    /**
-     * <p>The pricing details by module.</p>
-     */
     @NameInMap("priceModules")
     public java.util.List<PriceInfoPriceModules> priceModules;
 
     /**
-     * <p>The list of discount rules.</p>
+     * <p>自动询价返回 UPGRADE、DOWNGRADE、MIXED、EQUAL_PRICE 或 NO_CHANGE。混合升降需拆分提交。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>UPGRADE</p>
      */
+    @NameInMap("resizeDirection")
+    public String resizeDirection;
+
+    /**
+     * <p>按组件或计费项返回方向，例如 query 表示 Query Node。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;query&quot;:&quot;UPGRADE&quot;}</p>
+     */
+    @NameInMap("resizeItems")
+    public java.util.Map<String, String> resizeItems;
+
+    /**
+     * <p>仅在自动询价可提交时返回。提交相同变配方案时传给 UpdateInstance。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>68ae2188-35ca-44a5-8a08-1caecf789d31</p>
+     */
+    @NameInMap("resizePreviewId")
+    public String resizePreviewId;
+
     @NameInMap("rules")
     public java.util.List<PriceInfoRules> rules;
 
-    /**
-     * <p>The tax amount.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>0.0000</p>
-     */
     @NameInMap("taxAmount")
     public String taxAmount;
 
-    /**
-     * <p>The final transaction amount.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>80.0000</p>
-     */
     @NameInMap("tradeAmount")
     public String tradeAmount;
 
@@ -86,6 +119,62 @@ public class PriceInfo extends TeaModel {
     }
     public String getDiscountAmount() {
         return this.discountAmount;
+    }
+
+    public PriceInfo setMaxCu(Integer maxCu) {
+        this.maxCu = maxCu;
+        return this;
+    }
+    public Integer getMaxCu() {
+        return this.maxCu;
+    }
+
+    public PriceInfo setMaxDiscountAmount(String maxDiscountAmount) {
+        this.maxDiscountAmount = maxDiscountAmount;
+        return this;
+    }
+    public String getMaxDiscountAmount() {
+        return this.maxDiscountAmount;
+    }
+
+    public PriceInfo setMaxOriginalAmount(String maxOriginalAmount) {
+        this.maxOriginalAmount = maxOriginalAmount;
+        return this;
+    }
+    public String getMaxOriginalAmount() {
+        return this.maxOriginalAmount;
+    }
+
+    public PriceInfo setMaxPriceModules(java.util.List<PriceInfoMaxPriceModules> maxPriceModules) {
+        this.maxPriceModules = maxPriceModules;
+        return this;
+    }
+    public java.util.List<PriceInfoMaxPriceModules> getMaxPriceModules() {
+        return this.maxPriceModules;
+    }
+
+    public PriceInfo setMaxTaxAmount(String maxTaxAmount) {
+        this.maxTaxAmount = maxTaxAmount;
+        return this;
+    }
+    public String getMaxTaxAmount() {
+        return this.maxTaxAmount;
+    }
+
+    public PriceInfo setMaxTradeAmount(String maxTradeAmount) {
+        this.maxTradeAmount = maxTradeAmount;
+        return this;
+    }
+    public String getMaxTradeAmount() {
+        return this.maxTradeAmount;
+    }
+
+    public PriceInfo setMinCu(Integer minCu) {
+        this.minCu = minCu;
+        return this;
+    }
+    public Integer getMinCu() {
+        return this.minCu;
     }
 
     public PriceInfo setOptionalPromotions(java.util.List<PromotionInfo> optionalPromotions) {
@@ -112,6 +201,30 @@ public class PriceInfo extends TeaModel {
         return this.priceModules;
     }
 
+    public PriceInfo setResizeDirection(String resizeDirection) {
+        this.resizeDirection = resizeDirection;
+        return this;
+    }
+    public String getResizeDirection() {
+        return this.resizeDirection;
+    }
+
+    public PriceInfo setResizeItems(java.util.Map<String, String> resizeItems) {
+        this.resizeItems = resizeItems;
+        return this;
+    }
+    public java.util.Map<String, String> getResizeItems() {
+        return this.resizeItems;
+    }
+
+    public PriceInfo setResizePreviewId(String resizePreviewId) {
+        this.resizePreviewId = resizePreviewId;
+        return this;
+    }
+    public String getResizePreviewId() {
+        return this.resizePreviewId;
+    }
+
     public PriceInfo setRules(java.util.List<PriceInfoRules> rules) {
         this.rules = rules;
         return this;
@@ -136,22 +249,48 @@ public class PriceInfo extends TeaModel {
         return this.tradeAmount;
     }
 
-    public static class PriceInfoPriceModules extends TeaModel {
+    public static class PriceInfoMaxPriceModules extends TeaModel {
         /**
-         * <p>The original amount of the module.</p>
-         * 
          * <strong>example:</strong>
-         * <p>100.0000</p>
+         * <p>17.0144</p>
          */
         @NameInMap("originalAmount")
         public String originalAmount;
 
         /**
-         * <p>The type of the pricing module.</p>
-         * 
          * <strong>example:</strong>
-         * <p>worker</p>
+         * <p>compute</p>
          */
+        @NameInMap("type")
+        public String type;
+
+        public static PriceInfoMaxPriceModules build(java.util.Map<String, ?> map) throws Exception {
+            PriceInfoMaxPriceModules self = new PriceInfoMaxPriceModules();
+            return TeaModel.build(map, self);
+        }
+
+        public PriceInfoMaxPriceModules setOriginalAmount(String originalAmount) {
+            this.originalAmount = originalAmount;
+            return this;
+        }
+        public String getOriginalAmount() {
+            return this.originalAmount;
+        }
+
+        public PriceInfoMaxPriceModules setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
+    public static class PriceInfoPriceModules extends TeaModel {
+        @NameInMap("originalAmount")
+        public String originalAmount;
+
         @NameInMap("type")
         public String type;
 
@@ -179,30 +318,12 @@ public class PriceInfo extends TeaModel {
     }
 
     public static class PriceInfoRules extends TeaModel {
-        /**
-         * <p>The discount amount for the rule.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>20.0000</p>
-         */
         @NameInMap("amount")
         public String amount;
 
-        /**
-         * <p>The name of the discount rule.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Sample discount rule</p>
-         */
         @NameInMap("name")
         public String name;
 
-        /**
-         * <p>The ID of the discount rule.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100001</p>
-         */
         @NameInMap("ruleId")
         public String ruleId;
 

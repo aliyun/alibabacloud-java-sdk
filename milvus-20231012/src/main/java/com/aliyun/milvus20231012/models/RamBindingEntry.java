@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class RamBindingEntry extends TeaModel {
     /**
-     * <p>The bound Alibaba Cloud UID.</p>
-     * 
      * <strong>example:</strong>
      * <p>1234567890123456</p>
      */
@@ -14,8 +12,6 @@ public class RamBindingEntry extends TeaModel {
     public String boundUid;
 
     /**
-     * <p>The name of the bound RAM user.</p>
-     * 
      * <strong>example:</strong>
      * <p>test-user</p>
      */
@@ -23,8 +19,6 @@ public class RamBindingEntry extends TeaModel {
     public String boundUserName;
 
     /**
-     * <p>The Milvus database username.</p>
-     * 
      * <strong>example:</strong>
      * <p>root</p>
      */

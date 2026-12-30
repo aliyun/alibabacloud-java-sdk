@@ -4,60 +4,24 @@ package com.aliyun.milvus20231012.models;
 import com.aliyun.tea.*;
 
 public class PromotionInfo extends TeaModel {
-    /**
-     * <p>The available discount amount.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>20.0000</p>
-     */
     @NameInMap("canPromFee")
     public String canPromFee;
 
-    /**
-     * <p>Specifies whether the promotion is selected.</p>
-     */
     @NameInMap("isSelected")
     public Boolean isSelected;
 
-    /**
-     * <p>The promotion description.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Sample coupon deduction of 20 CNY</p>
-     */
     @NameInMap("promotionDesc")
     public String promotionDesc;
 
-    /**
-     * <p>The promotion name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Sample coupon</p>
-     */
     @NameInMap("promotionName")
     public String promotionName;
 
-    /**
-     * <p>The promotion option code.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>youhui_quan</p>
-     */
     @NameInMap("promotionOptionCode")
     public String promotionOptionCode;
 
-    /**
-     * <p>The promotion option number.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>83600000001</p>
-     */
     @NameInMap("promotionOptionNo")
     public String promotionOptionNo;
 
-    /**
-     * <p>Indicates whether the promotion is selected.</p>
-     */
     @NameInMap("selected")
     public Boolean selected;
 

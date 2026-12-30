@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class DlfInstance extends TeaModel {
     /**
-     * <p>The DLF instance ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>dlf-cn-xxx</p>
      */
@@ -14,8 +12,6 @@ public class DlfInstance extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The DLF instance name.</p>
-     * 
      * <strong>example:</strong>
      * <p>my-dlf-instance</p>
      */
@@ -23,8 +19,6 @@ public class DlfInstance extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The instance type.</p>
-     * 
      * <strong>example:</strong>
      * <p>DLF_2_0</p>
      */
@@ -32,8 +26,6 @@ public class DlfInstance extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The region ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
      */
@@ -41,8 +33,6 @@ public class DlfInstance extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The instance status.</p>
-     * 
      * <strong>example:</strong>
      * <p>RUNNING</p>
      */

@@ -4,30 +4,12 @@ package com.aliyun.milvus20231012.models;
 import com.aliyun.tea.*;
 
 public class ComponentCapacityConstraint extends TeaModel {
-    /**
-     * <p>The component type.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>query</p>
-     */
     @NameInMap("componentType")
     public String componentType;
 
-    /**
-     * <p>The maximum capacity allowed for the component.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>6</p>
-     */
     @NameInMap("maxCapacity")
     public Integer maxCapacity;
 
-    /**
-     * <p>The minimum capacity allowed for the component.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2</p>
-     */
     @NameInMap("minCapacity")
     public Integer minCapacity;
 

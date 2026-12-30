@@ -5,16 +5,23 @@ import com.aliyun.tea.*;
 
 public class InstanceDetail extends TeaModel {
     /**
+     * <p>The automatic backup.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
     @NameInMap("autoBackup")
     public Boolean autoBackup;
 
+    /**
+     * <p>The component information.</p>
+     */
     @NameInMap("components")
     public java.util.List<InstanceDetailComponents> components;
 
     /**
+     * <p>The configuration.</p>
+     * 
      * <strong>example:</strong>
      * <p>rootCoord:
      *     maxDatabaseNum: 64 # Maximum number of database
@@ -24,6 +31,7 @@ public class InstanceDetail extends TeaModel {
     public String configuration;
 
     /**
+     * <p>The creation time.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
      * 
      * <strong>example:</strong>
@@ -33,6 +41,8 @@ public class InstanceDetail extends TeaModel {
     public String createTime;
 
     /**
+     * <p>The instance version.</p>
+     * 
      * <strong>example:</strong>
      * <p>2.5</p>
      */
@@ -40,6 +50,8 @@ public class InstanceDetail extends TeaModel {
     public String dbVersion;
 
     /**
+     * <p>Specifies whether data encryption is enabled.</p>
+     * 
      * <strong>example:</strong>
      * <p>false</p>
      */
@@ -47,6 +59,7 @@ public class InstanceDetail extends TeaModel {
     public Boolean encrypted;
 
     /**
+     * <p>The expiration time.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
      * 
      * <strong>example:</strong>
@@ -56,6 +69,8 @@ public class InstanceDetail extends TeaModel {
     public String expireTime;
 
     /**
+     * <p>Specifies whether high availability is enabled.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -63,6 +78,8 @@ public class InstanceDetail extends TeaModel {
     public Boolean ha;
 
     /**
+     * <p>The instance ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>c-xxx</p>
      */
@@ -70,6 +87,8 @@ public class InstanceDetail extends TeaModel {
     public String instanceId;
 
     /**
+     * <p>The instance name.</p>
+     * 
      * <strong>example:</strong>
      * <p>milvus-test</p>
      */
@@ -77,6 +96,8 @@ public class InstanceDetail extends TeaModel {
     public String instanceName;
 
     /**
+     * <p>The KMS key ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>key-xxx</p>
      */
@@ -84,6 +105,8 @@ public class InstanceDetail extends TeaModel {
     public String kmsKeyId;
 
     /**
+     * <p>The multi-zone mode.</p>
+     * 
      * <strong>example:</strong>
      * <p>Single</p>
      */
@@ -91,6 +114,8 @@ public class InstanceDetail extends TeaModel {
     public String multiZoneMode;
 
     /**
+     * <p>The order ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>4751</p>
      */
@@ -98,6 +123,12 @@ public class InstanceDetail extends TeaModel {
     public String orderId;
 
     /**
+     * <p>The billing method. Valid values:</p>
+     * <ul>
+     * <li>PayAsYouGo: pay-as-you-go billing method</li>
+     * <li>Subscription: subscription</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>PayAsYouGo</p>
      */
@@ -105,6 +136,8 @@ public class InstanceDetail extends TeaModel {
     public String paymentType;
 
     /**
+     * <p>The region ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>
      */
@@ -112,6 +145,8 @@ public class InstanceDetail extends TeaModel {
     public String regionId;
 
     /**
+     * <p>The resource group ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>rg-aek3dcgyq7pnqwa</p>
      */
@@ -119,29 +154,52 @@ public class InstanceDetail extends TeaModel {
     public String resourceGroupId;
 
     /**
+     * <p>The running time.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
     @NameInMap("runningTime")
     public Long runningTime;
 
+    /**
+     * <p>The security group IDs.</p>
+     */
     @NameInMap("securityGroupIds")
     public java.util.List<String> securityGroupIds;
 
     /**
+     * <p>The instance status. Valid values:</p>
+     * <ul>
+     * <li>creating: The instance is being created.</li>
+     * <li>running: The instance is running.</li>
+     * <li>updating: The instance is being updated, such as cluster scaling, configuration changes, and enabling or disabling public network access.</li>
+     * <li>disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.</li>
+     * <li>deleting: The instance is being deleted.</li>
+     * <li>deleted: The instance is deleted.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>running</p>
      */
     @NameInMap("status")
     public String status;
 
+    /**
+     * <p>The tags.</p>
+     */
     @NameInMap("tags")
     public java.util.List<InstanceDetailTags> tags;
 
+    /**
+     * <p>The vSwitch IDs.</p>
+     */
     @NameInMap("vSwitchIds")
     public java.util.List<InstanceDetailVSwitchIds> vSwitchIds;
 
     /**
+     * <p>The VPC ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>vpc-xxx</p>
      */
@@ -149,6 +207,8 @@ public class InstanceDetail extends TeaModel {
     public String vpcId;
 
     /**
+     * <p>The ID of the zone where the instance is located.</p>
+     * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-i</p>
      */
@@ -345,10 +405,15 @@ public class InstanceDetail extends TeaModel {
     }
 
     public static class InstanceDetailComponentsDataDisk extends TeaModel {
+        /**
+         * <p>Specifies whether the data cloud disk of the query node is enabled.</p>
+         */
         @NameInMap("enabled")
         public Boolean enabled;
 
         /**
+         * <p>The performance level of the ESSD.</p>
+         * 
          * <strong>example:</strong>
          * <p>PL1</p>
          */
@@ -356,6 +421,8 @@ public class InstanceDetail extends TeaModel {
         public String performanceLevel;
 
         /**
+         * <p>The capacity of the data cloud disk, in GiB.</p>
+         * 
          * <strong>example:</strong>
          * <p>100</p>
          */
@@ -363,6 +430,8 @@ public class InstanceDetail extends TeaModel {
         public Integer size;
 
         /**
+         * <p>The storage class of the data cloud disk.</p>
+         * 
          * <strong>example:</strong>
          * <p>alicloud-disk-essd-pl1</p>
          */
@@ -410,6 +479,8 @@ public class InstanceDetail extends TeaModel {
 
     public static class InstanceDetailComponentsPodsList extends TeaModel {
         /**
+         * <p>The pod ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>milvus-milvus-standalone-123abc456-7defg</p>
          */
@@ -417,6 +488,8 @@ public class InstanceDetail extends TeaModel {
         public String podId;
 
         /**
+         * <p>The pod name.</p>
+         * 
          * <strong>example:</strong>
          * <p>milvus-milvus-standalone-123abc456-7defg</p>
          */
@@ -448,6 +521,8 @@ public class InstanceDetail extends TeaModel {
 
     public static class InstanceDetailComponents extends TeaModel {
         /**
+         * <p>The number of CUs.</p>
+         * 
          * <strong>example:</strong>
          * <p>4</p>
          */
@@ -455,16 +530,23 @@ public class InstanceDetail extends TeaModel {
         public Integer cuNum;
 
         /**
+         * <p>The CU type.</p>
+         * 
          * <strong>example:</strong>
          * <p>general</p>
          */
         @NameInMap("cuType")
         public String cuType;
 
+        /**
+         * <p>The data cloud disk configuration of the query node.</p>
+         */
         @NameInMap("dataDisk")
         public InstanceDetailComponentsDataDisk dataDisk;
 
         /**
+         * <p>The disk size type of the query node. The value is Large for storage-optimized configurations and Normal for other configurations.</p>
+         * 
          * <strong>example:</strong>
          * <p>Normal</p>
          */
@@ -472,16 +554,23 @@ public class InstanceDetail extends TeaModel {
         public String diskSizeType;
 
         /**
+         * <p>The billing method of the component.</p>
+         * 
          * <strong>example:</strong>
          * <p>postPaid</p>
          */
         @NameInMap("payType")
         public String payType;
 
+        /**
+         * <p>The list of pods for the component.</p>
+         */
         @NameInMap("podsList")
         public java.util.List<InstanceDetailComponentsPodsList> podsList;
 
         /**
+         * <p>The number of replicas.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -489,6 +578,8 @@ public class InstanceDetail extends TeaModel {
         public Integer replica;
 
         /**
+         * <p>The component type.</p>
+         * 
          * <strong>example:</strong>
          * <p>data</p>
          */
@@ -568,6 +659,8 @@ public class InstanceDetail extends TeaModel {
 
     public static class InstanceDetailTags extends TeaModel {
         /**
+         * <p>The tag key.</p>
+         * 
          * <strong>example:</strong>
          * <p>k1</p>
          */
@@ -575,6 +668,8 @@ public class InstanceDetail extends TeaModel {
         public String key;
 
         /**
+         * <p>The tag value.</p>
+         * 
          * <strong>example:</strong>
          * <p>v1</p>
          */
@@ -606,6 +701,8 @@ public class InstanceDetail extends TeaModel {
 
     public static class InstanceDetailVSwitchIds extends TeaModel {
         /**
+         * <p>The vSwitch IDs.</p>
+         * 
          * <strong>example:</strong>
          * <p>vsw-xxx</p>
          */
@@ -613,6 +710,8 @@ public class InstanceDetail extends TeaModel {
         public String vswId;
 
         /**
+         * <p>The zone ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-i</p>
          */

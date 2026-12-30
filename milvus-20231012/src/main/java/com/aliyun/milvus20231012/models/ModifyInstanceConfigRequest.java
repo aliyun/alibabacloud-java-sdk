@@ -28,7 +28,7 @@ public class ModifyInstanceConfigRequest extends TeaModel {
      * <p>The custom configuration.</p>
      * 
      * <strong>example:</strong>
-     * <p>dataCoord:\n  segment:\n    maxSize: 1024</p>
+     * <p>dataCoord:\\n  segment:\\n    maxSize: 1024</p>
      */
     @NameInMap("UserConfig")
     public String userConfig;
@@ -81,7 +81,7 @@ public class ModifyInstanceConfigRequest extends TeaModel {
          * <p>The configuration content to write to the instance, formatted as a YAML string.</p>
          * 
          * <strong>example:</strong>
-         * <p>dataCoord:\n  segment:\n    maxSize: 1024</p>
+         * <p>dataCoord:\\n  segment:\\n    maxSize: 1024</p>
          */
         @NameInMap("userConfig")
         public String userConfig;

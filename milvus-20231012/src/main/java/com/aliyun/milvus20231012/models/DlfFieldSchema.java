@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class DlfFieldSchema extends TeaModel {
     /**
-     * <p>The field comment.</p>
-     * 
      * <strong>example:</strong>
      * <p>Primary key field</p>
      */
@@ -14,8 +12,6 @@ public class DlfFieldSchema extends TeaModel {
     public String comment;
 
     /**
-     * <p>The vector dimensions.</p>
-     * 
      * <strong>example:</strong>
      * <p>128</p>
      */
@@ -23,8 +19,6 @@ public class DlfFieldSchema extends TeaModel {
     public Integer dimension;
 
     /**
-     * <p>The DLF field type.</p>
-     * 
      * <strong>example:</strong>
      * <p>BIGINT</p>
      */
@@ -32,8 +26,6 @@ public class DlfFieldSchema extends TeaModel {
     public String dlfFieldType;
 
     /**
-     * <p>The field name.</p>
-     * 
      * <strong>example:</strong>
      * <p>id</p>
      */
@@ -41,8 +33,6 @@ public class DlfFieldSchema extends TeaModel {
     public String fieldName;
 
     /**
-     * <p>Indicates whether the field is a primary key.</p>
-     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -50,8 +40,6 @@ public class DlfFieldSchema extends TeaModel {
     public Boolean isPrimaryKey;
 
     /**
-     * <p>Indicates whether mapping is supported.</p>
-     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -59,8 +47,6 @@ public class DlfFieldSchema extends TeaModel {
     public Boolean isSupported;
 
     /**
-     * <p>Indicates whether the field is a vector field.</p>
-     * 
      * <strong>example:</strong>
      * <p>false</p>
      */
@@ -68,8 +54,6 @@ public class DlfFieldSchema extends TeaModel {
     public Boolean isVectorField;
 
     /**
-     * <p>The Milvus field type.</p>
-     * 
      * <strong>example:</strong>
      * <p>Int64</p>
      */
@@ -77,8 +61,6 @@ public class DlfFieldSchema extends TeaModel {
     public String milvusFieldType;
 
     /**
-     * <p>Indicates whether the field can be null.</p>
-     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -86,8 +68,6 @@ public class DlfFieldSchema extends TeaModel {
     public Boolean nullable;
 
     /**
-     * <p>The reason mapping is not supported.</p>
-     * 
      * <strong>example:</strong>
      * <p>Unsupported type</p>
      */
