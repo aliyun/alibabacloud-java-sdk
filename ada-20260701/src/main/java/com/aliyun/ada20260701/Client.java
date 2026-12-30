@@ -8,12 +8,49 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        final String __userAgentInitialEndpoint = super._endpoint;
         this._productId = "Ada";
         com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
         this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("ada", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+        super._endpoint = this._endpoint;
+        try {
+            java.lang.Object __uaAttributes = com.aliyun.teaopenapi.Client.class.getField("_attributeMap").get(this);
+            if (__uaAttributes != null) {
+                @SuppressWarnings("unchecked")
+                java.util.Map<String, String> __uaMetadata = (java.util.Map<String, String>) __uaAttributes.getClass().getField("key").get(__uaAttributes);
+                if (__uaMetadata != null) {
+                    __uaMetadata.put("productVersion", __getProductVersion());
+                    if (super._endpoint == null || super._endpoint.isEmpty()) {
+                        __uaMetadata.put("endpointSource", "u");
+                    } else if (!java.util.Objects.equals(super._endpoint, __userAgentInitialEndpoint)) {
+                        __uaMetadata.put("endpointSource", "l");
+                    } else {
+                        __uaMetadata.put("endpointSource", "p");
+                    }
+                }
+            }
+        } catch (java.lang.ReflectiveOperationException | java.lang.RuntimeException | java.lang.LinkageError __uaUnavailable) {
+            // Optional UA metadata must not prevent construction with an older core.
+        }
+    }
+
+    private static String __getProductVersion() {
+        try (java.io.InputStream input = Client.class.getResourceAsStream("sdk-ua/Client.properties")) {
+            if (input != null) {
+                java.util.Properties properties = new java.util.Properties();
+                properties.load(input);
+                String version = properties.getProperty("sdk.project.version");
+                if (version != null && version.matches("[0-9][A-Za-z0-9._+-]{0,127}")) {
+                    return version;
+                }
+            }
+        } catch (java.io.IOException | java.lang.RuntimeException ignored) {
+            // Missing or malformed optional metadata must not break the request.
+        }
+        return "u";
     }
 
 
@@ -540,12 +577,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You must specify either <code>Source</code> or <code>SourceUploadId</code>, but not both. To use the upload method, first call <code>CreateDashboardSourceUpload</code> to obtain a ticket and upload the envelope JSON (<code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>), and then pass the <code>SourceUploadId</code>.</li>
-     * <li>If the uploaded envelope already contains <code>filterValues</code>, do not pass <code>FilterValues</code> again in the request. If <code>FilterValues</code> is omitted, the server automatically populates it with the default filter values from the descriptor.</li>
-     * <li><code>Title</code> and <code>Description</code> are persisted in the dashboard body and override the fields with the same names in <code>Source.descriptor.metadata</code>. <code>CommitMessage</code> similarly overrides <code>descriptor.commitMessage</code>. To modify metadata later, call <code>UpdateDashboard</code>.</li>
-     * <li><code>Name</code> must be unique within the current tenant. If <code>Name</code> is not provided, the server defaults to the generated <code>DashboardId</code>.</li>
-     * <li>Repeated calls using the same <code>SourceUploadId</code> are idempotent and return the same dashboard and initial version.</li>
-     * <li>Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (<code>ExecuteDashboardQueries(AutoPin=true)</code> → poll <code>GetDashboardExecution</code> until <code>Status=SUCCEEDED</code> and <code>AutoPinStatus=PINNED</code>), and then call <code>PublishDashboardVersion</code>.</li>
+     * <li>You must specify either Source or SourceUploadId, but not both. To use the upload method, first call CreateDashboardSourceUpload to obtain a ticket and upload the envelope JSON (<code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>), and then pass SourceUploadId.</li>
+     * <li>If the uploaded envelope already contains filterValues, do not pass FilterValues again in the request. If FilterValues is omitted, the server automatically populates it with the default filter values from the descriptor object.</li>
+     * <li>Title and Description are persisted in the dashboard body and overwrite the fields with the same names in Source.descriptor.metadata. CommitMessage similarly overwrites descriptor.commitMessage. To modify metadata later, call UpdateDashboard.</li>
+     * <li>Name must be unique within the current tenant. If Name is not provided, the server uses the generated DashboardId by default.</li>
+     * <li>Repeated calls using the same SourceUploadId are idempotent and return the same dashboard and initial version.</li>
+     * <li>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results (ExecuteDashboardQueries(AutoPin=true) → poll GetDashboardExecution until Status=SUCCEEDED and AutoPinStatus=PINNED), and then call PublishDashboardVersion.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -606,12 +643,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You must specify either <code>Source</code> or <code>SourceUploadId</code>, but not both. To use the upload method, first call <code>CreateDashboardSourceUpload</code> to obtain a ticket and upload the envelope JSON (<code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>), and then pass the <code>SourceUploadId</code>.</li>
-     * <li>If the uploaded envelope already contains <code>filterValues</code>, do not pass <code>FilterValues</code> again in the request. If <code>FilterValues</code> is omitted, the server automatically populates it with the default filter values from the descriptor.</li>
-     * <li><code>Title</code> and <code>Description</code> are persisted in the dashboard body and override the fields with the same names in <code>Source.descriptor.metadata</code>. <code>CommitMessage</code> similarly overrides <code>descriptor.commitMessage</code>. To modify metadata later, call <code>UpdateDashboard</code>.</li>
-     * <li><code>Name</code> must be unique within the current tenant. If <code>Name</code> is not provided, the server defaults to the generated <code>DashboardId</code>.</li>
-     * <li>Repeated calls using the same <code>SourceUploadId</code> are idempotent and return the same dashboard and initial version.</li>
-     * <li>Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (<code>ExecuteDashboardQueries(AutoPin=true)</code> → poll <code>GetDashboardExecution</code> until <code>Status=SUCCEEDED</code> and <code>AutoPinStatus=PINNED</code>), and then call <code>PublishDashboardVersion</code>.</li>
+     * <li>You must specify either Source or SourceUploadId, but not both. To use the upload method, first call CreateDashboardSourceUpload to obtain a ticket and upload the envelope JSON (<code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>), and then pass SourceUploadId.</li>
+     * <li>If the uploaded envelope already contains filterValues, do not pass FilterValues again in the request. If FilterValues is omitted, the server automatically populates it with the default filter values from the descriptor object.</li>
+     * <li>Title and Description are persisted in the dashboard body and overwrite the fields with the same names in Source.descriptor.metadata. CommitMessage similarly overwrites descriptor.commitMessage. To modify metadata later, call UpdateDashboard.</li>
+     * <li>Name must be unique within the current tenant. If Name is not provided, the server uses the generated DashboardId by default.</li>
+     * <li>Repeated calls using the same SourceUploadId are idempotent and return the same dashboard and initial version.</li>
+     * <li>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results (ExecuteDashboardQueries(AutoPin=true) → poll GetDashboardExecution until Status=SUCCEEDED and AutoPinStatus=PINNED), and then call PublishDashboardVersion.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -628,13 +665,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <code>POST</code> request with <code>multipart/form-data</code> to upload the envelope JSON file according to the returned <code>FormFields</code> and <code>UploadUrl</code>. Finally, pass the <code>UploadId</code> to the <code>SourceUploadId</code> parameter of <code>CreateDashboard</code> or <code>UpdateDashboard</code>.</li>
-     * <li>The uploaded file content must be a UTF-8 encoded JSON object envelope: <code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>. The actual byte length must strictly match the <code>SizeBytes</code> value passed in the request (1 byte to 2 MiB).</li>
-     * <li><code>UploadUrl</code>, <code>FormFields</code>, and <code>UploadId</code> contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</li>
+     * <li>If the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP POST request with multipart/form-data to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</li>
+     * <li>The uploaded file content must be a UTF-8 encoded JSON object envelope: <code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</li>
+     * <li>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a temporary upload ticket for the dashboard author source.</p>
+     * <p>Creates a temporary upload ticket for dashboard authoring source.</p>
      * 
      * @param request CreateDashboardSourceUploadRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -645,6 +682,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> body = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.endpoint)) {
             body.put("Endpoint", request.endpoint);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.purpose)) {
+            body.put("Purpose", request.purpose);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sizeBytes)) {
@@ -671,13 +712,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <code>POST</code> request with <code>multipart/form-data</code> to upload the envelope JSON file according to the returned <code>FormFields</code> and <code>UploadUrl</code>. Finally, pass the <code>UploadId</code> to the <code>SourceUploadId</code> parameter of <code>CreateDashboard</code> or <code>UpdateDashboard</code>.</li>
-     * <li>The uploaded file content must be a UTF-8 encoded JSON object envelope: <code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>. The actual byte length must strictly match the <code>SizeBytes</code> value passed in the request (1 byte to 2 MiB).</li>
-     * <li><code>UploadUrl</code>, <code>FormFields</code>, and <code>UploadId</code> contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</li>
+     * <li>If the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP POST request with multipart/form-data to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</li>
+     * <li>The uploaded file content must be a UTF-8 encoded JSON object envelope: <code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</li>
+     * <li>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a temporary upload ticket for the dashboard author source.</p>
+     * <p>Creates a temporary upload ticket for dashboard authoring source.</p>
      * 
      * @param request CreateDashboardSourceUploadRequest
      * @return CreateDashboardSourceUploadResponse
@@ -1594,14 +1635,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Supports querying by <code>DashboardId</code> or <code>Name</code>. Specify only one of these parameters. If <code>IncludeContent</code> is not specified or is set to <code>false</code>, only the lightweight metadata <code>Dashboard</code> is returned.</li>
+     * <li>You can query by <code>DashboardId</code> or <code>Name</code> (mutually exclusive; do not specify both). If <code>IncludeContent</code> is not specified or is set to <code>false</code>, only the lightweight <code>Dashboard</code> metadata is returned.</li>
      * <li>When <code>IncludeContent</code> is set to <code>true</code>, the response parameters are filtered based on the permissions of the caller:<ul>
-     * <li>All authorized roles (<code>READ</code>, <code>EDIT</code>, and <code>OWNER</code>) return the server-compiled secure runtime content <code>Content</code>, dashboard configurations (<code>ViewMode</code>, <code>RefreshPolicy</code>, <code>RefreshIntervalSeconds</code>, <code>TimeZone</code>, <code>Filters</code>, <code>InsightSlots</code>, <code>HasUnpublishedChanges</code>, <code>PublishedVersion</code>, and <code>DataUpdateTime</code>), and the binding and pinned result references for each query.</li>
-     * <li>Only the <code>EDIT</code> and <code>OWNER</code> roles return edit-mode fields (<code>Source</code>, <code>FilterValues</code>, <code>CommitMessage</code>, <code>ChangeOrigin</code>, <code>RestoredFromVersion</code>, <code>GmtCreate</code>, and <code>ConnectorId</code>, <code>Sql</code>, <code>Dialect</code>, and <code>ExecutionConfig</code> for each query). These fields are excluded for the <code>READ</code> role, and <code>HasUnpublishedChanges</code> is always <code>false</code>.</li>
+     * <li>All authorized roles (<code>READ</code>, <code>EDIT</code>, and <code>OWNER</code>) return the server-compiled secure runtime content <code>Content</code>, host configurations (<code>ViewMode</code>, <code>RefreshPolicy</code>, <code>RefreshIntervalSeconds</code>, <code>TimeZone</code>, <code>Filters</code>, <code>InsightSlots</code>, <code>HasUnpublishedChanges</code>, <code>PublishedVersion</code>, and <code>DataUpdateTime</code>), and the binding and pinned result references for each query.</li>
+     * <li>Only the <code>EDIT</code> and <code>OWNER</code> roles return edit-mode fields (<code>Source</code>, <code>FilterValues</code>, <code>CommitMessage</code>, <code>ChangeOrigin</code>, <code>RestoredFromVersion</code>, <code>GmtCreate</code>, and <code>ConnectorId</code>, <code>Sql</code>, <code>Dialect</code>, and <code>ExecutionConfig</code> for each query). These fields are strictly excluded for the <code>READ</code> role, and <code>HasUnpublishedChanges</code> is always <code>false</code>.</li>
      * </ul>
      * </li>
-     * <li>Callers with only <code>READ</code> permissions can only read <code>PublishedVersion</code>. A <code>403 Forbidden.Dashboard</code> error is returned for unpublished versions, unauthorized access, non-existent <code>Name</code> values, or when an unpublished <code>DashboardVersion</code> is specified.</li>
-     * <li>Data retrieval workflow: When <code>ViewMode</code> is <code>SNAPSHOT</code>, the system preferentially calls <code>GetDashboardExecutionResult</code> by <code>Queries[].PinnedExecutionId</code> to read pinned data in pages. When <code>ViewMode</code> is <code>LIVE</code>, the reader switches filters, or the pinned results have expired, the system calls <code>ExecuteDashboardQueries</code> for asynchronous execution, polls <code>GetDashboardExecution</code> until the status is <code>SUCCEEDED</code>, and then calls <code>GetDashboardExecutionResult</code> to read the data.</li>
+     * <li>Callers with only <code>READ</code> permissions can only read <code>PublishedVersion</code>. A <code>403 Forbidden.Dashboard</code> error is returned for unpublished versions, unauthorized access, non-existent <code>Name</code> values, or when a non-published <code>DashboardVersion</code> is specified.</li>
+     * <li>Data reading loop: When <code>ViewMode</code> is <code>SNAPSHOT</code>, the system preferentially calls <code>GetDashboardExecutionResult</code> by using <code>Queries[].PinnedExecutionId</code> to read pinned data in pages. When <code>ViewMode</code> is <code>LIVE</code>, the reader switches filters, or the pinned results have expired, the system calls <code>ExecuteDashboardQueries</code> for asynchronous execution, polls <code>GetDashboardExecution</code> until the status is <code>SUCCEEDED</code>, and then calls <code>GetDashboardExecutionResult</code> to read the data.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1650,14 +1691,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Supports querying by <code>DashboardId</code> or <code>Name</code>. Specify only one of these parameters. If <code>IncludeContent</code> is not specified or is set to <code>false</code>, only the lightweight metadata <code>Dashboard</code> is returned.</li>
+     * <li>You can query by <code>DashboardId</code> or <code>Name</code> (mutually exclusive; do not specify both). If <code>IncludeContent</code> is not specified or is set to <code>false</code>, only the lightweight <code>Dashboard</code> metadata is returned.</li>
      * <li>When <code>IncludeContent</code> is set to <code>true</code>, the response parameters are filtered based on the permissions of the caller:<ul>
-     * <li>All authorized roles (<code>READ</code>, <code>EDIT</code>, and <code>OWNER</code>) return the server-compiled secure runtime content <code>Content</code>, dashboard configurations (<code>ViewMode</code>, <code>RefreshPolicy</code>, <code>RefreshIntervalSeconds</code>, <code>TimeZone</code>, <code>Filters</code>, <code>InsightSlots</code>, <code>HasUnpublishedChanges</code>, <code>PublishedVersion</code>, and <code>DataUpdateTime</code>), and the binding and pinned result references for each query.</li>
-     * <li>Only the <code>EDIT</code> and <code>OWNER</code> roles return edit-mode fields (<code>Source</code>, <code>FilterValues</code>, <code>CommitMessage</code>, <code>ChangeOrigin</code>, <code>RestoredFromVersion</code>, <code>GmtCreate</code>, and <code>ConnectorId</code>, <code>Sql</code>, <code>Dialect</code>, and <code>ExecutionConfig</code> for each query). These fields are excluded for the <code>READ</code> role, and <code>HasUnpublishedChanges</code> is always <code>false</code>.</li>
+     * <li>All authorized roles (<code>READ</code>, <code>EDIT</code>, and <code>OWNER</code>) return the server-compiled secure runtime content <code>Content</code>, host configurations (<code>ViewMode</code>, <code>RefreshPolicy</code>, <code>RefreshIntervalSeconds</code>, <code>TimeZone</code>, <code>Filters</code>, <code>InsightSlots</code>, <code>HasUnpublishedChanges</code>, <code>PublishedVersion</code>, and <code>DataUpdateTime</code>), and the binding and pinned result references for each query.</li>
+     * <li>Only the <code>EDIT</code> and <code>OWNER</code> roles return edit-mode fields (<code>Source</code>, <code>FilterValues</code>, <code>CommitMessage</code>, <code>ChangeOrigin</code>, <code>RestoredFromVersion</code>, <code>GmtCreate</code>, and <code>ConnectorId</code>, <code>Sql</code>, <code>Dialect</code>, and <code>ExecutionConfig</code> for each query). These fields are strictly excluded for the <code>READ</code> role, and <code>HasUnpublishedChanges</code> is always <code>false</code>.</li>
      * </ul>
      * </li>
-     * <li>Callers with only <code>READ</code> permissions can only read <code>PublishedVersion</code>. A <code>403 Forbidden.Dashboard</code> error is returned for unpublished versions, unauthorized access, non-existent <code>Name</code> values, or when an unpublished <code>DashboardVersion</code> is specified.</li>
-     * <li>Data retrieval workflow: When <code>ViewMode</code> is <code>SNAPSHOT</code>, the system preferentially calls <code>GetDashboardExecutionResult</code> by <code>Queries[].PinnedExecutionId</code> to read pinned data in pages. When <code>ViewMode</code> is <code>LIVE</code>, the reader switches filters, or the pinned results have expired, the system calls <code>ExecuteDashboardQueries</code> for asynchronous execution, polls <code>GetDashboardExecution</code> until the status is <code>SUCCEEDED</code>, and then calls <code>GetDashboardExecutionResult</code> to read the data.</li>
+     * <li>Callers with only <code>READ</code> permissions can only read <code>PublishedVersion</code>. A <code>403 Forbidden.Dashboard</code> error is returned for unpublished versions, unauthorized access, non-existent <code>Name</code> values, or when a non-published <code>DashboardVersion</code> is specified.</li>
+     * <li>Data reading loop: When <code>ViewMode</code> is <code>SNAPSHOT</code>, the system preferentially calls <code>GetDashboardExecutionResult</code> by using <code>Queries[].PinnedExecutionId</code> to read pinned data in pages. When <code>ViewMode</code> is <code>LIVE</code>, the reader switches filters, or the pinned results have expired, the system calls <code>ExecuteDashboardQueries</code> for asynchronous execution, polls <code>GetDashboardExecution</code> until the status is <code>SUCCEEDED</code>, and then calls <code>GetDashboardExecutionResult</code> to read the data.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2325,13 +2366,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</li>
-     * <li>Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.</li>
-     * <li>Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.</li>
+     * <li>Returns only dashboards that the current caller has permissions to access: dashboards with <code>OWNER</code> or <code>EDIT</code> permissions are visible, while dashboards with only <code>READ</code> permission are visible only if at least one version has been published.</li>
+     * <li>Supports exact match by <code>Name</code>, substring match by <code>Keyword</code> on the display title (or URL name if no title is set), and sorting by update time or creation time.</li>
+     * <li>Uses cursor-based pagination: when the response returns a non-empty <code>NextToken</code>, pass it as the <code>NextToken</code> in the next request to fetch the next page. When there are no more results, <code>NextToken</code> is empty or not returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query to list the dashboards accessible to the current invoker with paging support.</p>
+     * <p>Queries the list of dashboards accessible to the current caller by using paging.</p>
      * 
      * @param request ListDashboardsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2384,13 +2425,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</li>
-     * <li>Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.</li>
-     * <li>Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.</li>
+     * <li>Returns only dashboards that the current caller has permissions to access: dashboards with <code>OWNER</code> or <code>EDIT</code> permissions are visible, while dashboards with only <code>READ</code> permission are visible only if at least one version has been published.</li>
+     * <li>Supports exact match by <code>Name</code>, substring match by <code>Keyword</code> on the display title (or URL name if no title is set), and sorting by update time or creation time.</li>
+     * <li>Uses cursor-based pagination: when the response returns a non-empty <code>NextToken</code>, pass it as the <code>NextToken</code> in the next request to fetch the next page. When there are no more results, <code>NextToken</code> is empty or not returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query to list the dashboards accessible to the current invoker with paging support.</p>
+     * <p>Queries the list of dashboards accessible to the current caller by using paging.</p>
      * 
      * @param request ListDashboardsRequest
      * @return ListDashboardsResponse
@@ -3919,11 +3960,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Supports two types of updates (both protected by the <code>ExpectedRevision</code> optimistic concurrency lock):<ul>
      * <li><strong>Metadata-only update</strong>: Pass only <code>Name</code>, <code>Title</code>, or <code>Description</code> (at least one is required). This does not create a new version or change the currently published version number. <code>FilterValues</code> or <code>CommitMessage</code> cannot be passed alone.</li>
-     * <li><strong>Content version update</strong>: Pass <code>Source</code>, <code>SourceUploadId</code>, or <code>Patch</code> (choose one; can be passed along with <code>Name</code>, <code>Title</code>, <code>Description</code>, <code>FilterValues</code>, or <code>CommitMessage</code>). After static compilation and security validation on the server side, a new version is created and the <code>Version</code> and latest <code>Revision</code> are returned. <code>Patch</code> is limited to 64 KiB and only allows partial merging of <code>meta</code>, <code>filters</code>, and <code>queries</code> (direct modification of HTML is not supported).</li>
+     * <li><strong>Content version update</strong>: Pass <code>Source</code>, <code>SourceUploadId</code>, or <code>Patch</code> (choose one; can be combined with <code>Name</code>, <code>Title</code>, <code>Description</code>, <code>FilterValues</code>, or <code>CommitMessage</code>). The server performs static compilation and security validation, creates a new version, and returns the <code>Version</code> and the latest <code>Revision</code>. The <code>Patch</code> size is limited to 64 KiB and only allows partial merging of <code>meta</code>, <code>filters</code>, and <code>queries</code> (direct modification of HTML is not supported).</li>
      * </ul>
      * </li>
-     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions for the dashboard. If you do not have permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
-     * <li>An optimistic concurrency conflict returns <code>409 Conflict.ResourceVersion</code>. The caller should call <code>GetDashboard</code> again to obtain the latest <code>Revision</code> and then retry.</li>
+     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions for the dashboard. Returns <code>403 Forbidden.Dashboard</code> if you do not have the required permissions.</li>
+     * <li>Returns <code>409 Conflict.ResourceVersion</code> on optimistic concurrency conflicts. The caller should call <code>GetDashboard</code> to obtain the latest <code>Revision</code> and then retry.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3972,6 +4013,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("SourceUploadId", request.sourceUploadId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.thumbnailUploadId)) {
+            body.put("ThumbnailUploadId", request.thumbnailUploadId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.thumbnailVersion)) {
+            body.put("ThumbnailVersion", request.thumbnailVersion);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.title)) {
             body.put("Title", request.title);
         }
@@ -3998,11 +4047,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Supports two types of updates (both protected by the <code>ExpectedRevision</code> optimistic concurrency lock):<ul>
      * <li><strong>Metadata-only update</strong>: Pass only <code>Name</code>, <code>Title</code>, or <code>Description</code> (at least one is required). This does not create a new version or change the currently published version number. <code>FilterValues</code> or <code>CommitMessage</code> cannot be passed alone.</li>
-     * <li><strong>Content version update</strong>: Pass <code>Source</code>, <code>SourceUploadId</code>, or <code>Patch</code> (choose one; can be passed along with <code>Name</code>, <code>Title</code>, <code>Description</code>, <code>FilterValues</code>, or <code>CommitMessage</code>). After static compilation and security validation on the server side, a new version is created and the <code>Version</code> and latest <code>Revision</code> are returned. <code>Patch</code> is limited to 64 KiB and only allows partial merging of <code>meta</code>, <code>filters</code>, and <code>queries</code> (direct modification of HTML is not supported).</li>
+     * <li><strong>Content version update</strong>: Pass <code>Source</code>, <code>SourceUploadId</code>, or <code>Patch</code> (choose one; can be combined with <code>Name</code>, <code>Title</code>, <code>Description</code>, <code>FilterValues</code>, or <code>CommitMessage</code>). The server performs static compilation and security validation, creates a new version, and returns the <code>Version</code> and the latest <code>Revision</code>. The <code>Patch</code> size is limited to 64 KiB and only allows partial merging of <code>meta</code>, <code>filters</code>, and <code>queries</code> (direct modification of HTML is not supported).</li>
      * </ul>
      * </li>
-     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions for the dashboard. If you do not have permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
-     * <li>An optimistic concurrency conflict returns <code>409 Conflict.ResourceVersion</code>. The caller should call <code>GetDashboard</code> again to obtain the latest <code>Revision</code> and then retry.</li>
+     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions for the dashboard. Returns <code>403 Forbidden.Dashboard</code> if you do not have the required permissions.</li>
+     * <li>Returns <code>409 Conflict.ResourceVersion</code> on optimistic concurrency conflicts. The caller should call <code>GetDashboard</code> to obtain the latest <code>Revision</code> and then retry.</li>
      * </ul>
      * 
      * <b>summary</b> : 

@@ -28,7 +28,7 @@ public class CreateSkillRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;skillMd&quot;:&quot;# Code Review\nChecks code quality, security risks, and coding standards.&quot;}</p>
+     * <p>{&quot;skillMd&quot;:&quot;# Code Review\\nChecks code quality, security risks, and coding standards.&quot;}</p>
      */
     @NameInMap("Metadata")
     public Object metadata;

@@ -79,7 +79,7 @@ public class UpdateDashboardResponseBody extends TeaModel {
 
     public static class UpdateDashboardResponseBodyDashboard extends TeaModel {
         /**
-         * <p>The dashboard ID.</p>
+         * <p>The ID of the dashboard.</p>
          * 
          * <strong>example:</strong>
          * <p>dash_0123456789abcdef0123456789abcdef</p>
@@ -158,6 +158,15 @@ public class UpdateDashboardResponseBody extends TeaModel {
          */
         @NameInMap("Revision")
         public String revision;
+
+        /**
+         * <p>The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit enforced by the server). Not returned if no thumbnail has been generated. In common metadata and list queries: <code>READ</code> only reads the published version; <code>OWNER</code> and <code>EDIT</code> prioritize reading the latest version and fall back to the published version if the image is missing. In <code>GetDashboard(IncludeContent=true)</code> with a specified <code>DashboardVersion</code>, only the target snapshot is signed (no fallback if the image is missing, and <code>READ</code> can only read the published version). In <code>UpdateDashboard</code>, the response for binding a thumbnail directly signs the thumbnail bound in this request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp">https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp</a></p>
+         */
+        @NameInMap("ThumbnailUrl")
+        public String thumbnailUrl;
 
         /**
          * <p>The display title.</p>
@@ -243,6 +252,14 @@ public class UpdateDashboardResponseBody extends TeaModel {
         }
         public String getRevision() {
             return this.revision;
+        }
+
+        public UpdateDashboardResponseBodyDashboard setThumbnailUrl(String thumbnailUrl) {
+            this.thumbnailUrl = thumbnailUrl;
+            return this;
+        }
+        public String getThumbnailUrl() {
+            return this.thumbnailUrl;
         }
 
         public UpdateDashboardResponseBodyDashboard setTitle(String title) {

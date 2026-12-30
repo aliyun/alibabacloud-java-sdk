@@ -80,7 +80,7 @@ public class GetSkillResponseBody extends TeaModel {
      * <p>The metadata of the skill, which is mapped to the metadata field in the backend response.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;skillMd&quot;:&quot;# Code Review\nCheck code quality.&quot;,&quot;artifactId&quot;:&quot;artifact_example003&quot;}</p>
+     * <p>{&quot;skillMd&quot;:&quot;# Code Review\\nCheck code quality.&quot;,&quot;artifactId&quot;:&quot;artifact_example003&quot;}</p>
      */
     @NameInMap("Metadata")
     public Object metadata;

@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class CreateDashboardSourceUploadRequest extends TeaModel {
     /**
-     * <p>The Object Storage Service (OSS) upload endpoint type. Valid values: <code>PUBLIC</code> (Internet endpoint, default) and <code>VPC</code> (Alibaba Cloud internal VPC endpoint).</p>
+     * <p>The type of the Object Storage Service (OSS) upload endpoint. Valid values:</p>
+     * <ul>
+     * <li>PUBLIC: the public endpoint. This is the default value.</li>
+     * <li>VPC: the VPC endpoint on the Alibaba Cloud internal network.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>PUBLIC</p>
@@ -14,7 +18,20 @@ public class CreateDashboardSourceUploadRequest extends TeaModel {
     public String endpoint;
 
     /**
-     * <p>The exact byte size of the envelope JSON file to be uploaded, in bytes. Valid values: 1 to 2097152 (2 MiB). The actual size of the uploaded file must strictly match this value.</p>
+     * <p>The purpose of the uploaded file. Valid values:</p>
+     * <ul>
+     * <li>SOURCE: the authoring source JSON file. This is the default value. The maximum size is 2 MiB. The file name is source.json and the media type is application/json.</li>
+     * <li>THUMBNAIL: the WebP thumbnail of the dashboard. The maximum size is 512 KiB. The file name is thumbnail.webp and the media type is image/webp.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>SOURCE</p>
+     */
+    @NameInMap("Purpose")
+    public String purpose;
+
+    /**
+     * <p>The exact size in bytes of the envelope JSON file to be uploaded. Valid values: 1 to 2097152 (2 MiB). The actual size of the uploaded file must strictly match this value.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,6 +51,14 @@ public class CreateDashboardSourceUploadRequest extends TeaModel {
     }
     public String getEndpoint() {
         return this.endpoint;
+    }
+
+    public CreateDashboardSourceUploadRequest setPurpose(String purpose) {
+        this.purpose = purpose;
+        return this;
+    }
+    public String getPurpose() {
+        return this.purpose;
     }
 
     public CreateDashboardSourceUploadRequest setSizeBytes(Integer sizeBytes) {
