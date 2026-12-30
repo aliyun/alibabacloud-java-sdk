@@ -5,10 +5,12 @@ import com.aliyun.tea.*;
 
 public class GetCAInstanceStatusRequest extends TeaModel {
     /**
-     * <p>The unique identifier of the client certificate or server-side certificate to query.</p>
+     * <p>The unique identifier of the client certificate or server certificate that you want to query.</p>
      * <blockquote>
-     * <p>Call <a href="https://help.aliyun.com/document_detail/330884.html">ListClientCertificate</a> to query the unique identifiers of all client certificates and server-side certificates.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/330884.html">ListClientCertificate</a> operation to query the unique identifiers of all client certificates and server certificates.</p>
      * </blockquote>
+     * <p>Note: You must specify at least one of the InstanceId and Identifier parameters. If neither parameter is specified, the API returns the 400 MissingParameter.instanceId/identifier error.</p>
+     * <p>By specifying the Identifier parameter of a client certificate or server certificate, you can query the status information of the private CA instance that issued the certificate.</p>
      * 
      * <strong>example:</strong>
      * <p>160ae6bb538d538c70c01f81dcf2****</p>
@@ -17,10 +19,11 @@ public class GetCAInstanceStatusRequest extends TeaModel {
     public String identifier;
 
     /**
-     * <p>The ID of the private CA instance to query.</p>
+     * <p>The ID of the private CA instance that you want to query.</p>
      * <blockquote>
-     * <p>After you purchase a private CA instance in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>, you can go to the <strong>Private Certificates</strong> page and view the <strong>details</strong> of the instance to obtain its ID.</p>
+     * <p>After you purchase a private CA instance from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>, you can obtain the ID of the private CA instance by viewing the <strong>details</strong> of the private CA instance on the <strong>Private Certificates</strong> page.</p>
      * </blockquote>
+     * <p>Note: You must specify at least one of the InstanceId and Identifier parameters. If neither parameter is specified, the API returns the 400 MissingParameter.instanceId/identifier error.</p>
      * 
      * <strong>example:</strong>
      * <p>cas-member-0hmi****</p>

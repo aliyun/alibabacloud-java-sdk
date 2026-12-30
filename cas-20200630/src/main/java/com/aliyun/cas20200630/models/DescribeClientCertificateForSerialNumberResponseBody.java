@@ -11,7 +11,7 @@ public class DescribeClientCertificateForSerialNumberResponseBody extends TeaMod
     public java.util.List<DescribeClientCertificateForSerialNumberResponseBodyCertificateList> certificateList;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>15C66C7B-671A-4297-9187-2C4477247A74</p>
@@ -42,7 +42,7 @@ public class DescribeClientCertificateForSerialNumberResponseBody extends TeaMod
 
     public static class DescribeClientCertificateForSerialNumberResponseBodyCertificateList extends TeaModel {
         /**
-         * <p>The expiration date of the certificate. The format is YYYY-MM-DD.</p>
+         * <p>The time when the certificate expires. Format: YYYY-MM-DD.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-23T16:15Z</p>
@@ -51,7 +51,7 @@ public class DescribeClientCertificateForSerialNumberResponseBody extends TeaMod
         public String afterDate;
 
         /**
-         * <p>The encryption algorithm type of the certificate. Valid values:</p>
+         * <p>The type of the encryption algorithm used for the certificate. Valid values:</p>
          * <ul>
          * <li><strong>RSA</strong>: RSA algorithm.</li>
          * <li><strong>ECC</strong>: ECC algorithm.</li>
@@ -65,7 +65,7 @@ public class DescribeClientCertificateForSerialNumberResponseBody extends TeaMod
         public String algorithm;
 
         /**
-         * <p>The issuance date of the certificate. The format is YYYY-MM-DD.</p>
+         * <p>The time when the certificate was issued. Format: YYYY-MM-DD.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-10-28T16:15Z</p>
@@ -92,8 +92,8 @@ public class DescribeClientCertificateForSerialNumberResponseBody extends TeaMod
         public String commonName;
 
         /**
-         * <p>The code of the country where the organization associated with the subordinate CA certificate that issued this certificate is located.</p>
-         * <p>For more information about country codes, see the <strong>International codes</strong> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</p>
+         * <p>The code of the country where the organization that is associated with the subordinate CA certificate that issued the certificate is located.</p>
+         * <p>For more information about country codes, see the <strong>Country codes</strong> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>CN</p>
@@ -120,7 +120,7 @@ public class DescribeClientCertificateForSerialNumberResponseBody extends TeaMod
         public Integer keySize;
 
         /**
-         * <p>The name of the city where the organization associated with the subordinate CA certificate that issued this certificate is located.</p>
+         * <p>The name of the city where the organization that is associated with the subordinate CA certificate that issued the certificate is located.</p>
          * 
          * <strong>example:</strong>
          * <p>Hangzhou</p>
@@ -138,16 +138,16 @@ public class DescribeClientCertificateForSerialNumberResponseBody extends TeaMod
         public String md5;
 
         /**
-         * <p>The name of the organization associated with the subordinate CA certificate that issued this certificate.</p>
+         * <p>The name of the organization that is associated with the subordinate CA certificate that issued the certificate.</p>
          * 
          * <strong>example:</strong>
-         * <p>Alibaba Cloud Computing Co., Ltd</p>
+         * <p>Alibaba Cloud Computing Ltd</p>
          */
         @NameInMap("Organization")
         public String organization;
 
         /**
-         * <p>The name of the department in the organization associated with the subordinate CA certificate that issued this certificate.</p>
+         * <p>The name of the department under the organization that is associated with the subordinate CA certificate that issued the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>Security</p>
@@ -156,7 +156,7 @@ public class DescribeClientCertificateForSerialNumberResponseBody extends TeaMod
         public String organizationUnit;
 
         /**
-         * <p>If this parameter is not empty, the client certificate is issued by Alibaba Cloud.</p>
+         * <p>If this parameter is not empty, it indicates that the client certificate is issued by Alibaba Cloud.</p>
          * 
          * <strong>example:</strong>
          * <p>1a83bcbb89e562885e40aa0108f5****</p>
@@ -165,17 +165,18 @@ public class DescribeClientCertificateForSerialNumberResponseBody extends TeaMod
         public String parentIdentifier;
 
         /**
-         * <p>The Subject Alternative Name (SAN) extension of the certificate, which indicates other domain names or IP addresses associated with the certificate.</p>
-         * <p>This parameter is represented as a string converted from a JSON array. Each element in the JSON array is a structure that corresponds to a SAN extension. Each SAN extension structure contains the following parameters:</p>
+         * <p>The Subject Alternative Name (SAN) extension attribute of the certificate, which indicates other domain names and IP addresses that are associated with the certificate.</p>
+         * <p>The value of this parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension.
+         * Each SAN extension struct includes the following parameters:</p>
          * <ul>
-         * <li><strong>Type</strong>: An Integer value that indicates the type of the extension. Valid values:<ul>
-         * <li><strong>1</strong>: an email address.</li>
-         * <li><strong>2</strong>: a domain name.</li>
-         * <li><strong>6</strong>: a Uniform Resource Identifier (URI).</li>
-         * <li><strong>7</strong>: an IP address.</li>
+         * <li><strong>Type</strong>: the type of the extension. This parameter is of the INTEGER type. Valid values:<ul>
+         * <li><strong>1</strong>: email address.</li>
+         * <li><strong>2</strong>: domain name.</li>
+         * <li><strong>6</strong>: Uniform Resource Identifier (URI).</li>
+         * <li><strong>7</strong>: IP address.</li>
          * </ul>
          * </li>
-         * <li><strong>Value</strong>: A String value that indicates the content of the extension.</li>
+         * <li><strong>Value</strong>: the content of the extension. This parameter is of the STRING type.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -212,8 +213,8 @@ public class DescribeClientCertificateForSerialNumberResponseBody extends TeaMod
         public String signAlgorithm;
 
         /**
-         * <p>&lt;props=&quot;china&quot;&gt;The name of the province, municipality, or autonomous region where the organization associated with the subordinate CA certificate that issued this certificate is located.
-         * &lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization associated with the subordinate CA certificate that issued this certificate is located.</p>
+         * <p>&lt;props=&quot;china&quot;&gt;The name of the province, municipality, or autonomous region where the organization that is associated with the subordinate CA certificate that issued the certificate is located.
+         * &lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization that is associated with the subordinate CA certificate that issued the certificate is located.</p>
          * 
          * <strong>example:</strong>
          * <p>Zhejiang</p>
@@ -224,8 +225,8 @@ public class DescribeClientCertificateForSerialNumberResponseBody extends TeaMod
         /**
          * <p>The status of the certificate. Valid values:</p>
          * <ul>
-         * <li><strong>ISSUE</strong>: issued.</li>
-         * <li><strong>REVOKE</strong>: revoked.</li>
+         * <li><strong>ISSUE</strong>: The certificate is issued.</li>
+         * <li><strong>REVOKE</strong>: The certificate is revoked.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -235,19 +236,19 @@ public class DescribeClientCertificateForSerialNumberResponseBody extends TeaMod
         public String status;
 
         /**
-         * <p>The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The DN contains the following information:</p>
+         * <p>The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:</p>
          * <ul>
-         * <li><strong>C</strong>: The country.</li>
-         * <li><strong>O</strong>: The organization.</li>
-         * <li><strong>OU</strong>: The department.</li>
-         * <li><strong>L</strong>: The city.
-         * &lt;props=&quot;china&quot;&gt;- <strong>ST</strong>: The province, municipality, or autonomous region.
-         * &lt;props=&quot;intl&quot;&gt;- <strong>ST</strong>: The province or state.</li>
-         * <li><strong>CN</strong>: The common name.</li>
+         * <li><strong>C</strong>: the country.</li>
+         * <li><strong>O</strong>: the organization.</li>
+         * <li><strong>OU</strong>: the organizational unit.</li>
+         * <li><strong>L</strong>: the locality.
+         * &lt;props=&quot;china&quot;&gt;- <strong>ST</strong>: the province, municipality, or autonomous region.
+         * &lt;props=&quot;intl&quot;&gt;- <strong>ST</strong>: the province or state.</li>
+         * <li><strong>CN</strong>: the common name.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>C=CN,O=Alibaba Cloud Computing Co., Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun</p>
+         * <p>C=CN,O=Alibaba Cloud Computing Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun</p>
          */
         @NameInMap("SubjectDN")
         public String subjectDN;

@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class CreateClientCertificateRequest extends TeaModel {
     /**
-     * <p>The expiration time of the client certificate in timestamp format. Unit: seconds.</p>
+     * <p>The expiration time of the client certificate. The value is a UNIX timestamp. Unit: seconds.</p>
      * <blockquote>
-     * <p>The <strong>BeforeTime</strong> and <strong>AfterTime</strong> parameters must both be empty or both be specified.</p>
+     * <p>The <strong>BeforeTime</strong> and <strong>AfterTime</strong> parameters must be both empty or both specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,19 +17,19 @@ public class CreateClientCertificateRequest extends TeaModel {
     public Long afterTime;
 
     /**
-     * <p>The key algorithm of the client certificate. The key algorithm is in the format of <code>&lt;encryption algorithm&gt;_&lt;key length&gt;</code>. Valid values:</p>
+     * <p>The key algorithm of the client certificate. The key algorithm is in the <code>&lt;Encryption algorithm&gt;_&lt;Key length&gt;</code> format. Valid values:</p>
      * <ul>
-     * <li><strong>RSA_1024</strong>: The signature algorithm is Sha256WithRSA.</li>
-     * <li><strong>RSA_2048</strong>: The signature algorithm is Sha256WithRSA.</li>
-     * <li><strong>RSA_4096</strong>: The signature algorithm is Sha256WithRSA.</li>
-     * <li><strong>ECC_256</strong>: The signature algorithm is Sha256WithECDSA.</li>
-     * <li><strong>ECC_384</strong>: The signature algorithm is Sha256WithECDSA.</li>
-     * <li><strong>ECC_512</strong>: The signature algorithm is Sha256WithECDSA.</li>
-     * <li><strong>SM2_256</strong>: The signature algorithm is SM3WithSM2.</li>
+     * <li><strong>RSA_1024</strong>: Corresponds to the Sha256WithRSA signature algorithm.</li>
+     * <li><strong>RSA_2048</strong>: Corresponds to the Sha256WithRSA signature algorithm.</li>
+     * <li><strong>RSA_4096</strong>: Corresponds to the Sha256WithRSA signature algorithm.</li>
+     * <li><strong>ECC_256</strong>: Corresponds to the Sha256WithECDSA signature algorithm.</li>
+     * <li><strong>ECC_384</strong>: Corresponds to the Sha256WithECDSA signature algorithm.</li>
+     * <li><strong>ECC_512</strong>: Corresponds to the Sha256WithECDSA signature algorithm.</li>
+     * <li><strong>SM2_256</strong>: Corresponds to the SM3WithSM2 signature algorithm.</li>
      * </ul>
-     * <p>The encryption algorithm of the client certificate must be the same as that of the sub-CA certificate, but the key length can be different. For example, if the key algorithm of the sub-CA certificate is RSA_2048, the key algorithm of the client certificate must be RSA_1024, RSA_2048, or RSA_4096.</p>
+     * <p>The encryption algorithm of the client certificate must be the same as that of the subordinate CA certificate, but the key length can be different. For example, if the key algorithm of the subordinate CA certificate is RSA_2048, the key algorithm of the client certificate must be RSA_1024, RSA_2048, or RSA_4096.</p>
      * <blockquote>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/465954.html">DescribeCACertificate</a> to query the key algorithm of the sub-CA certificate.</p>
+     * <p>You can call <a href="https://help.aliyun.com/document_detail/465954.html">DescribeCACertificate</a> to query the key algorithm of the subordinate CA certificate.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -48,8 +48,7 @@ public class CreateClientCertificateRequest extends TeaModel {
     public String aliasName;
 
     /**
-     * <p>The asynchronous processing flag. If the value is set to &quot;true&quot;, the backend service issues the certificate asynchronously.
-     * After the request is submitted, you can call the ListClientCertificate operation to obtain the latest certificate.</p>
+     * <p>The asynchronous processing flag. If you set this parameter to true, the backend service applies for the certificate asynchronously. After the request is submitted, you can call the ListClientCertificate operation to obtain the latest certificate.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -58,9 +57,9 @@ public class CreateClientCertificateRequest extends TeaModel {
     public Boolean asynchronousFlag;
 
     /**
-     * <p>The issuance time of the client certificate in timestamp format. Default value: the time when you call this operation. Unit: seconds.</p>
+     * <p>The issuance time of the client certificate. The value is a UNIX timestamp. The default value is the time when you call this operation. Unit: seconds.</p>
      * <blockquote>
-     * <p>The <strong>BeforeTime</strong> and <strong>AfterTime</strong> parameters must both be empty or both be specified.</p>
+     * <p>The <strong>BeforeTime</strong> and <strong>AfterTime</strong> parameters must be both empty or both specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -70,16 +69,16 @@ public class CreateClientCertificateRequest extends TeaModel {
     public Long beforeTime;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. The value is generated by the client and must be unique across different requests. The value can contain up to 64 ASCII characters and cannot contain non-ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
-     * <p>XXX</p>
+     * <p>create-client-cert-20261110-3a8f6c1d</p>
      */
     @NameInMap("ClientToken")
     public String clientToken;
 
     /**
-     * <p>The name of the certificate subject. The subject of a client authentication (ClientAuth) certificate is typically a person, company, organization, or application. Specify the common name of the subject. For example, John Doe, Alibaba, Alibaba Cloud Crypto Platform, or Tmall Genie.</p>
+     * <p>The name of the certificate subject. The subject of a client authentication certificate is typically a natural person, company, organization, or application. Enter the common name of the subject. Examples: Zhang San, Alibaba, Alibaba Cloud Cryptography Platform, and Tmall Genie.</p>
      * 
      * <strong>example:</strong>
      * <p>aliyun</p>
@@ -88,7 +87,7 @@ public class CreateClientCertificateRequest extends TeaModel {
     public String commonName;
 
     /**
-     * <p>The country. Default value: CN.</p>
+     * <p>The country or region. Default value: CN.</p>
      * 
      * <strong>example:</strong>
      * <p>CN</p>
@@ -107,18 +106,18 @@ public class CreateClientCertificateRequest extends TeaModel {
 
     /**
      * <p>The validity period of the client certificate. Unit: days.
-     * The <strong>Days</strong>, <strong>BeforeTime</strong>, and <strong>AfterTime</strong> parameters cannot all be empty, and the <strong>BeforeTime</strong> and <strong>AfterTime</strong> parameters must both be empty or both be specified. The following rules apply:</p>
+     * The <strong>Days</strong>, <strong>BeforeTime</strong>, and <strong>AfterTime</strong> parameters cannot be left empty at the same time. The <strong>BeforeTime</strong> and <strong>AfterTime</strong> parameters must be both empty or both specified. The configuration instructions are as follows:</p>
      * <ul>
-     * <li>If you set the <strong>Days</strong> parameter, you can optionally set both <strong>BeforeTime</strong> and <strong>AfterTime</strong> or leave them empty.</li>
-     * <li>If you do not set the <strong>Days</strong> parameter, you must set both <strong>BeforeTime</strong> and <strong>AfterTime</strong>.</li>
+     * <li>If you specify the <strong>Days</strong> parameter, you can choose to specify both the <strong>BeforeTime</strong> and <strong>AfterTime</strong> parameters or leave them empty.</li>
+     * <li>If you do not specify the <strong>Days</strong> parameter, you must specify both the <strong>BeforeTime</strong> and <strong>AfterTime</strong> parameters.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>If you set <strong>Days</strong>, <strong>BeforeTime</strong>, and <strong>AfterTime</strong> at the same time, the validity period is determined by the <strong>Days</strong> parameter.</li>
+     * <li>If you specify the <strong>Days</strong>, <strong>BeforeTime</strong>, and <strong>AfterTime</strong> parameters at the same time, the validity period of the client certificate is subject to the value of the <strong>Days</strong> parameter.</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>The validity period of the client certificate cannot exceed that of the sub-CA certificate. You can call <a href="https://help.aliyun.com/document_detail/465954.html">DescribeCACertificate</a> to query the validity period of the sub-CA certificate.</li>
+     * <li>The validity period of the client certificate cannot exceed the validity period of the subordinate CA certificate. You can call <a href="https://help.aliyun.com/document_detail/465954.html">DescribeCACertificate</a> to view the validity period of the subordinate CA certificate.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -128,10 +127,10 @@ public class CreateClientCertificateRequest extends TeaModel {
     public Integer days;
 
     /**
-     * <p>Specifies whether to include the Certificate Revocation List (CRL) address. Valid values:</p>
+     * <p>Specifies whether to include the Certificate Revocation List (CRL) URL. Valid values:</p>
      * <ul>
-     * <li>0: No.</li>
-     * <li>1: Yes.</li>
+     * <li><strong>0</strong>: No.</li>
+     * <li><strong>1</strong>: Yes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -155,8 +154,7 @@ public class CreateClientCertificateRequest extends TeaModel {
     public Integer immediately;
 
     /**
-     * <p>The name of the city where the certificate organization is located. Chinese and English characters are supported.
-     * Default value: the city of the sub-CA certificate that issues this certificate.</p>
+     * <p>The name of the city where the organization is located. Chinese and English characters are supported. The default value is the name of the city where the organization of the subordinate CA certificate that issues the certificate is located.</p>
      * 
      * <strong>example:</strong>
      * <p>Hangzhou</p>
@@ -165,7 +163,7 @@ public class CreateClientCertificateRequest extends TeaModel {
     public String locality;
 
     /**
-     * <p>The validity period of the certificate. Unit: months.</p>
+     * <p>The purchase duration of the certificate. Unit: months.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -174,7 +172,7 @@ public class CreateClientCertificateRequest extends TeaModel {
     public Integer months;
 
     /**
-     * <p>The organization name. Default value: Alibaba Inc.</p>
+     * <p>The name of the organization. Default value: Alibaba Inc.</p>
      * 
      * <strong>example:</strong>
      * <p>Alibaba Cloud</p>
@@ -183,7 +181,7 @@ public class CreateClientCertificateRequest extends TeaModel {
     public String organization;
 
     /**
-     * <p>The department name. Default value: Aliyun CDN.</p>
+     * <p>The name of the organizational unit. Default value: Aliyun CDN.</p>
      * 
      * <strong>example:</strong>
      * <p>IT</p>
@@ -192,9 +190,9 @@ public class CreateClientCertificateRequest extends TeaModel {
     public String organizationUnit;
 
     /**
-     * <p>The unique identifier of the sub-CA certificate that issues this certificate. The Private Certificate Authority instance (PrivateCaInstanceId) bound to the sub-CA must be in a valid and unexpired state.</p>
+     * <p>The unique identifier of the subordinate CA certificate that issues the certificate. The private CA instance (PrivateCaInstanceId) bound to the subordinate CA must be valid and not expired.</p>
      * <blockquote>
-     * <p>You can call [DescribeCACertificateList] to query the unique identifier of the sub-CA certificate.</p>
+     * <p>You can call [DescribeCACertificateList] to query the unique identifier of the subordinate CA certificate.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -204,7 +202,7 @@ public class CreateClientCertificateRequest extends TeaModel {
     public String parentIdentifier;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-aek****wia</p>
@@ -213,9 +211,9 @@ public class CreateClientCertificateRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The Subject Alternative Name (SAN) type supported by the client certificate. Valid values:</p>
+     * <p>The type of the Subject Alternative Name (SAN) extension supported by the client certificate. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: email address.</li>
+     * <li><strong>1</strong>: Email address.</li>
      * <li><strong>6</strong>: Uniform Resource Identifier (URI).</li>
      * </ul>
      * 
@@ -226,7 +224,7 @@ public class CreateClientCertificateRequest extends TeaModel {
     public Integer sanType;
 
     /**
-     * <p>The specific SAN extension information of the client certificate. You can enter multiple SAN values separated by commas (,).</p>
+     * <p>The specific extension information of the client certificate. You can specify multiple extensions. Separate multiple extensions with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:somebody@example.com">somebody@example.com</a></p>
@@ -235,8 +233,8 @@ public class CreateClientCertificateRequest extends TeaModel {
     public String sanValue;
 
     /**
-     * <p>&lt;props=&quot;china&quot;&gt;The name of the province, municipality, or autonomous region where the certificate organization is located. Chinese and English characters are supported. Default value: the province, municipality, or autonomous region of the sub-CA certificate that issues this certificate.
-     * &lt;props=&quot;intl&quot;&gt;The name of the province or state where the certificate organization is located. Chinese and English characters are supported. Default value: the province or state of the sub-CA certificate that issues this certificate.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;The name of the province, municipality, or autonomous region where the organization is located. Chinese and English characters are supported. The default value is the name of the province, municipality, or autonomous region where the organization of the subordinate CA certificate that issues the certificate is located.
+     * &lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization is located. Chinese and English characters are supported. The default value is the name of the province or state where the organization of the subordinate CA certificate that issues the certificate is located.</p>
      * 
      * <strong>example:</strong>
      * <p>Zhejiang</p>
@@ -245,13 +243,13 @@ public class CreateClientCertificateRequest extends TeaModel {
     public String state;
 
     /**
-     * <p>The tag list.</p>
+     * <p>The list of tags.</p>
      */
     @NameInMap("Tags")
     public java.util.List<CreateClientCertificateRequestTags> tags;
 
     /**
-     * <p>The validity period of the certificate. Unit: years.</p>
+     * <p>The purchase duration of the certificate. Unit: years.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>

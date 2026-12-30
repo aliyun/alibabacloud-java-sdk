@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DeleteClientCertificateRequest extends TeaModel {
     /**
-     * <p>The unique identifier of the client or server-side certificate to delete. The certificate must be in the <strong>REVOKE</strong> state.</p>
+     * <p>The unique identifier of the client certificate or server certificate to be deleted. The current status of the certificate must be <strong>REVOKE</strong>.</p>
      * <blockquote>
-     * <p>Call <a href="https://help.aliyun.com/document_detail/465990.html">ListClientCertificate</a> to query the unique identifiers and current states of all client and server-side certificates.</p>
+     * <p>You can call <a href="https://help.aliyun.com/document_detail/465990.html">ListClientCertificate</a> to query the unique identifiers and current statuses of all client certificates and server certificates.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

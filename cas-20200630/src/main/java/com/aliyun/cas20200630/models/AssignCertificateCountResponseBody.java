@@ -14,7 +14,7 @@ public class AssignCertificateCountResponseBody extends TeaModel {
     public Integer certCount;
 
     /**
-     * <p>The number of free certificates in the current year.</p>
+     * <p>The number of free certificates for the current year. <strong>[Deprecated]</strong></p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

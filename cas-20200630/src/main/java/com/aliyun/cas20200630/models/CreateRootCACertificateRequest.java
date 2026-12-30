@@ -5,24 +5,17 @@ import com.aliyun.tea.*;
 
 public class CreateRootCACertificateRequest extends TeaModel {
     /**
-     * <p>The key algorithm of the root CA certificate. The key algorithm is in the <code>&lt;encryption algorithm&gt;_&lt;key length&gt;</code> format. Valid values:</p>
+     * <p>The key algorithm type of the root CA certificate. The key algorithm is represented in the <code>&lt;Encryption algorithm&gt;_&lt;Key length&gt;</code> format. Valid values:</p>
      * <ul>
-     * <li><p><strong>RSA_1024</strong>: The corresponding signature algorithm is Sha256WithRSA.</p>
-     * </li>
-     * <li><p><strong>RSA_2048</strong>: The corresponding signature algorithm is Sha256WithRSA.</p>
-     * </li>
-     * <li><p><strong>RSA_4096</strong>: The corresponding signature algorithm is Sha256WithRSA.</p>
-     * </li>
-     * <li><p><strong>ECC_256</strong>: The corresponding signature algorithm is Sha256WithECDSA.</p>
-     * </li>
-     * <li><p><strong>ECC_384</strong>: The corresponding signature algorithm is Sha256WithECDSA.</p>
-     * </li>
-     * <li><p><strong>ECC_512</strong>: The corresponding signature algorithm is Sha256WithECDSA.</p>
-     * </li>
-     * <li><p><strong>SM2_256</strong>: The corresponding signature algorithm is SM3WithSM2.</p>
-     * </li>
+     * <li><strong>RSA_1024</strong>: The corresponding signature algorithm is Sha256WithRSA.</li>
+     * <li><strong>RSA_2048</strong>: The corresponding signature algorithm is Sha256WithRSA.</li>
+     * <li><strong>RSA_4096</strong>: The corresponding signature algorithm is Sha256WithRSA.</li>
+     * <li><strong>ECC_256</strong>: The corresponding signature algorithm is Sha256WithECDSA.</li>
+     * <li><strong>ECC_384</strong>: The corresponding signature algorithm is Sha256WithECDSA.</li>
+     * <li><strong>ECC_512</strong>: The corresponding signature algorithm is Sha256WithECDSA.</li>
+     * <li><strong>SM2_256</strong>: The corresponding signature algorithm is SM3WithSM2.</li>
      * </ul>
-     * <p>The encryption algorithm of the root CA certificate must be the same as the <strong>Certificate Algorithm</strong> of the private root CA that you purchased. For example, if you set <strong>Certificate Algorithm</strong> to <strong>RSA</strong> when you purchase a private root CA, the key algorithm of the root CA certificate must be <strong>RSA_1024</strong>, <strong>RSA_2048</strong>, or <strong>RSA_4096</strong>.</p>
+     * <p>The encryption algorithm of the root CA certificate must be the same as the <strong>certificate algorithm</strong> of the private root CA that you purchased. Example: If you select <strong>RSA</strong> as the <strong>certificate algorithm</strong> when you purchase a private root CA, the key algorithm of the root CA certificate must be <strong>RSA_1024</strong>, <strong>RSA_2048</strong>, or <strong>RSA_4096</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>RSA_2048</p>
@@ -31,10 +24,10 @@ public class CreateRootCACertificateRequest extends TeaModel {
     public String algorithm;
 
     /**
-     * <p>A client token to ensure the idempotence of the request.</p>
-     * <p>Generate a unique value for this parameter from your client. The token supports only ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request.</p>
+     * <p>You can generate a parameter value from your client to ensure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system uses the <strong>RequestId</strong> of the request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> may be different for each request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -44,7 +37,7 @@ public class CreateRootCACertificateRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The common name or abbreviation of the organization. Supports Chinese characters and letters.</p>
+     * <p>The common name or abbreviation of the organization. Chinese and English characters are supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,8 +47,8 @@ public class CreateRootCACertificateRequest extends TeaModel {
     public String commonName;
 
     /**
-     * <p>The two-letter uppercase code of the country or region where the organization is located. For example, <strong>CN</strong> indicates China and <strong>US</strong> indicates the United States.</p>
-     * <p>For more information about country codes, see the <strong>Country codes</strong> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</p>
+     * <p>The code of the country or region where the organization is located, represented by a two-letter uppercase English abbreviation. For example, <strong>CN</strong> indicates China, and <strong>US</strong> indicates the United States.</p>
+     * <p>For more information about country codes, see the <strong>Country code</strong> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>CN</p>
@@ -64,7 +57,7 @@ public class CreateRootCACertificateRequest extends TeaModel {
     public String countryCode;
 
     /**
-     * <p>The name of the city where the organization is located. Supports Chinese characters and letters.</p>
+     * <p>The name of the city where the organization is located. Chinese and English characters are supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -74,7 +67,7 @@ public class CreateRootCACertificateRequest extends TeaModel {
     public String locality;
 
     /**
-     * <p>The name of the organization for the root CA certificate. This is typically your company or enterprise name. Supports Chinese characters and letters.</p>
+     * <p>The name of the organization associated with the root CA certificate, which corresponds to your enterprise or institution. Chinese and English characters are supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -84,7 +77,7 @@ public class CreateRootCACertificateRequest extends TeaModel {
     public String organization;
 
     /**
-     * <p>The name of the department or branch in the organization. Supports Chinese characters and letters.</p>
+     * <p>The name of the department or branch under the organization. Chinese and English characters are supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -103,7 +96,8 @@ public class CreateRootCACertificateRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>&lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization is located. Supports Chinese characters and letters.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;The name of the province, municipality, or autonomous region where the organization is located. Chinese and English characters are supported.
+     * &lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization is located. Chinese and English characters are supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -113,7 +107,7 @@ public class CreateRootCACertificateRequest extends TeaModel {
     public String state;
 
     /**
-     * <p>A list of tags.</p>
+     * <p>The list of tags.</p>
      */
     @NameInMap("Tags")
     public java.util.List<CreateRootCACertificateRequestTags> tags;
@@ -121,7 +115,7 @@ public class CreateRootCACertificateRequest extends TeaModel {
     /**
      * <p>The validity period of the root CA certificate. Unit: years.</p>
      * <blockquote>
-     * <p>Set the validity period to 5 to 10 years.</p>
+     * <p>Set this parameter to a value from 5 to 10.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

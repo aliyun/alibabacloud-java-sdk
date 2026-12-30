@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AssignCertificateCountRequest extends TeaModel {
     /**
-     * <p>The identifier of the CA certificate.</p>
+     * <p>The identifier of the CA certificate. Only end-entity (SUB_ROOT) CA instances are accepted. You can call the ListPcaCaCertificate operation to obtain a list of valid CAs that contain IssuerIdentifier. Required: You must specify at least one of Id and CaIdentifier. If neither is specified, the API returns MissingParameter.Id/CaIdentifier (400).</p>
      * 
      * <strong>example:</strong>
      * <p>1f0167b4-ee84-XXX-49bc4d39fa68</p>
@@ -14,7 +14,7 @@ public class AssignCertificateCountRequest extends TeaModel {
     public String caIdentifier;
 
     /**
-     * <p>The total number of certificate records.</p>
+     * <p>The total number of certificate records. If this parameter is not specified, the API returns MissingParameter.CertTotalCount (400).</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -23,7 +23,7 @@ public class AssignCertificateCountRequest extends TeaModel {
     public Integer certTotalCount;
 
     /**
-     * <p>The ID of the data source to which the certificate belongs.</p>
+     * <p>The ID of the data source to which the certificate belongs. Required: You must specify at least one of Id and CaIdentifier. If neither is specified, the API returns MissingParameter.Id/CaIdentifier (400).</p>
      * 
      * <strong>example:</strong>
      * <p>33285</p>

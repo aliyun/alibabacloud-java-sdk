@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeCACertificateListResponseBody extends TeaModel {
     /**
-     * <p>The list of CA certificate details.</p>
+     * <p>The details of the CA certificates.</p>
      */
     @NameInMap("CertificateList")
     public java.util.List<DescribeCACertificateListResponseBodyCertificateList> certificateList;
 
     /**
-     * <p>The page number of the current page.</p>
+     * <p>The page number of the returned page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of CA certificates per page.</p>
+     * <p>The number of CA certificates returned per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -47,7 +47,7 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
     public Integer showSize;
 
     /**
-     * <p>The total number of root CA certificates and subordinate CA certificates.</p>
+     * <p>The total number of root and subordinate CA certificates returned.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -110,7 +110,7 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
 
     public static class DescribeCACertificateListResponseBodyCertificateList extends TeaModel {
         /**
-         * <p>The expiration date of the CA certificate. The value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The expiration date of the CA certificate. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1665819958000</p>
@@ -121,9 +121,9 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
         /**
          * <p>The encryption algorithm type of the CA certificate. Valid values:</p>
          * <ul>
-         * <li><strong>RSA</strong>: RSA algorithm.</li>
-         * <li><strong>ECC</strong>: ECC algorithm.</li>
-         * <li><strong>SM2</strong>: SM2 (Chinese national cryptographic) algorithm.</li>
+         * <li><strong>RSA</strong>: RSA algorithm</li>
+         * <li><strong>ECC</strong>: ECC algorithm</li>
+         * <li><strong>SM2</strong>: SM2 algorithm</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -133,7 +133,7 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
         public String algorithm;
 
         /**
-         * <p>The instance alias.</p>
+         * <p>The alias of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>Aliyun_CA</p>
@@ -142,7 +142,7 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
         public String alias;
 
         /**
-         * <p>The issuance date of the CA certificate. The value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The issuance date of the CA certificate. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1634283958000</p>
@@ -153,8 +153,8 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
         /**
          * <p>The type of the CA certificate. Valid values:</p>
          * <ul>
-         * <li><strong>ROOT</strong>: root CA certificate.</li>
-         * <li><strong>SUB_ROOT</strong>: subordinate CA certificate.</li>
+         * <li><strong>ROOT</strong>: root CA certificate</li>
+         * <li><strong>SUB_ROOT</strong>: subordinate CA certificate</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -174,7 +174,7 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
 
         /**
          * <p>The country code of the organization associated with the CA certificate.</p>
-         * <p>For more information about country codes, see the <strong>International codes</strong> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</p>
+         * <p>For more information about country codes, see the <strong>Country codes</strong> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>CN</p>
@@ -183,10 +183,10 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
         public String countryCode;
 
         /**
-         * <p>Indicates whether the instance is a complimentary instance. Valid values:</p>
+         * <p>Specifies whether the instance is a free instance. Valid values:</p>
          * <ul>
-         * <li>0: No.</li>
-         * <li>1: Yes.</li>
+         * <li>0: no</li>
+         * <li>1: yes</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -235,13 +235,13 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
          * <p>The name of the organization associated with the CA certificate.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云计算有限公司</p>
+         * <p>Alibaba Cloud Computing Ltd</p>
          */
         @NameInMap("Organization")
         public String organization;
 
         /**
-         * <p>The name of the department within the organization associated with the CA certificate.</p>
+         * <p>The name of the department under the organization associated with the CA certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>Security</p>
@@ -250,9 +250,18 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
         public String organizationUnit;
 
         /**
-         * <p>The unique identifier of the root CA certificate that issued this CA certificate.</p>
+         * <p>The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        @NameInMap("OwnerUserId")
+        public Long ownerUserId;
+
+        /**
+         * <p>The unique identifier of the root CA certificate that issued the CA certificate.</p>
          * <blockquote>
-         * <p>This parameter is returned only when <strong>CertificateType</strong> is <strong>SUB_ROOT</strong> (subordinate CA certificate).</p>
+         * <p>This parameter is returned only when <strong>CertificateType</strong> is set to <strong>SUB_ROOT</strong>, which indicates a subordinate CA certificate.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -271,7 +280,7 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The Subject Alternative Names (SANs) of the certificate.</p>
+         * <p>The subject alternative names (SANs) of the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -319,8 +328,8 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
         /**
          * <p>The status of the CA certificate. Valid values:</p>
          * <ul>
-         * <li><strong>ISSUE</strong>: The certificate is issued normally.</li>
-         * <li><strong>REVOKE</strong>: The certificate has been revoked.</li>
+         * <li><strong>ISSUE</strong>: The certificate is normally issued.</li>
+         * <li><strong>REVOKE</strong>: The certificate is revoked.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -330,26 +339,26 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The Distinguished Name (DN) attribute of the CA certificate, which represents the subject of the certificate. It contains the following information:</p>
+         * <p>The distinguished name (DN) attribute of the CA certificate, which indicates the subject of the certificate. The attribute includes the following information:</p>
          * <ul>
-         * <li><strong>C</strong>: The country code of the organization.</li>
-         * <li><strong>O</strong>: The name of the organization.</li>
-         * <li><strong>OU</strong>: The department within the organization.</li>
-         * <li><strong>L</strong>: The city where the organization is located.</li>
-         * <li><strong>CN</strong>: The common name or abbreviation of the organization.</li>
+         * <li><strong>C</strong>: the country code of the organization.</li>
+         * <li><strong>O</strong>: the name of the organization.</li>
+         * <li><strong>OU</strong>: the department under the organization.</li>
+         * <li><strong>L</strong>: the city where the organization is located.</li>
+         * <li><strong>CN</strong>: the common name or abbreviation of the organization.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>C=CN,O=阿里云计算有限公司,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun</p>
+         * <p>C=CN,O=Alibaba Cloud Computing Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun</p>
          */
         @NameInMap("SubjectDN")
         public String subjectDN;
 
         /**
-         * <p>Indicates whether the instance is a trial instance. Valid values:</p>
+         * <p>Specifies whether the instance is a trial instance. Valid values:</p>
          * <ul>
-         * <li>0: No.</li>
-         * <li>1: Yes.</li>
+         * <li>0: no</li>
+         * <li>1: yes</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -491,6 +500,14 @@ public class DescribeCACertificateListResponseBody extends TeaModel {
         }
         public String getOrganizationUnit() {
             return this.organizationUnit;
+        }
+
+        public DescribeCACertificateListResponseBodyCertificateList setOwnerUserId(Long ownerUserId) {
+            this.ownerUserId = ownerUserId;
+            return this;
+        }
+        public Long getOwnerUserId() {
+            return this.ownerUserId;
         }
 
         public DescribeCACertificateListResponseBodyCertificateList setParentIdentifier(String parentIdentifier) {

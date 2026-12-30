@@ -7,9 +7,9 @@ public class DescribeCACertificateListRequest extends TeaModel {
     /**
      * <p>The current status of the CA. Valid values:</p>
      * <ul>
-     * <li>issue: enabled.</li>
-     * <li>forbidden: disabled.</li>
-     * <li>revoke: revoked.</li>
+     * <li>issue: enabled</li>
+     * <li>forbidden: disabled</li>
+     * <li>revoke: revoked</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -21,9 +21,9 @@ public class DescribeCACertificateListRequest extends TeaModel {
     /**
      * <p>The type of the CA. Valid values:</p>
      * <ul>
-     * <li>root: root CA.</li>
-     * <li>subRoot: subordinate CA.</li>
-     * <li>externalCa: externally imported CA.</li>
+     * <li>root: root CA</li>
+     * <li>subRoot: subordinate CA</li>
+     * <li>externalCa: externally imported CA</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class DescribeCACertificateListRequest extends TeaModel {
     public String certType;
 
     /**
-     * <p>The page number of the current page in a paging query. Settings: specify the desired page number. Default value: <strong>1</strong>.</p>
+     * <p>The page number of the current page. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -44,7 +44,7 @@ public class DescribeCACertificateListRequest extends TeaModel {
     /**
      * <p>The unique identifier of the CA certificate.</p>
      * <blockquote>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/328095.html">DescribeCACertificateList</a> to query the unique identifiers of all CA certificates.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/328095.html">DescribeCACertificateList</a> operation to query the unique identifiers of all CA certificates.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -54,11 +54,11 @@ public class DescribeCACertificateListRequest extends TeaModel {
     public String identifier;
 
     /**
-     * <p>The issuing authority of the CA. Valid values:</p>
+     * <p>The issuer of the CA. Valid values:</p>
      * <ul>
-     * <li>local: private certificate.</li>
-     * <li>iTrusChina: compliance CA.</li>
-     * <li>external: externally imported.</li>
+     * <li>local: private certificate</li>
+     * <li>iTrusChina: compliant CA</li>
+     * <li>external: externally imported</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -68,7 +68,7 @@ public class DescribeCACertificateListRequest extends TeaModel {
     public String issuerType;
 
     /**
-     * <p>The resource group ID. You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/2716559.html">ListResources</a> operation.</p>
+     * <p>The ID of the resource group. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2716559.html">ListResources</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-ae******4wia</p>
@@ -77,7 +77,7 @@ public class DescribeCACertificateListRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The number of CA certificates per page in a paging query. Settings: specify the desired number of entries per page. Default value: <strong>20</strong>.</p>
+     * <p>The number of CA certificates to return on each page. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -86,9 +86,9 @@ public class DescribeCACertificateListRequest extends TeaModel {
     public Integer showSize;
 
     /**
-     * <p>The time-based validity status of the CA. Valid values:</p>
+     * <p>The validity status of the CA. Valid values:</p>
      * <ul>
-     * <li>valid: The CA is within its validity period.</li>
+     * <li>valid: The CA is within the validity period.</li>
      * <li>notValid: The CA has expired.</li>
      * </ul>
      * 

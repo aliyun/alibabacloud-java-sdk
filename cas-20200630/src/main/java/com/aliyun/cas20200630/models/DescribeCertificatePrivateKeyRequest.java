@@ -5,11 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeCertificatePrivateKeyRequest extends TeaModel {
     /**
-     * <p>The password to encrypt the private key. The password can contain uppercase letters, lowercase letters, digits, and special characters, such as <code>,.+-_#</code>. The maximum length is 32 bytes.</p>
+     * <p>The password used to encrypt the private key. It can contain uppercase letters, lowercase letters, digits, and special characters such as <code>,</code>, <code>.</code>, <code>+</code>, <code>-</code>, <code>_</code>, and <code>#</code>. The maximum length is 32 bytes.</p>
      * <blockquote>
-     * <p>Warning: </p>
+     * <p>Warning:  Remember the password that you specify. You will need this password to decrypt the private key in encrypted format. If you forget the password, you cannot decrypt the private key obtained in this call, and you must call this operation again.</p>
      * </blockquote>
-     * <p>Remember the password you set. You need this password to decrypt the encrypted private key. If you forget the password, you cannot decrypt the private key that you get from this API call. You must call this API again to get a new encrypted key.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -19,10 +18,12 @@ public class DescribeCertificatePrivateKeyRequest extends TeaModel {
     public String encryptedCode;
 
     /**
-     * <p>The unique identifier of the client or server-side certificate for which you want to get the private key.</p>
+     * <p>The unique identifier of the client certificate or server certificate whose private key you want to retrieve.</p>
      * <blockquote>
-     * <p>Call <a href="https://help.aliyun.com/document_detail/465990.html">ListClientCertificate</a> to query the unique identifiers of all client and server-side certificates.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/465990.html">ListClientCertificate</a> operation to query the unique identifiers of all client and server certificates.</p>
      * </blockquote>
+     * <p>END_ENTITY certificates are not supported by this operation. If you pass the identifier of an END_ENTITY certificate, NotFound is returned.
+     * The private keys of some CLIENT or SERVER certificates cannot be exported due to isolation policies. In this case, OperationDenied.NotSupport is returned. We recommend that you filter out END_ENTITY certificates based on the CertificateType parameter in the response of the ListClientCertificate operation before you call this operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -38,7 +38,7 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
     public String requestId;
 
     /**
-     * <p>The number of records to display per page. Default value: 50.</p>
+     * <p>Specifies the number of records to display on each page. Default value: 50.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -110,7 +110,7 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
 
     public static class DescribePcaAndExternalCACertificateListResponseBodyCertificateList extends TeaModel {
         /**
-         * <p>The certificate expiration time. The value is a timestamp in milliseconds.</p>
+         * <p>The expiration time of the certificate. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1787539908871</p>
@@ -119,7 +119,7 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
         public Long afterDate;
 
         /**
-         * <p>The certificate ID.</p>
+         * <p>The ID of the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>RSA</p>
@@ -128,7 +128,7 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
         public String algorithm;
 
         /**
-         * <p>The certificate issuance time. The value is a timestamp in milliseconds.</p>
+         * <p>The issuance time of the certificate. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1787539908871</p>
@@ -137,7 +137,7 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
         public Long beforeDate;
 
         /**
-         * <p>The certificate type.</p>
+         * <p>The type of the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>SUB_ROOT</p>
@@ -164,7 +164,7 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
         public String countryCode;
 
         /**
-         * <p>The certificate ID.</p>
+         * <p>The ID of the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>05e148d8d3ecc9976d9ecd2b2f25****</p>
@@ -173,7 +173,7 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
         public String identifier;
 
         /**
-         * <p>The size of the certificate key. Unit: GB.</p>
+         * <p>The size of the certificate key, in GB.</p>
          * 
          * <strong>example:</strong>
          * <p>2048</p>
@@ -200,16 +200,16 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
         public String md5;
 
         /**
-         * <p>The certificate organization.</p>
+         * <p>The organization of the certificate.</p>
          * 
          * <strong>example:</strong>
-         * <p>Alibaba Cloud Computing Co., Ltd</p>
+         * <p>Alibaba Cloud Computing Ltd</p>
          */
         @NameInMap("Organization")
         public String organization;
 
         /**
-         * <p>The certification authority that issued the certificate.</p>
+         * <p>The certificate issuer.</p>
          * 
          * <strong>example:</strong>
          * <p>Security</p>
@@ -218,7 +218,16 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
         public String organizationUnit;
 
         /**
-         * <p>The parent certificate ID.</p>
+         * <p>The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        @NameInMap("OwnerUserId")
+        public Long ownerUserId;
+
+        /**
+         * <p>The ID of the parent certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>1a83bcbb89e562885e40aa0108f5****</p>
@@ -254,7 +263,7 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
         public String sha2;
 
         /**
-         * <p>The certificate signature algorithm. Valid values:</p>
+         * <p>The signature algorithm of the certificate. Valid values:</p>
          * <ul>
          * <li><strong>prefix</strong>: Prefix match.</li>
          * <li><strong>match</strong>: Exact match.</li>
@@ -271,8 +280,8 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
          * <p>The certificate state. Valid values:</p>
          * <ul>
          * <li><strong>success</strong>: Effective.</li>
-         * <li><strong>checking</strong>: Checking whether the domain name is on Alibaba Cloud Dynamic Route for CDN.</li>
-         * <li><strong>cname_error</strong>: The domain name is not pointed to an Alibaba Cloud Global Accelerator (GA) instance.</li>
+         * <li><strong>checking</strong>: Checking whether the domain name is added to Alibaba Cloud DCDN.</li>
+         * <li><strong>cname_error</strong>: The domain name is not switched to a Global Accelerator instance.</li>
          * <li><strong>domain_invalid</strong>: The domain name contains invalid characters.</li>
          * <li><strong>unsupport_wildcard</strong>: Wildcard domain names are not supported.</li>
          * </ul>
@@ -287,7 +296,7 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
          * <p>The certificate status. Valid values:</p>
          * <ul>
          * <li><strong>payed</strong>: Paid.</li>
-         * <li><strong>checking</strong>: Being reviewed.</li>
+         * <li><strong>checking</strong>: Under review.</li>
          * <li><strong>issued</strong>: Issued.</li>
          * <li><strong>revoked</strong>: Revoked.</li>
          * <li><strong>checked_fail</strong>: Review failed.</li>
@@ -300,10 +309,10 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
         public String status;
 
         /**
-         * <p>The certificate subject (owner), represented in DN format.</p>
+         * <p>The subject (owner) of the certificate, represented by a distinguished name (DN).</p>
          * 
          * <strong>example:</strong>
-         * <p>C=CN,O=Alibaba Cloud Computing Co. Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun</p>
+         * <p>C=CN,O=Alibaba Cloud Computing Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun</p>
          */
         @NameInMap("SubjectDN")
         public String subjectDN;
@@ -318,7 +327,7 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
         public String x509Certificate;
 
         /**
-         * <p>The number of years for which the certificate was purchased.</p>
+         * <p>The purchase duration of the certificate in years.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -425,6 +434,14 @@ public class DescribePcaAndExternalCACertificateListResponseBody extends TeaMode
         }
         public String getOrganizationUnit() {
             return this.organizationUnit;
+        }
+
+        public DescribePcaAndExternalCACertificateListResponseBodyCertificateList setOwnerUserId(Long ownerUserId) {
+            this.ownerUserId = ownerUserId;
+            return this;
+        }
+        public Long getOwnerUserId() {
+            return this.ownerUserId;
         }
 
         public DescribePcaAndExternalCACertificateListResponseBodyCertificateList setParentIdentifier(String parentIdentifier) {

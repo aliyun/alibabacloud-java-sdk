@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTagResourcesRequest extends TeaModel {
     /**
-     * <p>The maximum number of entries to return for this call.</p>
+     * <p>The maximum number of entries to return for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -14,7 +14,7 @@ public class ListTagResourcesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that is used to start the next query. If this parameter is empty, no more results exist.</p>
+     * <p>The token for the next query. An empty value indicates that no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>1d2db86sca4384811e0b5e8707e68181f</p>
@@ -39,7 +39,7 @@ public class ListTagResourcesRequest extends TeaModel {
     public java.util.List<String> resourceId;
 
     /**
-     * <p>The resource type. Set the value to <strong>instance</strong>.</p>
+     * <p>The resource type. Default value: <strong>instance</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,7 +49,7 @@ public class ListTagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The information about the instances and tags that are queried.</p>
+     * <p>The information about the queried instances and tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<ListTagResourcesRequestTag> tag;
@@ -109,7 +109,7 @@ public class ListTagResourcesRequest extends TeaModel {
 
     public static class ListTagResourcesRequestTag extends TeaModel {
         /**
-         * <p>The key of the tag to query. You can specify multiple tag keys. n is a positive integer.</p>
+         * <p>The key of the tag to query. You can specify multiple tag keys. N is a positive integer.</p>
          * 
          * <strong>example:</strong>
          * <p>testKey1</p>
@@ -118,7 +118,7 @@ public class ListTagResourcesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. The value of n can be from 1 to 20.</p>
+         * <p>The tag value. Valid values of N: 1 to 20.</p>
          * 
          * <strong>example:</strong>
          * <p>testValue1</p>

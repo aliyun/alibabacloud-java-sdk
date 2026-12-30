@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListRevokeCertificateResponseBody extends TeaModel {
     /**
-     * <p>The details of the revoked client or server-side certificates.</p>
+     * <p>The details of the revoked client certificates or server certificates.</p>
      */
     @NameInMap("CertificateList")
     public java.util.List<ListRevokeCertificateResponseBodyCertificateList> certificateList;
@@ -20,7 +20,7 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The total number of pages returned.</p>
+     * <p>The total number of pages.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of revoked certificates on each page.</p>
+     * <p>The number of revoked certificates returned on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -47,7 +47,7 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
     public Integer showSize;
 
     /**
-     * <p>The total number of revoked client and server-side certificates.</p>
+     * <p>The total number of revoked client certificates and server certificates.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -119,14 +119,11 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
         public String afterDate;
 
         /**
-         * <p>The type of the encryption algorithm of the certificate. Valid values:</p>
+         * <p>The encryption algorithm type of the certificate. Valid values:</p>
          * <ul>
-         * <li><p><strong>RSA</strong>: the RSA algorithm.</p>
-         * </li>
-         * <li><p><strong>ECC</strong>: the ECC algorithm.</p>
-         * </li>
-         * <li><p><strong>SM2</strong>: the SM2 algorithm.</p>
-         * </li>
+         * <li><strong>RSA</strong>: RSA algorithm.</li>
+         * <li><strong>ECC</strong>: ECC algorithm.</li>
+         * <li><strong>SM2</strong>: SM2 algorithm.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -136,7 +133,7 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
         public String algorithm;
 
         /**
-         * <p>The date when the certificate was issued. The format is <code>yyyy-MM-ddT00:00Z</code>. For example, <code>2021-01-01T00:00Z</code> indicates January 1, 2021.</p>
+         * <p>The issuance date of the certificate. The format is <code>yyyy-MM-ddT00:00Z</code>. For example, <code>2021-01-01T00:00Z</code> indicates January 1, 2021.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-01T00:00Z</p>
@@ -163,8 +160,8 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
         public String commonName;
 
         /**
-         * <p>The country code of the organization that is associated with the subordinate CA certificate that issued the certificate.</p>
-         * <p>For more information about country codes, see the &quot;Country codes&quot; section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</p>
+         * <p>The code of the country where the organization associated with the subordinate CA certificate that issued the certificate is located.</p>
+         * <p>For more information about country codes, see the <strong>Country code</strong> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>CN</p>
@@ -173,7 +170,7 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
         public String countryCode;
 
         /**
-         * <p>The custom identifier. This is a unique key.</p>
+         * <p>The custom user identifier, which is a unique key.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>48d8d3ecc9976d9ecd2b2f25</strong></strong></p>
@@ -200,7 +197,7 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
         public Integer keySize;
 
         /**
-         * <p>The name of the city where the organization of the subordinate CA certificate that issued the certificate is located.</p>
+         * <p>The name of the city where the organization associated with the subordinate CA certificate that issued the certificate is located.</p>
          * 
          * <strong>example:</strong>
          * <p>Hangzhou</p>
@@ -218,16 +215,16 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
         public String md5;
 
         /**
-         * <p>The name of the organization that is associated with the subordinate CA certificate that issued the certificate.</p>
+         * <p>The name of the organization associated with the subordinate CA certificate that issued the certificate.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云计算有限公司</p>
+         * <p>Alibaba Cloud Computing Co., Ltd</p>
          */
         @NameInMap("Organization")
         public String organization;
 
         /**
-         * <p>The name of the department of the organization that is associated with the subordinate CA certificate that issued the certificate.</p>
+         * <p>The name of the department in the organization associated with the subordinate CA certificate that issued the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>Security</p>
@@ -254,23 +251,17 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
         public String revokeDate;
 
         /**
-         * <p>The Subject Alternative Name (SAN) extension of the certificate.</p>
-         * <p>This parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct contains the following parameters:</p>
+         * <p>The Subject Alternative Name (SAN) extension attribute of the certificate.</p>
+         * <p>This parameter is represented by a string converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct includes the following parameters:</p>
          * <ul>
-         * <li><p><strong>Type</strong>: The type of the extension. This parameter is of the integer type. Valid values:</p>
-         * <ul>
-         * <li><p><strong>1</strong>: an email address.</p>
-         * </li>
-         * <li><p><strong>2</strong>: a domain name.</p>
-         * </li>
-         * <li><p><strong>6</strong>: a Uniform Resource Identifier (URI).</p>
-         * </li>
-         * <li><p><strong>7</strong>: an IP address.</p>
-         * </li>
+         * <li><strong>Type</strong>: The type of the extension. This parameter is of the Integer type. Valid values:<ul>
+         * <li><strong>1</strong>: Email address.</li>
+         * <li><strong>2</strong>: Domain name.</li>
+         * <li><strong>6</strong>: Uniform Resource Identifier (URI).</li>
+         * <li><strong>7</strong>: IP address.</li>
          * </ul>
          * </li>
-         * <li><p><strong>Value</strong>: The content of the extension. This parameter is of the string type.</p>
-         * </li>
+         * <li><strong>Value</strong>: The content of the extension. This parameter is of the String type.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -307,7 +298,8 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
         public String signAlgorithm;
 
         /**
-         * <p>The name of the province or state of the organization that is associated with the subordinate CA certificate that issued the certificate.</p>
+         * <p>&lt;props=&quot;china&quot;&gt;The name of the province, municipality, or autonomous region where the organization associated with the subordinate CA certificate that issued the certificate is located.
+         * &lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization associated with the subordinate CA certificate that issued the certificate is located.</p>
          * 
          * <strong>example:</strong>
          * <p>Zhejiang</p>
@@ -316,7 +308,7 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The status of the certificate.</p>
+         * <p>The status.</p>
          * 
          * <strong>example:</strong>
          * <p>ISSUE</p>
@@ -325,31 +317,19 @@ public class ListRevokeCertificateResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The Distinguished Name (DN) of the certificate. The DN indicates the user of the certificate and contains the following information:</p>
+         * <p>The Distinguished Name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:</p>
          * <ul>
-         * <li><p><strong>C</strong>: The country.</p>
-         * </li>
-         * <li><p><strong>O</strong>: The organization.</p>
-         * </li>
-         * <li><p><strong>OU</strong>: The department.</p>
-         * </li>
-         * <li><p><strong>CN</strong>: The common name.</p>
-         * </li>
-         * </ul>
-         * <p>&lt;props=&quot;china&quot;&gt;</p>
-         * <ul>
-         * <li><strong>ST</strong>: The province, municipality, or autonomous region.</li>
-         * </ul>
-         * <p>&lt;props=&quot;intl&quot;&gt;</p>
-         * <ul>
-         * <li><p><strong>ST</strong>: The province or state.</p>
-         * </li>
-         * <li><p><strong>CN</strong>: The common name.</p>
-         * </li>
+         * <li><strong>C</strong>: Country.</li>
+         * <li><strong>O</strong>: Organization.</li>
+         * <li><strong>OU</strong>: Organizational unit.</li>
+         * <li><strong>L</strong>: Locality.
+         * &lt;props=&quot;china&quot;&gt;- <strong>ST</strong>: Province, municipality, or autonomous region.
+         * &lt;props=&quot;intl&quot;&gt;- <strong>ST</strong>: Province or state.</li>
+         * <li><strong>CN</strong>: Common name.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>C=CN,O=阿里云计算有限公司,OU=Security,L=ZheJiang,ST=HangZhou,CN=aliyundoc.com</p>
+         * <p>C=CN,O=Alibaba Cloud Computing Co., Ltd.,OU=Security,L=ZheJiang,ST=HangZhou,CN=aliyundoc.com</p>
          */
         @NameInMap("SubjectDN")
         public String subjectDN;

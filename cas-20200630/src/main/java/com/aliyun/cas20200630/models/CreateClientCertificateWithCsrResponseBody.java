@@ -30,7 +30,7 @@ public class CreateClientCertificateWithCsrResponseBody extends TeaModel {
      * <p>The CA certificate chain.</p>
      * 
      * <strong>example:</strong>
-     * <p>-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n</p>
+     * <p>-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n</p>
      */
     @NameInMap("CertificateChain")
     public String certificateChain;
@@ -66,7 +66,7 @@ public class CreateClientCertificateWithCsrResponseBody extends TeaModel {
      * <p>The content of the client certificate.</p>
      * 
      * <strong>example:</strong>
-     * <p>-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----</p>
+     * <p>-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----</p>
      */
     @NameInMap("X509Certificate")
     public String x509Certificate;

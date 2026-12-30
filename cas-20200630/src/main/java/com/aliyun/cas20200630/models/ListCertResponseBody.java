@@ -14,13 +14,13 @@ public class ListCertResponseBody extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The data source ID to which the certificates belong.</p>
+     * <p>The ID of the data source to which the certificate belongs.</p>
      */
     @NameInMap("List")
     public java.util.List<ListCertResponseBodyList> list;
 
     /**
-     * <p>The maximum number of entries to return.</p>
+     * <p>The maximum number of entries to return in this request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -29,7 +29,7 @@ public class ListCertResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query. If this parameter is empty, no more results exist.</p>
+     * <p>The token used to start the next query. If NextToken is empty, no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>1d2db86sca4384811e0b5e8707e68181f</p>
@@ -144,7 +144,7 @@ public class ListCertResponseBody extends TeaModel {
 
     public static class ListCertResponseBodyList extends TeaModel {
         /**
-         * <p>The expiration time of the certificate in UTC/GMT.</p>
+         * <p>The expiration time of the certificate (UTC/GMT).</p>
          * 
          * <strong>example:</strong>
          * <p>Mon Nov 05 16:33:52 CST 2035</p>
@@ -153,9 +153,9 @@ public class ListCertResponseBody extends TeaModel {
         public String afterDate;
 
         /**
-         * <p>The service expiration time of the client certificate, in timestamp format. Unit: milliseconds.</p>
+         * <p>The service expiration time of the client certificate. The value is a timestamp. Unit: milliseconds.</p>
          * <blockquote>
-         * <p>The <strong>BeforeTime</strong> and <strong>AfterTime</strong> parameters must both be empty or both be specified.</p>
+         * <p><strong>BeforeTime</strong> and <strong>AfterTime</strong> must be both empty or both specified.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -174,7 +174,7 @@ public class ListCertResponseBody extends TeaModel {
         public String algorithm;
 
         /**
-         * <p>The name of the issued certificate.</p>
+         * <p>The name set for the issued certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -183,7 +183,7 @@ public class ListCertResponseBody extends TeaModel {
         public String aliasName;
 
         /**
-         * <p>The issuance time of the certificate in UTC/GMT.</p>
+         * <p>The issuance time of the certificate (UTC/GMT).</p>
          * 
          * <strong>example:</strong>
          * <p>Wed Nov 05 16:33:52 CST 2025</p>
@@ -192,9 +192,9 @@ public class ListCertResponseBody extends TeaModel {
         public String beforeDate;
 
         /**
-         * <p>The issuance time of the client certificate, in timestamp format. The default value is the time when you call this operation. Unit: milliseconds.</p>
+         * <p>The issuance time of the client certificate. The value is a timestamp. Default value: the time when you call this operation. Unit: milliseconds.</p>
          * <blockquote>
-         * <p>The <strong>BeforeTime</strong> and <strong>AfterTime</strong> parameters must both be empty or both be specified.</p>
+         * <p><strong>BeforeTime</strong> and <strong>AfterTime</strong> must be both empty or both specified.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -204,11 +204,11 @@ public class ListCertResponseBody extends TeaModel {
         public Long beforeTime;
 
         /**
-         * <p>The certificate type. Valid values:</p>
+         * <p>The type of the certificate. Valid values:</p>
          * <ul>
-         * <li>free: free certificate.</li>
-         * <li>cas: China Security certificate.</li>
-         * <li>upload: custom upload.</li>
+         * <li>free: Free certificate.</li>
+         * <li>cas: Cloud Shield certificate.</li>
+         * <li>upload: Custom upload.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -227,7 +227,7 @@ public class ListCertResponseBody extends TeaModel {
         public String commonName;
 
         /**
-         * <p>The user-defined identifier, which serves as a unique key.</p>
+         * <p>The custom identifier of the user, which is a unique key.</p>
          * 
          * <strong>example:</strong>
          * <p><em><strong>b86sca4384811e0b5e8707e68</strong></em></p>
@@ -245,7 +245,7 @@ public class ListCertResponseBody extends TeaModel {
         public String extra;
 
         /**
-         * <p>The data source ID of the certificate order.</p>
+         * <p>The ID of the data source to which the certificate order belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>1806958</p>
@@ -263,7 +263,7 @@ public class ListCertResponseBody extends TeaModel {
         public String identifier;
 
         /**
-         * <p>Indicates whether the certificate can be used. Valid values:</p>
+         * <p>Specifies whether the certificate can be used. Valid values:</p>
          * <ul>
          * <li>true: The certificate can be used.</li>
          * <li>false: The certificate cannot be used.</li>
@@ -285,7 +285,7 @@ public class ListCertResponseBody extends TeaModel {
         public String organization;
 
         /**
-         * <p>The name of the company or organization to which the certificate purchaser belongs.</p>
+         * <p>The name of the company or organization to which the user who purchased the certificate belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>IT</p>
@@ -303,7 +303,7 @@ public class ListCertResponseBody extends TeaModel {
         public String serialNumber;
 
         /**
-         * <p>The certificate status. Valid values:</p>
+         * <p>The status of the certificate. Valid values:</p>
          * <ul>
          * <li>ISSUE: Normal.</li>
          * <li>REVOKE: Revoked.</li>
@@ -316,7 +316,7 @@ public class ListCertResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The subscription relationship ID.</p>
+         * <p>The ID of the subscription relationship.</p>
          * 
          * <strong>example:</strong>
          * <p>SubjectDn</p>

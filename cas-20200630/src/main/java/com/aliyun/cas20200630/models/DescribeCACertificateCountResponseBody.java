@@ -14,7 +14,7 @@ public class DescribeCACertificateCountResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of your CA certificates, including root and subordinate CA certificates.</p>
+     * <p>The number of CA certificates that have been created, including root CA certificates and subordinate CA certificates.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
