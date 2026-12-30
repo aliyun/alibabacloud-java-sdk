@@ -112,9 +112,6 @@ public class CreateProcessDefinitionWithScheduleShrinkRequest extends TeaModel {
 
     /**
      * <p>The tags.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;tagkey&quot;:&quot;tagvalue&quot;}</p>
      */
     @NameInMap("tags")
     public String tagsShrink;

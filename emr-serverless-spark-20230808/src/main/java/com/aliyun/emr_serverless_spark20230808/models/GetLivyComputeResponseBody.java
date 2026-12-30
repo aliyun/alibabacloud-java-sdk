@@ -251,10 +251,10 @@ public class GetLivyComputeResponseBody extends TeaModel {
          * 
          * <strong>example:</strong>
          * <p>{
-         *   &quot;sparkDefaultsConf&quot;: &quot;spark.driver.cores     1\nspark.driver.memory    4g\nspark.executor.cores   1\nspark.executor.memory  4g\n&quot;,
-         *   &quot;sparkBlackListConf&quot;: &quot;spark.driver.cores\nspark.driver.memory&quot;,
-         *   &quot;livyConf&quot;: &quot;livy.server.session.timeout  1h\n&quot;,
-         *   &quot;livyClientConf&quot;: &quot;livy.rsc.sql.num-rows  1000\n&quot;
+         *   &quot;sparkDefaultsConf&quot;: &quot;spark.driver.cores     1\\nspark.driver.memory    4g\\nspark.executor.cores   1\\nspark.executor.memory  4g\\n&quot;,
+         *   &quot;sparkBlackListConf&quot;: &quot;spark.driver.cores\\nspark.driver.memory&quot;,
+         *   &quot;livyConf&quot;: &quot;livy.server.session.timeout  1h\\n&quot;,
+         *   &quot;livyClientConf&quot;: &quot;livy.rsc.sql.num-rows  1000\\n&quot;
          * }</p>
          */
         @NameInMap("livyServerConf")

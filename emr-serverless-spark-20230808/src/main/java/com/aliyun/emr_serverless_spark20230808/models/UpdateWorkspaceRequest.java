@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateWorkspaceRequest extends TeaModel {
     /**
-     * <p>The resource limit for the workspace.</p>
+     * <p>The resource limit of the workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>5000</p>
@@ -23,13 +23,13 @@ public class UpdateWorkspaceRequest extends TeaModel {
     public Integer gpu;
 
     /**
-     * <p>The GPU instance type.</p>
+     * <p>The GPU model.</p>
      */
     @NameInMap("gpuSpec")
     public java.util.List<String> gpuSpec;
 
     /**
-     * <p>The GPU subscription information.</p>
+     * <p>The subscription information for GPUs.</p>
      */
     @NameInMap("gpuSubscription")
     public UpdateWorkspaceRequestGpuSubscription gpuSubscription;
@@ -202,7 +202,7 @@ public class UpdateWorkspaceRequest extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The GPU instance type.</p>
+         * <p>The GPU model.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.gn7i-c8g1.2xlarge</p>
@@ -229,7 +229,7 @@ public class UpdateWorkspaceRequest extends TeaModel {
         public String paymentDurationUnit;
 
         /**
-         * <p>Supported only for new GPU subscription purchases (BUY). Not supported for upgrades (UPGRADE). Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.</p>
+         * <p>Supported only for new GPU subscription purchases (BUY) and not supported for upgrades (UPGRADE). Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_promotion_option_id_for_blank</p>
@@ -319,7 +319,7 @@ public class UpdateWorkspaceRequest extends TeaModel {
         public String autoRenew;
 
         /**
-         * <p>The auto-renewal period. This parameter is required for the subscription billing method.</p>
+         * <p>The auto-renewal duration. This parameter is required for the subscription billing method.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -337,7 +337,7 @@ public class UpdateWorkspaceRequest extends TeaModel {
         public String autoRenewPeriodUnit;
 
         /**
-         * <p>The client token for idempotence verification.</p>
+         * <p>The client token for idempotency verification.</p>
          * 
          * <strong>example:</strong>
          * <p>my-token-asxkxxxxxxx</p>
@@ -364,7 +364,7 @@ public class UpdateWorkspaceRequest extends TeaModel {
         public String paymentDurationUnit;
 
         /**
-         * <p>Supported only when you switch the billing method of CUs from pay-as-you-go to subscription. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.</p>
+         * <p>Supported only when you switch the CU billing method from pay-as-you-go to subscription. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_promotion_option_id_for_blank</p>
@@ -373,7 +373,7 @@ public class UpdateWorkspaceRequest extends TeaModel {
         public String promotionOptionNo;
 
         /**
-         * <p>The list of running queues to be converted.</p>
+         * <p>The list of running queues to be switched.</p>
          */
         @NameInMap("queue")
         public java.util.List<String> queue;

@@ -5,34 +5,34 @@ import com.aliyun.tea.*;
 
 public class BatchEditQueueSpec extends TeaModel {
     /**
-     * <p>The description of the queue. If this parameter is not specified, the description is not modified.</p>
+     * <p>队列描述。不传表示不修改。</p>
      * 
      * <strong>example:</strong>
-     * <p>Development and debugging queue</p>
+     * <p>开发调试队列</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The runtime environments. If this parameter is not specified, the runtime environments are not modified.</p>
+     * <p>运行环境。不传表示不修改。</p>
      */
     @NameInMap("environments")
     public java.util.List<String> environments;
 
     /**
-     * <p>The list of GPU instance types. If this parameter is not specified, the GPU specifications are not modified.</p>
+     * <p>GPU 机型列表。不传表示不修改。</p>
      */
     @NameInMap("gpuSpec")
     public java.util.List<String> gpuSpec;
 
     /**
-     * <p>The resource specifications, which represent the absolute target value. If this parameter is not specified, only the description, environments, or GPU specifications are modified, and the quota is not recalculated.</p>
+     * <p>资源规格（绝对目标值）。不传表示只修改描述 / 环境 / gpuSpec，不重算配额。</p>
      */
     @NameInMap("resourceSpec")
     public ResourceSpec resourceSpec;
 
     /**
-     * <p>The name of the queue.</p>
+     * <p>队列名称。</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

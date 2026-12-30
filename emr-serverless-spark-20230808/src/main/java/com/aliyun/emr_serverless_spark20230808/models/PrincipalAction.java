@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class PrincipalAction extends TeaModel {
     /**
-     * <p>The action ARN.</p>
-     * 
      * <strong>example:</strong>
      * <p>acs:emr::workspaceId:action/create_queue</p>
      */
@@ -14,10 +12,8 @@ public class PrincipalAction extends TeaModel {
     public String actionArn;
 
     /**
-     * <p>The principal ARN.</p>
-     * 
      * <strong>example:</strong>
-     * <p>acs:emr::workspaceId:user/23759369154162****</p>
+     * <p>acs:emr::workspaceId:user/237593691541622267</p>
      */
     @NameInMap("principalArn")
     public String principalArn;

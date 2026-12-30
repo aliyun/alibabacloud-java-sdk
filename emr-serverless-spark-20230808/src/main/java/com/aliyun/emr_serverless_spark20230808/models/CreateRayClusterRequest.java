@@ -275,7 +275,7 @@ public class CreateRayClusterRequest extends TeaModel {
          * <p>The environment variables.</p>
          * 
          * <strong>example:</strong>
-         * <p>MY_ENV=hello\nMY_ENV2=hello2</p>
+         * <p>MY_ENV=hello\\nMY_ENV2=hello2</p>
          */
         @NameInMap("env")
         public String env;
@@ -475,7 +475,7 @@ public class CreateRayClusterRequest extends TeaModel {
          * <p>The environment variables.</p>
          * 
          * <strong>example:</strong>
-         * <p>MY_ENV=hello\nMY_ENV2=hello2</p>
+         * <p>MY_ENV=hello\\nMY_ENV2=hello2</p>
          */
         @NameInMap("env")
         public String env;

@@ -76,6 +76,12 @@ public class CacheCluster extends TeaModel {
     @NameInMap("creator")
     public String creator;
 
+    /**
+     * <p>The additional metadata, represented as a JSON string.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;extraInfoKey&quot;:&quot;extraInfoValue&quot;}</p>
+     */
     @NameInMap("extra")
     public String extra;
 

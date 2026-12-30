@@ -45,7 +45,7 @@ public class ListLogContentsResponseBody extends TeaModel {
          * <p>The content of the log line.</p>
          * 
          * <strong>example:</strong>
-         * <p>spark pi is 3.14\n</p>
+         * <p>spark pi is 3.14\\n</p>
          */
         @NameInMap("LineContent")
         public String lineContent;

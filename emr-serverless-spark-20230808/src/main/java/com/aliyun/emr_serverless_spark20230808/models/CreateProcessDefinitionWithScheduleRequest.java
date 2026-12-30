@@ -112,9 +112,6 @@ public class CreateProcessDefinitionWithScheduleRequest extends TeaModel {
 
     /**
      * <p>The tags.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;tagkey&quot;:&quot;tagvalue&quot;}</p>
      */
     @NameInMap("tags")
     public java.util.Map<String, String> tags;
@@ -904,9 +901,6 @@ public class CreateProcessDefinitionWithScheduleRequest extends TeaModel {
 
         /**
          * <p>The tags.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;tagkey&quot;:&quot;tagvalue&quot;}</p>
          */
         @NameInMap("tags")
         public java.util.Map<String, String> tags;

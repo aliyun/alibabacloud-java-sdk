@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class BatchEditWorkspaceQueuesBody extends TeaModel {
     /**
-     * <p>The list of queues to update. Each entry independently specifies the absolute target state of a queue. Queue names must be unique within the same request.</p>
+     * <p>待编辑的队列列表。每个条目独立表达一个队列的绝对目标形态；同一次请求内队列名不允许重复。</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("queues")
     public java.util.List<BatchEditQueueSpec> queues;
 
     /**
-     * <p>The workspace ID.</p>
+     * <p>工作空间id。</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

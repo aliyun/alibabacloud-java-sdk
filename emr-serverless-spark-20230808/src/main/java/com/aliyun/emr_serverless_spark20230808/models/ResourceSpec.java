@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResourceSpec extends TeaModel {
     /**
-     * <p>The number of CUs. Currently, 1 CU is equivalent to 1 vCPU and 4 GB of memory.</p>
+     * <p>cu 数，目前 1cu = 1c4g。</p>
      * 
      * <strong>example:</strong>
      * <p>4</p>
@@ -14,8 +14,6 @@ public class ResourceSpec extends TeaModel {
     public Integer cu;
 
     /**
-     * <p>The number of GPUs.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -23,8 +21,6 @@ public class ResourceSpec extends TeaModel {
     public Integer gpu;
 
     /**
-     * <p>The number of GPU machines.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -32,8 +28,6 @@ public class ResourceSpec extends TeaModel {
     public Integer gpuMachineNum;
 
     /**
-     * <p>The instance type ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>ecs.gn7i-c32g1.8xlarge</p>
      */
@@ -41,7 +35,7 @@ public class ResourceSpec extends TeaModel {
     public String instanceTypeId;
 
     /**
-     * <p>The upper limit of the absolute value for the queue quota. If not specified, the backend falls back to the number of CUs.</p>
+     * <p>队列配额的绝对值上限；不传时后端回落到 cu。</p>
      * 
      * <strong>example:</strong>
      * <p>4</p>

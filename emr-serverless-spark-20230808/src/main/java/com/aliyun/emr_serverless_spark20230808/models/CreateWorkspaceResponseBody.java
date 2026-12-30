@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateWorkspaceResponseBody extends TeaModel {
     /**
-     * <p>The ID of the operation flow.</p>
+     * <p>The ID of the operation.</p>
      * 
      * <strong>example:</strong>
      * <p>op-******</p>
