@@ -134,7 +134,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
      * <p>The phase pipeline.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{&quot;Index&quot;: &quot;Group0-Stage0&quot;, &quot;StageInfo&quot;: {&quot;Status&quot;: &quot;FAIL&quot;, &quot;EndTime&quot;: 0, &quot;Jobs&quot;: [{&quot;Id&quot;: 477917255}], &quot;Name&quot;: u&quot;\u9636\u6bb51&quot;, &quot;StartTime&quot;: 1784858533000}, &quot;Name&quot;: u&quot;\u9636\u6bb51&quot;}]</p>
+     * <p>[{&quot;Index&quot;: &quot;Group0-Stage0&quot;, &quot;StageInfo&quot;: {&quot;Status&quot;: &quot;FAIL&quot;, &quot;EndTime&quot;: 0, &quot;Jobs&quot;: [{&quot;Id&quot;: 477917255}], &quot;Name&quot;: u&quot;\\u9636\\u6bb51&quot;, &quot;StartTime&quot;: 1784858533000}, &quot;Name&quot;: u&quot;\\u9636\\u6bb51&quot;}]</p>
      * 
      * <strong>if can be null:</strong>
      * <p>true</p>

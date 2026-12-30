@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class RLSample extends TeaModel {
     /**
+     * <p>The global step to which the latest matched evaluation reward event belongs when GlobalStep or Task is specified. The value is returned as a decimal string. This field is omitted if the global step is not recorded for the event.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>12</p>
+     */
+    @NameInMap("GlobalStep")
+    public String globalStep;
+
+    /**
      * <p>The detail of the latest event.</p>
      * 
      * <strong>example:</strong>
@@ -50,7 +59,7 @@ public class RLSample extends TeaModel {
     public String promptUid;
 
     /**
-     * <p>The trajectory index (numeric string).</p>
+     * <p>The trajectory index represented as a numeric string.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -59,7 +68,14 @@ public class RLSample extends TeaModel {
     public String sampleIndex;
 
     /**
-     * <p>A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates that the trajectory is discarded, and cancelled indicates that the trajectory is canceled. An empty string indicates that the terminal state has not been recorded.</p>
+     * <p>Valid values:</p>
+     * <ul>
+     * <li>trained: Training is completed.</li>
+     * <li>eval: Evaluation trajectory.</li>
+     * <li>discarded: Discarded.</li>
+     * <li>cancelled: Cancelled.
+     * An empty string indicates that the terminal state is not yet recorded.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>trained</p>
@@ -68,7 +84,7 @@ public class RLSample extends TeaModel {
     public String terminalState;
 
     /**
-     * <p>The number of event records associated with the trajectory.</p>
+     * <p>The number of event records for the trajectory within the query window. When GlobalStep or Task is specified, only matched evaluation reward events are counted.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -79,6 +95,14 @@ public class RLSample extends TeaModel {
     public static RLSample build(java.util.Map<String, ?> map) throws Exception {
         RLSample self = new RLSample();
         return TeaModel.build(map, self);
+    }
+
+    public RLSample setGlobalStep(String globalStep) {
+        this.globalStep = globalStep;
+        return this;
+    }
+    public String getGlobalStep() {
+        return this.globalStep;
     }
 
     public RLSample setLatestDetail(String latestDetail) {

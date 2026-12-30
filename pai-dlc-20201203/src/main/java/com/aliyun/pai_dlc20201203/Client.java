@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        final String __userAgentInitialEndpoint = super._endpoint;
         this._productId = "pai-dlc";
         com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
         this._spi = gatewayClient;
@@ -59,6 +60,42 @@ public class Client extends com.aliyun.teaopenapi.Client {
         );
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("pai-dlc", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+        super._endpoint = this._endpoint;
+        try {
+            java.lang.Object __uaAttributes = com.aliyun.teaopenapi.Client.class.getField("_attributeMap").get(this);
+            if (__uaAttributes != null) {
+                @SuppressWarnings("unchecked")
+                java.util.Map<String, String> __uaMetadata = (java.util.Map<String, String>) __uaAttributes.getClass().getField("key").get(__uaAttributes);
+                if (__uaMetadata != null) {
+                    __uaMetadata.put("productVersion", __getProductVersion());
+                    if (super._endpoint == null || super._endpoint.isEmpty()) {
+                        __uaMetadata.put("endpointSource", "u");
+                    } else if (!java.util.Objects.equals(super._endpoint, __userAgentInitialEndpoint)) {
+                        __uaMetadata.put("endpointSource", "l");
+                    } else {
+                        __uaMetadata.put("endpointSource", "p");
+                    }
+                }
+            }
+        } catch (java.lang.ReflectiveOperationException | java.lang.RuntimeException | java.lang.LinkageError __uaUnavailable) {
+            // Optional UA metadata must not prevent construction with an older core.
+        }
+    }
+
+    private static String __getProductVersion() {
+        try (java.io.InputStream input = Client.class.getResourceAsStream("sdk-ua/Client.properties")) {
+            if (input != null) {
+                java.util.Properties properties = new java.util.Properties();
+                properties.load(input);
+                String version = properties.getProperty("sdk.project.version");
+                if (version != null && version.matches("[0-9][A-Za-z0-9._+-]{0,127}")) {
+                    return version;
+                }
+            }
+        } catch (java.io.IOException | java.lang.RuntimeException ignored) {
+            // Missing or malformed optional metadata must not break the request.
+        }
+        return "u";
     }
 
 
@@ -2848,10 +2885,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves a paginated list of RL trajectory samples for a DLC job.</p>
+     * <p>Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a paginated list of RL trajectory samples for a DLC job.</p>
+     * <p>Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.</p>
      * 
      * @param request ListRLSamplesRequest
      * @param headers map
@@ -2865,6 +2902,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("EndTime", request.endTime);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.globalStep)) {
+            query.put("GlobalStep", request.globalStep);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
             query.put("PageNumber", request.pageNumber);
         }
@@ -2875,6 +2916,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
             query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.task)) {
+            query.put("Task", request.task);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.trajectoryKind)) {
@@ -2901,10 +2946,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves a paginated list of RL trajectory samples for a DLC job.</p>
+     * <p>Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a paginated list of RL trajectory samples for a DLC job.</p>
+     * <p>Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.</p>
      * 
      * @param request ListRLSamplesRequest
      * @return ListRLSamplesResponse
