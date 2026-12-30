@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>waf_openapi20211001</artifactId>
-  <version>6.10.0</version>
+  <version>6.10.1</version>
   <packaging>jar</packaging>
   <name>waf_openapi20211001</name>
   <description>Alibaba Cloud waf-openapi (20211001) SDK for Java
@@ -46,7 +46,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>tea-openapi</artifactId>
-      <version>0.3.22</version>
+      <version>0.3.23</version>
     </dependency>
     <dependency>
       <groupId>com.aliyun</groupId>
@@ -187,5 +187,20 @@
         </configuration>
       </plugin>
     </plugins>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <excludes>
+          <exclude>com/aliyun/waf_openapi20211001/sdk-ua/Client.properties</exclude>
+        </excludes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>com/aliyun/waf_openapi20211001/sdk-ua/Client.properties</include>
+        </includes>
+      </resource>
+    </resources>
   </build>
 </project>

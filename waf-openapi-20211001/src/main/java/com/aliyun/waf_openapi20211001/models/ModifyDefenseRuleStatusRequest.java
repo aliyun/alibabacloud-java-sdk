@@ -5,6 +5,27 @@ import com.aliyun.tea.*;
 
 public class ModifyDefenseRuleStatusRequest extends TeaModel {
     /**
+     * <p>The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, idempotence is not verified. You can use the client to generate the value, but you must ensure that it is unique among different requests. We recommend that you use a UUID. The token must be 1 to 64 characters in length, and can contain only letters, digits, and hyphens (-). It is case-sensitive.</p>
+     * <ul>
+     * <li><p>When you retry a request, use the same <strong>ClientToken</strong> and keep other business request parameters unchanged.</p>
+     * </li>
+     * <li><p>Within the idempotence validity period, if the original request has been successfully executed, a repeated request returns the business result of the original request.</p>
+     * </li>
+     * <li><p>If the original request is being processed, the <strong>IdempotentRequestInProgress</strong> error is returned. Try again later.</p>
+     * </li>
+     * <li><p>If you use the same <strong>ClientToken</strong> but specify different business request parameters, the <strong>IdempotentParameterMismatch</strong> error is returned.</p>
+     * </li>
+     * <li><p>The idempotence record of a successful request is valid for <strong>10</strong> minutes. After the validity period expires, a repeated request may be executed again.</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>123e4567-e89b-12d3-a456-426614174000</p>
+     */
+    @NameInMap("ClientToken")
+    public String clientToken;
+
+    /**
      * <p>The type of the protection rule.</p>
      * 
      * <strong>example:</strong>
@@ -14,11 +35,11 @@ public class ModifyDefenseRuleStatusRequest extends TeaModel {
     public String defenseType;
 
     /**
-     * <p>Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is initiated. Valid values:</p>
+     * <p>Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is sent. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the operations specified in the request. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.</p>
+     * <li><p><strong>true</strong>: Sends a dry run request. The system only checks whether the request meets the execution conditions and does not perform the operation specified by the request. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the Defense.Control.DryRunOperation error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong>: initiates a normal request. If the check succeeds, the operations specified in the request are performed.</p>
+     * <li><p><strong>false</strong>: Sends a normal request. If the check succeeds, the operation specified by the request is performed.</p>
      * </li>
      * </ul>
      * 
@@ -44,9 +65,9 @@ public class ModifyDefenseRuleStatusRequest extends TeaModel {
     /**
      * <p>The region where the WAF instance resides. Valid values:</p>
      * <ul>
-     * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland.</p>
+     * <li><p><strong>cn-hangzhou</strong>: The Chinese mainland.</p>
      * </li>
-     * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland.</p>
+     * <li><p><strong>ap-southeast-1</strong>: Outside the Chinese mainland.</p>
      * </li>
      * </ul>
      * 
@@ -57,7 +78,7 @@ public class ModifyDefenseRuleStatusRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The protection object or protection group. This parameter is used for protection rules whose <strong>DefenseType</strong> is <strong>resource</strong>. Specify the name of the protection object or protection group based on <strong>ResourceType</strong>.</p>
+     * <p>The protected object or protected group. This parameter is used for protection rules whose <strong>DefenseType</strong> is <strong>resource</strong>. Specify the name of the protected object or protected group based on <strong>ResourceType</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>resource-api-example</p>
@@ -75,10 +96,10 @@ public class ModifyDefenseRuleStatusRequest extends TeaModel {
     public String resourceManagerResourceGroupId;
 
     /**
-     * <p>The type of the protection target. This parameter is applicable to rules whose <strong>DefenseType</strong> is <strong>resource</strong>. Valid values:</p>
+     * <p>The type of the protected target. This parameter is applicable to rules whose <strong>DefenseType</strong> is <strong>resource</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>single (default)</strong>: single protection object.</li>
-     * <li><strong>group</strong>: protection group.</li>
+     * <li><strong>single (default)</strong>: A single protected object.</li>
+     * <li><strong>group</strong>: A protected group.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -101,10 +122,10 @@ public class ModifyDefenseRuleStatusRequest extends TeaModel {
     public Long ruleId;
 
     /**
-     * <p>The status of the protection rule to be modified. Valid values: </p>
+     * <p>The target status of the protection rule. Valid values: </p>
      * <ul>
-     * <li><strong>0</strong>: disabled  </li>
-     * <li><strong>1</strong>: enabled</li>
+     * <li><strong>0</strong>: Disabled.  </li>
+     * <li><strong>1</strong>: Enabled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -126,6 +147,14 @@ public class ModifyDefenseRuleStatusRequest extends TeaModel {
     public static ModifyDefenseRuleStatusRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyDefenseRuleStatusRequest self = new ModifyDefenseRuleStatusRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ModifyDefenseRuleStatusRequest setClientToken(String clientToken) {
+        this.clientToken = clientToken;
+        return this;
+    }
+    public String getClientToken() {
+        return this.clientToken;
     }
 
     public ModifyDefenseRuleStatusRequest setDefenseType(String defenseType) {

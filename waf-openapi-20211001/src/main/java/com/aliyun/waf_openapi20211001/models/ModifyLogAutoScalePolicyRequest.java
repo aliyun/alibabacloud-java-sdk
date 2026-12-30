@@ -21,7 +21,7 @@ public class ModifyLogAutoScalePolicyRequest extends TeaModel {
     /**
      * <p>The maximum log storage capacity for automatic scaling. Unit: TB. Valid values: 0.1 to 500. The value can be rounded to one decimal place. This parameter is required when <strong>ExpandEnabled</strong> is set to <strong>true</strong>.</p>
      * <blockquote>
-     * <p>Automatic scaling stops when the capacity of the Logstore reaches or exceeds the upper limit.</p>
+     * <p>Automatic scaling stops when the capacity of the Logstore reaches or exceeds the specified upper limit.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class ModifyLogAutoScalePolicyRequest extends TeaModel {
     public Double expandMaxCapacityTB;
 
     /**
-     * <p>The log storage capacity increment per scaling. Unit: TB. Valid values: 0.1 to 10. The value can be rounded to one decimal place. This parameter is required when <strong>ExpandEnabled</strong> is set to <strong>true</strong>.</p>
+     * <p>The log storage capacity increment for each scaling event. Unit: TB. Valid values: 0.1 to 10. The value can be rounded to one decimal place. This parameter is required when <strong>ExpandEnabled</strong> is set to <strong>true</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>0.1</p>
@@ -40,7 +40,7 @@ public class ModifyLogAutoScalePolicyRequest extends TeaModel {
     public Double expandStepTB;
 
     /**
-     * <p>The log usage threshold that triggers automatic scaling. Unit: percent. Valid values: 50 to 95. This parameter is required when <strong>ExpandEnabled</strong> is set to <strong>true</strong>.</p>
+     * <p>The log usage threshold that triggers automatic scaling. Unit: percentage. Valid values: 50 to 95. This parameter is required when <strong>ExpandEnabled</strong> is set to <strong>true</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>70</p>
