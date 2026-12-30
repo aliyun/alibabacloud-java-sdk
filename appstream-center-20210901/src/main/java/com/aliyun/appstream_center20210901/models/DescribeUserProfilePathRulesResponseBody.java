@@ -79,7 +79,7 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
          * <p>The excluded path relative to the user profile directory.</p>
          * 
          * <strong>example:</strong>
-         * <p>AppData\Local</p>
+         * <p>AppData\\Local</p>
          */
         @NameInMap("Path")
         public String path;
@@ -125,7 +125,7 @@ public class DescribeUserProfilePathRulesResponseBody extends TeaModel {
          * <p>The exception path relative to BlackPath.Path.</p>
          * 
          * <strong>example:</strong>
-         * <p>.\Microsoft\Office</p>
+         * <p>.\\Microsoft\\Office</p>
          */
         @NameInMap("Path")
         public String path;

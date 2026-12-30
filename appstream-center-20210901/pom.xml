@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>appstream_center20210901</artifactId>
-  <version>4.18.2</version>
+  <version>4.18.3</version>
   <packaging>jar</packaging>
   <name>appstream_center20210901</name>
   <description>Alibaba Cloud appstream-center (20210901) SDK for Java
@@ -46,7 +46,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>tea-openapi</artifactId>
-      <version>0.3.22</version>
+      <version>0.3.23</version>
     </dependency>
     <dependency>
       <groupId>com.aliyun</groupId>
@@ -187,5 +187,20 @@
         </configuration>
       </plugin>
     </plugins>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <excludes>
+          <exclude>com/aliyun/appstream_center20210901/sdk-ua/Client.properties</exclude>
+        </excludes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>com/aliyun/appstream_center20210901/sdk-ua/Client.properties</include>
+        </includes>
+      </resource>
+    </resources>
   </build>
 </project>

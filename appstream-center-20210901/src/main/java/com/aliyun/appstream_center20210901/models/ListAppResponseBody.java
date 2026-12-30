@@ -227,7 +227,7 @@ public class ListAppResponseBody extends TeaModel {
          * <p>The path of the executable file saved when the application is created or modified. This field is returned only if the path is configured for the application. An example is the installation path of a Windows business application.</p>
          * 
          * <strong>example:</strong>
-         * <p>C:\Program Files\BusinessApp\BusinessApp.exe</p>
+         * <p>C:\\Program Files\\BusinessApp\\BusinessApp.exe</p>
          */
         @NameInMap("ExecuteFileAddress")
         public String executeFileAddress;
