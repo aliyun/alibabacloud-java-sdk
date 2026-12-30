@@ -103,6 +103,8 @@ public class CreateTokenPlanKeyResponseBody extends TeaModel {
         public String description;
 
         /**
+         * <p>The key type. Valid values: MAIN: primary key. DERIVED: derived key.</p>
+         * 
          * <strong>example:</strong>
          * <p>MAIN</p>
          */
@@ -119,13 +121,17 @@ public class CreateTokenPlanKeyResponseBody extends TeaModel {
         public String maskedApiKey;
 
         /**
+         * <p>The name of the API key.</p>
+         * 
          * <strong>example:</strong>
-         * <p>默认API Key</p>
+         * <p>Default API key</p>
          */
         @NameInMap("Name")
         public String name;
 
         /**
+         * <p>The ID of the primary seat key corresponding to the derived key. This field is empty for primary keys.</p>
+         * 
          * <strong>example:</strong>
          * <p>12345</p>
          */

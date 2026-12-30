@@ -89,6 +89,8 @@ public class RotateTokenPlanKeyResponseBody extends TeaModel {
         public String apiKeyId;
 
         /**
+         * <p>The key type. Valid values: MAIN (primary key) and DERIVED (derived key).</p>
+         * 
          * <strong>example:</strong>
          * <p>MAIN</p>
          */
@@ -105,6 +107,8 @@ public class RotateTokenPlanKeyResponseBody extends TeaModel {
         public String maskedApiKey;
 
         /**
+         * <p>The ID of the primary seat API key corresponding to the derived key. This parameter is empty for a primary key.</p>
+         * 
          * <strong>example:</strong>
          * <p>123456</p>
          */

@@ -24,8 +24,10 @@ public class CreateTokenPlanKeyRequest extends TeaModel {
     public String description;
 
     /**
+     * <p>The name of the API key. If this parameter is omitted or left blank, the default API key is used.</p>
+     * 
      * <strong>example:</strong>
-     * <p>默认API Key</p>
+     * <p>Default API key</p>
      */
     @NameInMap("Name")
     public String name;

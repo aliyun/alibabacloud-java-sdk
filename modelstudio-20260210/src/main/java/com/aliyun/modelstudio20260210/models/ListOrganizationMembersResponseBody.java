@@ -164,18 +164,20 @@ public class ListOrganizationMembersResponseBody extends TeaModel {
 
         /**
          * <p>Indicates whether a quota limit exists for the shared usage package.</p>
+         * <p>Example values: true/false.</p>
          * 
          * <strong>example:</strong>
-         * <p>true/false</p>
+         * <p>true</p>
          */
         @NameInMap("HasShareLimit")
         public Boolean hasShareLimit;
 
         /**
          * <p>Indicates whether the quota is currently available.</p>
+         * <p>Example values: true/false.</p>
          * 
          * <strong>example:</strong>
-         * <p>true/false</p>
+         * <p>true</p>
          */
         @NameInMap("IsAvailable")
         public Boolean isAvailable;
@@ -566,6 +568,8 @@ public class ListOrganizationMembersResponseBody extends TeaModel {
         public String accountName;
 
         /**
+         * <p>The total number of undeleted enabled primary and derived keys by member accounts in the current environment without an increase in workspace filtering.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */

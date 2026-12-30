@@ -8,12 +8,49 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        final String __userAgentInitialEndpoint = super._endpoint;
         this._productId = "ModelStudio";
         com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
         this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("modelstudio", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+        super._endpoint = this._endpoint;
+        try {
+            java.lang.Object __uaAttributes = com.aliyun.teaopenapi.Client.class.getField("_attributeMap").get(this);
+            if (__uaAttributes != null) {
+                @SuppressWarnings("unchecked")
+                java.util.Map<String, String> __uaMetadata = (java.util.Map<String, String>) __uaAttributes.getClass().getField("key").get(__uaAttributes);
+                if (__uaMetadata != null) {
+                    __uaMetadata.put("productVersion", __getProductVersion());
+                    if (super._endpoint == null || super._endpoint.isEmpty()) {
+                        __uaMetadata.put("endpointSource", "u");
+                    } else if (!java.util.Objects.equals(super._endpoint, __userAgentInitialEndpoint)) {
+                        __uaMetadata.put("endpointSource", "l");
+                    } else {
+                        __uaMetadata.put("endpointSource", "p");
+                    }
+                }
+            }
+        } catch (java.lang.ReflectiveOperationException | java.lang.RuntimeException | java.lang.LinkageError __uaUnavailable) {
+            // Optional UA metadata must not prevent construction with an older core.
+        }
+    }
+
+    private static String __getProductVersion() {
+        try (java.io.InputStream input = Client.class.getResourceAsStream("sdk-ua/Client.properties")) {
+            if (input != null) {
+                java.util.Properties properties = new java.util.Properties();
+                properties.load(input);
+                String version = properties.getProperty("sdk.project.version");
+                if (version != null && version.matches("[0-9][A-Za-z0-9._+-]{0,127}")) {
+                    return version;
+                }
+            }
+        } catch (java.io.IOException | java.lang.RuntimeException ignored) {
+            // Missing or malformed optional metadata must not break the request.
+        }
+        return "u";
     }
 
 
@@ -2294,6 +2331,67 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries budget details.</p>
+     * 
+     * @param tmpReq QueryPayAsYouGoQuotaRuleRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryPayAsYouGoQuotaRuleResponse
+     */
+    public QueryPayAsYouGoQuotaRuleResponse queryPayAsYouGoQuotaRuleWithOptions(QueryPayAsYouGoQuotaRuleRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        QueryPayAsYouGoQuotaRuleShrinkRequest request = new QueryPayAsYouGoQuotaRuleShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.accSubObjValues)) {
+            request.accSubObjValuesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.accSubObjValues, "accSubObjValues", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accSubObjType)) {
+            query.put("accSubObjType", request.accSubObjType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.accSubObjValuesShrink)) {
+            query.put("accSubObjValues", request.accSubObjValuesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.billTime)) {
+            query.put("billTime", request.billTime);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryPayAsYouGoQuotaRule"),
+            new TeaPair("version", "2026-02-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/modelstudio/budget/queryPayAsYouGoQuotaRule"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new QueryPayAsYouGoQuotaRuleResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries budget details.</p>
+     * 
+     * @param request QueryPayAsYouGoQuotaRuleRequest
+     * @return QueryPayAsYouGoQuotaRuleResponse
+     */
+    public QueryPayAsYouGoQuotaRuleResponse queryPayAsYouGoQuotaRule(QueryPayAsYouGoQuotaRuleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryPayAsYouGoQuotaRuleWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Removes organization members. Before removal, checks whether the member holds a seat. If the member holds a seat, the removal is rejected.</p>
      * 
      * @param request RemoveOrganizationMemberRequest
@@ -2482,6 +2580,79 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.rotateTokenPlanKeyWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a budget.</p>
+     * 
+     * @param tmpReq SetPayAsYouGoQuotaRuleRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SetPayAsYouGoQuotaRuleResponse
+     */
+    public SetPayAsYouGoQuotaRuleResponse setPayAsYouGoQuotaRuleWithOptions(SetPayAsYouGoQuotaRuleRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        SetPayAsYouGoQuotaRuleShrinkRequest request = new SetPayAsYouGoQuotaRuleShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.accSubObjValues)) {
+            request.accSubObjValuesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.accSubObjValues, "accSubObjValues", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accSubObjType)) {
+            query.put("accSubObjType", request.accSubObjType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.accSubObjValuesShrink)) {
+            query.put("accSubObjValues", request.accSubObjValuesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.alertStatus)) {
+            query.put("alertStatus", request.alertStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.alertThresholdAmount)) {
+            query.put("alertThresholdAmount", request.alertThresholdAmount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("status", request.status);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.thresholdAmount)) {
+            query.put("thresholdAmount", request.thresholdAmount);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SetPayAsYouGoQuotaRule"),
+            new TeaPair("version", "2026-02-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/modelstudio/budget/setPayAsYouGoQuotaRule"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SetPayAsYouGoQuotaRuleResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a budget.</p>
+     * 
+     * @param request SetPayAsYouGoQuotaRuleRequest
+     * @return SetPayAsYouGoQuotaRuleResponse
+     */
+    public SetPayAsYouGoQuotaRuleResponse setPayAsYouGoQuotaRule(SetPayAsYouGoQuotaRuleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.setPayAsYouGoQuotaRuleWithOptions(request, headers, runtime);
     }
 
     /**
