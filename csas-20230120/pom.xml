@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>csas20230120</artifactId>
-  <version>1.31.6</version>
+  <version>1.31.7</version>
   <packaging>jar</packaging>
   <name>csas20230120</name>
   <description>Alibaba Cloud csas (20230120) SDK for Java
@@ -46,7 +46,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>tea-openapi</artifactId>
-      <version>0.3.22</version>
+      <version>0.3.23</version>
     </dependency>
     <dependency>
       <groupId>com.aliyun</groupId>
@@ -187,5 +187,20 @@
         </configuration>
       </plugin>
     </plugins>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <excludes>
+          <exclude>com/aliyun/csas20230120/sdk-ua/Client.properties</exclude>
+        </excludes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>com/aliyun/csas20230120/sdk-ua/Client.properties</include>
+        </includes>
+      </resource>
+    </resources>
   </build>
 </project>

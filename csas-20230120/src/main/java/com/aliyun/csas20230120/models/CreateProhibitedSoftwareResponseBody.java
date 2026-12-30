@@ -63,7 +63,7 @@ public class CreateProhibitedSoftwareResponseBody extends TeaModel {
          * <p>The directory where the process is located.</p>
          * 
          * <strong>example:</strong>
-         * <p>C:\Program Files\Thunder Network\Thunder</p>
+         * <p>C:\\Program Files\\Thunder Network\\Thunder</p>
          */
         @NameInMap("Directory")
         public String directory;
@@ -139,7 +139,7 @@ public class CreateProhibitedSoftwareResponseBody extends TeaModel {
          * <p>The directory where the process is located.</p>
          * 
          * <strong>example:</strong>
-         * <p>C:\Program Files\Thunder Network\Thunder</p>
+         * <p>C:\\Program Files\\Thunder Network\\Thunder</p>
          */
         @NameInMap("Directory")
         public String directory;
@@ -215,7 +215,7 @@ public class CreateProhibitedSoftwareResponseBody extends TeaModel {
          * <p>The directory where the process is located.</p>
          * 
          * <strong>example:</strong>
-         * <p>C:\Program Files\Thunder Network\Thunder</p>
+         * <p>C:\\Program Files\\Thunder Network\\Thunder</p>
          */
         @NameInMap("Directory")
         public String directory;

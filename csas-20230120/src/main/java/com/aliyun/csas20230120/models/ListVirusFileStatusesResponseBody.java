@@ -120,7 +120,7 @@ public class ListVirusFileStatusesResponseBody extends TeaModel {
          * <p>The absolute path of the virus file on the user&quot;s endpoint device.</p>
          * 
          * <strong>example:</strong>
-         * <p>C:\Users\Public\Downloads\setup.exe</p>
+         * <p>C:\\Users\\Public\\Downloads\\setup.exe</p>
          */
         @NameInMap("FilePath")
         public String filePath;

@@ -367,7 +367,7 @@ public class ListDlpOutboundLogsResponseBody extends TeaModel {
          * <p>The local path of the file on the endpoint.</p>
          * 
          * <strong>example:</strong>
-         * <p>C:\Users\a\Desktop\x.xlsx</p>
+         * <p>C:\\Users\\a\\Desktop\\x.xlsx</p>
          */
         @NameInMap("DevFilePath")
         public String devFilePath;

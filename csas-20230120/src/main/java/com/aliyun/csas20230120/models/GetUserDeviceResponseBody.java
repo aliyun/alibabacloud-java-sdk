@@ -329,7 +329,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
          * <p>The description of the running process.</p>
          * 
          * <strong>example:</strong>
-         * <p>C:\Program Files\Google\Chrome\Application\chrome.exe</p>
+         * <p>C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe</p>
          */
         @NameInMap("Description")
         public String description;

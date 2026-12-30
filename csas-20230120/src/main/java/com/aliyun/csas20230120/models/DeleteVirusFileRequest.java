@@ -38,7 +38,7 @@ public class DeleteVirusFileRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>C:\Users\Public\Downloads\setup.exe</p>
+     * <p>C:\\Users\\Public\\Downloads\\setup.exe</p>
      */
     @NameInMap("FilePath")
     public String filePath;

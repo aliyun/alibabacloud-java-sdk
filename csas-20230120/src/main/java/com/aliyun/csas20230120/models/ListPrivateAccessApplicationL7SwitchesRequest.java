@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPrivateAccessApplicationL7SwitchesRequest extends TeaModel {
     /**
-     * <p>The IDs of the internal access applications. You can specify up to 100 application IDs.</p>
+     * <p>The collection of internal access application IDs. You can specify up to 100 internal access application IDs.</p>
      */
     @NameInMap("ApplicationIds")
     public java.util.List<String> applicationIds;

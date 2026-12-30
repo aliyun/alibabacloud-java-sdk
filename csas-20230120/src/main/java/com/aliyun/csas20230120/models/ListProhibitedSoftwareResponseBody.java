@@ -232,7 +232,7 @@ public class ListProhibitedSoftwareResponseBody extends TeaModel {
          * <p>The directory where the process is located.</p>
          * 
          * <strong>example:</strong>
-         * <p>C:\Program Files\Thunder Network</p>
+         * <p>C:\\Program Files\\Thunder Network</p>
          */
         @NameInMap("Directory")
         public String directory;

@@ -51,7 +51,7 @@ public class ListPrivateAccessApplicationL7SwitchesResponseBody extends TeaModel
         public Integer begin;
 
         /**
-         * <p>The end port. Must be greater than or equal to the start port.</p>
+         * <p>The end port. The value must be greater than or equal to the start port.</p>
          * 
          * <strong>example:</strong>
          * <p>24</p>
@@ -90,7 +90,7 @@ public class ListPrivateAccessApplicationL7SwitchesResponseBody extends TeaModel
         public java.util.List<String> allowMethods;
 
         /**
-         * <p>The list of URL paths allowed for access in this group. The list must contain at least 1 path and up to 20 paths. This parameter matches the path part in the request, excluding the protocol, domain name, and query parameters.</p>
+         * <p>The list of URL paths allowed for access in this group. The list must contain at least 1 path and at most 20 paths. The paths match the path part in the request, excluding the protocol, domain name, and query parameters.</p>
          */
         @NameInMap("Urls")
         public java.util.List<String> urls;
@@ -142,7 +142,7 @@ public class ListPrivateAccessApplicationL7SwitchesResponseBody extends TeaModel
         public String devTagMarkStatus;
 
         /**
-         * <p>The sensitive application download audit switch. Valid values:</p>
+         * <p>The download audit switch for sensitive applications. Valid values:</p>
          * <ul>
          * <li><strong>Enabled</strong>: Enabled.</li>
          * <li><strong>Disabled</strong>: Disabled.</li>
@@ -196,7 +196,25 @@ public class ListPrivateAccessApplicationL7SwitchesResponseBody extends TeaModel
         public Integer timeoutSec;
 
         /**
-         * <p>The URL access whitelist rules for the application. These rules take effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when the request path and method meet any group of rules at the same time. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by an access policy.</p>
+         * <p>The URL list type of the application. Allow indicates a whitelist, which allows only requests that match any rule group. Block indicates a blacklist, which blocks only requests that match any rule group. Access is not restricted when no valid rules exist.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Allow</p>
+         */
+        @NameInMap("UrlAccessMode")
+        public String urlAccessMode;
+
+        /**
+         * <p>The maximum number of paths that the current tenant can configure in each URL rule group. Default value: 20. Exact paths and wildcard paths are counted together. A value of 0 indicates that only request methods can be configured.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
+         */
+        @NameInMap("UrlAccessPathLimit")
+        public Long urlAccessPathLimit;
+
+        /**
+         * <p>The URL access whitelist rules of the application. These rules take effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when the request path and the method simultaneously meet any rule group. Otherwise, the request is blocked. Passing the URL check does not allow requests that have already been blocked by the access policy.</p>
          */
         @NameInMap("UrlAccessPaths")
         public java.util.List<ListPrivateAccessApplicationL7SwitchesResponseBodyL7SwitchesUrlAccessPaths> urlAccessPaths;
@@ -286,6 +304,22 @@ public class ListPrivateAccessApplicationL7SwitchesResponseBody extends TeaModel
         }
         public Integer getTimeoutSec() {
             return this.timeoutSec;
+        }
+
+        public ListPrivateAccessApplicationL7SwitchesResponseBodyL7Switches setUrlAccessMode(String urlAccessMode) {
+            this.urlAccessMode = urlAccessMode;
+            return this;
+        }
+        public String getUrlAccessMode() {
+            return this.urlAccessMode;
+        }
+
+        public ListPrivateAccessApplicationL7SwitchesResponseBodyL7Switches setUrlAccessPathLimit(Long urlAccessPathLimit) {
+            this.urlAccessPathLimit = urlAccessPathLimit;
+            return this;
+        }
+        public Long getUrlAccessPathLimit() {
+            return this.urlAccessPathLimit;
         }
 
         public ListPrivateAccessApplicationL7SwitchesResponseBodyL7Switches setUrlAccessPaths(java.util.List<ListPrivateAccessApplicationL7SwitchesResponseBodyL7SwitchesUrlAccessPaths> urlAccessPaths) {
