@@ -23,7 +23,7 @@ public class HttpApiApiInfo extends TeaModel {
     public AuthConfig authConfig;
 
     /**
-     * <p>The API base path.</p>
+     * <p>The base path of the API.</p>
      * 
      * <strong>example:</strong>
      * <p>/v1</p>
@@ -32,7 +32,7 @@ public class HttpApiApiInfo extends TeaModel {
     public String basePath;
 
     /**
-     * <p>The deployment status of API operations.</p>
+     * <p>The publishing status of API operations.</p>
      */
     @NameInMap("deployCntMap")
     public java.util.Map<String, HttpApiApiInfoDeployCntMapValue> deployCntMap;
@@ -44,16 +44,16 @@ public class HttpApiApiInfo extends TeaModel {
     public java.util.List<HttpApiDeployConfig> deployConfigs;
 
     /**
-     * <p>The API description.</p>
+     * <p>The description of the API.</p>
      * 
      * <strong>example:</strong>
-     * <p>Test API</p>
+     * <p>Test-only API</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>Specifies whether to enable authentication.</p>
+     * <p>Specifies whether authentication is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -86,7 +86,7 @@ public class HttpApiApiInfo extends TeaModel {
     public String httpApiId;
 
     /**
-     * <p>The HTTP Ingress API information.</p>
+     * <p>The information about the HTTP Ingress API.</p>
      */
     @NameInMap("ingressInfo")
     public HttpApiApiInfoIngressInfo ingressInfo;
@@ -134,7 +134,7 @@ public class HttpApiApiInfo extends TeaModel {
     public String type;
 
     /**
-     * <p>The API versioning information.</p>
+     * <p>The versioning information of the API.</p>
      */
     @NameInMap("versionInfo")
     public HttpApiVersionInfo versionInfo;
@@ -347,6 +347,82 @@ public class HttpApiApiInfo extends TeaModel {
 
     }
 
+    public static class HttpApiApiInfoEnvironmentsPublishedDomains extends TeaModel {
+        /**
+         * <p>The domain name ID. This parameter is not returned if it cannot be mapped to an existing domain name record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>d-xxx</p>
+         */
+        @NameInMap("domainId")
+        public String domainId;
+
+        /**
+         * <p>The domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
+         */
+        @NameInMap("name")
+        public String name;
+
+        /**
+         * <p>The network type. Valid values: Internet and Intranet. This parameter is returned only for the default domain name of the environment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Internet</p>
+         */
+        @NameInMap("networkType")
+        public String networkType;
+
+        /**
+         * <p>The access protocol. Valid values: HTTP and HTTPS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HTTPS</p>
+         */
+        @NameInMap("protocol")
+        public String protocol;
+
+        public static HttpApiApiInfoEnvironmentsPublishedDomains build(java.util.Map<String, ?> map) throws Exception {
+            HttpApiApiInfoEnvironmentsPublishedDomains self = new HttpApiApiInfoEnvironmentsPublishedDomains();
+            return TeaModel.build(map, self);
+        }
+
+        public HttpApiApiInfoEnvironmentsPublishedDomains setDomainId(String domainId) {
+            this.domainId = domainId;
+            return this;
+        }
+        public String getDomainId() {
+            return this.domainId;
+        }
+
+        public HttpApiApiInfoEnvironmentsPublishedDomains setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public HttpApiApiInfoEnvironmentsPublishedDomains setNetworkType(String networkType) {
+            this.networkType = networkType;
+            return this;
+        }
+        public String getNetworkType() {
+            return this.networkType;
+        }
+
+        public HttpApiApiInfoEnvironmentsPublishedDomains setProtocol(String protocol) {
+            this.protocol = protocol;
+            return this;
+        }
+        public String getProtocol() {
+            return this.protocol;
+        }
+
+    }
+
     public static class HttpApiApiInfoEnvironmentsServiceConfigs extends TeaModel {
         /**
          * <p>The service ID.</p>
@@ -358,7 +434,7 @@ public class HttpApiApiInfo extends TeaModel {
         public String gatewayServiceId;
 
         /**
-         * <p>The match condition.</p>
+         * <p>The matching condition.</p>
          */
         @NameInMap("match")
         public HttpApiBackendMatchConditions match;
@@ -575,6 +651,15 @@ public class HttpApiApiInfo extends TeaModel {
         public String alias;
 
         /**
+         * <p>The API deployment instance ID. This is returned only for REST APIs. Each deployment within the same gateway has a unique ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ai-xxx</p>
+         */
+        @NameInMap("apiInstanceId")
+        public String apiInstanceId;
+
+        /**
          * <p>The deployment scenario.</p>
          * 
          * <strong>example:</strong>
@@ -593,10 +678,28 @@ public class HttpApiApiInfo extends TeaModel {
         public String backendType;
 
         /**
+         * <p>The ID of the API revision used in the current deployment. This parameter is not returned if no revision exists.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>apr-xxx</p>
+         */
+        @NameInMap("currentRevisionId")
+        public String currentRevisionId;
+
+        /**
          * <p>The custom domain name information.</p>
          */
         @NameInMap("customDomains")
         public java.util.List<HttpApiDomainInfo> customDomains;
+
+        /**
+         * <p>The cause of the most recent deployment failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>service not found</p>
+         */
+        @NameInMap("deployErrorMessage")
+        public String deployErrorMessage;
 
         /**
          * <p>The deployment status of the API in the current environment.</p>
@@ -617,7 +720,7 @@ public class HttpApiApiInfo extends TeaModel {
         public String environmentId;
 
         /**
-         * <p>The information about the gateway instance to which the current environment belongs.</p>
+         * <p>The gateway instance information for the current environment.</p>
          */
         @NameInMap("gatewayInfo")
         public HttpApiApiInfoEnvironmentsGatewayInfo gatewayInfo;
@@ -632,7 +735,13 @@ public class HttpApiApiInfo extends TeaModel {
         public String name;
 
         /**
-         * <p>The existing service configurations.</p>
+         * <p>The domain names actually published in the current deployment. An empty array indicates that no domain names are published. If this parameter is not returned, the domain names cannot be obtained.</p>
+         */
+        @NameInMap("publishedDomains")
+        public java.util.List<HttpApiApiInfoEnvironmentsPublishedDomains> publishedDomains;
+
+        /**
+         * <p>The existing service configuration.</p>
          */
         @NameInMap("serviceConfigs")
         public java.util.List<HttpApiApiInfoEnvironmentsServiceConfigs> serviceConfigs;
@@ -644,7 +753,7 @@ public class HttpApiApiInfo extends TeaModel {
         public java.util.List<HttpApiApiInfoEnvironmentsSubDomains> subDomains;
 
         /**
-         * <p>Specifies whether to display only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry point has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.</p>
+         * <p>Specifies whether to display only the default domain names of the environment that are successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry is published. If this parameter is not returned, the original semantics of candidate domain names for the environment apply.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -665,6 +774,14 @@ public class HttpApiApiInfo extends TeaModel {
             return this.alias;
         }
 
+        public HttpApiApiInfoEnvironments setApiInstanceId(String apiInstanceId) {
+            this.apiInstanceId = apiInstanceId;
+            return this;
+        }
+        public String getApiInstanceId() {
+            return this.apiInstanceId;
+        }
+
         public HttpApiApiInfoEnvironments setBackendScene(String backendScene) {
             this.backendScene = backendScene;
             return this;
@@ -681,12 +798,28 @@ public class HttpApiApiInfo extends TeaModel {
             return this.backendType;
         }
 
+        public HttpApiApiInfoEnvironments setCurrentRevisionId(String currentRevisionId) {
+            this.currentRevisionId = currentRevisionId;
+            return this;
+        }
+        public String getCurrentRevisionId() {
+            return this.currentRevisionId;
+        }
+
         public HttpApiApiInfoEnvironments setCustomDomains(java.util.List<HttpApiDomainInfo> customDomains) {
             this.customDomains = customDomains;
             return this;
         }
         public java.util.List<HttpApiDomainInfo> getCustomDomains() {
             return this.customDomains;
+        }
+
+        public HttpApiApiInfoEnvironments setDeployErrorMessage(String deployErrorMessage) {
+            this.deployErrorMessage = deployErrorMessage;
+            return this;
+        }
+        public String getDeployErrorMessage() {
+            return this.deployErrorMessage;
         }
 
         public HttpApiApiInfoEnvironments setDeployStatus(String deployStatus) {
@@ -719,6 +852,14 @@ public class HttpApiApiInfo extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public HttpApiApiInfoEnvironments setPublishedDomains(java.util.List<HttpApiApiInfoEnvironmentsPublishedDomains> publishedDomains) {
+            this.publishedDomains = publishedDomains;
+            return this;
+        }
+        public java.util.List<HttpApiApiInfoEnvironmentsPublishedDomains> getPublishedDomains() {
+            return this.publishedDomains;
         }
 
         public HttpApiApiInfoEnvironments setServiceConfigs(java.util.List<HttpApiApiInfoEnvironmentsServiceConfigs> serviceConfigs) {
@@ -805,7 +946,7 @@ public class HttpApiApiInfo extends TeaModel {
         public HttpApiApiInfoIngressInfoEnvironmentInfo environmentInfo;
 
         /**
-         * <p>The Ingress class to listen to.</p>
+         * <p>The Ingress class to listen on.</p>
          * 
          * <strong>example:</strong>
          * <p>mse</p>
@@ -838,7 +979,7 @@ public class HttpApiApiInfo extends TeaModel {
         public String sourceId;
 
         /**
-         * <p>The watched namespace.</p>
+         * <p>The namespace to watch.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>

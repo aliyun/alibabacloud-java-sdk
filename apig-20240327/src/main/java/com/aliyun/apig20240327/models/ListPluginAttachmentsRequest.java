@@ -14,7 +14,7 @@ public class ListPluginAttachmentsRequest extends TeaModel {
     public String attachResourceId;
 
     /**
-     * <p>The type of the plugin mount point. This parameter is not enabled.</p>
+     * <p>The plugin mount point type. This parameter is not enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>GatewayRoute</p>
@@ -23,7 +23,7 @@ public class ListPluginAttachmentsRequest extends TeaModel {
     public String attachResourceType;
 
     /**
-     * <p>The types of mount points. Separate multiple values with commas.</p>
+     * <p>The mount point types. Separate multiple values with commas.</p>
      * 
      * <strong>example:</strong>
      * <p>GatewayRoute</p>
@@ -59,7 +59,7 @@ public class ListPluginAttachmentsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -77,7 +77,7 @@ public class ListPluginAttachmentsRequest extends TeaModel {
     public String pluginId;
 
     /**
-     * <p>Specifies whether to return parent resource mounts.&gt;Notice: When this parameter is set to true, it must be used together with a single value of attachResourceTypes. Valid values: GatewayRoute and Operation.</notice></p>
+     * <p>Specifies whether to return parent resource mounts.&gt;Notice: If this parameter is set to true, it must be used together with a single value of attachResourceTypes. The single value must be GatewayRoute or Operation.</notice></p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

@@ -79,7 +79,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>The data structure definition is incorrect</p>
+         * <p>Invalid data structure definition</p>
          */
         @NameInMap("errorMessage")
         public String errorMessage;
@@ -219,7 +219,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
 
     public static class ImportHttpApiResponseBodyDataDryRunInfoSuccessComponents extends TeaModel {
         /**
-         * <p>The action to be performed after the dry run.</p>
+         * <p>The action to perform after the dry run.</p>
          * <ul>
          * <li>Create: Create.</li>
          * <li>Update: Update.</li>
@@ -265,7 +265,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
 
     public static class ImportHttpApiResponseBodyDataDryRunInfoSuccessOperations extends TeaModel {
         /**
-         * <p>The action to be performed after the dry run.</p>
+         * <p>The action to perform after the dry run.</p>
          * <ul>
          * <li>Create: Create.</li>
          * <li>Update: Update.</li>
@@ -387,7 +387,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
 
     public static class ImportHttpApiResponseBodyDataDryRunInfo extends TeaModel {
         /**
-         * <p>The error messages. If the error messages are not empty, the API cannot be imported successfully.</p>
+         * <p>The error messages. If this field is not empty, the API cannot be imported successfully.</p>
          */
         @NameInMap("errorMessages")
         public java.util.List<String> errorMessages;
@@ -411,7 +411,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
         public java.util.List<ImportHttpApiResponseBodyDataDryRunInfoFailureOperations> failureOperations;
 
         /**
-         * <p>The list of failed routes.</p>
+         * <p>The list of routes that failed to be imported.</p>
          */
         @NameInMap("failureRoutes")
         public java.util.List<ImportHttpApiResponseBodyDataDryRunInfoFailureRoutes> failureRoutes;
@@ -438,13 +438,13 @@ public class ImportHttpApiResponseBody extends TeaModel {
         public java.util.List<ImportHttpApiResponseBodyDataDryRunInfoSuccessOperations> successOperations;
 
         /**
-         * <p>The list of successfully imported routes.</p>
+         * <p>The list of routes that were successfully imported.</p>
          */
         @NameInMap("successRoutes")
         public java.util.List<ImportHttpApiResponseBodyDataDryRunInfoSuccessRoutes> successRoutes;
 
         /**
-         * <p>The warning messages. If the warning messages are not empty, some operations or data structures may fail to import.</p>
+         * <p>The warning messages. If this field is not empty, some operations or data structures may fail to be imported.</p>
          */
         @NameInMap("warningMessages")
         public java.util.List<String> warningMessages;

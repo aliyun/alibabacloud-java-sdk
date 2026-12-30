@@ -11,7 +11,7 @@ public class GetConsumerAuthorizationRuleResponseBody extends TeaModel {
     public HttpApiApiInfo apiInfo;
 
     /**
-     * <p>Filters the API list by a specific consumer authorization rule ID. The API list in the response contains only authorized APIs.</p>
+     * <p>Filters the list of API operations by a specific consumer authorization rule ID. The list of API operations in the response includes only authorized API operations.</p>
      * 
      * <strong>example:</strong>
      * <p>car-ctgdn8em1hko5krqq03g</p>
@@ -38,7 +38,7 @@ public class GetConsumerAuthorizationRuleResponseBody extends TeaModel {
     public Long createTimestamp;
 
     /**
-     * <p>The publish status of the API in the current environment.</p>
+     * <p>The publish status of the API operation in the current environment.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>

@@ -76,7 +76,7 @@ public class GetPluginAttachmentResponseBody extends TeaModel {
 
     public static class GetPluginAttachmentResponseBodyData extends TeaModel {
         /**
-         * <p>Indicates whether the plugin is enabled.</p>
+         * <p>Indicates whether the plug-in is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -103,7 +103,7 @@ public class GetPluginAttachmentResponseBody extends TeaModel {
         public ParentResourceInfo parentResourceInfo;
 
         /**
-         * <p>The ID of the plugin attachment.</p>
+         * <p>The ID of the plug-in attachment.</p>
          * 
          * <strong>example:</strong>
          * <p>pa-d05f1tmm1hku195dd8j0</p>
@@ -112,13 +112,13 @@ public class GetPluginAttachmentResponseBody extends TeaModel {
         public String pluginAttachmentId;
 
         /**
-         * <p>The plugin class information.</p>
+         * <p>The plug-in class information.</p>
          */
         @NameInMap("pluginClassInfo")
         public PluginClassInfo pluginClassInfo;
 
         /**
-         * <p>The Base64-encoded content of the original plugin configuration.</p>
+         * <p>The Base64-encoded content of the original plug-in configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>cHJlcGVuZDoKLSByb2xlOiBzeXN0ZW0KICBjb250ZW50OiDor7fkvb/nlKjoi7Hor63lm57nrZTpl67popgKYXBwZW5kOgotIHJvbGU6IHVzZXIKICBjb250ZW50OiDmr4/mrKHlm57nrZTlrozpl67popjvvIzlsJ3or5Xov5vooYzlj43pl64K</p>
@@ -127,7 +127,7 @@ public class GetPluginAttachmentResponseBody extends TeaModel {
         public String pluginConfig;
 
         /**
-         * <p>The ID of the plugin.</p>
+         * <p>The ID of the plug-in.</p>
          * 
          * <strong>example:</strong>
          * <p>pl-cvo8ub6m1hkvgv03r3k0</p>

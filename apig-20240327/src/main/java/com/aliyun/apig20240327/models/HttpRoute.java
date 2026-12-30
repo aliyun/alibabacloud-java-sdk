@@ -20,13 +20,22 @@ public class HttpRoute extends TeaModel {
     public String builtin;
 
     /**
-     * <p>The creation time. Unit: milliseconds.</p>
+     * <p>The creation time, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1726649310593</p>
      */
     @NameInMap("createTimestamp")
     public Long createTimestamp;
+
+    /**
+     * <p>The reason for the last deployment failure.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>service not found</p>
+     */
+    @NameInMap("deployErrorMessage")
+    public String deployErrorMessage;
 
     /**
      * <p>The deployment status.</p>
@@ -47,7 +56,7 @@ public class HttpRoute extends TeaModel {
     public String description;
 
     /**
-     * <p>The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.</p>
+     * <p>The ExtProc service selection mounted to the fixed dynamic forwarding route. This field is not returned when there is no matching binding.</p>
      */
     @NameInMap("dfpConfig")
     public HttpRouteDfpConfig dfpConfig;
@@ -65,7 +74,7 @@ public class HttpRoute extends TeaModel {
     public HttpRouteEnvironmentInfo environmentInfo;
 
     /**
-     * <p>The route publish status.</p>
+     * <p>The routing publish status.</p>
      */
     @NameInMap("gatewayStatus")
     public java.util.Map<String, String> gatewayStatus;
@@ -92,13 +101,13 @@ public class HttpRoute extends TeaModel {
     public String name;
 
     /**
-     * <p>The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.</p>
+     * <p>The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect after the next successful publication.</p>
      */
     @NameInMap("policyConfigs")
     public java.util.List<HttpApiPolicyConfigs> policyConfigs;
 
     /**
-     * <p>The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.</p>
+     * <p>The version of the current policy list returned by GetHttpApiRoute. Pass this value to expectedPolicyRevision when updating.</p>
      * 
      * <strong>example:</strong>
      * <p>4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945</p>
@@ -116,7 +125,7 @@ public class HttpRoute extends TeaModel {
     public String routeId;
 
     /**
-     * <p>The update time. Unit: milliseconds.</p>
+     * <p>The update time, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1726819895636</p>
@@ -151,6 +160,14 @@ public class HttpRoute extends TeaModel {
     }
     public Long getCreateTimestamp() {
         return this.createTimestamp;
+    }
+
+    public HttpRoute setDeployErrorMessage(String deployErrorMessage) {
+        this.deployErrorMessage = deployErrorMessage;
+        return this;
+    }
+    public String getDeployErrorMessage() {
+        return this.deployErrorMessage;
     }
 
     public HttpRoute setDeployStatus(String deployStatus) {
@@ -400,6 +417,82 @@ public class HttpRoute extends TeaModel {
 
     }
 
+    public static class HttpRouteEnvironmentInfoPublishedDomains extends TeaModel {
+        /**
+         * <p>The domain name ID. This field is not returned when it cannot be mapped to an existing domain name record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>d-xxx</p>
+         */
+        @NameInMap("domainId")
+        public String domainId;
+
+        /**
+         * <p>The domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
+         */
+        @NameInMap("name")
+        public String name;
+
+        /**
+         * <p>The network type. Valid values: Internet and Intranet. This field is returned only for the default domain names of the environment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Internet</p>
+         */
+        @NameInMap("networkType")
+        public String networkType;
+
+        /**
+         * <p>The access protocol. Valid values: HTTP and HTTPS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HTTPS</p>
+         */
+        @NameInMap("protocol")
+        public String protocol;
+
+        public static HttpRouteEnvironmentInfoPublishedDomains build(java.util.Map<String, ?> map) throws Exception {
+            HttpRouteEnvironmentInfoPublishedDomains self = new HttpRouteEnvironmentInfoPublishedDomains();
+            return TeaModel.build(map, self);
+        }
+
+        public HttpRouteEnvironmentInfoPublishedDomains setDomainId(String domainId) {
+            this.domainId = domainId;
+            return this;
+        }
+        public String getDomainId() {
+            return this.domainId;
+        }
+
+        public HttpRouteEnvironmentInfoPublishedDomains setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public HttpRouteEnvironmentInfoPublishedDomains setNetworkType(String networkType) {
+            this.networkType = networkType;
+            return this;
+        }
+        public String getNetworkType() {
+            return this.networkType;
+        }
+
+        public HttpRouteEnvironmentInfoPublishedDomains setProtocol(String protocol) {
+            this.protocol = protocol;
+            return this;
+        }
+        public String getProtocol() {
+            return this.protocol;
+        }
+
+    }
+
     public static class HttpRouteEnvironmentInfoSubDomains extends TeaModel {
         /**
          * <p>The domain name ID.</p>
@@ -511,13 +604,19 @@ public class HttpRoute extends TeaModel {
         public String name;
 
         /**
-         * <p>The list of default second-level domain names for the environment.</p>
+         * <p>The actually published domain names of the current route. This field is returned only for HTTP and WebSocket API routes. An empty array indicates that no domain names are published. If this field is not returned, it indicates that the information cannot be obtained.</p>
+         */
+        @NameInMap("publishedDomains")
+        public java.util.List<HttpRouteEnvironmentInfoPublishedDomains> publishedDomains;
+
+        /**
+         * <p>The list of default second-level domain names of the environment.</p>
          */
         @NameInMap("subDomains")
         public java.util.List<HttpRouteEnvironmentInfoSubDomains> subDomains;
 
         /**
-         * <p>Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.</p>
+         * <p>Specifies whether to display only the successfully published default domain names of the environment. If set to true, the absence of a default domain name indicates that no default entry is currently published. If this field is not returned, the original semantics of environment candidate domain names apply.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -560,6 +659,14 @@ public class HttpRoute extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public HttpRouteEnvironmentInfo setPublishedDomains(java.util.List<HttpRouteEnvironmentInfoPublishedDomains> publishedDomains) {
+            this.publishedDomains = publishedDomains;
+            return this;
+        }
+        public java.util.List<HttpRouteEnvironmentInfoPublishedDomains> getPublishedDomains() {
+            return this.publishedDomains;
         }
 
         public HttpRouteEnvironmentInfo setSubDomains(java.util.List<HttpRouteEnvironmentInfoSubDomains> subDomains) {
@@ -642,7 +749,7 @@ public class HttpRoute extends TeaModel {
         public String importInstanceId;
 
         /**
-         * <p>The Nacos MCP server identifier.</p>
+         * <p>The Nacos MCP server ID.</p>
          * 
          * <strong>example:</strong>
          * <p>mcp-002</p>
@@ -660,7 +767,7 @@ public class HttpRoute extends TeaModel {
         public String importNamespace;
 
         /**
-         * <p>The MCP routing information.</p>
+         * <p>The MCP route information.</p>
          */
         @NameInMap("mcpRouteConfig")
         public HttpRouteMcpServerInfoMcpRouteConfig mcpRouteConfig;

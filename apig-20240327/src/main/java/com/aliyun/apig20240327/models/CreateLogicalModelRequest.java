@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class CreateLogicalModelRequest extends TeaModel {
     /**
-     * <p>The call strategy. Required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.</p>
+     * <p>The billing basis for FinOps credits. If you set this parameter to Logical, unified pricing is applied based on the entry. If you set this parameter to Actual, pricing is applied based on the actual executed model. The default value for creation is Actual. If this parameter is omitted during an update, the original configuration is retained.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Logical</p>
+     */
+    @NameInMap("billingMode")
+    public String billingMode;
+
+    /**
+     * <p>The call strategy. This parameter is required for new write requests using the Auto policy. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for the Mapping and Weighted policies. The server performs conditional validation.</p>
      * 
      * <strong>example:</strong>
      * <p>balanced</p>
@@ -14,14 +23,20 @@ public class CreateLogicalModelRequest extends TeaModel {
     public String callStrategy;
 
     /**
-     * <p>The ordered fallback targets. A maximum of 5 targets are allowed. They are deduplicated by the actual card ID and can be an empty array.</p>
+     * <p>The credit configuration. This parameter is provided only when the billingMode parameter is set to Logical. You must specify the credits per million tokens for input, output, and cache hits. The value 0 is allowed.</p>
+     */
+    @NameInMap("credit")
+    public CreateLogicalModelRequestCredit credit;
+
+    /**
+     * <p>The ordered fallback targets. You can specify up to 5 fallback targets. They are deduplicated by the actual card ID and can be an empty array.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("fallbackTargets")
     public java.util.List<CreateLogicalModelRequestFallbackTargets> fallbackTargets;
 
     /**
-     * <p>The associated AI gateway.</p>
+     * <p>The AI gateway to which the logical model belongs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,7 +46,7 @@ public class CreateLogicalModelRequest extends TeaModel {
     public String gatewayId;
 
     /**
-     * <p>The client logical call name. The name can be up to 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with auto.</p>
+     * <p>The client logical call name. The name can be up to 256 bytes in UTF-8 encoding, and cannot contain spaces or slashes or start with auto.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -41,7 +56,7 @@ public class CreateLogicalModelRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The response model. Actual returns the public name of the actual model. Logical returns the entry name, including SSE.</p>
+     * <p>The response model. If you set this parameter to Actual, the public name of the actual model is returned. If you set this parameter to Logical, the entry name is returned, including Server-Sent Events (SSE).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,7 +66,7 @@ public class CreateLogicalModelRequest extends TeaModel {
     public String responseModel;
 
     /**
-     * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If Auto is specified, targets must be an empty array and slots is required.</p>
+     * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If you set this parameter to Auto, the targets parameter must be an empty array and the slots parameter is required.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -61,20 +76,20 @@ public class CreateLogicalModelRequest extends TeaModel {
     public String routingPolicy;
 
     /**
-     * <p>The slots. Submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.</p>
+     * <p>The slots. This parameter is submitted only for the Auto policy. Each of the simple, standard, and complex slots can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for the Mapping and Weighted policies.</p>
      */
     @NameInMap("slots")
     public CreateLogicalModelRequestSlots slots;
 
     /**
-     * <p>The primary targets. For Mapping, exactly one item is required. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, it must be an empty array.</p>
+     * <p>The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this parameter must be an empty array.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("targets")
     public java.util.List<CreateLogicalModelRequestTargets> targets;
 
     /**
-     * <p>The client token generated by the caller to ensure idempotence. It is used to identify the same creation or retry operation.</p>
+     * <p>The idempotency token generated by the caller to identify the same creation or retry operation.</p>
      * 
      * <strong>example:</strong>
      * <p>b1907ca4-952c-4c5f-8d1f-0aa6ae339c96</p>
@@ -87,12 +102,28 @@ public class CreateLogicalModelRequest extends TeaModel {
         return TeaModel.build(map, self);
     }
 
+    public CreateLogicalModelRequest setBillingMode(String billingMode) {
+        this.billingMode = billingMode;
+        return this;
+    }
+    public String getBillingMode() {
+        return this.billingMode;
+    }
+
     public CreateLogicalModelRequest setCallStrategy(String callStrategy) {
         this.callStrategy = callStrategy;
         return this;
     }
     public String getCallStrategy() {
         return this.callStrategy;
+    }
+
+    public CreateLogicalModelRequest setCredit(CreateLogicalModelRequestCredit credit) {
+        this.credit = credit;
+        return this;
+    }
+    public CreateLogicalModelRequestCredit getCredit() {
+        return this.credit;
     }
 
     public CreateLogicalModelRequest setFallbackTargets(java.util.List<CreateLogicalModelRequestFallbackTargets> fallbackTargets) {
@@ -159,6 +190,82 @@ public class CreateLogicalModelRequest extends TeaModel {
         return this.clientToken;
     }
 
+    public static class CreateLogicalModelRequestCredit extends TeaModel {
+        /**
+         * <p>The unit price per million cache hit tokens, in credits. The value cannot be less than 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("cacheCost")
+        public Float cacheCost;
+
+        /**
+         * <p>The unit price per million input tokens, in credits. The cached portion is billed based on the cacheCost parameter. The value cannot be less than 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>17</p>
+         */
+        @NameInMap("inputCost")
+        public Float inputCost;
+
+        /**
+         * <p>The unit price per million output tokens, in credits. The value cannot be less than 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>23</p>
+         */
+        @NameInMap("outputCost")
+        public Float outputCost;
+
+        /**
+         * <p>The pricing type. Valid value: fixed, which indicates that credits are deducted based on a fixed unit price.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>fixed</p>
+         */
+        @NameInMap("type")
+        public String type;
+
+        public static CreateLogicalModelRequestCredit build(java.util.Map<String, ?> map) throws Exception {
+            CreateLogicalModelRequestCredit self = new CreateLogicalModelRequestCredit();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateLogicalModelRequestCredit setCacheCost(Float cacheCost) {
+            this.cacheCost = cacheCost;
+            return this;
+        }
+        public Float getCacheCost() {
+            return this.cacheCost;
+        }
+
+        public CreateLogicalModelRequestCredit setInputCost(Float inputCost) {
+            this.inputCost = inputCost;
+            return this;
+        }
+        public Float getInputCost() {
+            return this.inputCost;
+        }
+
+        public CreateLogicalModelRequestCredit setOutputCost(Float outputCost) {
+            this.outputCost = outputCost;
+            return this;
+        }
+        public Float getOutputCost() {
+            return this.outputCost;
+        }
+
+        public CreateLogicalModelRequestCredit setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
     public static class CreateLogicalModelRequestFallbackTargets extends TeaModel {
         /**
          * <p>The ID of the actual source card in the same instance.</p>
@@ -187,7 +294,7 @@ public class CreateLogicalModelRequest extends TeaModel {
 
     public static class CreateLogicalModelRequestSlotsComplex extends TeaModel {
         /**
-         * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
+         * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -213,7 +320,7 @@ public class CreateLogicalModelRequest extends TeaModel {
 
     public static class CreateLogicalModelRequestSlotsSimple extends TeaModel {
         /**
-         * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
+         * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -239,7 +346,7 @@ public class CreateLogicalModelRequest extends TeaModel {
 
     public static class CreateLogicalModelRequestSlotsStandard extends TeaModel {
         /**
-         * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
+         * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -265,21 +372,21 @@ public class CreateLogicalModelRequest extends TeaModel {
 
     public static class CreateLogicalModelRequestSlots extends TeaModel {
         /**
-         * <p>The complex slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+         * <p>The complex slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("complex")
         public java.util.List<CreateLogicalModelRequestSlotsComplex> complex;
 
         /**
-         * <p>The simple slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+         * <p>The simple slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("simple")
         public java.util.List<CreateLogicalModelRequestSlotsSimple> simple;
 
         /**
-         * <p>The standard slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+         * <p>The standard slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("standard")
@@ -318,7 +425,7 @@ public class CreateLogicalModelRequest extends TeaModel {
 
     public static class CreateLogicalModelRequestTargets extends TeaModel {
         /**
-         * <p>The ID of the actual source model card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
+         * <p>The ID of the actual source model card in the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -328,7 +435,7 @@ public class CreateLogicalModelRequest extends TeaModel {
         public String modelCardId;
 
         /**
-         * <p>The weight. Valid values: integers from 0 to 10000. The original value is retained. For Mapping, 0 is allowed.</p>
+         * <p>The weight. The value must be an integer from 0 to 10000 and is saved as is. For the Mapping policy, 0 is allowed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

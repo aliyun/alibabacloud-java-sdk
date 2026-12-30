@@ -2546,8 +2546,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
         }
 
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.billingMode)) {
+            body.put("billingMode", request.billingMode);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.callStrategy)) {
             body.put("callStrategy", request.callStrategy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.credit)) {
+            body.put("credit", request.credit);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.fallbackTargets)) {
@@ -6086,7 +6094,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</p>
+     * <p><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves a consumer authorization rule.</p>
@@ -6119,7 +6127,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</p>
+     * <p><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves a consumer authorization rule.</p>
@@ -6988,7 +6996,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the details of a specified HTTP API, including basic information and configurations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the HTTP API information.</p>
+     * <p>Retrieves HTTP API information.</p>
      * 
      * @param request GetHttpApiRequest
      * @param headers map
@@ -7025,7 +7033,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the details of a specified HTTP API, including basic information and configurations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the HTTP API information.</p>
+     * <p>Retrieves HTTP API information.</p>
      * 
      * @param request GetHttpApiRequest
      * @return GetHttpApiResponse
@@ -7530,7 +7538,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a plugin attachment.</p>
+     * <p>Queries a plug-in attachment.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -7556,7 +7564,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a plugin attachment.</p>
+     * <p>Queries a plug-in attachment.</p>
      * @return GetPluginAttachmentResponse
      */
     public GetPluginAttachmentResponse getPluginAttachment(String pluginAttachmentId) throws Exception {
@@ -9019,7 +9027,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.</p>
+     * <p>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves a list of consumer authorization rules.</p>
@@ -9068,7 +9076,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.</p>
+     * <p>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves a list of consumer authorization rules.</p>
@@ -11048,7 +11056,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.</p>
+     * <p>Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.</p>
      * 
      * @param request ListLogicalModelsRequest
      * @param headers map
@@ -11094,7 +11102,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.</p>
+     * <p>Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.</p>
      * 
      * @param request ListLogicalModelsRequest
      * @return ListLogicalModelsResponse
@@ -13201,7 +13209,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Previews the impact of modifying a logical model.</p>
+     * <p>Simulates the impact of modifying a logical model.</p>
      * 
      * @param request PreviewLogicalModelUpdateRequest
      * @param headers map
@@ -13211,8 +13219,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public PreviewLogicalModelUpdateResponse previewLogicalModelUpdateWithOptions(String logicalModelId, PreviewLogicalModelUpdateRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.billingMode)) {
+            body.put("billingMode", request.billingMode);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.callStrategy)) {
             body.put("callStrategy", request.callStrategy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.credit)) {
+            body.put("credit", request.credit);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.fallbackTargets)) {
@@ -13259,7 +13275,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Previews the impact of modifying a logical model.</p>
+     * <p>Simulates the impact of modifying a logical model.</p>
      * 
      * @param request PreviewLogicalModelUpdateRequest
      * @return PreviewLogicalModelUpdateResponse
@@ -13319,7 +13335,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries consumer authorization rules.</p>
+     * <p>Queries the consumer authorization rules.</p>
      * 
      * @param request QueryConsumerAuthorizationRulesRequest
      * @param headers map
@@ -13409,7 +13425,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries consumer authorization rules.</p>
+     * <p>Queries the consumer authorization rules.</p>
      * 
      * @param request QueryConsumerAuthorizationRulesRequest
      * @return QueryConsumerAuthorizationRulesResponse
@@ -15937,8 +15953,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
         }
 
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.billingMode)) {
+            body.put("billingMode", request.billingMode);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.callStrategy)) {
             body.put("callStrategy", request.callStrategy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.credit)) {
+            body.put("credit", request.credit);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.fallbackTargets)) {

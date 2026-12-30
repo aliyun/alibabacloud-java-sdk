@@ -76,7 +76,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
 
     public static class ListLogicalModelsResponseBodyDataItemsAvailablePaths extends TeaModel {
         /**
-         * <p>The conversion target path. This parameter is set to /v1/chat/completions only when the new version of Messages conversion is used.</p>
+         * <p>The target path for conversion. This field is set to /v1/chat/completions only when the new Messages conversion is used.</p>
          * 
          * <strong>example:</strong>
          * <p>/v1/chat/completions</p>
@@ -133,6 +133,82 @@ public class ListLogicalModelsResponseBody extends TeaModel {
 
     }
 
+    public static class ListLogicalModelsResponseBodyDataItemsCredit extends TeaModel {
+        /**
+         * <p>The unit price per million cache hit tokens, in credits. The value cannot be less than 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("cacheCost")
+        public Float cacheCost;
+
+        /**
+         * <p>The unit price per million input tokens, in credits. Cache hits are billed based on cacheCost. The value cannot be less than 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>17</p>
+         */
+        @NameInMap("inputCost")
+        public Float inputCost;
+
+        /**
+         * <p>The unit price per million output tokens, in credits. The value cannot be less than 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>23</p>
+         */
+        @NameInMap("outputCost")
+        public Float outputCost;
+
+        /**
+         * <p>The pricing type. Valid value: fixed, which indicates that credits are deducted based on a fixed unit price.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>fixed</p>
+         */
+        @NameInMap("type")
+        public String type;
+
+        public static ListLogicalModelsResponseBodyDataItemsCredit build(java.util.Map<String, ?> map) throws Exception {
+            ListLogicalModelsResponseBodyDataItemsCredit self = new ListLogicalModelsResponseBodyDataItemsCredit();
+            return TeaModel.build(map, self);
+        }
+
+        public ListLogicalModelsResponseBodyDataItemsCredit setCacheCost(Float cacheCost) {
+            this.cacheCost = cacheCost;
+            return this;
+        }
+        public Float getCacheCost() {
+            return this.cacheCost;
+        }
+
+        public ListLogicalModelsResponseBodyDataItemsCredit setInputCost(Float inputCost) {
+            this.inputCost = inputCost;
+            return this;
+        }
+        public Float getInputCost() {
+            return this.inputCost;
+        }
+
+        public ListLogicalModelsResponseBodyDataItemsCredit setOutputCost(Float outputCost) {
+            this.outputCost = outputCost;
+            return this;
+        }
+        public Float getOutputCost() {
+            return this.outputCost;
+        }
+
+        public ListLogicalModelsResponseBodyDataItemsCredit setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
     public static class ListLogicalModelsResponseBodyDataItemsDeployment extends TeaModel {
         /**
          * <p>The ID of the current configuration delivery operation.</p>
@@ -144,7 +220,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String operationId;
 
         /**
-         * <p>The object configuration version.</p>
+         * <p>The configuration version of the object.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -153,7 +229,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public Long revision;
 
         /**
-         * <p>The configuration delivery status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This status is independent of the API release status.</p>
+         * <p>The configuration deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This status is unrelated to the API release status.</p>
          * 
          * <strong>example:</strong>
          * <p>Succeeded</p>
@@ -220,7 +296,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
 
     public static class ListLogicalModelsResponseBodyDataItemsMeta extends TeaModel {
         /**
-         * <p>The minimum input token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.</p>
+         * <p>The minimum input token limit when all primary targets declare it. This field is not returned if any target is unknown.</p>
          * 
          * <strong>example:</strong>
          * <p>128000</p>
@@ -229,7 +305,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public Long maxInputTokens;
 
         /**
-         * <p>The minimum output token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.</p>
+         * <p>The minimum output token limit when all primary targets declare it. This field is not returned if any target is unknown.</p>
          * 
          * <strong>example:</strong>
          * <p>16384</p>
@@ -238,7 +314,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public Long maxOutputTokens;
 
         /**
-         * <p>The minimum total token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.</p>
+         * <p>The minimum total token limit when all primary targets declare it. This field is not returned if any target is unknown.</p>
          * 
          * <strong>example:</strong>
          * <p>16384</p>
@@ -307,7 +383,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
 
     public static class ListLogicalModelsResponseBodyDataItemsSlotsComplex extends TeaModel {
         /**
-         * <p>The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+         * <p>The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -333,7 +409,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
 
     public static class ListLogicalModelsResponseBodyDataItemsSlotsSimple extends TeaModel {
         /**
-         * <p>The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+         * <p>The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -359,7 +435,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
 
     public static class ListLogicalModelsResponseBodyDataItemsSlotsStandard extends TeaModel {
         /**
-         * <p>The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+         * <p>The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -438,7 +514,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
 
     public static class ListLogicalModelsResponseBodyDataItemsTargets extends TeaModel {
         /**
-         * <p>The ID of the actual source model card within the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.</p>
+         * <p>The ID of the actual source model card within the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -448,7 +524,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String modelCardId;
 
         /**
-         * <p>The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.</p>
+         * <p>The weight. It must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -488,7 +564,16 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public java.util.List<ListLogicalModelsResponseBodyDataItemsAvailablePaths> availablePaths;
 
         /**
-         * <p>The call strategy. This parameter is returned only for the Auto policy. Valid values: balanced, cheap, fast, and quality. This parameter can be omitted. If omitted, the default strategy is balanced. This parameter is not returned for the Mapping and Weighted policies.</p>
+         * <p>The billing basis for FinOps credits. Logical applies unified pricing based on the entry. Actual applies pricing based on the actual executed model. The default value for creation is Actual. If omitted during an update, the original configuration is retained.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Logical</p>
+         */
+        @NameInMap("billingMode")
+        public String billingMode;
+
+        /**
+         * <p>The call strategy returned only for Auto. Valid values: balanced, cheap, fast, and quality. This field can be omitted. If omitted, the default strategy is balanced. This field is not returned for Mapping or Weighted.</p>
          * 
          * <strong>example:</strong>
          * <p>balanced</p>
@@ -497,13 +582,19 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String callStrategy;
 
         /**
-         * <p>The configuration delivery record. A successful API response only indicates that the request is accepted and does not mean that the configuration has taken effect.</p>
+         * <p>The credit configuration, which is provided only for Logical. It specifies the credits per million tokens for input, output, and cache hits. All three fields are required and can be zero.</p>
+         */
+        @NameInMap("credit")
+        public ListLogicalModelsResponseBodyDataItemsCredit credit;
+
+        /**
+         * <p>The configuration delivery record. A successful API response only indicates that the request is accepted, not that the configuration has taken effect.</p>
          */
         @NameInMap("deployment")
         public ListLogicalModelsResponseBodyDataItemsDeployment deployment;
 
         /**
-         * <p>The ordered fallback targets. A maximum of 5 fallback targets are supported. The targets are deduplicated by the actual card ID. This parameter can be an empty array.</p>
+         * <p>The ordered fallback targets. A maximum of 5 targets are supported. They are deduplicated by the actual card ID and can be an empty array.</p>
          */
         @NameInMap("fallbackTargets")
         public java.util.List<ListLogicalModelsResponseBodyDataItemsFallbackTargets> fallbackTargets;
@@ -527,7 +618,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String gatewayId;
 
         /**
-         * <p>The logical model ID. The ID starts with vm-.</p>
+         * <p>The logical model ID, which starts with vm-.</p>
          * 
          * <strong>example:</strong>
          * <p>vm-xxxxxxxx</p>
@@ -536,13 +627,13 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String logicalModelId;
 
         /**
-         * <p>The aggregated information about the capabilities of the primary targets.</p>
+         * <p>The aggregated information of the primary target capabilities.</p>
          */
         @NameInMap("meta")
         public ListLogicalModelsResponseBodyDataItemsMeta meta;
 
         /**
-         * <p>The client logical call name. The name must be encoded in UTF-8, up to 256 bytes in length, and cannot contain spaces or slashes, or start with auto.</p>
+         * <p>The client logical call name. It supports up to 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with auto.</p>
          * 
          * <strong>example:</strong>
          * <p>chat-entry</p>
@@ -551,13 +642,13 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Specifies whether activation is required. This parameter is returned only for the Auto policy. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. This parameter is omitted if the read operation fails or the status is unknown. This parameter is omitted for the Mapping and Weighted policies.</p>
+         * <p>Returned only for Auto. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. This field is omitted if the read operation fails or the status is unknown. This field is also omitted for Mapping or Weighted.</p>
          */
         @NameInMap("requiresActivation")
         public Boolean requiresActivation;
 
         /**
-         * <p>The response model type. If the value is Actual, the public name of the actual model is returned. If the value is Logical, the entry name of the logical model is returned.</p>
+         * <p>The response model type. Actual returns the public name of the actual model. Logical returns the entry name of the logical model.</p>
          * 
          * <strong>example:</strong>
          * <p>Logical</p>
@@ -566,7 +657,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String responseModel;
 
         /**
-         * <p>The object version number. The initial value is 1 upon creation and increments with each successful update.</p>
+         * <p>The object version number. It is set to 1 upon creation and increments with each successful update.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -575,7 +666,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public Long revision;
 
         /**
-         * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If the value is Auto, the targets parameter must be an empty array and the slots parameter is required.</p>
+         * <p>The routing policy. Valid values: Mapping, Weighted, or Auto. If Auto is specified, targets must be an empty array and slots is required.</p>
          * 
          * <strong>example:</strong>
          * <p>Mapping</p>
@@ -584,19 +675,19 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String routingPolicy;
 
         /**
-         * <p>The slots. This parameter is returned only for the Auto policy. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This parameter is omitted for the Mapping and Weighted policies.</p>
+         * <p>The slots. This field is returned only for Auto. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This field is omitted for Mapping and Weighted.</p>
          */
         @NameInMap("slots")
         public ListLogicalModelsResponseBodyDataItemsSlots slots;
 
         /**
-         * <p>The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this must be an empty array.</p>
+         * <p>The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, it must be an empty array.</p>
          */
         @NameInMap("targets")
         public java.util.List<ListLogicalModelsResponseBodyDataItemsTargets> targets;
 
         /**
-         * <p>The last modification time. The time is in the ISO 8601 (RFC 3339) format and in the UTC time zone, such as 2026-05-15T10:00:00Z.</p>
+         * <p>The last modification time in ISO 8601 (RFC 3339) format in the UTC time zone, such as 2026-05-15T10:00:00Z.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-05-15T10:00:00Z</p>
@@ -617,12 +708,28 @@ public class ListLogicalModelsResponseBody extends TeaModel {
             return this.availablePaths;
         }
 
+        public ListLogicalModelsResponseBodyDataItems setBillingMode(String billingMode) {
+            this.billingMode = billingMode;
+            return this;
+        }
+        public String getBillingMode() {
+            return this.billingMode;
+        }
+
         public ListLogicalModelsResponseBodyDataItems setCallStrategy(String callStrategy) {
             this.callStrategy = callStrategy;
             return this;
         }
         public String getCallStrategy() {
             return this.callStrategy;
+        }
+
+        public ListLogicalModelsResponseBodyDataItems setCredit(ListLogicalModelsResponseBodyDataItemsCredit credit) {
+            this.credit = credit;
+            return this;
+        }
+        public ListLogicalModelsResponseBodyDataItemsCredit getCredit() {
+            return this.credit;
         }
 
         public ListLogicalModelsResponseBodyDataItems setDeployment(ListLogicalModelsResponseBodyDataItemsDeployment deployment) {
@@ -747,7 +854,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public java.util.List<ListLogicalModelsResponseBodyDataItems> items;
 
         /**
-         * <p>The maximum number of entries returned for the current request.</p>
+         * <p>The maximum number of entries returned in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -756,7 +863,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The cursor token for querying the next page. This parameter is not returned if no more data is available.</p>
+         * <p>The cursor token for querying the next page. This field is not returned when no more data is available.</p>
          * 
          * <strong>example:</strong>
          * <p>next-token-xxxxxxxx</p>
@@ -765,7 +872,7 @@ public class ListLogicalModelsResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of items.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

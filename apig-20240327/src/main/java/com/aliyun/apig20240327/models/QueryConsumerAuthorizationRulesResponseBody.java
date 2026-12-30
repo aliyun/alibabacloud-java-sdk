@@ -112,7 +112,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
 
     public static class QueryConsumerAuthorizationRulesResponseBodyDataItems extends TeaModel {
         /**
-         * <p>The API details.</p>
+         * <p>The API information.</p>
          */
         @NameInMap("apiInfo")
         public HttpApiApiInfo apiInfo;
@@ -151,7 +151,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
         public String consumerId;
 
         /**
-         * <p>The consumer details.</p>
+         * <p>The consumer information.</p>
          */
         @NameInMap("consumerInfo")
         public ConsumerInfo consumerInfo;
@@ -166,7 +166,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
         public Long createTimestamp;
 
         /**
-         * <p>The publication status of the API in the current environment.</p>
+         * <p>The publish status of the API in the current environment.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -181,7 +181,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
         public EnvironmentInfo environmentInfo;
 
         /**
-         * <p>The expiration mode. Valid values: LongTerm and ShortTerm.</p>
+         * <p>The expiration mode. Valid values: LongTerm, ShortTerm.</p>
          * 
          * <strong>example:</strong>
          * <p>ShortTerm</p>
@@ -214,7 +214,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
         public GatewayInfo gatewayInfo;
 
         /**
-         * <p>The principal type. Valid values: Consumer and ConsumerGroup.</p>
+         * <p>The principal type. Valid values: Consumer, ConsumerGroup.</p>
          * 
          * <strong>example:</strong>
          * <p>ConsumerGroup</p>
@@ -232,7 +232,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
         public String resourceId;
 
         /**
-         * <p>The resource details.</p>
+         * <p>The resource information.</p>
          */
         @NameInMap("resourceInfo")
         public QueryConsumerAuthorizationRulesResponseBodyDataItemsResourceInfo resourceInfo;
@@ -408,7 +408,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
 
     public static class QueryConsumerAuthorizationRulesResponseBodyData extends TeaModel {
         /**
-         * <p>The list of consumer rules.</p>
+         * <p>The consumer rules.</p>
          */
         @NameInMap("items")
         public java.util.List<QueryConsumerAuthorizationRulesResponseBodyDataItems> items;

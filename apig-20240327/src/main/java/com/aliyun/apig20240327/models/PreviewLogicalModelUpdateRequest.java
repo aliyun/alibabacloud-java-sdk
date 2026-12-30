@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class PreviewLogicalModelUpdateRequest extends TeaModel {
     /**
-     * <p>The call strategy. This parameter is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.</p>
+     * <p>The billing basis for FinOps credits. If Logical is specified, unified pricing is applied based on the entry. If Actual is specified, pricing is applied based on the actual executed model. The default value for creation is Actual. If omitted during an update, the original configuration is retained.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Logical</p>
+     */
+    @NameInMap("billingMode")
+    public String billingMode;
+
+    /**
+     * <p>The call strategy. Required for new Auto requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.</p>
      * 
      * <strong>example:</strong>
      * <p>balanced</p>
@@ -14,14 +23,20 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
     public String callStrategy;
 
     /**
-     * <p>The ordered fallback targets. A maximum of five targets are allowed. They are deduplicated by the actual card ID and can be an empty array.</p>
+     * <p>The credit configuration. Provided only when Logical is specified. Specifies the credits per million tokens for input, output, and cache hits. All three fields are required and can be zero.</p>
+     */
+    @NameInMap("credit")
+    public PreviewLogicalModelUpdateRequestCredit credit;
+
+    /**
+     * <p>The ordered fallback targets. Specify up to 5 targets. Targets are deduplicated by actual card ID. An empty array is allowed.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("fallbackTargets")
     public java.util.List<PreviewLogicalModelUpdateRequestFallbackTargets> fallbackTargets;
 
     /**
-     * <p>The client logical call name. It must be encoded in UTF-8 and up to 256 bytes in length. It cannot contain spaces or slashes, or start with auto.</p>
+     * <p>The client logical call name. It must be encoded in UTF-8, up to 256 bytes in length, contain no whitespace or slashes, and not start with auto.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,7 +46,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The response model. If this parameter is set to Actual, the public name of the actual model is returned. If this parameter is set to Logical, the entry name is returned, including Server-Sent Events (SSE).</p>
+     * <p>The response model. If Actual is specified, the public name of the actual model is returned. If Logical is specified, the entry name is returned, including SSE.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -41,7 +56,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
     public String responseModel;
 
     /**
-     * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If this parameter is set to Auto, targets must be an empty array and slots is required.</p>
+     * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If Auto is specified, targets must be an empty array and slots is required.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,13 +66,13 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
     public String routingPolicy;
 
     /**
-     * <p>The slots. This parameter is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.</p>
+     * <p>The slots. Required only for Auto. Specify 1 to 3 source cards for each of the simple, standard, and complex slots. Cards are globally deduplicated across the three slots by modelCardId. Omit this parameter for Mapping and Weighted.</p>
      */
     @NameInMap("slots")
     public PreviewLogicalModelUpdateRequestSlots slots;
 
     /**
-     * <p>The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, this parameter must be an empty array.</p>
+     * <p>The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("targets")
@@ -68,12 +83,28 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
         return TeaModel.build(map, self);
     }
 
+    public PreviewLogicalModelUpdateRequest setBillingMode(String billingMode) {
+        this.billingMode = billingMode;
+        return this;
+    }
+    public String getBillingMode() {
+        return this.billingMode;
+    }
+
     public PreviewLogicalModelUpdateRequest setCallStrategy(String callStrategy) {
         this.callStrategy = callStrategy;
         return this;
     }
     public String getCallStrategy() {
         return this.callStrategy;
+    }
+
+    public PreviewLogicalModelUpdateRequest setCredit(PreviewLogicalModelUpdateRequestCredit credit) {
+        this.credit = credit;
+        return this;
+    }
+    public PreviewLogicalModelUpdateRequestCredit getCredit() {
+        return this.credit;
     }
 
     public PreviewLogicalModelUpdateRequest setFallbackTargets(java.util.List<PreviewLogicalModelUpdateRequestFallbackTargets> fallbackTargets) {
@@ -124,6 +155,82 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
         return this.targets;
     }
 
+    public static class PreviewLogicalModelUpdateRequestCredit extends TeaModel {
+        /**
+         * <p>The unit price per million cache hit tokens, in credits. The value cannot be less than 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("cacheCost")
+        public Float cacheCost;
+
+        /**
+         * <p>The unit price per million input tokens, in credits. The cached portion is billed based on cacheCost. The value cannot be less than 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>17</p>
+         */
+        @NameInMap("inputCost")
+        public Float inputCost;
+
+        /**
+         * <p>The unit price per million output tokens, in credits. The value cannot be less than 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>23</p>
+         */
+        @NameInMap("outputCost")
+        public Float outputCost;
+
+        /**
+         * <p>The pricing type. Valid values: fixed, which indicates that credits are deducted based on a fixed unit price.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>fixed</p>
+         */
+        @NameInMap("type")
+        public String type;
+
+        public static PreviewLogicalModelUpdateRequestCredit build(java.util.Map<String, ?> map) throws Exception {
+            PreviewLogicalModelUpdateRequestCredit self = new PreviewLogicalModelUpdateRequestCredit();
+            return TeaModel.build(map, self);
+        }
+
+        public PreviewLogicalModelUpdateRequestCredit setCacheCost(Float cacheCost) {
+            this.cacheCost = cacheCost;
+            return this;
+        }
+        public Float getCacheCost() {
+            return this.cacheCost;
+        }
+
+        public PreviewLogicalModelUpdateRequestCredit setInputCost(Float inputCost) {
+            this.inputCost = inputCost;
+            return this;
+        }
+        public Float getInputCost() {
+            return this.inputCost;
+        }
+
+        public PreviewLogicalModelUpdateRequestCredit setOutputCost(Float outputCost) {
+            this.outputCost = outputCost;
+            return this;
+        }
+        public Float getOutputCost() {
+            return this.outputCost;
+        }
+
+        public PreviewLogicalModelUpdateRequestCredit setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
     public static class PreviewLogicalModelUpdateRequestFallbackTargets extends TeaModel {
         /**
          * <p>The actual source card ID within the same instance.</p>
@@ -152,7 +259,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
 
     public static class PreviewLogicalModelUpdateRequestSlotsComplex extends TeaModel {
         /**
-         * <p>The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+         * <p>The actual source card ID within the same instance, which uses the msc- prefix. VM or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -178,7 +285,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
 
     public static class PreviewLogicalModelUpdateRequestSlotsSimple extends TeaModel {
         /**
-         * <p>The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+         * <p>The actual source card ID within the same instance, which uses the msc- prefix. VM or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,7 +311,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
 
     public static class PreviewLogicalModelUpdateRequestSlotsStandard extends TeaModel {
         /**
-         * <p>The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+         * <p>The actual source card ID within the same instance, which uses the msc- prefix. VM or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -230,21 +337,21 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
 
     public static class PreviewLogicalModelUpdateRequestSlots extends TeaModel {
         /**
-         * <p>The complex slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+         * <p>The complex slot. Specify 1 to 3 source cards. Cards are globally deduplicated across the three slots by modelCardId.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("complex")
         public java.util.List<PreviewLogicalModelUpdateRequestSlotsComplex> complex;
 
         /**
-         * <p>The simple slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+         * <p>The simple slot. Specify 1 to 3 source cards. Cards are globally deduplicated across the three slots by modelCardId.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("simple")
         public java.util.List<PreviewLogicalModelUpdateRequestSlotsSimple> simple;
 
         /**
-         * <p>The standard slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+         * <p>The standard slot. Specify 1 to 3 source cards. Cards are globally deduplicated across the three slots by modelCardId.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("standard")
@@ -283,7 +390,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
 
     public static class PreviewLogicalModelUpdateRequestTargets extends TeaModel {
         /**
-         * <p>The actual source model card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+         * <p>The actual source model card ID within the same instance, which uses the msc- prefix. VM or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -293,7 +400,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
         public String modelCardId;
 
         /**
-         * <p>The weight. It must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.</p>
+         * <p>The weight. Valid values: integers from 0 to 10000. The original value is saved. For Mapping, 0 is allowed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
