@@ -44,7 +44,7 @@ public class AiNetworkSearchConfig extends TeaModel {
      * <p>The format template for reference content. The template must contain at least one %s placeholder.</p>
      * 
      * <strong>example:</strong>
-     * <p>Reference source:\n%s</p>
+     * <p>Reference source:\\n%s</p>
      */
     @NameInMap("referenceFormat")
     public String referenceFormat;

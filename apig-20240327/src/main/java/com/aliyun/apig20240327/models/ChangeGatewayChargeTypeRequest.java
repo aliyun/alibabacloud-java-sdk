@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ChangeGatewayChargeTypeRequest extends TeaModel {
     /**
-     * <p>The target billing method. Only PREPAY is supported. The subscription period is fixed at one month and auto-renewal is disabled.</p>
+     * <p>The target billing method. Only PREPAY is supported. The subscription is fixed for one month and auto-renewal is disabled.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

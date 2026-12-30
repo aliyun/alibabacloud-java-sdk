@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListModelCardsRequest extends TeaModel {
     /**
-     * <p>The target gateway ID.</p>
+     * <p>The target gateway ID. Specifies the gateway for which to query model cards.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-example01</p>
@@ -17,7 +17,7 @@ public class ListModelCardsRequest extends TeaModel {
      * <p>The model provider identifier, used to filter model cards by model provider.</p>
      * 
      * <strong>example:</strong>
-     * <p>provider-xxxxxxxx</p>
+     * <p>qwen</p>
      */
     @NameInMap("provider")
     public String provider;

@@ -43,7 +43,7 @@ public class ListAiModelSourceModelsRequest extends TeaModel {
     public String modelSourceId;
 
     /**
-     * <p>The pagination token returned from the previous page. Omit this parameter for the first page. The value is empty or omitted for the last page.</p>
+     * <p>The query position returned from the previous page. Omit this parameter for the first page. For the last page, this parameter is empty or omitted.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjIwfQ==</p>

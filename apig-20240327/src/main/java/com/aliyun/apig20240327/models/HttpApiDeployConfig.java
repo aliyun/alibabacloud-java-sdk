@@ -14,7 +14,7 @@ public class HttpApiDeployConfig extends TeaModel {
     public String aiAutoRouterSubtype;
 
     /**
-     * <p>Specifies whether to automatically deploy.</p>
+     * <p>Specifies whether to deploy automatically.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -44,13 +44,13 @@ public class HttpApiDeployConfig extends TeaModel {
     public java.util.List<String> customDomainIds;
 
     /**
-     * <p>The list of custom domain information.</p>
+     * <p>The list of custom domain content.</p>
      */
     @NameInMap("customDomainInfos")
     public java.util.List<HttpApiDeployConfigCustomDomainInfos> customDomainInfos;
 
     /**
-     * <p>The fixed dynamic forwarding and ExtProc combination. For REST APIs, submit in the deployConfigs of the operation. For ModelAPIs, submit in the deployConfigs of the API. When creating either, you must submit both gatewayId and dfpConfig.serviceId in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the current gateway-bound plugin. This field is not supported for API-level configurations of standard HTTP APIs.</p>
+     * <p>The combination of fixed dynamic forwarding and ExtProc. For REST APIs, this is submitted in the deployConfigs of the operation. For ModelAPIs, this is submitted in the deployConfigs of the API. When creating either, both gatewayId and dfpConfig.serviceId must be submitted in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the plugin bound to the current gateway. API-level configurations for standard HTTP APIs do not support this field.</p>
      */
     @NameInMap("dfpConfig")
     public HttpApiDeployConfigDfpConfig dfpConfig;
@@ -129,7 +129,7 @@ public class HttpApiDeployConfig extends TeaModel {
     public java.util.List<HttpApiPolicyConfigs> policyConfigs;
 
     /**
-     * <p>The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates a single prefix route for the API. This field is not returned for non-REST APIs.</p>
+     * <p>The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates single-prefix routing for the API. This field is not returned for non-REST APIs.</p>
      * 
      * <strong>example:</strong>
      * <p>ordinary</p>
@@ -159,7 +159,7 @@ public class HttpApiDeployConfig extends TeaModel {
     public java.util.List<HttpApiDeployConfigSubDomains> subDomains;
 
     /**
-     * <p>The explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.</p>
+     * <p>The collection of explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;economy&quot;,&quot;standard&quot;,&quot;premium&quot;]</p>
@@ -168,7 +168,13 @@ public class HttpApiDeployConfig extends TeaModel {
     public java.util.List<String> systemModelTiers;
 
     /**
-     * <p>The task scenario routing configuration. Includes up to 10 customer categories and one required fallback model.</p>
+     * <p>The three-tier target configuration by task difficulty. This applies only to dedicated instances that support this capability and have only Chat enabled. If the entire item is omitted during an update, the original configuration is retained.</p>
+     */
+    @NameInMap("taskDifficultyRouting")
+    public TaskDifficultyRouting taskDifficultyRouting;
+
+    /**
+     * <p>The routing configuration by task scenario. This includes up to 10 customer categories and one required fallback model.</p>
      */
     @NameInMap("taskScenarioRouting")
     public TaskScenarioRouting taskScenarioRouting;
@@ -347,6 +353,14 @@ public class HttpApiDeployConfig extends TeaModel {
         return this.systemModelTiers;
     }
 
+    public HttpApiDeployConfig setTaskDifficultyRouting(TaskDifficultyRouting taskDifficultyRouting) {
+        this.taskDifficultyRouting = taskDifficultyRouting;
+        return this;
+    }
+    public TaskDifficultyRouting getTaskDifficultyRouting() {
+        return this.taskDifficultyRouting;
+    }
+
     public HttpApiDeployConfig setTaskScenarioRouting(TaskScenarioRouting taskScenarioRouting) {
         this.taskScenarioRouting = taskScenarioRouting;
         return this;
@@ -416,7 +430,7 @@ public class HttpApiDeployConfig extends TeaModel {
 
     public static class HttpApiDeployConfigDfpConfig extends TeaModel {
         /**
-         * <p>The imported ExtProc gRPC service ID. Required when creating a REST operation or ModelAPI. Must match the service currently bound to the resource during updates.</p>
+         * <p>The imported ExtProc gRPC service ID. This is required when creating a REST operation or ModelAPI. During an update, it must match the service currently bound to the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>svc-cr8k0udlhtgt80sh7png</p>
@@ -559,7 +573,7 @@ public class HttpApiDeployConfig extends TeaModel {
 
     public static class HttpApiDeployConfigServiceConfigs extends TeaModel {
         /**
-         * <p>The capability tier for intelligent routing candidates. Specify only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.</p>
+         * <p>The capability tier for intelligent routing candidates. Specify this only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.</p>
          * 
          * <strong>example:</strong>
          * <p>standard</p>

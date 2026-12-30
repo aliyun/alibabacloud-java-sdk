@@ -23,7 +23,7 @@ public class ListHttpApisRequest extends TeaModel {
     public String gatewayType;
 
     /**
-     * <p>The search keyword. Supports fuzzy match by API name or exact match by API ID.</p>
+     * <p>The search keyword. Fuzzy search by API name and exact search by API ID are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>test-</p>
@@ -32,7 +32,7 @@ public class ListHttpApisRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The name used for exact match.</p>
+     * <p>The API name for exact search.</p>
      * 
      * <strong>example:</strong>
      * <p>login</p>
@@ -68,7 +68,7 @@ public class ListHttpApisRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The types of the HTTP APIs. You can specify multiple types separated by commas (,). Valid values:</p>
+     * <p>The type of the HTTP API. You can specify multiple types separated by commas (,). Valid values:</p>
      * <ul>
      * <li>Http</li>
      * <li>Rest</li>
@@ -83,7 +83,7 @@ public class ListHttpApisRequest extends TeaModel {
     public String types;
 
     /**
-     * <p>Specifies whether to return the API information published to the specified environment.</p>
+     * <p>Specifies whether to return the information of APIs published to the specified environment.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -92,7 +92,7 @@ public class ListHttpApisRequest extends TeaModel {
     public Boolean withAPIsPublishedToEnvironment;
 
     /**
-     * <p>Specifies whether to include consumer authentication policy information in the specified environment ID for each API in the response.</p>
+     * <p>The consumer authentication policy information under the specified environment ID is included in the information of each API in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>env-xxx</p>
@@ -111,7 +111,7 @@ public class ListHttpApisRequest extends TeaModel {
     public Boolean withAuthPolicyList;
 
     /**
-     * <p>Specifies whether to include the list of authorization rules for the specified consumer ID for each API in the response.</p>
+     * <p>The list of authorization rules for the specified consumer ID is included in the information of each API in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>cs-xxx</p>
@@ -120,7 +120,7 @@ public class ListHttpApisRequest extends TeaModel {
     public String withConsumerInfoById;
 
     /**
-     * <p>Specifies whether to include the environment context.</p>
+     * <p>The environment context.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -139,7 +139,7 @@ public class ListHttpApisRequest extends TeaModel {
     public String withEnvironmentInfoById;
 
     /**
-     * <p>Specifies whether to include Ingress information.</p>
+     * <p>Specifies whether to include ingress information.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -148,7 +148,7 @@ public class ListHttpApisRequest extends TeaModel {
     public Boolean withIngressInfo;
 
     /**
-     * <p>The ID of the plug-in used to retrieve the plug-in publication information.</p>
+     * <p>The plugin ID. The plugin release information is retrieved based on this plugin ID.</p>
      * 
      * <strong>example:</strong>
      * <p>pl-ct9qn3um1hktue8dqol0</p>

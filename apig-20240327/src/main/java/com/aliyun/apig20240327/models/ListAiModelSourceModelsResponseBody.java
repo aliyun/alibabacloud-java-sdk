@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAiModelSourceModelsResponseBody extends TeaModel {
     /**
-     * <p>The response status code. The value is Ok for a successful request, or a specific business error code for a failed request.</p>
+     * <p>The response status code. A value of Ok indicates success, and a specific business error code indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>Ok</p>
@@ -14,7 +14,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business result returned by the operation on models in the source.</p>
+     * <p>The business result returned for operations on models in a source.</p>
      */
     @NameInMap("data")
     public ListAiModelSourceModelsResponseBodyData data;
@@ -76,7 +76,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
 
     public static class ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths extends TeaModel {
         /**
-         * <p>The conversion path. Set this value to /v1/chat/completions only when converting new Messages.</p>
+         * <p>Specify /v1/chat/completions only when converting to the new Messages format.</p>
          * 
          * <strong>example:</strong>
          * <p>/v1/chat/completions</p>
@@ -209,6 +209,79 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
 
     }
 
+    public static class ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering extends TeaModel {
+        /**
+         * <p>The display name of each metering metric. The key must be consistent with the metric name in dimensions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;pages&quot;:&quot;页数&quot;}</p>
+         */
+        @NameInMap("labels")
+        public java.util.Map<String, String> labels;
+
+        /**
+         * <p>Submit a JSON object and retain the original field names and nested structure of the rule. strategy specifies the pre-occupation method. dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. Fixed pre-occupation uses fixed_micros, in microcredits.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;strategy&quot;:&quot;fixed&quot;,&quot;fixed_micros&quot;:1000000,&quot;dimensions&quot;:{&quot;pages&quot;:{&quot;actual&quot;:{&quot;op&quot;:&quot;count&quot;,&quot;path&quot;:&quot;output.pages&quot;}}}}</p>
+         */
+        @NameInMap("program")
+        public java.util.Map<String, ?> program;
+
+        /**
+         * <p>The custom pricing tiers. Omit this parameter if no tiers are defined.</p>
+         */
+        @NameInMap("tiers")
+        public java.util.List<String> tiers;
+
+        /**
+         * <p>The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;pages&quot;:&quot;页&quot;}</p>
+         */
+        @NameInMap("units")
+        public java.util.Map<String, String> units;
+
+        public static ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering build(java.util.Map<String, ?> map) throws Exception {
+            ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering self = new ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering();
+            return TeaModel.build(map, self);
+        }
+
+        public ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering setLabels(java.util.Map<String, String> labels) {
+            this.labels = labels;
+            return this;
+        }
+        public java.util.Map<String, String> getLabels() {
+            return this.labels;
+        }
+
+        public ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering setProgram(java.util.Map<String, ?> program) {
+            this.program = program;
+            return this;
+        }
+        public java.util.Map<String, ?> getProgram() {
+            return this.program;
+        }
+
+        public ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering setTiers(java.util.List<String> tiers) {
+            this.tiers = tiers;
+            return this;
+        }
+        public java.util.List<String> getTiers() {
+            return this.tiers;
+        }
+
+        public ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering setUnits(java.util.Map<String, String> units) {
+            this.units = units;
+            return this;
+        }
+        public java.util.Map<String, String> getUnits() {
+            return this.units;
+        }
+
+    }
+
     public static class ListAiModelSourceModelsResponseBodyDataItemsMeta extends TeaModel {
         /**
          * <p>The maximum number of input tokens supported by the model.</p>
@@ -238,6 +311,21 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public Long maxTokens;
 
         /**
+         * <p>The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.</p>
+         */
+        @NameInMap("mediaMetering")
+        public ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering mediaMetering;
+
+        /**
+         * <p>The standard model name of the same provider reused by out-of-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>wan2.7-image-pro</p>
+         */
+        @NameInMap("mediaTemplate")
+        public String mediaTemplate;
+
+        /**
          * <p>The input modalities supported by the model.</p>
          */
         @NameInMap("supportedInputModalities")
@@ -248,6 +336,15 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
          */
         @NameInMap("supportedOutputModalities")
         public java.util.List<String> supportedOutputModalities;
+
+        /**
+         * <p>The itemized unit prices. The key is the metric name or Metric name:Tier, and the value is an integer from 0 to 1000000000000, in microcredits.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;output_images&quot;:500000}</p>
+         */
+        @NameInMap("usageWeights")
+        public java.util.Map<String, Long> usageWeights;
 
         public static ListAiModelSourceModelsResponseBodyDataItemsMeta build(java.util.Map<String, ?> map) throws Exception {
             ListAiModelSourceModelsResponseBodyDataItemsMeta self = new ListAiModelSourceModelsResponseBodyDataItemsMeta();
@@ -278,6 +375,22 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
             return this.maxTokens;
         }
 
+        public ListAiModelSourceModelsResponseBodyDataItemsMeta setMediaMetering(ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering mediaMetering) {
+            this.mediaMetering = mediaMetering;
+            return this;
+        }
+        public ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering getMediaMetering() {
+            return this.mediaMetering;
+        }
+
+        public ListAiModelSourceModelsResponseBodyDataItemsMeta setMediaTemplate(String mediaTemplate) {
+            this.mediaTemplate = mediaTemplate;
+            return this;
+        }
+        public String getMediaTemplate() {
+            return this.mediaTemplate;
+        }
+
         public ListAiModelSourceModelsResponseBodyDataItemsMeta setSupportedInputModalities(java.util.List<String> supportedInputModalities) {
             this.supportedInputModalities = supportedInputModalities;
             return this;
@@ -294,6 +407,14 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
             return this.supportedOutputModalities;
         }
 
+        public ListAiModelSourceModelsResponseBodyDataItemsMeta setUsageWeights(java.util.Map<String, Long> usageWeights) {
+            this.usageWeights = usageWeights;
+            return this;
+        }
+        public java.util.Map<String, Long> getUsageWeights() {
+            return this.usageWeights;
+        }
+
     }
 
     public static class ListAiModelSourceModelsResponseBodyDataItems extends TeaModel {
@@ -304,7 +425,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public java.util.List<ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths> availablePaths;
 
         /**
-         * <p>The full name used to call the model, in the format of Valid call name prefix of the model source/Model name. If the model source uses the default prefix, the prefix is the provider identifier.</p>
+         * <p>The full name used when calling this model, in the format of Valid call name prefix of the model source/Model name. When the model source uses the default prefix, the prefix is the provider identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen-prod/qwen-plus</p>
@@ -319,7 +440,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public ListAiModelSourceModelsResponseBodyDataItemsCredit credit;
 
         /**
-         * <p>The endpoint schema version. A default value or 1 indicates that the original rules are used. A value of 2 indicates that the confirmed call method is used.</p>
+         * <p>The endpoint declaration version. A default value or 1 follows the original rules, and 2 uses the confirmed call method.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -352,7 +473,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public ListAiModelSourceModelsResponseBodyDataItemsMeta meta;
 
         /**
-         * <p>The model identifier. Common models use the source model card ID, and logical model entries use the vm- identifier.</p>
+         * <p>The model identifier. For standard models, the source model card ID is used. For logical model entries, the vm- prefix is used.</p>
          * 
          * <strong>example:</strong>
          * <p>msc-d00000000000000000000</p>
@@ -397,7 +518,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public String modelSourceName;
 
         /**
-         * <p>The current version of the model source to which the model belongs.</p>
+         * <p>The current version of the associated model source.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -406,7 +527,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public Long modelSourceVersion;
 
         /**
-         * <p>The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.</p>
+         * <p>The synchronization status of the model pricing configuration. Pending indicates that the current version is not yet synchronized, and Ready indicates that it is synchronized.</p>
          * 
          * <strong>example:</strong>
          * <p>Ready</p>
@@ -424,7 +545,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public String serviceId;
 
         /**
-         * <p>The source of the model asset. A value of user indicates a user model, and a value of builtin indicates a system built-in model.</p>
+         * <p>The source of the model asset. user indicates a user model, and builtin indicates a system built-in model.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>
@@ -618,7 +739,7 @@ public class ListAiModelSourceModelsResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The pagination token returned from the previous page. Do not specify this parameter when you query the first page.</p>
+         * <p>The pagination token returned from the previous page. Do not specify this parameter when querying the first page.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ==</p>

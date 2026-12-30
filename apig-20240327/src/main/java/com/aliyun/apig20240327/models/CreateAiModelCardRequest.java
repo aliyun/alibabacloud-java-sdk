@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAiModelCardRequest extends TeaModel {
     /**
-     * <p>The list of API call paths supported by the model. Each item must include both path and type.</p>
+     * <p>The list of API paths supported by the model. Each item must include both path and type.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;path&quot;:&quot;/v1/chat/completions&quot;,&quot;type&quot;:&quot;OpenAICompatible&quot;}]</p>
@@ -23,7 +23,7 @@ public class CreateAiModelCardRequest extends TeaModel {
     public CreateAiModelCardRequestCredit credit;
 
     /**
-     * <p>The model capability switches. The key must be the name of a model capability supported by API Gateway, and the value must be a Boolean value.</p>
+     * <p>The model capability switches. The key must be the name of a model capability supported by API Gateway, and the value is a Boolean value.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;functionCalling&quot;:true,&quot;toolChoice&quot;:true,&quot;promptCaching&quot;:false}</p>
@@ -51,7 +51,7 @@ public class CreateAiModelCardRequest extends TeaModel {
     public CreateAiModelCardRequestMeta meta;
 
     /**
-     * <p>The name of the model. The model name must be unique within the same AI gateway instance and the same model provider, and be up to 256 characters in length.</p>
+     * <p>The model name. The model name must be unique within the same AI gateway instance and model provider, and be up to 256 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -133,7 +133,7 @@ public class CreateAiModelCardRequest extends TeaModel {
 
     public static class CreateAiModelCardRequestAvailablePaths extends TeaModel {
         /**
-         * <p>The path. The model call path, which is up to 2,048 characters in length.</p>
+         * <p>The path. The model invocation path, which is up to 2,048 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>/v1/chat/completions</p>
@@ -249,6 +249,79 @@ public class CreateAiModelCardRequest extends TeaModel {
 
     }
 
+    public static class CreateAiModelCardRequestMetaMediaMetering extends TeaModel {
+        /**
+         * <p>The display name of each metering metric. The key must be consistent with the metric name in dimensions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;pages&quot;:&quot;页数&quot;}</p>
+         */
+        @NameInMap("labels")
+        public java.util.Map<String, String> labels;
+
+        /**
+         * <p>The custom usage extraction rules. Submit a JSON object and retain the original field names and nested structure of the rules. The strategy field specifies the reservation method. The dimensions field defines the actual usage as actual and the on-demand estimated usage as estimate based on metrics. For fixed reservation, use fixed_micros, in millionths of a Credit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;strategy&quot;:&quot;fixed&quot;,&quot;fixed_micros&quot;:1000000,&quot;dimensions&quot;:{&quot;pages&quot;:{&quot;actual&quot;:{&quot;op&quot;:&quot;count&quot;,&quot;path&quot;:&quot;output.pages&quot;}}}}</p>
+         */
+        @NameInMap("program")
+        public java.util.Map<String, ?> program;
+
+        /**
+         * <p>The custom pricing tiers. Omit this parameter if no tiers are defined.</p>
+         */
+        @NameInMap("tiers")
+        public java.util.List<String> tiers;
+
+        /**
+         * <p>The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;pages&quot;:&quot;页&quot;}</p>
+         */
+        @NameInMap("units")
+        public java.util.Map<String, String> units;
+
+        public static CreateAiModelCardRequestMetaMediaMetering build(java.util.Map<String, ?> map) throws Exception {
+            CreateAiModelCardRequestMetaMediaMetering self = new CreateAiModelCardRequestMetaMediaMetering();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateAiModelCardRequestMetaMediaMetering setLabels(java.util.Map<String, String> labels) {
+            this.labels = labels;
+            return this;
+        }
+        public java.util.Map<String, String> getLabels() {
+            return this.labels;
+        }
+
+        public CreateAiModelCardRequestMetaMediaMetering setProgram(java.util.Map<String, ?> program) {
+            this.program = program;
+            return this;
+        }
+        public java.util.Map<String, ?> getProgram() {
+            return this.program;
+        }
+
+        public CreateAiModelCardRequestMetaMediaMetering setTiers(java.util.List<String> tiers) {
+            this.tiers = tiers;
+            return this;
+        }
+        public java.util.List<String> getTiers() {
+            return this.tiers;
+        }
+
+        public CreateAiModelCardRequestMetaMediaMetering setUnits(java.util.Map<String, String> units) {
+            this.units = units;
+            return this;
+        }
+        public java.util.Map<String, String> getUnits() {
+            return this.units;
+        }
+
+    }
+
     public static class CreateAiModelCardRequestMeta extends TeaModel {
         /**
          * <p>The maximum number of input tokens supported by the model. The value must be greater than or equal to 0.</p>
@@ -278,6 +351,21 @@ public class CreateAiModelCardRequest extends TeaModel {
         public Long maxTokens;
 
         /**
+         * <p>The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.</p>
+         */
+        @NameInMap("mediaMetering")
+        public CreateAiModelCardRequestMetaMediaMetering mediaMetering;
+
+        /**
+         * <p>The standard model name of the same provider reused for out-of-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>wan2.7-image-pro</p>
+         */
+        @NameInMap("mediaTemplate")
+        public String mediaTemplate;
+
+        /**
          * <p>The list of input modalities supported by the model. The list can contain up to 16 items, and each item cannot be empty.</p>
          * 
          * <strong>example:</strong>
@@ -294,6 +382,15 @@ public class CreateAiModelCardRequest extends TeaModel {
          */
         @NameInMap("supportedOutputModalities")
         public java.util.List<String> supportedOutputModalities;
+
+        /**
+         * <p>The itemized unit prices. The key is the metric name or &quot;metric name:tier&quot;, and the value is an integer from 0 to 1,000,000,000,000, in millionths of a Credit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;output_images&quot;:500000}</p>
+         */
+        @NameInMap("usageWeights")
+        public java.util.Map<String, Long> usageWeights;
 
         public static CreateAiModelCardRequestMeta build(java.util.Map<String, ?> map) throws Exception {
             CreateAiModelCardRequestMeta self = new CreateAiModelCardRequestMeta();
@@ -324,6 +421,22 @@ public class CreateAiModelCardRequest extends TeaModel {
             return this.maxTokens;
         }
 
+        public CreateAiModelCardRequestMeta setMediaMetering(CreateAiModelCardRequestMetaMediaMetering mediaMetering) {
+            this.mediaMetering = mediaMetering;
+            return this;
+        }
+        public CreateAiModelCardRequestMetaMediaMetering getMediaMetering() {
+            return this.mediaMetering;
+        }
+
+        public CreateAiModelCardRequestMeta setMediaTemplate(String mediaTemplate) {
+            this.mediaTemplate = mediaTemplate;
+            return this;
+        }
+        public String getMediaTemplate() {
+            return this.mediaTemplate;
+        }
+
         public CreateAiModelCardRequestMeta setSupportedInputModalities(java.util.List<String> supportedInputModalities) {
             this.supportedInputModalities = supportedInputModalities;
             return this;
@@ -338,6 +451,14 @@ public class CreateAiModelCardRequest extends TeaModel {
         }
         public java.util.List<String> getSupportedOutputModalities() {
             return this.supportedOutputModalities;
+        }
+
+        public CreateAiModelCardRequestMeta setUsageWeights(java.util.Map<String, Long> usageWeights) {
+            this.usageWeights = usageWeights;
+            return this;
+        }
+        public java.util.Map<String, Long> getUsageWeights() {
+            return this.usageWeights;
         }
 
     }

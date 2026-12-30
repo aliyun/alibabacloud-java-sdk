@@ -14,7 +14,7 @@ public class DataPricingPerMillionTokensValue extends TeaModel {
     public Double input;
 
     /**
-     * <p>The output.</p>
+     * <p>The credits unit price per million output tokens.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateGatewayFeatureRequest extends TeaModel {
     /**
-     * <p>The parameter value.</p>
+     * <p>The configuration value. The model-card-default-currency parameter supports CNY or USD. After it is set, it only affects subsequently created model cards.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;true&quot;</p>

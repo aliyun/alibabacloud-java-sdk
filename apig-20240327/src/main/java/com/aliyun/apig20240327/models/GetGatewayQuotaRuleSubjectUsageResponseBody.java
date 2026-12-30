@@ -79,7 +79,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
 
     public static class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems extends TeaModel {
         /**
-         * <p>The number of cached tokens consumed.</p>
+         * <p>The consumption of cached tokens.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -88,7 +88,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public Long cachedAmount;
 
         /**
-         * <p>The exact cached consumption. Decimals are supported in credit scenarios.</p>
+         * <p>The exact consumption of cached tokens. Decimals are supported in credit scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>10.5</p>
@@ -106,7 +106,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public String consumer;
 
         /**
-         * <p>The number of input tokens consumed.</p>
+         * <p>The consumption of input tokens.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -115,7 +115,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public Long inputAmount;
 
         /**
-         * <p>The exact input consumption. Decimals are supported in credit scenarios.</p>
+         * <p>The exact consumption of input tokens. Decimals are supported in credit scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>120.5</p>
@@ -142,7 +142,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public String modelCardId;
 
         /**
-         * <p>The ID of the model source at execution. This field is empty for legacy records.</p>
+         * <p>The ID of the model source during execution. This field is empty for legacy records.</p>
          * 
          * <strong>example:</strong>
          * <p>ms-d00000000000000000000</p>
@@ -151,7 +151,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public String modelSourceId;
 
         /**
-         * <p>The snapshot of the model source name at execution.</p>
+         * <p>The snapshot of the model source name during execution.</p>
          * 
          * <strong>example:</strong>
          * <p>Model Studio model source</p>
@@ -160,7 +160,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public String modelSourceName;
 
         /**
-         * <p>The number of output tokens consumed.</p>
+         * <p>The consumption of output tokens.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -169,7 +169,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public Long outputAmount;
 
         /**
-         * <p>The exact output consumption. Decimals are supported in credit scenarios.</p>
+         * <p>The exact consumption of output tokens. Decimals are supported in credit scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>80.5</p>
@@ -196,7 +196,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public String serviceId;
 
         /**
-         * <p>The consumption or request time in the YYYY-MM-DD format.</p>
+         * <p>The consumption or request time in YYYY-MM-DD format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-06-05</p>
@@ -433,9 +433,435 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
 
     }
 
+    public static class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase extends TeaModel {
+        /**
+         * <p>The amount by which the base usage exceeds the base quota, in credits. The value is 0 if there is no overage.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        @NameInMap("overage")
+        public String overage;
+
+        /**
+         * <p>The base quota configured for the period rule, in credits, excluding the top-up package quota.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>50</p>
+         */
+        @NameInMap("quota")
+        public String quota;
+
+        /**
+         * <p>The remaining amount of the base quota, in credits. The value is 0 if the quota is exhausted or exceeded.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        @NameInMap("remaining")
+        public String remaining;
+
+        /**
+         * <p>The actual credit usage covered by the base quota in the current period, including the overage of the base quota.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>50</p>
+         */
+        @NameInMap("used")
+        public String used;
+
+        public static GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase build(java.util.Map<String, ?> map) throws Exception {
+            GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase self = new GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase();
+            return TeaModel.build(map, self);
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase setOverage(String overage) {
+            this.overage = overage;
+            return this;
+        }
+        public String getOverage() {
+            return this.overage;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase setQuota(String quota) {
+            this.quota = quota;
+            return this;
+        }
+        public String getQuota() {
+            return this.quota;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase setRemaining(String remaining) {
+            this.remaining = remaining;
+            return this;
+        }
+        public String getRemaining() {
+            return this.remaining;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase setUsed(String used) {
+            this.used = used;
+            return this;
+        }
+        public String getUsed() {
+            return this.used;
+        }
+
+    }
+
+    public static class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance extends TeaModel {
+        /**
+         * <p>The cumulative configured quota of the top-up package that has been accepted, which may include top-ups that have not yet been confirmed and delivered.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>70</p>
+         */
+        @NameInMap("configuredQuota")
+        public String configuredQuota;
+
+        /**
+         * <p>The amount by which the top-up package usage exceeds the confirmed quota, in credits. The value is 0 if there is no overage.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        @NameInMap("overage")
+        public String overage;
+
+        /**
+         * <p>The confirmed and delivered quota of the top-up package, in credits. When a renewal top-up is pending confirmation, the previously confirmed quota is still displayed. This field may not be returned if the initial top-up or reset has not been confirmed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>50</p>
+         */
+        @NameInMap("quota")
+        public String quota;
+
+        /**
+         * <p>The remaining quota of the top-up package, in credits. The value is 0 if the quota is exhausted or exceeded.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>11.6</p>
+         */
+        @NameInMap("remaining")
+        public String remaining;
+
+        /**
+         * <p>The start time of the top-up package. It is a UNIX timestamp in seconds. It is recorded during the initial top-up, remains unchanged during renewal top-ups, and is updated to the reset time when the period is reset and switched.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1797314400</p>
+         */
+        @NameInMap("startTime")
+        public Long startTime;
+
+        /**
+         * <p>The delivery status of the top-up package configuration. Pending indicates to be delivered, Unknown indicates the result is to be verified, and Effective indicates confirmed and delivered.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Pending</p>
+         */
+        @NameInMap("status")
+        public String status;
+
+        /**
+         * <p>The actual credit usage covered by the top-up package in the current period, including the amount that exceeds the top-up package quota.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>38.4</p>
+         */
+        @NameInMap("used")
+        public String used;
+
+        public static GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance build(java.util.Map<String, ?> map) throws Exception {
+            GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance self = new GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance();
+            return TeaModel.build(map, self);
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance setConfiguredQuota(String configuredQuota) {
+            this.configuredQuota = configuredQuota;
+            return this;
+        }
+        public String getConfiguredQuota() {
+            return this.configuredQuota;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance setOverage(String overage) {
+            this.overage = overage;
+            return this;
+        }
+        public String getOverage() {
+            return this.overage;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance setQuota(String quota) {
+            this.quota = quota;
+            return this;
+        }
+        public String getQuota() {
+            return this.quota;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance setRemaining(String remaining) {
+            this.remaining = remaining;
+            return this;
+        }
+        public String getRemaining() {
+            return this.remaining;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance setStartTime(Long startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+        public Long getStartTime() {
+            return this.startTime;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance setUsed(String used) {
+            this.used = used;
+            return this;
+        }
+        public String getUsed() {
+            return this.used;
+        }
+
+    }
+
+    public static class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit extends TeaModel {
+        /**
+         * <p>The sum of the remaining base quota and the remaining top-up package quota for this rule, in credits. This field is not returned when it cannot be confirmed. A missing value does not indicate 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>11.6</p>
+         */
+        @NameInMap("available")
+        public String available;
+
+        /**
+         * <p>The base quota and its usage for the current period, excluding the usage covered by the top-up package.</p>
+         */
+        @NameInMap("base")
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase base;
+
+        /**
+         * <p>Indicates whether the current gateway and binding are eligible for a top-up.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("canRecharge")
+        public Boolean canRecharge;
+
+        /**
+         * <p>The configuration and usage of the top-up package for the current period. This field is not returned when there is no active package.</p>
+         */
+        @NameInMap("packageBalance")
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance packageBalance;
+
+        /**
+         * <p>Indicates whether the current top-up package has an accepted but unconfirmed top-up operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("pendingRecharge")
+        public Boolean pendingRecharge;
+
+        /**
+         * <p>The period type. Valid values: day, week, and month.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>day</p>
+         */
+        @NameInMap("periodType")
+        public String periodType;
+
+        /**
+         * <p>The verification value that identifies the current binding and metering period. Pass this value as is in the top-up request to lock the top-up target.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>opaque-window-context</p>
+         */
+        @NameInMap("rechargeContext")
+        public String rechargeContext;
+
+        /**
+         * <p>The time zone used by the rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UTC+8</p>
+         */
+        @NameInMap("timezone")
+        public String timezone;
+
+        /**
+         * <p>The total amount of credits actually consumed in the current period, including the usage covered by the base quota and the top-up package, as well as the overage.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>88.4</p>
+         */
+        @NameInMap("totalUsed")
+        public String totalUsed;
+
+        /**
+         * <p>The usage status. If the usage data is abnormal, such as a format error, Invalid is returned. In this case, available is not returned, and canRecharge is false. This field is not returned when the usage is normal.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Invalid</p>
+         */
+        @NameInMap("usageStatus")
+        public String usageStatus;
+
+        /**
+         * <p>The window alignment method. Valid values: calendar (natural period), epoch (custom period).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>calendar</p>
+         */
+        @NameInMap("windowAlignment")
+        public String windowAlignment;
+
+        /**
+         * <p>The end time of the metering period. It is a UNIX timestamp in seconds. The top-up package expires at this time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1797350400</p>
+         */
+        @NameInMap("windowEnd")
+        public Long windowEnd;
+
+        /**
+         * <p>The start time of the metering period. It is a UNIX timestamp in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1797264000</p>
+         */
+        @NameInMap("windowStart")
+        public Long windowStart;
+
+        public static GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit build(java.util.Map<String, ?> map) throws Exception {
+            GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit self = new GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit();
+            return TeaModel.build(map, self);
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setAvailable(String available) {
+            this.available = available;
+            return this;
+        }
+        public String getAvailable() {
+            return this.available;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setBase(GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase base) {
+            this.base = base;
+            return this;
+        }
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase getBase() {
+            return this.base;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setCanRecharge(Boolean canRecharge) {
+            this.canRecharge = canRecharge;
+            return this;
+        }
+        public Boolean getCanRecharge() {
+            return this.canRecharge;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setPackageBalance(GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance packageBalance) {
+            this.packageBalance = packageBalance;
+            return this;
+        }
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance getPackageBalance() {
+            return this.packageBalance;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setPendingRecharge(Boolean pendingRecharge) {
+            this.pendingRecharge = pendingRecharge;
+            return this;
+        }
+        public Boolean getPendingRecharge() {
+            return this.pendingRecharge;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setPeriodType(String periodType) {
+            this.periodType = periodType;
+            return this;
+        }
+        public String getPeriodType() {
+            return this.periodType;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setRechargeContext(String rechargeContext) {
+            this.rechargeContext = rechargeContext;
+            return this;
+        }
+        public String getRechargeContext() {
+            return this.rechargeContext;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setTimezone(String timezone) {
+            this.timezone = timezone;
+            return this;
+        }
+        public String getTimezone() {
+            return this.timezone;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setTotalUsed(String totalUsed) {
+            this.totalUsed = totalUsed;
+            return this;
+        }
+        public String getTotalUsed() {
+            return this.totalUsed;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setUsageStatus(String usageStatus) {
+            this.usageStatus = usageStatus;
+            return this;
+        }
+        public String getUsageStatus() {
+            return this.usageStatus;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setWindowAlignment(String windowAlignment) {
+            this.windowAlignment = windowAlignment;
+            return this;
+        }
+        public String getWindowAlignment() {
+            return this.windowAlignment;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setWindowEnd(Long windowEnd) {
+            this.windowEnd = windowEnd;
+            return this;
+        }
+        public Long getWindowEnd() {
+            return this.windowEnd;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit setWindowStart(Long windowStart) {
+            this.windowStart = windowStart;
+            return this;
+        }
+        public Long getWindowStart() {
+            return this.windowStart;
+        }
+
+    }
+
     public static class GetGatewayQuotaRuleSubjectUsageResponseBodyData extends TeaModel {
         /**
-         * <p>The total number of cached tokens consumed.</p>
+         * <p>The total consumption of cached tokens.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -444,7 +870,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public Long cachedAmount;
 
         /**
-         * <p>The exact total cached consumption. Decimals are supported in credit scenarios.</p>
+         * <p>The exact total consumption of cached tokens. Decimals are supported in credit scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>20.5</p>
@@ -453,7 +879,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public Double cachedAmountDecimal;
 
         /**
-         * <p>The paginated consumption details.</p>
+         * <p>The pagination of usage details.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;totalSize&quot;:100}</p>
@@ -462,7 +888,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails details;
 
         /**
-         * <p>The total number of input tokens consumed.</p>
+         * <p>The total consumption of input tokens.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -471,7 +897,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public Long inputAmount;
 
         /**
-         * <p>The exact total input consumption. Decimals are supported in credit scenarios.</p>
+         * <p>The exact total consumption of input tokens. Decimals are supported in credit scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>300.5</p>
@@ -480,7 +906,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public Double inputAmountDecimal;
 
         /**
-         * <p>The total number of output tokens consumed.</p>
+         * <p>The total consumption of output tokens.</p>
          * 
          * <strong>example:</strong>
          * <p>180</p>
@@ -489,7 +915,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public Long outputAmount;
 
         /**
-         * <p>The exact total output consumption. Decimals are supported in credit scenarios.</p>
+         * <p>The exact total consumption of output tokens. Decimals are supported in credit scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>180.5</p>
@@ -498,7 +924,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public Double outputAmountDecimal;
 
         /**
-         * <p>Indicates whether the quota is exceeded.</p>
+         * <p>Indicates whether the limit is exceeded.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -507,7 +933,13 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public Boolean overLimit;
 
         /**
-         * <p>The quota dimension. Valid values: token or credit.</p>
+         * <p>The current bound period credit usage and one-time top-up conditions. This field is not returned for token rules.</p>
+         */
+        @NameInMap("periodCredit")
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit periodCredit;
+
+        /**
+         * <p>The quota dimension. Valid values: token, credit.</p>
          * 
          * <strong>example:</strong>
          * <p>token</p>
@@ -516,7 +948,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         public String quotaDimension;
 
         /**
-         * <p>The subject type. Valid values: consumer or consumer_group.</p>
+         * <p>The subject type. Valid values: consumer, consumer_group.</p>
          * 
          * <strong>example:</strong>
          * <p>consumer_group</p>
@@ -618,6 +1050,14 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         }
         public Boolean getOverLimit() {
             return this.overLimit;
+        }
+
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyData setPeriodCredit(GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit periodCredit) {
+            this.periodCredit = periodCredit;
+            return this;
+        }
+        public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit getPeriodCredit() {
+            return this.periodCredit;
         }
 
         public GetGatewayQuotaRuleSubjectUsageResponseBodyData setQuotaDimension(String quotaDimension) {

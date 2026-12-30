@@ -17,7 +17,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
     public CreateAiModelSourceModelRequestCredit credit;
 
     /**
-     * <p>The endpoint declaration version. A value of 1 or the default value follows the legacy rules. A value of 2 uses the confirmed invocation method.</p>
+     * <p>The endpoint schema version. If this parameter is left empty or set to 1, the original rules are used. If this parameter is set to 2, the confirmed invocation method is used.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -26,7 +26,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
     public Integer endpointSchemaVersion;
 
     /**
-     * <p>The confirmation basis returned in the preview after you bind the model source. Submit this value along with the complete endpoint list when you use the new declaration version.</p>
+     * <p>The confirmation basis returned in the preview after binding the model source. Submit this parameter together with the complete endpoint list when using the new schema.</p>
      * 
      * <strong>example:</strong>
      * <p>c3a9ef417bd28e6081f502db7a3649eaf2b804cd93a16f7e48d5b03cb7926ef1</p>
@@ -44,7 +44,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
     public java.util.Map<String, ?> features;
 
     /**
-     * <p>The token limits and input and output modality information for the model.</p>
+     * <p>The token limits and input and output modality information of the model.</p>
      */
     @NameInMap("meta")
     public CreateAiModelSourceModelRequestMeta meta;
@@ -60,7 +60,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
     public String modelName;
 
     /**
-     * <p>The ID of the model source. Use the modelSourceId returned by the CreateAiModelSource operation.</p>
+     * <p>The model source ID. Use the modelSourceId returned by CreateAiModelSource.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -157,7 +157,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
 
     public static class CreateAiModelSourceModelRequestAvailablePaths extends TeaModel {
         /**
-         * <p>Specify /v1/chat/completions only when you convert messages in the new version.</p>
+         * <p>Specify /v1/chat/completions only when converting to the new Messages format.</p>
          * 
          * <strong>example:</strong>
          * <p>/v1/chat/completions</p>
@@ -175,7 +175,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
         public String path;
 
         /**
-         * <p>The protocol type used for the invocation path.</p>
+         * <p>The protocol type used by the invocation path.</p>
          * 
          * <strong>example:</strong>
          * <p>OpenAI/v1</p>
@@ -216,7 +216,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
 
     public static class CreateAiModelSourceModelRequestCredit extends TeaModel {
         /**
-         * <p>The number of credits per million cached input tokens. Must be a non-negative number. A value of 0 indicates that cached input is free of charge.</p>
+         * <p>The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.</p>
          * 
          * <strong>example:</strong>
          * <p>0.1</p>
@@ -225,7 +225,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
         public Float cacheCost;
 
         /**
-         * <p>The number of credits per million input tokens. Must be a non-negative number. A value of 0 indicates that the input is free of charge.</p>
+         * <p>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -234,7 +234,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
         public Float inputCost;
 
         /**
-         * <p>The number of credits per million output tokens. Must be a non-negative number. A value of 0 indicates that the output is free of charge.</p>
+         * <p>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -243,7 +243,7 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
         public Float outputCost;
 
         /**
-         * <p>The pricing method. Valid value: fixed (fixed credit pricing).</p>
+         * <p>The pricing method. Valid values: fixed (fixed credit pricing).</p>
          * 
          * <strong>example:</strong>
          * <p>fixed</p>
@@ -290,6 +290,79 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
 
     }
 
+    public static class CreateAiModelSourceModelRequestMetaMediaMetering extends TeaModel {
+        /**
+         * <p>The display name of each metering metric. The key must match the metric name in dimensions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;pages&quot;:&quot;页数&quot;}</p>
+         */
+        @NameInMap("labels")
+        public java.util.Map<String, String> labels;
+
+        /**
+         * <p>Submit a JSON object and retain the original field names and nested structure of the rules. strategy specifies the pre-authorization method. dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. For fixed pre-authorization, use fixed_micros, in microcredits.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;strategy&quot;:&quot;fixed&quot;,&quot;fixed_micros&quot;:1000000,&quot;dimensions&quot;:{&quot;pages&quot;:{&quot;actual&quot;:{&quot;op&quot;:&quot;count&quot;,&quot;path&quot;:&quot;output.pages&quot;}}}}</p>
+         */
+        @NameInMap("program")
+        public java.util.Map<String, ?> program;
+
+        /**
+         * <p>The custom pricing tiers. Omit this parameter if no tiers are defined.</p>
+         */
+        @NameInMap("tiers")
+        public java.util.List<String> tiers;
+
+        /**
+         * <p>The pricing unit of each metering metric. The key must match the metric name in dimensions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;pages&quot;:&quot;页&quot;}</p>
+         */
+        @NameInMap("units")
+        public java.util.Map<String, String> units;
+
+        public static CreateAiModelSourceModelRequestMetaMediaMetering build(java.util.Map<String, ?> map) throws Exception {
+            CreateAiModelSourceModelRequestMetaMediaMetering self = new CreateAiModelSourceModelRequestMetaMediaMetering();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateAiModelSourceModelRequestMetaMediaMetering setLabels(java.util.Map<String, String> labels) {
+            this.labels = labels;
+            return this;
+        }
+        public java.util.Map<String, String> getLabels() {
+            return this.labels;
+        }
+
+        public CreateAiModelSourceModelRequestMetaMediaMetering setProgram(java.util.Map<String, ?> program) {
+            this.program = program;
+            return this;
+        }
+        public java.util.Map<String, ?> getProgram() {
+            return this.program;
+        }
+
+        public CreateAiModelSourceModelRequestMetaMediaMetering setTiers(java.util.List<String> tiers) {
+            this.tiers = tiers;
+            return this;
+        }
+        public java.util.List<String> getTiers() {
+            return this.tiers;
+        }
+
+        public CreateAiModelSourceModelRequestMetaMediaMetering setUnits(java.util.Map<String, String> units) {
+            this.units = units;
+            return this;
+        }
+        public java.util.Map<String, String> getUnits() {
+            return this.units;
+        }
+
+    }
+
     public static class CreateAiModelSourceModelRequestMeta extends TeaModel {
         /**
          * <p>The maximum number of input tokens supported by the model.</p>
@@ -319,6 +392,21 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
         public Long maxTokens;
 
         /**
+         * <p>The custom metering rules for non-catalog models. Both mediaTemplate and usageWeights must be configured.</p>
+         */
+        @NameInMap("mediaMetering")
+        public CreateAiModelSourceModelRequestMetaMediaMetering mediaMetering;
+
+        /**
+         * <p>The standard model name from the same provider reused for non-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>wan2.7-image-pro</p>
+         */
+        @NameInMap("mediaTemplate")
+        public String mediaTemplate;
+
+        /**
          * <p>The input modalities supported by the model.</p>
          */
         @NameInMap("supportedInputModalities")
@@ -329,6 +417,15 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
          */
         @NameInMap("supportedOutputModalities")
         public java.util.List<String> supportedOutputModalities;
+
+        /**
+         * <p>The itemized unit prices. The key is the metric name or &quot;metric name:tier&quot;, and the value is an integer from 0 to 1000000000000, in microcredits.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;output_images&quot;:500000}</p>
+         */
+        @NameInMap("usageWeights")
+        public java.util.Map<String, Long> usageWeights;
 
         public static CreateAiModelSourceModelRequestMeta build(java.util.Map<String, ?> map) throws Exception {
             CreateAiModelSourceModelRequestMeta self = new CreateAiModelSourceModelRequestMeta();
@@ -359,6 +456,22 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
             return this.maxTokens;
         }
 
+        public CreateAiModelSourceModelRequestMeta setMediaMetering(CreateAiModelSourceModelRequestMetaMediaMetering mediaMetering) {
+            this.mediaMetering = mediaMetering;
+            return this;
+        }
+        public CreateAiModelSourceModelRequestMetaMediaMetering getMediaMetering() {
+            return this.mediaMetering;
+        }
+
+        public CreateAiModelSourceModelRequestMeta setMediaTemplate(String mediaTemplate) {
+            this.mediaTemplate = mediaTemplate;
+            return this;
+        }
+        public String getMediaTemplate() {
+            return this.mediaTemplate;
+        }
+
         public CreateAiModelSourceModelRequestMeta setSupportedInputModalities(java.util.List<String> supportedInputModalities) {
             this.supportedInputModalities = supportedInputModalities;
             return this;
@@ -373,6 +486,14 @@ public class CreateAiModelSourceModelRequest extends TeaModel {
         }
         public java.util.List<String> getSupportedOutputModalities() {
             return this.supportedOutputModalities;
+        }
+
+        public CreateAiModelSourceModelRequestMeta setUsageWeights(java.util.Map<String, Long> usageWeights) {
+            this.usageWeights = usageWeights;
+            return this;
+        }
+        public java.util.Map<String, Long> getUsageWeights() {
+            return this.usageWeights;
         }
 
     }
