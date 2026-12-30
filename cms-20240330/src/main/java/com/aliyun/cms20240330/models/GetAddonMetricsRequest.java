@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetAddonMetricsRequest extends TeaModel {
     /**
+     * <p>The locale. Default value: zh. Valid values: zh, en.</p>
+     * 
      * <strong>example:</strong>
      * <p>zh</p>
      */
@@ -12,6 +14,8 @@ public class GetAddonMetricsRequest extends TeaModel {
     public String aliyunLang;
 
     /**
+     * <p>The environment.</p>
+     * 
      * <strong>example:</strong>
      * <p>CS</p>
      */
@@ -19,6 +23,8 @@ public class GetAddonMetricsRequest extends TeaModel {
     public String environmentType;
 
     /**
+     * <p>The component version.</p>
+     * 
      * <strong>example:</strong>
      * <p>0.1.1</p>
      */

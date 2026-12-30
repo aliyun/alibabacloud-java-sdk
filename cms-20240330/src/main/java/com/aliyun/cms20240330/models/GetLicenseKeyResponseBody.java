@@ -51,7 +51,7 @@ public class GetLicenseKeyResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>The description of the purpose of the access credential. If not specified, null is returned.</p>
+         * <p>The description of the access credential. If not specified, null is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>Application access credential</p>
@@ -63,7 +63,7 @@ public class GetLicenseKeyResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Indicates whether the access credential is the default credential.</p>
+         * <p>Indicates whether the access credential is the default one.</p>
          */
         @NameInMap("isDefault")
         public Boolean isDefault;
@@ -87,7 +87,7 @@ public class GetLicenseKeyResponseBody extends TeaModel {
         public String licenseKey;
 
         /**
-         * <p>The last modified time.</p>
+         * <p>The last update time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T08:00:00.000Z</p>

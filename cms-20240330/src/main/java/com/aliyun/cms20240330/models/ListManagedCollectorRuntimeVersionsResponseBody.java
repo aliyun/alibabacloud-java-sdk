@@ -97,7 +97,7 @@ public class ListManagedCollectorRuntimeVersionsResponseBody extends TeaModel {
          * <p>The initial native YAML example for this version. Before you create an instance, adjust the example based on the actual receiving protocol and data processing requirements, and submit it as configYaml.</p>
          * 
          * <strong>example:</strong>
-         * <p>receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n</p>
+         * <p>receivers:\\n  otlp:\\n    protocols:\\n      grpc: {}\\n      http: {}\\nprocessors:\\n  batch: {}\\nservice:\\n  pipelines:\\n    traces:\\n      receivers: [otlp]\\n      processors: [batch]\\n      exporters: [otlp_grpc/arms]\\n</p>
          */
         @NameInMap("exampleYaml")
         public String exampleYaml;

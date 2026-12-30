@@ -26,7 +26,7 @@ public class GetRumSymbolicStackResponseBody extends TeaModel {
      * <p>The list of stack trace lines after symbolication.</p>
      * 
      * <strong>example:</strong>
-     * <p>[&quot;\tat com.example.UserService.getUser(UserService.java:25)&quot;]</p>
+     * <p>[&quot;\\tat com.example.UserService.getUser(UserService.java:25)&quot;]</p>
      */
     @NameInMap("lines")
     public java.util.List<String> lines;

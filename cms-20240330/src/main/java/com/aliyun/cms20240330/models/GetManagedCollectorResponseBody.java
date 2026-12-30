@@ -539,7 +539,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
          * <p>The effective native YAML of the customer. This is returned only by GetManagedCollector when includeConfig is set to true and an effective configuration exists. List queries do not return the configuration content.</p>
          * 
          * <strong>example:</strong>
-         * <p>receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n</p>
+         * <p>receivers:\\n  otlp:\\n    protocols:\\n      grpc: {}\\n      http: {}\\nprocessors:\\n  batch: {}\\nservice:\\n  pipelines:\\n    traces:\\n      receivers: [otlp]\\n      processors: [batch]\\n      exporters: [otlp_grpc/arms]\\n</p>
          */
         @NameInMap("configYaml")
         public String configYaml;

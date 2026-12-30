@@ -238,7 +238,7 @@ public class ListAlertMetricsResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;previewPromLabel&quot;:&quot;[]&quot;,&quot;previewPromContent&quot;:&quot;{&quot;previewPromQL&quot;:&quot;100 - avg by(instance, ecs_instance_id, ecs_instance_name, ecs_vpc_id, ecs_zone_id, region_id) (rate(node_cpu_seconds_total{mode=\&quot;idle\&quot;}[2m])) * 100 &quot;,&quot;unit&quot;:&quot;%&quot;,&quot;lines&quot;:[]}&quot;}</p>
+         * <p>{&quot;previewPromLabel&quot;:&quot;[]&quot;,&quot;previewPromContent&quot;:&quot;{&quot;previewPromQL&quot;:&quot;100 - avg by(instance, ecs_instance_id, ecs_instance_name, ecs_vpc_id, ecs_zone_id, region_id) (rate(node_cpu_seconds_total{mode=\\&quot;idle\\&quot;}[2m])) * 100 &quot;,&quot;unit&quot;:&quot;%&quot;,&quot;lines&quot;:[]}&quot;}</p>
          */
         @NameInMap("extInfo")
         public java.util.Map<String, String> extInfo;

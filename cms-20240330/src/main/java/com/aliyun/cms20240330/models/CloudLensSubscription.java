@@ -62,13 +62,6 @@ public class CloudLensSubscription extends TeaModel {
 
     /**
      * <strong>example:</strong>
-     * <p>INSTANCE</p>
-     */
-    @NameInMap("scope")
-    public String scope;
-
-    /**
-     * <strong>example:</strong>
      * <p>MANUAL</p>
      */
     @NameInMap("source")
@@ -162,14 +155,6 @@ public class CloudLensSubscription extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
-    }
-
-    public CloudLensSubscription setScope(String scope) {
-        this.scope = scope;
-        return this;
-    }
-    public String getScope() {
-        return this.scope;
     }
 
     public CloudLensSubscription setSource(String source) {

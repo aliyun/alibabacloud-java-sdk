@@ -45,7 +45,7 @@ public class GetAddonCodeTemplateResponseBody extends TeaModel {
          * <p>The code template.</p>
          * 
          * <strong>example:</strong>
-         * <p>javascript\nnpm install @arms/rum-miniapp --save</p>
+         * <p>javascript\\nnpm install @arms/rum-miniapp --save</p>
          */
         @NameInMap("codeTemplate")
         public String codeTemplate;

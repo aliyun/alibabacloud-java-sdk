@@ -8,6 +8,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        final String __userAgentInitialEndpoint = super._endpoint;
         this._productId = "Cms";
         com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
         this._spi = gatewayClient;
@@ -61,6 +62,42 @@ public class Client extends com.aliyun.teaopenapi.Client {
         );
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("cms", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+        super._endpoint = this._endpoint;
+        try {
+            java.lang.Object __uaAttributes = com.aliyun.teaopenapi.Client.class.getField("_attributeMap").get(this);
+            if (__uaAttributes != null) {
+                @SuppressWarnings("unchecked")
+                java.util.Map<String, String> __uaMetadata = (java.util.Map<String, String>) __uaAttributes.getClass().getField("key").get(__uaAttributes);
+                if (__uaMetadata != null) {
+                    __uaMetadata.put("productVersion", __getProductVersion());
+                    if (super._endpoint == null || super._endpoint.isEmpty()) {
+                        __uaMetadata.put("endpointSource", "u");
+                    } else if (!java.util.Objects.equals(super._endpoint, __userAgentInitialEndpoint)) {
+                        __uaMetadata.put("endpointSource", "l");
+                    } else {
+                        __uaMetadata.put("endpointSource", "p");
+                    }
+                }
+            }
+        } catch (java.lang.ReflectiveOperationException | java.lang.RuntimeException | java.lang.LinkageError __uaUnavailable) {
+            // Optional UA metadata must not prevent construction with an older core.
+        }
+    }
+
+    private static String __getProductVersion() {
+        try (java.io.InputStream input = Client.class.getResourceAsStream("sdk-ua/Client.properties")) {
+            if (input != null) {
+                java.util.Properties properties = new java.util.Properties();
+                properties.load(input);
+                String version = properties.getProperty("sdk.project.version");
+                if (version != null && version.matches("[0-9][A-Za-z0-9._+-]{0,127}")) {
+                    return version;
+                }
+            }
+        } catch (java.io.IOException | java.lang.RuntimeException ignored) {
+            // Missing or malformed optional metadata must not break the request.
+        }
+        return "u";
     }
 
 
@@ -267,7 +304,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.</p>
+     * <p>Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.</p>
      * 
      * @param request ApplyAlertRuleTemplateRequest
      * @param headers map
@@ -327,7 +364,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.</p>
+     * <p>Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.</p>
      * 
      * @param request ApplyAlertRuleTemplateRequest
      * @return ApplyAlertRuleTemplateResponse
@@ -1383,6 +1420,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.createAlertRuleWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a custom alert rule template and returns the template information upon success.</p>
+     * 
+     * @param request CreateAlertRuleTemplateRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateAlertRuleTemplateResponse
+     */
+    public CreateAlertRuleTemplateResponse createAlertRuleTemplateWithOptions(CreateAlertRuleTemplateRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.body)) {
+            query.put("body", request.body);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            query.put("lang", request.lang);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(request.templateBody))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateAlertRuleTemplate"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/alertRuleTemplate/create"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateAlertRuleTemplateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a custom alert rule template and returns the template information upon success.</p>
+     * 
+     * @param request CreateAlertRuleTemplateRequest
+     * @return CreateAlertRuleTemplateResponse
+     */
+    public CreateAlertRuleTemplateResponse createAlertRuleTemplate(CreateAlertRuleTemplateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createAlertRuleTemplateWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2523,11 +2612,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create <code>system_initial</code> first. If the initial credential has been deleted, you can still create credentials with other names.
-     * Only the request ID is returned after a successful creation. Call <code>GetLicenseKey</code> to obtain the credential value. If the request times out, call <code>ListLicenseKeys</code> to verify the creation result first to avoid duplicate creation.</p>
+     * <p>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+     * Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a collection credential in a specified workspace.</p>
+     * <p>Creates a collection credential in the specified workspace.</p>
      * 
      * @param request CreateLicenseKeyRequest
      * @param headers map
@@ -2565,11 +2654,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create <code>system_initial</code> first. If the initial credential has been deleted, you can still create credentials with other names.
-     * Only the request ID is returned after a successful creation. Call <code>GetLicenseKey</code> to obtain the credential value. If the request times out, call <code>ListLicenseKeys</code> to verify the creation result first to avoid duplicate creation.</p>
+     * <p>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+     * Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a collection credential in a specified workspace.</p>
+     * <p>Creates a collection credential in the specified workspace.</p>
      * 
      * @param request CreateLicenseKeyRequest
      * @return CreateLicenseKeyResponse
@@ -4413,6 +4502,65 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Deletes a specified custom alert rule template by its primary key ID.</p>
+     * 
+     * @param request DeleteAlertRuleTemplateRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteAlertRuleTemplateResponse
+     */
+    public DeleteAlertRuleTemplateResponse deleteAlertRuleTemplateWithOptions(DeleteAlertRuleTemplateRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.forceDelete)) {
+            query.put("forceDelete", request.forceDelete);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.id)) {
+            query.put("id", request.id);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            query.put("lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.uuid)) {
+            query.put("uuid", request.uuid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteAlertRuleTemplate"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/alertRuleTemplate/delete"),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteAlertRuleTemplateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a specified custom alert rule template by its primary key ID.</p>
+     * 
+     * @param request DeleteAlertRuleTemplateRequest
+     * @return DeleteAlertRuleTemplateResponse
+     */
+    public DeleteAlertRuleTemplateResponse deleteAlertRuleTemplate(DeleteAlertRuleTemplateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteAlertRuleTemplateWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Deletes CloudMonitor 2.0 alert rules.</p>
      * 
      * @param tmpReq DeleteAlertRulesRequest
@@ -5327,11 +5475,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential fail authentication.
-     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call <code>ListLicenseKeys</code> to check <code>isDefault</code>.</p>
+     * <p><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential will fail authentication.
+     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call <code>ListLicenseKeys</code> to check the <code>isDefault</code> field.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.</p>
+     * <p>Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.</p>
      * 
      * @param request DeleteLicenseKeyRequest
      * @param headers map
@@ -5359,11 +5507,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential fail authentication.
-     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call <code>ListLicenseKeys</code> to check <code>isDefault</code>.</p>
+     * <p><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential will fail authentication.
+     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call <code>ListLicenseKeys</code> to check the <code>isDefault</code> field.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.</p>
+     * <p>Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.</p>
      * 
      * @param request DeleteLicenseKeyRequest
      * @return DeleteLicenseKeyResponse
@@ -7138,7 +7286,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取内网拨测可以使用的VPC列表</p>
+     * <p>Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.</p>
      * 
      * @param request DescribeVpcForIntranetSyntheticRequest
      * @param headers map
@@ -7196,7 +7344,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取内网拨测可以使用的VPC列表</p>
+     * <p>Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.</p>
      * 
      * @param request DescribeVpcForIntranetSyntheticRequest
      * @return DescribeVpcForIntranetSyntheticResponse
@@ -8587,10 +8735,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>获取Addon的指标信息。</p>
+     * <p>Retrieves the metric information of an add-on.</p>
      * 
      * <b>summary</b> : 
-     * <p>插件metrics详情(Addon)</p>
+     * <p>Queries the details of add-on metrics.</p>
      * 
      * @param request GetAddonMetricsRequest
      * @param headers map
@@ -8632,10 +8780,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>获取Addon的指标信息。</p>
+     * <p>Retrieves the metric information of an add-on.</p>
      * 
      * <b>summary</b> : 
-     * <p>插件metrics详情(Addon)</p>
+     * <p>Queries the details of add-on metrics.</p>
      * 
      * @param request GetAddonMetricsRequest
      * @return GetAddonMetricsResponse
@@ -10109,11 +10257,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns <code>NotFound.LicenseKey</code>.
+     * <p>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns <code>NotFound.LicenseKey</code>.
      * <strong>The <code>licenseKey</code> in the response is the plaintext credential.</strong> Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call <code>ListLicenseKeys</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of an access credential in a specified workspace, including the plaintext credential.</p>
+     * <p>Queries the details of a collection credential in a specified workspace, including the plaintext credential.</p>
      * 
      * @param request GetLicenseKeyRequest
      * @param headers map
@@ -10141,11 +10289,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns <code>NotFound.LicenseKey</code>.
+     * <p>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns <code>NotFound.LicenseKey</code>.
      * <strong>The <code>licenseKey</code> in the response is the plaintext credential.</strong> Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call <code>ListLicenseKeys</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of an access credential in a specified workspace, including the plaintext credential.</p>
+     * <p>Queries the details of a collection credential in a specified workspace, including the plaintext credential.</p>
      * 
      * @param request GetLicenseKeyRequest
      * @return GetLicenseKeyResponse
@@ -12785,6 +12933,135 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listAlertRobotsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries alert rule templates.</p>
+     * 
+     * @param tmpReq ListAlertRuleTemplateRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAlertRuleTemplateResponse
+     */
+    public ListAlertRuleTemplateResponse listAlertRuleTemplateWithOptions(ListAlertRuleTemplateRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListAlertRuleTemplateShrinkRequest request = new ListAlertRuleTemplateShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.tags)) {
+            request.tagsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.tags, "tags", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.alertType)) {
+            query.put("alertType", request.alertType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.datasource)) {
+            query.put("datasource", request.datasource);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.filterBody)) {
+            query.put("filterBody", request.filterBody);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.isSystem)) {
+            query.put("isSystem", request.isSystem);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.label)) {
+            query.put("label", request.label);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.labels)) {
+            query.put("labels", request.labels);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            query.put("lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespace)) {
+            query.put("namespace", request.namespace);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("pageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.productCategory)) {
+            query.put("productCategory", request.productCategory);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
+            query.put("resourceGroupId", request.resourceGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scenes)) {
+            query.put("scenes", request.scenes);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.schemaVersion)) {
+            query.put("schemaVersion", request.schemaVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.subType)) {
+            query.put("subType", request.subType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tagsShrink)) {
+            query.put("tags", request.tagsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.templateName)) {
+            query.put("templateName", request.templateName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.uuid)) {
+            query.put("uuid", request.uuid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAlertRuleTemplate"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/alertruleTemplate/list"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAlertRuleTemplateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries alert rule templates.</p>
+     * 
+     * @param request ListAlertRuleTemplateRequest
+     * @return ListAlertRuleTemplateResponse
+     */
+    public ListAlertRuleTemplateResponse listAlertRuleTemplate(ListAlertRuleTemplateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listAlertRuleTemplateWithOptions(request, headers, runtime);
     }
 
     /**
@@ -15483,11 +15760,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Returns valid credentials in ascending order of creation time. A credential with <code>isDefault</code> set to <code>true</code> is the current default credential.
-     * Omit <code>nextToken</code> for the first query. If the response contains a non-empty <code>nextToken</code>, pass the value as is in the next request and keep the workspace and region unchanged. An empty <code>nextToken</code> indicates that the last page has been returned.</p>
+     * <p>Returns valid credentials in ascending order of creation time. A credential with <code>isDefault</code> set to <code>true</code> is the current default credential. Omit <code>nextToken</code> for the first query. If the response contains a non-empty <code>nextToken</code>, pass the value as is in the next request, and keep the workspace and region unchanged. An empty <code>nextToken</code> indicates that the last page has been returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the collection credentials in a specified workspace without returning the credential plaintext.</p>
+     * <p>Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.</p>
      * 
      * @param request ListLicenseKeysRequest
      * @param headers map
@@ -15525,11 +15801,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Returns valid credentials in ascending order of creation time. A credential with <code>isDefault</code> set to <code>true</code> is the current default credential.
-     * Omit <code>nextToken</code> for the first query. If the response contains a non-empty <code>nextToken</code>, pass the value as is in the next request and keep the workspace and region unchanged. An empty <code>nextToken</code> indicates that the last page has been returned.</p>
+     * <p>Returns valid credentials in ascending order of creation time. A credential with <code>isDefault</code> set to <code>true</code> is the current default credential. Omit <code>nextToken</code> for the first query. If the response contains a non-empty <code>nextToken</code>, pass the value as is in the next request, and keep the workspace and region unchanged. An empty <code>nextToken</code> indicates that the last page has been returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the collection credentials in a specified workspace without returning the credential plaintext.</p>
+     * <p>Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.</p>
      * 
      * @param request ListLicenseKeysRequest
      * @return ListLicenseKeysResponse
@@ -19988,6 +20263,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.updateAlertRuleWithOptions(alertRuleId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates a custom alert rule template. You can modify the template name or description by specifying the fields.</p>
+     * 
+     * @param request UpdateAlertRuleTemplateRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateAlertRuleTemplateResponse
+     */
+    public UpdateAlertRuleTemplateResponse updateAlertRuleTemplateWithOptions(UpdateAlertRuleTemplateRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.body)) {
+            query.put("body", request.body);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            query.put("lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.uuid)) {
+            query.put("uuid", request.uuid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(request.templateBody))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateAlertRuleTemplate"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/alertRuleTemplate/update"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateAlertRuleTemplateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates a custom alert rule template. You can modify the template name or description by specifying the fields.</p>
+     * 
+     * @param request UpdateAlertRuleTemplateRequest
+     * @return UpdateAlertRuleTemplateResponse
+     */
+    public UpdateAlertRuleTemplateResponse updateAlertRuleTemplate(UpdateAlertRuleTemplateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateAlertRuleTemplateWithOptions(request, headers, runtime);
     }
 
     /**

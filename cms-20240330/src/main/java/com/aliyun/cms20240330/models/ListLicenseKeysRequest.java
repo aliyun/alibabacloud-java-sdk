@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListLicenseKeysRequest extends TeaModel {
     /**
-     * <p>The maximum number of results per page.</p>
+     * <p>The maximum number of results to return per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,7 +14,7 @@ public class ListLicenseKeysRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The next page token.</p>
+     * <p>The token for the next page.</p>
      * 
      * <strong>example:</strong>
      * <p>fe39a2c1b00f4a0eb7ba4f81d983165d27809294417b4b488f4f099220d31f60</p>

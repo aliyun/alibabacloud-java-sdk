@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ApplyAlertRuleTemplateRequest extends TeaModel {
     /**
-     * <p>Specifies whether to execute the task in the background. A value of <code>true</code> indicates that the task is submitted for background execution and the initial processing result is returned immediately. A value of <code>false</code> indicates synchronous execution and returns the current processing result. Default value: <code>false</code>.</p>
+     * <p>Specifies whether to execute the task in the background. Valid values: <code>true</code>: Submits the task for background execution and immediately returns the initial processing result. <code>false</code>: Executes the task synchronously and returns the current processing result. Default value: <code>false</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -14,7 +14,7 @@ public class ApplyAlertRuleTemplateRequest extends TeaModel {
     public String async;
 
     /**
-     * <p>The call source for delivering the alert rule. For example, <code>health</code> indicates the health business.</p>
+     * <p>The call source for delivering the alert rule. For example, <code>health</code> indicates the health service.</p>
      * 
      * <strong>example:</strong>
      * <p>health</p>
@@ -23,7 +23,7 @@ public class ApplyAlertRuleTemplateRequest extends TeaModel {
     public String bizType;
 
     /**
-     * <p>The location and filtering conditions for the Runbook template, provided as a JSON string. <code>runbookSetName</code> is the required rule set name, and <code>runbookDomain</code> is the domain of the rule set. You can use <code>runbookTemplateName</code> and <code>runbookRuleName</code> to filter templates or rules. To specify multiple rules, use <code>runbookRuleNameList</code>. A single rule name takes precedence over the list.</p>
+     * <p>The location and filter conditions of the Runbook template, specified as a JSON string. <code>runbookSetName</code> is the required name of the rule set, and <code>runbookDomain</code> is the domain of the rule set. You can use <code>runbookTemplateName</code> and <code>runbookRuleName</code> to filter templates or rules. To specify multiple rules, use <code>runbookRuleNameList</code>. A single rule name takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;runbookDomain&quot;:&quot;acs&quot;,&quot;runbookSetName&quot;:&quot;acs.cms.demo.health&quot;}</p>
@@ -32,7 +32,7 @@ public class ApplyAlertRuleTemplateRequest extends TeaModel {
     public String body;
 
     /**
-     * <p>The language used for the display name, summary, and description of the alert rule. Valid values: <code>zh</code> for Chinese and <code>en</code> for English. Default value: <code>zh</code>.</p>
+     * <p>Specifies the language for the display name, summary, and description of the alert rule. Valid values: <code>zh</code> for Chinese and <code>en</code> for English. Default value: <code>zh</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -51,6 +51,9 @@ public class ApplyAlertRuleTemplateRequest extends TeaModel {
 
     /**
      * <p>The UUID of the alert rule template. Omit this parameter when applying a template through Runbook.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>template-6f3a2d10-9c48-4b7e-8a63-5d2c0e71f924</p>
      */
     @NameInMap("uuid")
     public String uuid;

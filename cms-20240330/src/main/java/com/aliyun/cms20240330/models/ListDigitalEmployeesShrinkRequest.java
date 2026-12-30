@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDigitalEmployeesShrinkRequest extends TeaModel {
     /**
-     * <p>按数字员工渠道类型过滤。不填时使用默认渠道。</p>
+     * <p>The channel type.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -32,7 +32,7 @@ public class ListDigitalEmployeesShrinkRequest extends TeaModel {
     public String employeeType;
 
     /**
-     * <p>The page size.
+     * <p>The maximum number of results to return per page.
      * Default value:
      *     20
      * Maximum value:
@@ -57,7 +57,7 @@ public class ListDigitalEmployeesShrinkRequest extends TeaModel {
      * <p>The token for the next query.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxxx</p>
+     * <p>Zm9ybWF0LW9ubHktZXhhbXBsZS1vZi1hLXBhZ2luYXRpb24tY3Vyc29yLXZhbHVl</p>
      */
     @NameInMap("nextToken")
     public String nextToken;

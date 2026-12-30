@@ -23,7 +23,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
      * <p>The token for the next query.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p>Zm9ybWF0LW9ubHktZXhhbXBsZS1vZi1hLXBhZ2luYXRpb24tY3Vyc29yLXZhbHVl</p>
      */
     @NameInMap("nextToken")
     public String nextToken;
@@ -204,11 +204,17 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
     }
 
     public static class ListDigitalEmployeesResponseBodyDigitalEmployees extends TeaModel {
+        /**
+         * <p>The attributes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;department&quot;:&quot;support&quot;}</p>
+         */
         @NameInMap("attributes")
         public java.util.Map<String, String> attributes;
 
         /**
-         * <p>数字员工渠道类型。</p>
+         * <p>The channel type.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -296,7 +302,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
         public String roleArn;
 
         /**
-         * <p>数字员工状态：0 表示正常，1 表示禁用。</p>
+         * <p>The status of the digital employee.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

@@ -4,10 +4,15 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class GetAddonMetricsResponseBody extends TeaModel {
+    /**
+     * <p>The list of metric groups for the add-on.</p>
+     */
     @NameInMap("groups")
     public java.util.List<GetAddonMetricsResponseBodyGroups> groups;
 
     /**
+     * <p>Id of the request</p>
+     * 
      * <strong>example:</strong>
      * <p>264C3E89-XXXX-XXXX-XXXX-CE9C2196C7DC</p>
      */
@@ -37,13 +42,17 @@ public class GetAddonMetricsResponseBody extends TeaModel {
 
     public static class GetAddonMetricsResponseBodyGroupsLabels extends TeaModel {
         /**
+         * <p>The description of the group label.</p>
+         * 
          * <strong>example:</strong>
-         * <p>应用ID</p>
+         * <p>Application ID</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
+         * <p>The key of the group label.</p>
+         * 
          * <strong>example:</strong>
          * <p>appId</p>
          */
@@ -51,6 +60,8 @@ public class GetAddonMetricsResponseBody extends TeaModel {
         public String key;
 
         /**
+         * <p>The source identifier of the group label. This field is returned when the source value is not empty and is omitted when the value is empty.</p>
+         * 
          * <strong>example:</strong>
          * <p>console</p>
          */
@@ -90,13 +101,17 @@ public class GetAddonMetricsResponseBody extends TeaModel {
 
     public static class GetAddonMetricsResponseBodyGroupsMetricsLabels extends TeaModel {
         /**
+         * <p>The description.</p>
+         * 
          * <strong>example:</strong>
-         * <p>应用ID</p>
+         * <p>Application ID</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
+         * <p>The key of the metric label.</p>
+         * 
          * <strong>example:</strong>
          * <p>appId</p>
          */
@@ -104,6 +119,8 @@ public class GetAddonMetricsResponseBody extends TeaModel {
         public String key;
 
         /**
+         * <p>The business source.</p>
+         * 
          * <strong>example:</strong>
          * <p>user</p>
          */
@@ -143,16 +160,23 @@ public class GetAddonMetricsResponseBody extends TeaModel {
 
     public static class GetAddonMetricsResponseBodyGroupsMetrics extends TeaModel {
         /**
+         * <p>The description.</p>
+         * 
          * <strong>example:</strong>
-         * <p>任务执行耗时</p>
+         * <p>Task execution duration</p>
          */
         @NameInMap("description")
         public String description;
 
+        /**
+         * <p>The list of label definitions for the metric.</p>
+         */
         @NameInMap("labels")
         public java.util.List<GetAddonMetricsResponseBodyGroupsMetricsLabels> labels;
 
         /**
+         * <p>The name of the metric.</p>
+         * 
          * <strong>example:</strong>
          * <p>job_cost_time</p>
          */
@@ -160,6 +184,8 @@ public class GetAddonMetricsResponseBody extends TeaModel {
         public String metric;
 
         /**
+         * <p>The metric type, such as <code>Counter</code> or <code>Gauge</code>.</p>
+         * 
          * <strong>example:</strong>
          * <p>Gauge</p>
          */
@@ -167,6 +193,8 @@ public class GetAddonMetricsResponseBody extends TeaModel {
         public String type;
 
         /**
+         * <p>The unit.</p>
+         * 
          * <strong>example:</strong>
          * <p>s</p>
          */
@@ -222,15 +250,23 @@ public class GetAddonMetricsResponseBody extends TeaModel {
 
     public static class GetAddonMetricsResponseBodyGroups extends TeaModel {
         /**
+         * <p>The name of the metric group.</p>
+         * 
          * <strong>example:</strong>
          * <p>app_overview</p>
          */
         @NameInMap("group")
         public String group;
 
+        /**
+         * <p>The list of label definitions for the metric group.</p>
+         */
         @NameInMap("labels")
         public java.util.List<GetAddonMetricsResponseBodyGroupsLabels> labels;
 
+        /**
+         * <p>The list of metrics in the group.</p>
+         */
         @NameInMap("metrics")
         public java.util.List<GetAddonMetricsResponseBodyGroupsMetrics> metrics;
 
