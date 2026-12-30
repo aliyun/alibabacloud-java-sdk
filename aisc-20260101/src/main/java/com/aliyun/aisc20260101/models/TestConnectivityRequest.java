@@ -34,7 +34,7 @@ public class TestConnectivityRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;httpMethod&quot;:&quot;POST&quot;,&quot;authType&quot;:&quot;bearer&quot;,&quot;timeoutMs&quot;:30000,&quot;requestTemplate&quot;:&quot;{\&quot;input\&quot;:{\&quot;prompt\&quot;:\&quot;{{prompt}}\&quot;},\&quot;parameters\&quot;:{\&quot;incremental_output\&quot;:true},\&quot;debug\&quot;:{}}&quot;,&quot;messageJsonPath&quot;:&quot;$.output.text&quot;,&quot;requestHeaders&quot;:&quot;{\&quot;X-DashScope-SSE\&quot;: \&quot;enable\&quot; }&quot;,&quot;stream&quot;:true,&quot;customAuthHeaderName&quot;:&quot;&quot;}</p>
+     * <p>{&quot;httpMethod&quot;:&quot;POST&quot;,&quot;authType&quot;:&quot;bearer&quot;,&quot;timeoutMs&quot;:30000,&quot;requestTemplate&quot;:&quot;{\\&quot;input\\&quot;:{\\&quot;prompt\\&quot;:\\&quot;{{prompt}}\\&quot;},\\&quot;parameters\\&quot;:{\\&quot;incremental_output\\&quot;:true},\\&quot;debug\\&quot;:{}}&quot;,&quot;messageJsonPath&quot;:&quot;$.output.text&quot;,&quot;requestHeaders&quot;:&quot;{\\&quot;X-DashScope-SSE\\&quot;: \\&quot;enable\\&quot; }&quot;,&quot;stream&quot;:true,&quot;customAuthHeaderName&quot;:&quot;&quot;}</p>
      */
     @NameInMap("ConnectionConfig")
     public String connectionConfig;
