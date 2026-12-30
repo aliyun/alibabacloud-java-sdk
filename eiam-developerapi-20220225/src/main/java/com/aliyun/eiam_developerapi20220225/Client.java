@@ -8,12 +8,49 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        final String __userAgentInitialEndpoint = super._endpoint;
         this._productId = "Eiam-developerapi";
         com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
         this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("eiam-developerapi", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+        super._endpoint = this._endpoint;
+        try {
+            java.lang.Object __uaAttributes = com.aliyun.teaopenapi.Client.class.getField("_attributeMap").get(this);
+            if (__uaAttributes != null) {
+                @SuppressWarnings("unchecked")
+                java.util.Map<String, String> __uaMetadata = (java.util.Map<String, String>) __uaAttributes.getClass().getField("key").get(__uaAttributes);
+                if (__uaMetadata != null) {
+                    __uaMetadata.put("productVersion", __getProductVersion());
+                    if (super._endpoint == null || super._endpoint.isEmpty()) {
+                        __uaMetadata.put("endpointSource", "u");
+                    } else if (!java.util.Objects.equals(super._endpoint, __userAgentInitialEndpoint)) {
+                        __uaMetadata.put("endpointSource", "l");
+                    } else {
+                        __uaMetadata.put("endpointSource", "p");
+                    }
+                }
+            }
+        } catch (java.lang.ReflectiveOperationException | java.lang.RuntimeException | java.lang.LinkageError __uaUnavailable) {
+            // Optional UA metadata must not prevent construction with an older core.
+        }
+    }
+
+    private static String __getProductVersion() {
+        try (java.io.InputStream input = Client.class.getResourceAsStream("sdk-ua/Client.properties")) {
+            if (input != null) {
+                java.util.Properties properties = new java.util.Properties();
+                properties.load(input);
+                String version = properties.getProperty("sdk.project.version");
+                if (version != null && version.matches("[0-9][A-Za-z0-9._+-]{0,127}")) {
+                    return version;
+                }
+            }
+        } catch (java.io.IOException | java.lang.RuntimeException ignored) {
+            // Missing or malformed optional metadata must not break the request.
+        }
+        return "u";
     }
 
 
@@ -1918,6 +1955,94 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <h2>Prerequisites</h2>
+     * <p>Use an access token issued by IDaaS. The token must have the &quot;Obtain cloud role access credentials&quot; permission in Privileged Access Management (PAM), which corresponds to the OAuth scope <code>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</code>. The query target is determined by the token, so you do not need to pass a user ID or application ID.</p>
+     * <h2>Query scope</h2>
+     * <ul>
+     * <li>To query only directly authorized cloud roles, omit <code>includePermissionTemplateRoles</code> or set it to <code>false</code>.</li>
+     * <li>To also query cloud roles authorized through permission templates, pass <code>includePermissionTemplateRoles=true</code> on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.</li>
+     * </ul>
+     * <h2>Pagination and credential exchange</h2>
+     * <p>Do not pass <code>nextToken</code> in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the <code>nextToken</code> returned from the previous page as is. When switching the query mode, restart the query from the first page.
+     * The list may contain disabled roles. When temporary credentials are required, select an enabled target role from <code>entities</code> and pass its <code>cloudAccountRoleExternalId</code> to <code>ObtainCloudAccountRoleAccessCredential</code>. Access permissions are re-verified during credential exchange.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.</p>
+     * 
+     * @param request ListAssumableCloudAccountRolesRequest
+     * @param headers ListAssumableCloudAccountRolesHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAssumableCloudAccountRolesResponse
+     */
+    public ListAssumableCloudAccountRolesResponse listAssumableCloudAccountRolesWithOptions(String instanceId, ListAssumableCloudAccountRolesRequest request, ListAssumableCloudAccountRolesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.includePermissionTemplateRoles)) {
+            query.put("includePermissionTemplateRoles", request.includePermissionTemplateRoles);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.authorization)) {
+            realHeaders.put("Authorization", com.aliyun.teautil.Common.toJSONString(headers.authorization));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAssumableCloudAccountRoles"),
+            new TeaPair("version", "2022-02-25"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v2/" + com.aliyun.openapiutil.Client.getEncodeParam(instanceId) + "/cloudAccountRoles/_/actions/listAssumableCloudAccountRoles"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "Anonymous"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.doROARequest(params.action, params.version, params.protocol, params.method, params.authType, params.pathname, params.bodyType, req, runtime), new ListAssumableCloudAccountRolesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Prerequisites</h2>
+     * <p>Use an access token issued by IDaaS. The token must have the &quot;Obtain cloud role access credentials&quot; permission in Privileged Access Management (PAM), which corresponds to the OAuth scope <code>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</code>. The query target is determined by the token, so you do not need to pass a user ID or application ID.</p>
+     * <h2>Query scope</h2>
+     * <ul>
+     * <li>To query only directly authorized cloud roles, omit <code>includePermissionTemplateRoles</code> or set it to <code>false</code>.</li>
+     * <li>To also query cloud roles authorized through permission templates, pass <code>includePermissionTemplateRoles=true</code> on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.</li>
+     * </ul>
+     * <h2>Pagination and credential exchange</h2>
+     * <p>Do not pass <code>nextToken</code> in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the <code>nextToken</code> returned from the previous page as is. When switching the query mode, restart the query from the first page.
+     * The list may contain disabled roles. When temporary credentials are required, select an enabled target role from <code>entities</code> and pass its <code>cloudAccountRoleExternalId</code> to <code>ObtainCloudAccountRoleAccessCredential</code>. Access permissions are re-verified during credential exchange.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.</p>
+     * 
+     * @param request ListAssumableCloudAccountRolesRequest
+     * @return ListAssumableCloudAccountRolesResponse
+     */
+    public ListAssumableCloudAccountRolesResponse listAssumableCloudAccountRoles(String instanceId, ListAssumableCloudAccountRolesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ListAssumableCloudAccountRolesHeaders headers = new ListAssumableCloudAccountRolesHeaders();
+        return this.listAssumableCloudAccountRolesWithOptions(instanceId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
      * Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</p>
      * <blockquote>
@@ -2384,14 +2509,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
-     * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</p>
+     * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</code>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves temporary access credentials for a cloud role.</p>
+     * <p>Retrieves the temporary access credentials for a cloud account role.</p>
      * 
      * @param request ObtainCloudAccountRoleAccessCredentialRequest
      * @param headers ObtainCloudAccountRoleAccessCredentialHeaders
@@ -2438,14 +2563,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
-     * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</p>
+     * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</code>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves temporary access credentials for a cloud role.</p>
+     * <p>Retrieves the temporary access credentials for a cloud account role.</p>
      * 
      * @param request ObtainCloudAccountRoleAccessCredentialRequest
      * @return ObtainCloudAccountRoleAccessCredentialResponse
