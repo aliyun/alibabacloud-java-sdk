@@ -1454,6 +1454,176 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Clears the knowledge graph data.</p>
+     * 
+     * @param tmpReq ClearKgDataRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ClearKgDataResponse
+     */
+    public ClearKgDataResponse clearKgDataWithOptions(ClearKgDataRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ClearKgDataShrinkRequest request = new ClearKgDataShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.clearCommand)) {
+            request.clearCommandShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.clearCommand, "ClearCommand", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
+            query.put("OpTenantId", request.opTenantId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opUserId)) {
+            query.put("OpUserId", request.opUserId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clearCommandShrink)) {
+            body.put("ClearCommand", request.clearCommandShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ClearKgData"),
+            new TeaPair("version", "2023-06-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ClearKgDataResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Clears the knowledge graph data.</p>
+     * 
+     * @param request ClearKgDataRequest
+     * @return ClearKgDataResponse
+     */
+    public ClearKgDataResponse clearKgData(ClearKgDataRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.clearKgDataWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>If only PipelineId is provided, the current draft is compared with the online version. For BASIC projects, the latest submitted version is used. For dual-environment projects, the latest published version is used. If no online version exists, specify RightVersion.
+     * To compare two historical commits, first query the commit version numbers by using ListPipelineVersions, and then specify both LeftVersion and RightVersion. For example, set LeftVersion to 7 and RightVersion to 8 to compare the 7th and 8th versions.
+     * The JSON strings in the left and right snapshots are normalized. Personnel are compared by ID. The arrangement order of steps and connections does not affect the result, but ordered configurations such as field mappings retain their original order. You can first determine which part has changed based on the three equality flags, and then view the corresponding snapshot.
+     * Assume that the online version and the draft differ only in the daily scheduling time. You can verify this as follows.</p>
+     * <pre><code class="language-json">{
+     *   &quot;CompareCommand&quot;: {
+     *     &quot;PipelineId&quot;: 12345
+     *   }
+     * }
+     * </code></pre>
+     * <p>The corresponding response snippet.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Data&quot;: {
+     *     &quot;BasicInfoEqual&quot;: true,
+     *     &quot;ScheduleConfigEqual&quot;: false,
+     *     &quot;PipelineConfigEqual&quot;: true
+     *   }
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Compares the basic information, scheduling configurations, and pipeline configurations of two versions, and returns the configuration snapshots for the left and right sides along with the consistency status of each part.</p>
+     * 
+     * @param tmpReq ComparePipelineVersionsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ComparePipelineVersionsResponse
+     */
+    public ComparePipelineVersionsResponse comparePipelineVersionsWithOptions(ComparePipelineVersionsRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ComparePipelineVersionsShrinkRequest request = new ComparePipelineVersionsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.compareCommand)) {
+            request.compareCommandShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.compareCommand, "CompareCommand", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.context)) {
+            request.contextShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.context, "Context", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
+            query.put("OpTenantId", request.opTenantId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opUserId)) {
+            query.put("OpUserId", request.opUserId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.compareCommandShrink)) {
+            body.put("CompareCommand", request.compareCommandShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.contextShrink)) {
+            body.put("Context", request.contextShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ComparePipelineVersions"),
+            new TeaPair("version", "2023-06-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ComparePipelineVersionsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>If only PipelineId is provided, the current draft is compared with the online version. For BASIC projects, the latest submitted version is used. For dual-environment projects, the latest published version is used. If no online version exists, specify RightVersion.
+     * To compare two historical commits, first query the commit version numbers by using ListPipelineVersions, and then specify both LeftVersion and RightVersion. For example, set LeftVersion to 7 and RightVersion to 8 to compare the 7th and 8th versions.
+     * The JSON strings in the left and right snapshots are normalized. Personnel are compared by ID. The arrangement order of steps and connections does not affect the result, but ordered configurations such as field mappings retain their original order. You can first determine which part has changed based on the three equality flags, and then view the corresponding snapshot.
+     * Assume that the online version and the draft differ only in the daily scheduling time. You can verify this as follows.</p>
+     * <pre><code class="language-json">{
+     *   &quot;CompareCommand&quot;: {
+     *     &quot;PipelineId&quot;: 12345
+     *   }
+     * }
+     * </code></pre>
+     * <p>The corresponding response snippet.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Data&quot;: {
+     *     &quot;BasicInfoEqual&quot;: true,
+     *     &quot;ScheduleConfigEqual&quot;: false,
+     *     &quot;PipelineConfigEqual&quot;: true
+     *   }
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Compares the basic information, scheduling configurations, and pipeline configurations of two versions, and returns the configuration snapshots for the left and right sides along with the consistency status of each part.</p>
+     * 
+     * @param request ComparePipelineVersionsRequest
+     * @return ComparePipelineVersionsResponse
+     */
+    public ComparePipelineVersionsResponse comparePipelineVersions(ComparePipelineVersionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.comparePipelineVersionsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Creates an ad hoc query file.</p>
      * 
      * @param tmpReq CreateAdHocFileRequest
@@ -3046,6 +3216,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateKgRelationResponse createKgRelation(CreateKgRelationRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createKgRelationWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a knowledge graph workspace.</p>
+     * 
+     * @param tmpReq CreateKgWorkspaceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateKgWorkspaceResponse
+     */
+    public CreateKgWorkspaceResponse createKgWorkspaceWithOptions(CreateKgWorkspaceRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateKgWorkspaceShrinkRequest request = new CreateKgWorkspaceShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.createCommand)) {
+            request.createCommandShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.createCommand, "CreateCommand", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
+            query.put("OpTenantId", request.opTenantId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opUserId)) {
+            query.put("OpUserId", request.opUserId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.createCommandShrink)) {
+            body.put("CreateCommand", request.createCommandShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateKgWorkspace"),
+            new TeaPair("version", "2023-06-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateKgWorkspaceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a knowledge graph workspace.</p>
+     * 
+     * @param request CreateKgWorkspaceRequest
+     * @return CreateKgWorkspaceResponse
+     */
+    public CreateKgWorkspaceResponse createKgWorkspace(CreateKgWorkspaceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createKgWorkspaceWithOptions(request, runtime);
     }
 
     /**
@@ -5638,6 +5868,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteKgRelationResponse deleteKgRelation(DeleteKgRelationRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteKgRelationWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes table management synchronously.</p>
+     * 
+     * @param tmpReq DeleteManageTableRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteManageTableResponse
+     */
+    public DeleteManageTableResponse deleteManageTableWithOptions(DeleteManageTableRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        DeleteManageTableShrinkRequest request = new DeleteManageTableShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.deleteCommand)) {
+            request.deleteCommandShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.deleteCommand, "DeleteCommand", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
+            query.put("OpTenantId", request.opTenantId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opUserId)) {
+            query.put("OpUserId", request.opUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectId)) {
+            query.put("ProjectId", request.projectId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.deleteCommandShrink)) {
+            body.put("DeleteCommand", request.deleteCommandShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteManageTable"),
+            new TeaPair("version", "2023-06-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteManageTableResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes table management synchronously.</p>
+     * 
+     * @param request DeleteManageTableRequest
+     * @return DeleteManageTableResponse
+     */
+    public DeleteManageTableResponse deleteManageTable(DeleteManageTableRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteManageTableWithOptions(request, runtime);
     }
 
     /**
@@ -11226,6 +11520,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Retrieves the knowledge graph data purge results.</p>
+     * 
+     * @param request GetKgDataClearResultRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetKgDataClearResultResponse
+     */
+    public GetKgDataClearResultResponse getKgDataClearResultWithOptions(GetKgDataClearResultRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
+            query.put("OpTenantId", request.opTenantId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opUserId)) {
+            query.put("OpUserId", request.opUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            query.put("TaskId", request.taskId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetKgDataClearResult"),
+            new TeaPair("version", "2023-06-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetKgDataClearResultResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the knowledge graph data purge results.</p>
+     * 
+     * @param request GetKgDataClearResultRequest
+     * @return GetKgDataClearResultResponse
+     */
+    public GetKgDataClearResultResponse getKgDataClearResult(GetKgDataClearResultRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getKgDataClearResultWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Retrieves the details of a knowledge graph entity record. Available since version 6.1.1.</p>
      * 
      * @param request GetKgEntityRequest
@@ -15860,6 +16206,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Processes an approval task by approving or rejecting it. Only approval tasks in the internal approval system are supported. For approval tasks in external approval systems such as DingTalk, Lark, or third-party systems, process them in the corresponding systems.</p>
+     * 
+     * @param tmpReq HandleApprovalTaskRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return HandleApprovalTaskResponse
+     */
+    public HandleApprovalTaskResponse handleApprovalTaskWithOptions(HandleApprovalTaskRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        HandleApprovalTaskShrinkRequest request = new HandleApprovalTaskShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.handleCommand)) {
+            request.handleCommandShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.handleCommand, "HandleCommand", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
+            query.put("OpTenantId", request.opTenantId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opUserId)) {
+            query.put("OpUserId", request.opUserId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.handleCommandShrink)) {
+            body.put("HandleCommand", request.handleCommandShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "HandleApprovalTask"),
+            new TeaPair("version", "2023-06-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new HandleApprovalTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Processes an approval task by approving or rejecting it. Only approval tasks in the internal approval system are supported. For approval tasks in external approval systems such as DingTalk, Lark, or third-party systems, process them in the corresponding systems.</p>
+     * 
+     * @param request HandleApprovalTaskRequest
+     * @return HandleApprovalTaskResponse
+     */
+    public HandleApprovalTaskResponse handleApprovalTask(HandleApprovalTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.handleApprovalTaskWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Imports the knowledge graph model definition. Release version: v6.1.1.</p>
      * 
      * @param tmpReq ImportKgSchemaRequest
@@ -18508,6 +18914,126 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListOperationRecordResponse listOperationRecord(ListOperationRecordRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listOperationRecordWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Specify only one of PipelineId, FileId, or NodeId in QueryId. The result includes the version number, submitter, submission time, comment, and publish status, but does not include unsubmitted drafts or the version configuration body. You can use the returned Version as the LeftVersion or RightVersion for ComparePipelineVersions.
+     * Use a pipeline ID to query version records.</p>
+     * <pre><code class="language-json">{
+     *   &quot;QueryId&quot;: {
+     *     &quot;PipelineId&quot;: 12345
+     *   }
+     * }
+     * </code></pre>
+     * <p>Corresponding response snippet.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Data&quot;: {
+     *     &quot;Versions&quot;: [
+     *       {
+     *         &quot;Version&quot;: 8,
+     *         &quot;Published&quot;: true
+     *       },
+     *       {
+     *         &quot;Version&quot;: 7,
+     *         &quot;Published&quot;: true
+     *       }
+     *     ]
+     *   }
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the submit records of a task by pipeline, file, or scheduling node ID, returning up to 100 records.</p>
+     * 
+     * @param tmpReq ListPipelineVersionsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListPipelineVersionsResponse
+     */
+    public ListPipelineVersionsResponse listPipelineVersionsWithOptions(ListPipelineVersionsRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListPipelineVersionsShrinkRequest request = new ListPipelineVersionsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.context)) {
+            request.contextShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.context, "Context", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.queryId)) {
+            request.queryIdShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.queryId, "QueryId", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
+            query.put("OpTenantId", request.opTenantId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opUserId)) {
+            query.put("OpUserId", request.opUserId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.contextShrink)) {
+            body.put("Context", request.contextShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.queryIdShrink)) {
+            body.put("QueryId", request.queryIdShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListPipelineVersions"),
+            new TeaPair("version", "2023-06-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListPipelineVersionsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Specify only one of PipelineId, FileId, or NodeId in QueryId. The result includes the version number, submitter, submission time, comment, and publish status, but does not include unsubmitted drafts or the version configuration body. You can use the returned Version as the LeftVersion or RightVersion for ComparePipelineVersions.
+     * Use a pipeline ID to query version records.</p>
+     * <pre><code class="language-json">{
+     *   &quot;QueryId&quot;: {
+     *     &quot;PipelineId&quot;: 12345
+     *   }
+     * }
+     * </code></pre>
+     * <p>Corresponding response snippet.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Data&quot;: {
+     *     &quot;Versions&quot;: [
+     *       {
+     *         &quot;Version&quot;: 8,
+     *         &quot;Published&quot;: true
+     *       },
+     *       {
+     *         &quot;Version&quot;: 7,
+     *         &quot;Published&quot;: true
+     *       }
+     *     ]
+     *   }
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the submit records of a task by pipeline, file, or scheduling node ID, returning up to 100 records.</p>
+     * 
+     * @param request ListPipelineVersionsRequest
+     * @return ListPipelineVersionsResponse
+     */
+    public ListPipelineVersionsResponse listPipelineVersions(ListPipelineVersionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listPipelineVersionsWithOptions(request, runtime);
     }
 
     /**
@@ -22174,6 +22700,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Refreshes the metadata of a table by using manual synchronization based on the asset inventory.</p>
+     * 
+     * @param tmpReq RefreshTableMetadataRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RefreshTableMetadataResponse
+     */
+    public RefreshTableMetadataResponse refreshTableMetadataWithOptions(RefreshTableMetadataRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        RefreshTableMetadataShrinkRequest request = new RefreshTableMetadataShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.refreshCommand)) {
+            request.refreshCommandShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.refreshCommand, "RefreshCommand", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
+            query.put("OpTenantId", request.opTenantId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opUserId)) {
+            query.put("OpUserId", request.opUserId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.refreshCommandShrink)) {
+            body.put("RefreshCommand", request.refreshCommandShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RefreshTableMetadata"),
+            new TeaPair("version", "2023-06-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RefreshTableMetadataResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Refreshes the metadata of a table by using manual synchronization based on the asset inventory.</p>
+     * 
+     * @param request RefreshTableMetadataRequest
+     * @return RefreshTableMetadataResponse
+     */
+    public RefreshTableMetadataResponse refreshTableMetadata(RefreshTableMetadataRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.refreshTableMetadataWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Deletes a regular member from a data service application. Only the application owner can perform this operation. Available since v6.0.0.</p>
      * 
      * @param tmpReq RemoveDataServiceAppMemberRequest
@@ -24108,6 +24694,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public SubmitRectifyFlowForReviewResponse submitRectifyFlowForReview(SubmitRectifyFlowForReviewRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.submitRectifyFlowForReviewWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Switches the type of an offline task between scheduled and manual tasks (supported only for tasks in the draft state).</p>
+     * 
+     * @param tmpReq SwitchBatchTaskTypeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SwitchBatchTaskTypeResponse
+     */
+    public SwitchBatchTaskTypeResponse switchBatchTaskTypeWithOptions(SwitchBatchTaskTypeRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        SwitchBatchTaskTypeShrinkRequest request = new SwitchBatchTaskTypeShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.switchCommand)) {
+            request.switchCommandShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.switchCommand, "SwitchCommand", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
+            query.put("OpTenantId", request.opTenantId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opUserId)) {
+            query.put("OpUserId", request.opUserId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.switchCommandShrink)) {
+            body.put("SwitchCommand", request.switchCommandShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SwitchBatchTaskType"),
+            new TeaPair("version", "2023-06-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SwitchBatchTaskTypeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Switches the type of an offline task between scheduled and manual tasks (supported only for tasks in the draft state).</p>
+     * 
+     * @param request SwitchBatchTaskTypeRequest
+     * @return SwitchBatchTaskTypeResponse
+     */
+    public SwitchBatchTaskTypeResponse switchBatchTaskType(SwitchBatchTaskTypeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.switchBatchTaskTypeWithOptions(request, runtime);
     }
 
     /**
@@ -26606,6 +27252,228 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdatePipelineByAsyncResponse updatePipelineByAsync(UpdatePipelineByAsyncRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updatePipelineByAsyncWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Applies to existing integration pipelines and workflows. Workflows are supported only in basic projects. Permissions and configurable items are validated based on the actual task type. This operation does not support switching task types or configuration modes.</p>
+     * <ul>
+     * <li>In NodeInfo, specify only one of the following identifiers: PipelineId, FileId, or NodeId. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.</li>
+     * <li>Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null is not used to clear configurations.</li>
+     * <li>Within the same scheduling cycle, you can modify only the cronExpression. When switching cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed through basic templates, modify the time in the template.</li>
+     * <li>In graph mode, a non-empty PipelineConfig replaces all steps and hops. For example, to delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.</li>
+     * <li>When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, submission validation is performed and the system attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+     * For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following snippet of business parameters. Pass the tenant and Context separately, and replace the task identifier.</li>
+     * </ul>
+     * <pre><code class="language-json">{&quot;UpdateCommand&quot;:{&quot;NodeInfo&quot;:{&quot;PipelineId&quot;:12345},&quot;ScheduleConfig&quot;:&quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,&quot;Submit&quot;:false}}
+     * </code></pre>
+     * <p>To turn off the allow rerun switch separately, you can call the operation as follows. The spelling of rerunable follows the API definition and is configured separately from the automatic rerun count and interval.</p>
+     * <pre><code class="language-json">{
+     *   &quot;UpdateCommand&quot;: {
+     *     &quot;NodeInfo&quot;: {
+     *       &quot;PipelineId&quot;: 12345
+     *     },
+     *     &quot;ScheduleConfig&quot;: &quot;{\\&quot;rerunable\\&quot;:false}&quot;
+     *   }
+     * }
+     * </code></pre>
+     * <p><strong>Move a task and modify the scheduling time at the same time</strong>
+     * The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.</p>
+     * <pre><code class="language-json">{
+     *   &quot;UpdateCommand&quot;: {
+     *     &quot;NodeInfo&quot;: {
+     *       &quot;PipelineId&quot;: 12345,
+     *       &quot;Directory&quot;: &quot;/orders&quot;
+     *     },
+     *     &quot;ScheduleConfig&quot;: &quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,
+     *     &quot;Submit&quot;: false
+     *   }
+     * }
+     * </code></pre>
+     * <p>A combined update saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the completed save or submission is not automatically rolled back. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+     * <strong>Construct a scheduling increment</strong>
+     * Java callers can use the following method to generate a string that contains only one scheduling field.</p>
+     * <pre><code class="language-java">String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+     *     .cronExpression(&quot;0 0 4 * * ?&quot;)
+     *     .build()
+     *     .toJsonString();
+     * </code></pre>
+     * <p><strong>Construct steps in graph mode</strong>
+     * The following is a snippet of a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.</p>
+     * <pre><code class="language-json">{
+     *   &quot;StepName&quot;: &quot;read_orders&quot;,
+     *   &quot;StepType&quot;: &quot;input&quot;,
+     *   &quot;Key&quot;: &quot;mysqlinput&quot;,
+     *   &quot;PluginConfig&quot;: &quot;{\\&quot;column\\&quot;:[{\\&quot;name\\&quot;:\\&quot;id\\&quot;,\\&quot;type\\&quot;:\\&quot;BIGINT\\&quot;}],\\&quot;dataSourceCategory\\&quot;:\\&quot;DATA_SOURCE\\&quot;,\\&quot;dsId\\&quot;:\\&quot;123\\&quot;,\\&quot;multiTable\\&quot;:false,\\&quot;prefix\\&quot;:\\&quot;orders\\&quot;,\\&quot;tables\\&quot;:[\\&quot;orders\\&quot;],\\&quot;timeZoneFrom\\&quot;:\\&quot;datasource\\&quot;}&quot;
+     * }
+     * </code></pre>
+     * <p>Java callers can use OAStepConfig.builder().stepName(&quot;read_orders&quot;).pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns filled in. This method automatically fills in StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+     * <strong>Combination rules for scheduling fields</strong>
+     * The following fields are located in ScheduleConfig and are case-sensitive. When you modify only the scheduling configuration, omit PipelineConfig and PipelineJson.</p>
+     * <ul>
+     * <li>To pause scheduling, pass <code>{&quot;paused&quot;:true}</code>. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.</li>
+     * <li>opsOwnerList and developOwnerList are string arrays of user IDs for O&amp;M and development owners, respectively. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.</li>
+     * <li>rerunable is the allow rerun switch. In executeRerunConfig, followSystem specifies whether to follow the system settings. customRerunTimes and customRerunInterval are the custom rerun count and interval, respectively, and are both represented as strings. Refer to VdmExecuteRerunConfig.</li>
+     * <li>validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.</li>
+     * <li>When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. For each time period, fill in startTime, endTime, customInterval, and customIntervalUnit according to VdmCustomIntervalConfig.</li>
+     * <li>After you modify the primary cronExpression, conditions in conditionScheduleParamDTOList where followScheduleParam is true are updated synchronously. Independent conditions continue to use their own expressions. For the condition structure, refer to VdmConditionScheduleParam.</li>
+     * <li>Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, fill in nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. When you modify only the scheduling time, omit this list. When you replace the graph or script at the same time, dependencies are re-parsed. For dependency items, refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig.
+     * The preceding types starting with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+     * The following snippet of business parameters sets the custom rerun count to 4 and the concurrency to 5, while retaining the original rerun interval.</li>
+     * </ul>
+     * <pre><code class="language-json">{
+     *   &quot;UpdateCommand&quot;: {
+     *     &quot;NodeInfo&quot;: {
+     *       &quot;PipelineId&quot;: 12345
+     *     },
+     *     &quot;ScheduleConfig&quot;: &quot;{\\&quot;executeRerunConfig\\&quot;:{\\&quot;followSystem\\&quot;:false,\\&quot;customRerunTimes\\&quot;:\\&quot;4\\&quot;}}&quot;,
+     *     &quot;Settings&quot;: &quot;{\\&quot;speed\\&quot;:{\\&quot;concurrent\\&quot;:5}}&quot;
+     *   }
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Synchronously modifies the basic information, scheduling configuration, or runtime settings of a specified task. Fields that are not provided remain unchanged. If a non-empty pipeline graph or script is provided, it replaces the entire existing configuration.</p>
+     * 
+     * @param tmpReq UpdatePipelineIncrementallyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdatePipelineIncrementallyResponse
+     */
+    public UpdatePipelineIncrementallyResponse updatePipelineIncrementallyWithOptions(UpdatePipelineIncrementallyRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdatePipelineIncrementallyShrinkRequest request = new UpdatePipelineIncrementallyShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.context)) {
+            request.contextShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.context, "Context", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.updateCommand)) {
+            request.updateCommandShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.updateCommand, "UpdateCommand", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
+            query.put("OpTenantId", request.opTenantId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opUserId)) {
+            query.put("OpUserId", request.opUserId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.contextShrink)) {
+            body.put("Context", request.contextShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.updateCommandShrink)) {
+            body.put("UpdateCommand", request.updateCommandShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdatePipelineIncrementally"),
+            new TeaPair("version", "2023-06-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdatePipelineIncrementallyResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Applies to existing integration pipelines and workflows. Workflows are supported only in basic projects. Permissions and configurable items are validated based on the actual task type. This operation does not support switching task types or configuration modes.</p>
+     * <ul>
+     * <li>In NodeInfo, specify only one of the following identifiers: PipelineId, FileId, or NodeId. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.</li>
+     * <li>Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null is not used to clear configurations.</li>
+     * <li>Within the same scheduling cycle, you can modify only the cronExpression. When switching cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed through basic templates, modify the time in the template.</li>
+     * <li>In graph mode, a non-empty PipelineConfig replaces all steps and hops. For example, to delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.</li>
+     * <li>When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, submission validation is performed and the system attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+     * For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following snippet of business parameters. Pass the tenant and Context separately, and replace the task identifier.</li>
+     * </ul>
+     * <pre><code class="language-json">{&quot;UpdateCommand&quot;:{&quot;NodeInfo&quot;:{&quot;PipelineId&quot;:12345},&quot;ScheduleConfig&quot;:&quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,&quot;Submit&quot;:false}}
+     * </code></pre>
+     * <p>To turn off the allow rerun switch separately, you can call the operation as follows. The spelling of rerunable follows the API definition and is configured separately from the automatic rerun count and interval.</p>
+     * <pre><code class="language-json">{
+     *   &quot;UpdateCommand&quot;: {
+     *     &quot;NodeInfo&quot;: {
+     *       &quot;PipelineId&quot;: 12345
+     *     },
+     *     &quot;ScheduleConfig&quot;: &quot;{\\&quot;rerunable\\&quot;:false}&quot;
+     *   }
+     * }
+     * </code></pre>
+     * <p><strong>Move a task and modify the scheduling time at the same time</strong>
+     * The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.</p>
+     * <pre><code class="language-json">{
+     *   &quot;UpdateCommand&quot;: {
+     *     &quot;NodeInfo&quot;: {
+     *       &quot;PipelineId&quot;: 12345,
+     *       &quot;Directory&quot;: &quot;/orders&quot;
+     *     },
+     *     &quot;ScheduleConfig&quot;: &quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,
+     *     &quot;Submit&quot;: false
+     *   }
+     * }
+     * </code></pre>
+     * <p>A combined update saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the completed save or submission is not automatically rolled back. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+     * <strong>Construct a scheduling increment</strong>
+     * Java callers can use the following method to generate a string that contains only one scheduling field.</p>
+     * <pre><code class="language-java">String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+     *     .cronExpression(&quot;0 0 4 * * ?&quot;)
+     *     .build()
+     *     .toJsonString();
+     * </code></pre>
+     * <p><strong>Construct steps in graph mode</strong>
+     * The following is a snippet of a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.</p>
+     * <pre><code class="language-json">{
+     *   &quot;StepName&quot;: &quot;read_orders&quot;,
+     *   &quot;StepType&quot;: &quot;input&quot;,
+     *   &quot;Key&quot;: &quot;mysqlinput&quot;,
+     *   &quot;PluginConfig&quot;: &quot;{\\&quot;column\\&quot;:[{\\&quot;name\\&quot;:\\&quot;id\\&quot;,\\&quot;type\\&quot;:\\&quot;BIGINT\\&quot;}],\\&quot;dataSourceCategory\\&quot;:\\&quot;DATA_SOURCE\\&quot;,\\&quot;dsId\\&quot;:\\&quot;123\\&quot;,\\&quot;multiTable\\&quot;:false,\\&quot;prefix\\&quot;:\\&quot;orders\\&quot;,\\&quot;tables\\&quot;:[\\&quot;orders\\&quot;],\\&quot;timeZoneFrom\\&quot;:\\&quot;datasource\\&quot;}&quot;
+     * }
+     * </code></pre>
+     * <p>Java callers can use OAStepConfig.builder().stepName(&quot;read_orders&quot;).pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns filled in. This method automatically fills in StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+     * <strong>Combination rules for scheduling fields</strong>
+     * The following fields are located in ScheduleConfig and are case-sensitive. When you modify only the scheduling configuration, omit PipelineConfig and PipelineJson.</p>
+     * <ul>
+     * <li>To pause scheduling, pass <code>{&quot;paused&quot;:true}</code>. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.</li>
+     * <li>opsOwnerList and developOwnerList are string arrays of user IDs for O&amp;M and development owners, respectively. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.</li>
+     * <li>rerunable is the allow rerun switch. In executeRerunConfig, followSystem specifies whether to follow the system settings. customRerunTimes and customRerunInterval are the custom rerun count and interval, respectively, and are both represented as strings. Refer to VdmExecuteRerunConfig.</li>
+     * <li>validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.</li>
+     * <li>When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. For each time period, fill in startTime, endTime, customInterval, and customIntervalUnit according to VdmCustomIntervalConfig.</li>
+     * <li>After you modify the primary cronExpression, conditions in conditionScheduleParamDTOList where followScheduleParam is true are updated synchronously. Independent conditions continue to use their own expressions. For the condition structure, refer to VdmConditionScheduleParam.</li>
+     * <li>Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, fill in nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. When you modify only the scheduling time, omit this list. When you replace the graph or script at the same time, dependencies are re-parsed. For dependency items, refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig.
+     * The preceding types starting with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+     * The following snippet of business parameters sets the custom rerun count to 4 and the concurrency to 5, while retaining the original rerun interval.</li>
+     * </ul>
+     * <pre><code class="language-json">{
+     *   &quot;UpdateCommand&quot;: {
+     *     &quot;NodeInfo&quot;: {
+     *       &quot;PipelineId&quot;: 12345
+     *     },
+     *     &quot;ScheduleConfig&quot;: &quot;{\\&quot;executeRerunConfig\\&quot;:{\\&quot;followSystem\\&quot;:false,\\&quot;customRerunTimes\\&quot;:\\&quot;4\\&quot;}}&quot;,
+     *     &quot;Settings&quot;: &quot;{\\&quot;speed\\&quot;:{\\&quot;concurrent\\&quot;:5}}&quot;
+     *   }
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Synchronously modifies the basic information, scheduling configuration, or runtime settings of a specified task. Fields that are not provided remain unchanged. If a non-empty pipeline graph or script is provided, it replaces the entire existing configuration.</p>
+     * 
+     * @param request UpdatePipelineIncrementallyRequest
+     * @return UpdatePipelineIncrementallyResponse
+     */
+    public UpdatePipelineIncrementallyResponse updatePipelineIncrementally(UpdatePipelineIncrementallyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updatePipelineIncrementallyWithOptions(request, runtime);
     }
 
     /**

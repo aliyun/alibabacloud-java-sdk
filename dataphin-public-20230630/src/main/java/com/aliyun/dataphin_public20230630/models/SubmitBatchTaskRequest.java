@@ -15,7 +15,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The ID of the operator.</p>
+     * <p>The ID of the user who performs the operation.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -70,7 +70,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public String conditionName;
 
         /**
-         * <p>The CRON expression used after a condition is matched.</p>
+         * <p>The cron expression used after the condition is met.</p>
          * 
          * <strong>example:</strong>
          * <p>0 0 5 * * ?</p>
@@ -97,12 +97,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public Boolean followScheduleParam;
 
         /**
-         * <p>The scheduling status after a condition is matched. Valid values:</p>
-         * <ul>
-         * <li>1: Normal.</li>
-         * <li>2: Paused.</li>
-         * <li>3: Dry run.</li>
-         * </ul>
+         * <p>The scheduling status after the condition is met.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -111,7 +106,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public Integer nodeStatus;
 
         /**
-         * <p>The JSON character string of the conditional expression tree. Internal key names use lower camel case.</p>
+         * <p>The JSON character string of the conditional expression tree.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -120,7 +115,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public String scheduleConditionJson;
 
         /**
-         * <p>The scheduling time used after a condition is matched.</p>
+         * <p>The scheduling time used after the condition is met.</p>
          * 
          * <strong>example:</strong>
          * <p>05:00</p>
@@ -193,7 +188,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
 
     public static class SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig extends TeaModel {
         /**
-         * <p>Specifies whether to enable conditional scheduling. This parameter is required when the ConditionScheduleConfig object is passed and is verified by the backend. If you set this parameter to false, conditional scheduling is disabled and the existing configuration is cleared.</p>
+         * <p>Specifies whether to enable conditional scheduling.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -202,13 +197,13 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The list of custom conditions. This parameter is mutually exclusive with TemplateId. An empty list clears the existing conditions.</p>
+         * <p>The list of parameters.</p>
          */
         @NameInMap("ParamList")
         public java.util.List<SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList> paramList;
 
         /**
-         * <p>The ID of the conditional scheduling template. This parameter is mutually exclusive with ParamList.</p>
+         * <p>The ID of the conditional scheduling template.</p>
          * 
          * <strong>example:</strong>
          * <p>1002</p>
@@ -249,7 +244,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
 
     public static class SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig extends TeaModel {
         /**
-         * <p>The end time. Format: HH:mm.</p>
+         * <p>The end time in the HH:mm format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -285,12 +280,8 @@ public class SubmitBatchTaskRequest extends TeaModel {
         /**
          * <p>The schedule period. Valid values:</p>
          * <ul>
-         * <li>YEARLY: Year.</li>
-         * <li>MONTHLY: Month.</li>
-         * <li>WEEKLY: Week.</li>
-         * <li>DAILY: Day.</li>
-         * <li>HOURLY: Hour.</li>
-         * <li>MINUTELY: Minute.</li>
+         * <li>DAY: Daily.</li>
+         * <li>HOUR: Hourly.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -301,7 +292,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public String schedulePeriod;
 
         /**
-         * <p>The start time. Format: HH:mm.</p>
+         * <p>The start time in the HH:mm format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -359,7 +350,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
 
     public static class SubmitBatchTaskRequestSubmitCommandExecuteRerunConfig extends TeaModel {
         /**
-         * <p>The custom retry interval upon failure.</p>
+         * <p>The custom retry interval.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -368,7 +359,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public String customRerunInterval;
 
         /**
-         * <p>The custom number of retries upon failure.</p>
+         * <p>The custom number of retries.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -377,7 +368,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public String customRerunTimes;
 
         /**
-         * <p>Specifies whether to follow the system configuration.</p>
+         * <p>Specifies whether to follow the system retry configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -418,7 +409,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
 
     public static class SubmitBatchTaskRequestSubmitCommandExecuteTimeOutConfig extends TeaModel {
         /**
-         * <p>The custom timeout period.</p>
+         * <p>The custom timeout configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>1800</p>
@@ -427,7 +418,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public String customValues;
 
         /**
-         * <p>Specifies whether to follow the system configuration.</p>
+         * <p>Specifies whether to follow the system timeout configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -463,13 +454,16 @@ public class SubmitBatchTaskRequest extends TeaModel {
          * <p>The description of the parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>Parameter description</p>
+         * <p>this is key a = b</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
          * <p>Specifies whether to encrypt the parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         @NameInMap("EncryptEnabled")
         public Boolean encryptEnabled;
@@ -478,7 +472,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
          * <p>The key of the parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>paramKey</p>
+         * <p>a</p>
          */
         @NameInMap("Key")
         public String key;
@@ -487,7 +481,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
          * <p>The parameter value.</p>
          * 
          * <strong>example:</strong>
-         * <p>paramValue</p>
+         * <p>b</p>
          */
         @NameInMap("Value")
         public String value;
@@ -577,7 +571,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
 
     public static class SubmitBatchTaskRequestSubmitCommandScheduleTemplate extends TeaModel {
         /**
-         * <p>The ID of the basic scheduling template. The value must be a positive number.</p>
+         * <p>The ID of the basic scheduling template.</p>
          * 
          * <strong>example:</strong>
          * <p>1001</p>
@@ -602,7 +596,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
 
     public static class SubmitBatchTaskRequestSubmitCommandSparkClientInfo extends TeaModel {
         /**
-         * <p>The name of the Spark client version.</p>
+         * <p>The version name of the Spark client.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -850,7 +844,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public String code;
 
         /**
-         * <p>The version number of the code template.</p>
+         * <p>The version of the offline code template.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -869,13 +863,13 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public String comment;
 
         /**
-         * <p>The conditional scheduling configuration. If this parameter is not specified, the existing configuration is retained. If Enable is set to false, conditional scheduling is disabled and the existing conditions are cleared. This parameter is supported only for periodic nodes.</p>
+         * <p>The conditional scheduling configuration. If this parameter is not specified, the existing configuration is retained. If Enable is set to false, conditional scheduling is disabled and the original conditions are cleared. This parameter is supported only for periodic nodes.</p>
          */
         @NameInMap("ConditionScheduleConfig")
         public SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig conditionScheduleConfig;
 
         /**
-         * <p>The amount of CPU resources. If this parameter is not specified, the current configuration of the task is retained.</p>
+         * <p>The amount of CPU resources.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -893,7 +887,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public String cronExpression;
 
         /**
-         * <p>Specifies whether to use custom time points for hourly scheduling. This feature is enabled only when this parameter is explicitly set to true. Each segment represents a fixed daily time, and multiple times are separated by a vertical bar (|), such as 0 2 3 * * ?|0 6 5 * * ?. Set this parameter to false to disable the feature. Passing a multi-segment expression alone does not automatically enable this feature.</p>
+         * <p>Specifies whether to use custom time points.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -908,7 +902,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig customScheduleConfig;
 
         /**
-         * <p>The execution engine of the task. For example, for Python tasks:</p>
+         * <p>The task execution engine. For Python tasks, valid values:</p>
          * <ul>
          * <li>PYTHON2_7</li>
          * <li>PYTHON3_7</li>
@@ -922,19 +916,19 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public String engine;
 
         /**
-         * <p>The failure retry configuration. If this parameter is not specified, the current configuration of the task is retained. If this parameter is specified, the entire configuration object is replaced.</p>
+         * <p>The execution rerun configuration.</p>
          */
         @NameInMap("ExecuteRerunConfig")
         public SubmitBatchTaskRequestSubmitCommandExecuteRerunConfig executeRerunConfig;
 
         /**
-         * <p>The execution timeout configuration. If this parameter is not specified, the current configuration of the task is retained. If this parameter is specified, the entire configuration object is replaced.</p>
+         * <p>The custom timeout configuration.</p>
          */
         @NameInMap("ExecuteTimeOutConfig")
         public SubmitBatchTaskRequestSubmitCommandExecuteTimeOutConfig executeTimeOutConfig;
 
         /**
-         * <p>The node ID in the task directory tree.</p>
+         * <p>The ID of the node in the task directory tree.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -944,7 +938,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public Long fileId;
 
         /**
-         * <p>The amount of CPU resources. If this parameter is not specified, the current configuration of the task is retained.</p>
+         * <p>The amount of memory resources.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -995,13 +989,13 @@ public class SubmitBatchTaskRequest extends TeaModel {
          * <p>The ID of the offline code template.</p>
          * 
          * <strong>example:</strong>
-         * <p>template_123456</p>
+         * <p>123</p>
          */
         @NameInMap("OfflineCodeTemplateId")
         public String offlineCodeTemplateId;
 
         /**
-         * <p>The list of parameters for the offline code template.</p>
+         * <p>The parameters for the offline code template.</p>
          */
         @NameInMap("OfflineCodeTemplateParams")
         public java.util.List<SubmitBatchTaskRequestSubmitCommandOfflineCodeTemplateParams> offlineCodeTemplateParams;
@@ -1013,7 +1007,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public java.util.List<SubmitBatchTaskRequestSubmitCommandParamList> paramList;
 
         /**
-         * <p>The scheduling priority of the task. Valid values: 1 to 9. A larger value indicates a lower priority.</p>
+         * <p>The task scheduling priority. Valid values: 1 to 9. A larger value indicates a lower priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1038,13 +1032,13 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public java.util.List<String> pythonModuleList;
 
         /**
-         * <p>The list of referenced resources. Each element is a resource name. If this parameter is not specified, the existing resource references of the node are used. If a list is passed, the existing references are completely replaced. An empty list clears all references.</p>
+         * <p>The resource names.</p>
          */
         @NameInMap("ResourceReferenceList")
         public java.util.List<String> resourceReferenceList;
 
         /**
-         * <p>Specifies whether to enable retry on timeout. If this parameter is not specified, the current configuration of the task is retained. If this parameter is explicitly set to false, the feature is disabled.</p>
+         * <p>Specifies whether to retry on timeout.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1055,12 +1049,12 @@ public class SubmitBatchTaskRequest extends TeaModel {
         /**
          * <p>The schedule period. Valid values:</p>
          * <ul>
-         * <li>YEARLY: Year.</li>
-         * <li>MONTHLY: Month.</li>
-         * <li>WEEKLY: Week.</li>
-         * <li>DAILY: Day.</li>
-         * <li>HOURLY: Hour.</li>
-         * <li>MINUTELY: Minute.</li>
+         * <li>YEARLY: Yearly.</li>
+         * <li>MONTHLY: Monthly.</li>
+         * <li>WEEKLY: Weekly.</li>
+         * <li>DAILY: Daily.</li>
+         * <li>HOURLY: Hourly.</li>
+         * <li>MINUTELY: Minutely.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1070,7 +1064,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public String schedulePeriod;
 
         /**
-         * <p>The basic scheduling template. If this parameter is not specified, the current configuration is retained. If an empty object is passed, the binding is removed. This parameter is supported only for periodic tasks.</p>
+         * <p>The basic scheduling template. If this parameter is not passed, the original value is retained. If an empty object is passed, the binding is released. This parameter is supported only for periodic tasks.</p>
          */
         @NameInMap("ScheduleTemplate")
         public SubmitBatchTaskRequestSubmitCommandScheduleTemplate scheduleTemplate;
@@ -1082,7 +1076,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public SubmitBatchTaskRequestSubmitCommandSparkClientInfo sparkClientInfo;
 
         /**
-         * <p>The switch for Spark dynamic resources. If this parameter is not specified, the current configuration of the task is retained. If this parameter is explicitly set to false, the feature is disabled.</p>
+         * <p>The Spark dynamic resource switch.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1091,7 +1085,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public Boolean sparkDynamicResourceSwitch;
 
         /**
-         * <p>The effective scope of the Spark resource configuration. ONLY_PROD indicates only the production environment. PROD_AND_DEV indicates both the production and development environments. If this parameter is not specified, the current configuration of the task is retained.</p>
+         * <p>The effective scope of the Spark resource configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>ONLY_PROD</p>
@@ -1100,7 +1094,7 @@ public class SubmitBatchTaskRequest extends TeaModel {
         public String sparkResourceEffectScope;
 
         /**
-         * <p>The Spark SQL resource configuration. The key is the configuration item name and the value is a string. If this parameter is not specified, the existing configuration of the node is retained. If an empty map is passed, the configuration is cleared.</p>
+         * <p>The resource configuration for the Spark node. The value is a JSON string, such as {&quot;spark.executor.memory&quot;:&quot;2g&quot;}.</p>
          */
         @NameInMap("SparkSqlResourceConfigMap")
         public java.util.Map<String, String> sparkSqlResourceConfigMap;
