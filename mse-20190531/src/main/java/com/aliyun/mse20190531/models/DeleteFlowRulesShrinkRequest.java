@@ -29,9 +29,6 @@ public class DeleteFlowRulesShrinkRequest extends TeaModel {
 
     /**
      * <p>The IDs of the rules to be deleted.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>[1,2]</p>
      */
     @NameInMap("Ids")
     public String idsShrink;

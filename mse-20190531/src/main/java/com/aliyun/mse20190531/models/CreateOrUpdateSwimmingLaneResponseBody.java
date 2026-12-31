@@ -15,9 +15,6 @@ public class CreateOrUpdateSwimmingLaneResponseBody extends TeaModel {
 
     /**
      * <p>The data overview.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{}</p>
      */
     @NameInMap("Data")
     public CreateOrUpdateSwimmingLaneResponseBodyData data;

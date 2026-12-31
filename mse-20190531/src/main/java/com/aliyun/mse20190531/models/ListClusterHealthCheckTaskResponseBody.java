@@ -301,7 +301,7 @@ public class ListClusterHealthCheckTaskResponseBody extends TeaModel {
          * <p>The current situation.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;desc&quot;:&quot;当前引擎版本过低，有大量功能缺失&quot;,&quot;links&quot;:[{&quot;type&quot;:&quot;url&quot;,&quot;value&quot;:&quot;<a href="https://xxxx%22%5C%22,%5C%22desc%5C%22:%5C%22%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E%5C%22%7D%5D%7D">https://xxxx&quot;\&quot;,\&quot;desc\&quot;:\&quot;版本说明\&quot;}]}</a></p>
+         * <p>{&quot;desc&quot;:&quot;当前引擎版本过低，有大量功能缺失&quot;,&quot;links&quot;:[{&quot;type&quot;:&quot;url&quot;,&quot;value&quot;:&quot;<a href="https://xxxx%22%5C%22,%5C%22desc%5C%22:%5C%22%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E%5C%22%7D%5D%7D">https://xxxx&quot;\\&quot;,\\&quot;desc\\&quot;:\\&quot;版本说明\\&quot;}]}</a></p>
          */
         @NameInMap("Situation")
         public String situation;

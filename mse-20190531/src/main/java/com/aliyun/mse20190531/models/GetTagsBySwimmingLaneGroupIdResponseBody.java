@@ -6,9 +6,6 @@ import com.aliyun.tea.*;
 public class GetTagsBySwimmingLaneGroupIdResponseBody extends TeaModel {
     /**
      * <p>The tag data.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>[&quot;gray&quot;]</p>
      */
     @NameInMap("Data")
     public java.util.List<String> data;

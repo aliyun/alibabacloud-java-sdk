@@ -29,9 +29,6 @@ public class DeleteFlowRulesRequest extends TeaModel {
 
     /**
      * <p>The IDs of the rules to be deleted.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>[1,2]</p>
      */
     @NameInMap("Ids")
     public java.util.List<Long> ids;

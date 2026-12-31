@@ -489,9 +489,6 @@ public class GetGatewayServiceDetailResponseBody extends TeaModel {
 
         /**
          * <p>The service traffic policy.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         @NameInMap("GatewayTrafficPolicy")
         public TrafficPolicy gatewayTrafficPolicy;

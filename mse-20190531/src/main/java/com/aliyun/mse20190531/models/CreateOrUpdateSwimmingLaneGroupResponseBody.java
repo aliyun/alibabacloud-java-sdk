@@ -6,9 +6,6 @@ import com.aliyun.tea.*;
 public class CreateOrUpdateSwimmingLaneGroupResponseBody extends TeaModel {
     /**
      * <p>The data overview.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{}</p>
      */
     @NameInMap("Data")
     public CreateOrUpdateSwimmingLaneGroupResponseBodyData data;

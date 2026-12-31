@@ -8,12 +8,49 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        final String __userAgentInitialEndpoint = super._endpoint;
         this._productId = "mse";
         com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
         this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("mse", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+        super._endpoint = this._endpoint;
+        try {
+            java.lang.Object __uaAttributes = com.aliyun.teaopenapi.Client.class.getField("_attributeMap").get(this);
+            if (__uaAttributes != null) {
+                @SuppressWarnings("unchecked")
+                java.util.Map<String, String> __uaMetadata = (java.util.Map<String, String>) __uaAttributes.getClass().getField("key").get(__uaAttributes);
+                if (__uaMetadata != null) {
+                    __uaMetadata.put("productVersion", __getProductVersion());
+                    if (super._endpoint == null || super._endpoint.isEmpty()) {
+                        __uaMetadata.put("endpointSource", "u");
+                    } else if (!java.util.Objects.equals(super._endpoint, __userAgentInitialEndpoint)) {
+                        __uaMetadata.put("endpointSource", "l");
+                    } else {
+                        __uaMetadata.put("endpointSource", "p");
+                    }
+                }
+            }
+        } catch (java.lang.ReflectiveOperationException | java.lang.RuntimeException | java.lang.LinkageError __uaUnavailable) {
+            // Optional UA metadata must not prevent construction with an older core.
+        }
+    }
+
+    private static String __getProductVersion() {
+        try (java.io.InputStream input = Client.class.getResourceAsStream("sdk-ua/Client.properties")) {
+            if (input != null) {
+                java.util.Properties properties = new java.util.Properties();
+                properties.load(input);
+                String version = properties.getProperty("sdk.project.version");
+                if (version != null && version.matches("[0-9][A-Za-z0-9._+-]{0,127}")) {
+                    return version;
+                }
+            }
+        } catch (java.io.IOException | java.lang.RuntimeException ignored) {
+            // Missing or malformed optional metadata must not break the request.
+        }
+        return "u";
     }
 
 
@@ -15757,6 +15794,100 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateGatewayDomainResponse updateGatewayDomain(UpdateGatewayDomainRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateGatewayDomainWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-2/">pricing</a> of cloud-native gateways.</em>*
+     * You can set the target number of nodes for each time period based on time, or configure the scaling policy based on load watermarks. Elastic nodes are billed separately based on the number of nodes and usage duration. Disabling auto scaling does not release existing elastic nodes, and these nodes continue to incur charges.
+     * Before you modify the policy, confirm that the gateway is active and has been scaled in to the fixed number of nodes. You can invoke <a href="https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-getgateway">GetGateway</a> to query the current elastic policy and the number of nodes.
+     * When you update a scheduled policy, submit all time periods that you want to retain at a time. The target number of nodes for each time period is calculated separately and includes the fixed nodes. For more information, see <a href="https://www.alibabacloud.com/help/en/mse/user-guide/enable-automatic-gateway-elasticity">Configure auto scaling for a cloud-native gateway</a>.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the elastic policy of a cloud-native gateway.</p>
+     * 
+     * @param tmpReq UpdateGatewayElasticPolicyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateGatewayElasticPolicyResponse
+     */
+    public UpdateGatewayElasticPolicyResponse updateGatewayElasticPolicyWithOptions(UpdateGatewayElasticPolicyRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdateGatewayElasticPolicyShrinkRequest request = new UpdateGatewayElasticPolicyShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.enableScaleTimePolicyList)) {
+            request.enableScaleTimePolicyListShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.enableScaleTimePolicyList, "EnableScaleTimePolicyList", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.timePolicyList)) {
+            request.timePolicyListShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.timePolicyList, "TimePolicyList", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.acceptLanguage)) {
+            query.put("AcceptLanguage", request.acceptLanguage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.elastic)) {
+            query.put("Elastic", request.elastic);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.elasticType)) {
+            query.put("ElasticType", request.elasticType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enableScaleTimePolicyListShrink)) {
+            query.put("EnableScaleTimePolicyList", request.enableScaleTimePolicyListShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.gatewayUniqueId)) {
+            query.put("GatewayUniqueId", request.gatewayUniqueId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.loadWarningThreshold)) {
+            query.put("LoadWarningThreshold", request.loadWarningThreshold);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxReplica)) {
+            query.put("MaxReplica", request.maxReplica);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.timePolicyListShrink)) {
+            query.put("TimePolicyList", request.timePolicyListShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateGatewayElasticPolicy"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateGatewayElasticPolicyResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-2/">pricing</a> of cloud-native gateways.</em>*
+     * You can set the target number of nodes for each time period based on time, or configure the scaling policy based on load watermarks. Elastic nodes are billed separately based on the number of nodes and usage duration. Disabling auto scaling does not release existing elastic nodes, and these nodes continue to incur charges.
+     * Before you modify the policy, confirm that the gateway is active and has been scaled in to the fixed number of nodes. You can invoke <a href="https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-getgateway">GetGateway</a> to query the current elastic policy and the number of nodes.
+     * When you update a scheduled policy, submit all time periods that you want to retain at a time. The target number of nodes for each time period is calculated separately and includes the fixed nodes. For more information, see <a href="https://www.alibabacloud.com/help/en/mse/user-guide/enable-automatic-gateway-elasticity">Configure auto scaling for a cloud-native gateway</a>.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the elastic policy of a cloud-native gateway.</p>
+     * 
+     * @param request UpdateGatewayElasticPolicyRequest
+     * @return UpdateGatewayElasticPolicyResponse
+     */
+    public UpdateGatewayElasticPolicyResponse updateGatewayElasticPolicy(UpdateGatewayElasticPolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateGatewayElasticPolicyWithOptions(request, runtime);
     }
 
     /**

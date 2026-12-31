@@ -27,9 +27,6 @@ public class GetGatewayOptionResponseBody extends TeaModel {
      * <li><p><strong>EnableWaf</strong>: Indicates whether Web Application Firewall (WAF) is enabled.</p>
      * </li>
      * </ul>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;LogConfigDetails&quot;: {&quot;LogEnabled&quot;: False}, &quot;TraceDetails&quot;: {&quot;TraceEnabled&quot;: False}}</p>
      */
     @NameInMap("Data")
     public GatewayOption data;
