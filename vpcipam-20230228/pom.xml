@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>vpcipam20230228</artifactId>
-  <version>2.5.0</version>
+  <version>2.5.1</version>
   <packaging>jar</packaging>
   <name>vpcipam20230228</name>
   <description>Alibaba Cloud VpcIpam (20230228) SDK for Java
@@ -46,7 +46,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>tea-openapi</artifactId>
-      <version>0.3.21</version>
+      <version>0.3.23</version>
     </dependency>
     <dependency>
       <groupId>com.aliyun</groupId>
@@ -66,7 +66,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>alibabacloud-gateway-pop</artifactId>
-      <version>0.1.7</version>
+      <version>0.1.8</version>
     </dependency>
   </dependencies>
   <build>
@@ -187,5 +187,20 @@
         </configuration>
       </plugin>
     </plugins>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <excludes>
+          <exclude>com/aliyun/vpcipam20230228/sdk-ua/Client.properties</exclude>
+        </excludes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>com/aliyun/vpcipam20230228/sdk-ua/Client.properties</include>
+        </includes>
+      </resource>
+    </resources>
   </build>
 </project>

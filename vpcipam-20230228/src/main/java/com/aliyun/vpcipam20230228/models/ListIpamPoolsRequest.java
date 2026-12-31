@@ -48,12 +48,12 @@ public class ListIpamPoolsRequest extends TeaModel {
      * <p>The ISP type of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools. Valid values:</p>
      * <ul>
      * <li><strong>BGP</strong> (default): Alibaba Cloud BGP IPv6.</li>
-     * <li><strong>ChinaMobile</strong>: China Mobile (single ISP).</li>
-     * <li><strong>ChinaUnicom</strong>: China Unicom (single ISP).</li>
-     * <li><strong>ChinaTelecom</strong>: China Telecom (single ISP).</li>
+     * <li><strong>ChinaMobile</strong>: China Mobile (single line).</li>
+     * <li><strong>ChinaUnicom</strong>: China Unicom (single line).</li>
+     * <li><strong>ChinaTelecom</strong>: China Telecom (single line).</li>
      * </ul>
      * <blockquote>
-     * <p>If you are added to the whitelist for single-ISP bandwidth, you can set this parameter to <strong>ChinaTelecom</strong>, <strong>ChinaUnicom</strong>, or <strong>ChinaMobile</strong>.</p>
+     * <p>If you are added to the whitelist for single-line bandwidth, you can set this parameter to <strong>ChinaTelecom</strong>, <strong>ChinaUnicom</strong>, or <strong>ChinaMobile</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -61,6 +61,15 @@ public class ListIpamPoolsRequest extends TeaModel {
      */
     @NameInMap("Ipv6Isp")
     public String ipv6Isp;
+
+    /**
+     * <p>The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
+    @NameInMap("Ipv6NetworkBorderGroup")
+    public String ipv6NetworkBorderGroup;
 
     /**
      * <p>Specifies whether the IPAM pool is shared.</p>
@@ -81,10 +90,10 @@ public class ListIpamPoolsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query. Valid values:</p>
+     * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li>If this is the first query or no next query is required, leave this parameter empty.</li>
-     * <li>If a next query is required, set this parameter to the NextToken value returned from the previous API call.</li>
+     * <li>If this is the first query or no next query is required, you do not need to specify this parameter.</li>
+     * <li>If a next query is required, set the value to the NextToken value returned from the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -143,7 +152,7 @@ public class ListIpamPoolsRequest extends TeaModel {
     public String sourceIpamPoolId;
 
     /**
-     * <p>The tags.</p>
+     * <p>The tag list.</p>
      */
     @NameInMap("Tags")
     public java.util.List<ListIpamPoolsRequestTags> tags;
@@ -191,6 +200,14 @@ public class ListIpamPoolsRequest extends TeaModel {
     }
     public String getIpv6Isp() {
         return this.ipv6Isp;
+    }
+
+    public ListIpamPoolsRequest setIpv6NetworkBorderGroup(String ipv6NetworkBorderGroup) {
+        this.ipv6NetworkBorderGroup = ipv6NetworkBorderGroup;
+        return this;
+    }
+    public String getIpv6NetworkBorderGroup() {
+        return this.ipv6NetworkBorderGroup;
     }
 
     public ListIpamPoolsRequest setIsShared(Boolean isShared) {
@@ -292,7 +309,7 @@ public class ListIpamPoolsRequest extends TeaModel {
     public static class ListIpamPoolsRequestTags extends TeaModel {
         /**
          * <p>The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
-         * <p>A tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>A tag key can be up to 64 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>

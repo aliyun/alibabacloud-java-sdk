@@ -29,10 +29,10 @@ public class ListIpamPoolsResponseBody extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The pagination token for the next query. Valid values:</p>
+     * <p>The token for the next query. Valid values:</p>
      * <ul>
      * <li>If <strong>NextToken</strong> is empty, no next query is required.</li>
-     * <li>If <strong>NextToken</strong> returns a value, the value is the token for the next query.</li>
+     * <li>If <strong>NextToken</strong> returns a value, the value indicates the token for the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -156,7 +156,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
 
     public static class ListIpamPoolsResponseBodyIpamPools extends TeaModel {
         /**
-         * <p>The default network mask to allocate from the IPAM pool.</p>
+         * <p>The default network mask allocated from the IPAM pool.</p>
          * 
          * <strong>example:</strong>
          * <p>28</p>
@@ -165,7 +165,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         public Integer allocationDefaultCidrMask;
 
         /**
-         * <p>The maximum network mask to allocate from the IPAM pool.</p>
+         * <p>The maximum network mask allocated from the IPAM pool.</p>
          * 
          * <strong>example:</strong>
          * <p>32</p>
@@ -174,7 +174,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         public Integer allocationMaxCidrMask;
 
         /**
-         * <p>The minimum network mask to allocate from the IPAM pool.</p>
+         * <p>The minimum network mask allocated from the IPAM pool.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -183,7 +183,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         public Integer allocationMinCidrMask;
 
         /**
-         * <p>Indicates whether the automatic import feature is enabled for the IPAM pool.</p>
+         * <p>Indicates whether the automatic import feature is enabled for the pool.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -192,13 +192,13 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         public Boolean autoImport;
 
         /**
-         * <p>The preset CIDR blocks of the IPAM pool.</p>
+         * <p>The preset CIDR blocks of the pool.</p>
          */
         @NameInMap("Cidrs")
         public java.util.List<String> cidrs;
 
         /**
-         * <p>The time when the IPAM pool was created. The time is in ISO 8601 format and in the UTC time zone.</p>
+         * <p>The time when the IPAM pool was created. The time follows the ISO 8601 standard in the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-04-19T16:49:01Z</p>
@@ -305,6 +305,15 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         public String ipv6Isp;
 
         /**
+         * <p>The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
+        @NameInMap("Ipv6NetworkBorderGroup")
+        public String ipv6NetworkBorderGroup;
+
+        /**
          * <p>Specifies whether the IPAM pool is shared.</p>
          * 
          * <strong>example:</strong>
@@ -341,7 +350,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         public String poolRegionId;
 
         /**
-         * <p>The ID of the current region for the query request.</p>
+         * <p>The region ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -370,11 +379,11 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         /**
          * <p>The status of the IPAM pool. Valid values:</p>
          * <ul>
-         * <li><strong>Creating</strong>: The IPAM pool is being created.</li>
-         * <li><strong>Created</strong>: The IPAM pool is created.</li>
-         * <li><strong>Modifying</strong>: The IPAM pool is being modified.</li>
-         * <li><strong>Deleting</strong>: The IPAM pool is being deleted.</li>
-         * <li><strong>Deleted</strong>: The IPAM pool is deleted.</li>
+         * <li><strong>Creating</strong>: The pool is being created.</li>
+         * <li><strong>Created</strong>: The pool is created.</li>
+         * <li><strong>Modifying</strong>: The pool is being modified.</li>
+         * <li><strong>Deleting</strong>: The pool is being deleted.</li>
+         * <li><strong>Deleted</strong>: The pool is deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -384,7 +393,7 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The tags.</p>
+         * <p>The tag list.</p>
          */
         @NameInMap("Tags")
         public java.util.List<ListIpamPoolsResponseBodyIpamPoolsTags> tags;
@@ -520,6 +529,14 @@ public class ListIpamPoolsResponseBody extends TeaModel {
         }
         public String getIpv6Isp() {
             return this.ipv6Isp;
+        }
+
+        public ListIpamPoolsResponseBodyIpamPools setIpv6NetworkBorderGroup(String ipv6NetworkBorderGroup) {
+            this.ipv6NetworkBorderGroup = ipv6NetworkBorderGroup;
+            return this;
+        }
+        public String getIpv6NetworkBorderGroup() {
+            return this.ipv6NetworkBorderGroup;
         }
 
         public ListIpamPoolsResponseBodyIpamPools setIsShared(Boolean isShared) {
