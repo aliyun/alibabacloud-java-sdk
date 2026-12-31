@@ -185,7 +185,7 @@ public class DeleteAssetResponseBody extends TeaModel {
          * <p>This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This parameter is ignored for other strategies.</p>
          * 
          * <strong>example:</strong>
-         * <p>\n\n</p>
+         * <p>\\n\\n</p>
          */
         @NameInMap("separator")
         public String separator;

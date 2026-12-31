@@ -23,7 +23,7 @@ public class ListAgentIMChannelsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Leave this parameter empty for the first call. For subsequent calls, use the nextToken value returned in the previous response.</p>
+     * <p>The pagination token. You do not need to specify this parameter for the first call. For subsequent calls, use the nextToken value returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>next-token-1</p>
@@ -32,7 +32,16 @@ public class ListAgentIMChannelsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).</p>
+     * <p>Filters the results by the destination endpoint currently configured for the channel, excluding original endpoints retained only by rebind snapshots. If this parameter is not specified, all channels of the agent are queried.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>se-123456</p>
+     */
+    @NameInMap("serviceEndpointId")
+    public String serviceEndpointId;
+
+    /**
+     * <p>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).</p>
      * 
      * <strong>example:</strong>
      * <p>READY</p>
@@ -67,6 +76,14 @@ public class ListAgentIMChannelsRequest extends TeaModel {
     }
     public String getNextToken() {
         return this.nextToken;
+    }
+
+    public ListAgentIMChannelsRequest setServiceEndpointId(String serviceEndpointId) {
+        this.serviceEndpointId = serviceEndpointId;
+        return this;
+    }
+    public String getServiceEndpointId() {
+        return this.serviceEndpointId;
     }
 
     public ListAgentIMChannelsRequest setStatus(String status) {

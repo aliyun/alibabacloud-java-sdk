@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class UpdateKnowledgeBaseShrinkRequest extends TeaModel {
     /**
-     * <p>Provide at least one field to be updated. Fields that are not provided remain unchanged. You can pass an empty string to the description field to clear the description, or omit it to keep the description unchanged.</p>
+     * <p>Provide at least one field to update. Unprovided fields remain unchanged. You can pass an empty string for the description field to clear it, or omit the field to keep it unchanged.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")
     public String bodyShrink;
 
     /**
-     * <p>Optional. For the same knowledge base, a retry with the same clientToken and identical update content returns the accepted result without performing the modification again. If the content is different, an IdempotencyConflict error is returned.</p>
+     * <p>Optional. For the same knowledge base, a retry with the same client token and identical update content returns an accepted result without making further modifications. If the content differs, an IdempotencyConflict error is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>kb-update-001</p>

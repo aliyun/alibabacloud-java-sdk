@@ -29,7 +29,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
     public java.util.List<ListAgentIMChannelsResponseBodyItems> items;
 
     /**
-     * <p>The maximum number of entries returned on a single page for this request.</p>
+     * <p>The maximum number of entries returned on a single page for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -71,7 +71,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of records that match the query conditions.</p>
+     * <p>The total number of records that meet the specified conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -158,6 +158,15 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
 
     public static class ListAgentIMChannelsResponseBodyItemsChannelConfig extends TeaModel {
         /**
+         * <p>If enabled, members in the same group chat share the session context. Disabled by default.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("groupSession")
+        public Boolean groupSession;
+
+        /**
          * <p>Indicates whether to display the thinking process in IM messages. Default value: false.</p>
          */
         @NameInMap("showThinking")
@@ -172,6 +181,14 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
         public static ListAgentIMChannelsResponseBodyItemsChannelConfig build(java.util.Map<String, ?> map) throws Exception {
             ListAgentIMChannelsResponseBodyItemsChannelConfig self = new ListAgentIMChannelsResponseBodyItemsChannelConfig();
             return TeaModel.build(map, self);
+        }
+
+        public ListAgentIMChannelsResponseBodyItemsChannelConfig setGroupSession(Boolean groupSession) {
+            this.groupSession = groupSession;
+            return this;
+        }
+        public Boolean getGroupSession() {
+            return this.groupSession;
         }
 
         public ListAgentIMChannelsResponseBodyItemsChannelConfig setShowThinking(Boolean showThinking) {
@@ -275,7 +292,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.</p>
+         * <p>The summary of the channel credentials. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.</p>
          */
         @NameInMap("credentialSummary")
         public ListAgentIMChannelsResponseBodyItemsCredentialSummary credentialSummary;
@@ -287,7 +304,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The public network access URL of the attached ServiceEndpoint.</p>
+         * <p>The public network access address of the attached service endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://agent.example.com">https://agent.example.com</a></p>
@@ -305,7 +322,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
         public String imChannelId;
 
         /**
-         * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public network address.</p>
+         * <p>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.</p>
          * 
          * <strong>example:</strong>
          * <p>se-1</p>
@@ -314,7 +331,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
         public String serviceEndpointId;
 
         /**
-         * <p>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).</p>
+         * <p>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>

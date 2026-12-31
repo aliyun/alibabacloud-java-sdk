@@ -104,7 +104,7 @@ public class UpdateAssetRequest extends TeaModel {
          * <p>Required and non-empty for BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.</p>
          * 
          * <strong>example:</strong>
-         * <p>\n\n</p>
+         * <p>\\n\\n</p>
          */
         @NameInMap("separator")
         public String separator;

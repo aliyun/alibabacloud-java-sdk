@@ -29,7 +29,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The response message. Returns an error description if the request fails.</p>
+     * <p>The response message. Returns an error description when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -107,7 +107,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
 
     public static class CreateIdentityProviderResponseBodyDataConfiguration extends TeaModel {
         /**
-         * <p>The SAML binding type, which can be HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.</p>
+         * <p>HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP-Redirect</p>
@@ -116,7 +116,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String bindingType;
 
         /**
-         * <p>Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the SP.</p>
+         * <p>Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the service provider (SP).</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></p>
@@ -125,7 +125,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String entityId;
 
         /**
-         * <p>上游实际状态，取值为 Enabled 或 Disabled。</p>
+         * <p>The actual upstream status. Valid values: Enabled, Disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>Enabled</p>
@@ -143,7 +143,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String loginUrl;
 
         /**
-         * <p>The actual switch value, which can be Enabled or Disabled. It is not equivalent to the expected loginEnabled value saved in the AC.</p>
+         * <p>The actual switch value. Valid values: Enabled, Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).</p>
          * 
          * <strong>example:</strong>
          * <p>Enabled</p>
@@ -200,7 +200,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
 
     public static class CreateIdentityProviderResponseBodyDataOidc extends TeaModel {
         /**
-         * <p>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</p>
+         * <p>The absolute HTTPS URL required in manual mode. Leave this parameter empty in discovery mode.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/authorize">https://idp.example.com/authorize</a></p>
@@ -209,7 +209,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String authorizationEndpoint;
 
         /**
-         * <p>The client authentication method. The default value is client_secret_post. If you set this parameter to none, PKCE must be enabled.</p>
+         * <p>Default value: client_secret_post. If set to none, PKCE must be enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>client_secret_post</p>
@@ -218,7 +218,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String clientAuthMethod;
 
         /**
-         * <p>The client identifier registered in the external IdP, which is different from the Matrix client. It cannot be changed in place after configuration.</p>
+         * <p>The client ID registered in the external IdP, which is different from the Matrix client. It cannot be changed in place after configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>example-client</p>
@@ -227,7 +227,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String clientId;
 
         /**
-         * <p>The absolute HTTPS discovery endpoint. It is mutually exclusive with manually entered endpoints.</p>
+         * <p>The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually specified endpoints.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/.well-known/openid-configuration">https://idp.example.com/.well-known/openid-configuration</a></p>
@@ -245,13 +245,13 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String issuer;
 
         /**
-         * <p>首次配置默认关闭，更新省略时保留已保存的值。</p>
+         * <p>Disabled by default during initial configuration. The saved value is retained if omitted during an update.</p>
          */
         @NameInMap("jitProvisionEnabled")
         public Boolean jitProvisionEnabled;
 
         /**
-         * <p>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</p>
+         * <p>The absolute HTTPS URL required in manual mode. Leave this parameter empty in discovery mode.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/jwks">https://idp.example.com/jwks</a></p>
@@ -260,7 +260,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String jwksUri;
 
         /**
-         * <p>Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when client authentication is not used.</p>
+         * <p>Default value: true. This parameter must be set to true if no client authentication method is used.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -269,7 +269,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public Boolean pkceRequired;
 
         /**
-         * <p>The array of strings. The array must contain openid. Default values: openid, profile, and email.</p>
+         * <p>The array of strings. It must contain openid. Default values: openid, profile, and email.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;]</p>
@@ -278,7 +278,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public java.util.List<String> scopes;
 
         /**
-         * <p>The name of the claim in the ID token that is used to match the SCIM externalId. If omitted during creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can set this parameter to oid. The value must be non-empty and must not contain whitespace characters. When you query the oidc field, the saved value is returned. When you query the oidcConfiguration field, the actual upstream value is returned, which may be empty.</p>
+         * <p>The name of the claim in the ID token that is used to match the SCIM externalId. If omitted during creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can set this parameter to oid. The value must be non-empty and cannot contain whitespace characters. When you query the oidc field, the saved value is returned. When you query the oidcConfiguration field, the actual upstream value is returned, which may be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>oid</p>
@@ -287,7 +287,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String ssoMappingClaim;
 
         /**
-         * <p>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</p>
+         * <p>The absolute HTTPS URL required in manual mode. Leave this parameter empty in discovery mode.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/token">https://idp.example.com/token</a></p>
@@ -296,7 +296,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String tokenEndpoint;
 
         /**
-         * <p>The absolute HTTPS URL. This parameter is optional in manual mode and must be left empty in discovery mode.</p>
+         * <p>The optional absolute HTTPS URL in manual mode. Leave this parameter empty in discovery mode.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/userinfo">https://idp.example.com/userinfo</a></p>
@@ -409,7 +409,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
 
     public static class CreateIdentityProviderResponseBodyDataSaml extends TeaModel {
         /**
-         * <p>The SAML binding type, which can be HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.</p>
+         * <p>HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP-Redirect</p>
@@ -418,7 +418,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String bindingType;
 
         /**
-         * <p>Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the SP.</p>
+         * <p>Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the service provider (SP).</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></p>
@@ -427,7 +427,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String entityId;
 
         /**
-         * <p>首次配置默认关闭，更新省略时保留已保存的值。</p>
+         * <p>Disabled by default during initial configuration. The saved value is retained if omitted during an update.</p>
          */
         @NameInMap("jitProvisionEnabled")
         public Boolean jitProvisionEnabled;
@@ -442,10 +442,10 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String loginUrl;
 
         /**
-         * <p>Required for manual entry. It must be a non-empty array that uses PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.</p>
+         * <p>Required for manual entry as a non-empty array. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;-----BEGIN CERTIFICATE-----\nMIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQEL\nBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoX\nDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjAN\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8\noGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYN\nW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbY\nEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Ok\nkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0E\nBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQAB\nMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUW\nld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImca\nWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTq\nP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjoc\nJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdV\njfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5\n-----END CERTIFICATE-----&quot;]</p>
+         * <p>[&quot;-----BEGIN CERTIFICATE-----\\nMIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQEL\\nBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoX\\nDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjAN\\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8\\noGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYN\\nW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbY\\nEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Ok\\nkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0E\\nBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQAB\\nMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUW\\nld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImca\\nWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTq\\nP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjoc\\nJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdV\\njfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5\\n-----END CERTIFICATE-----&quot;]</p>
          */
         @NameInMap("x509Certificates")
         public java.util.List<String> x509Certificates;
@@ -499,7 +499,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
 
     public static class CreateIdentityProviderResponseBodyDataSyncScope extends TeaModel {
         /**
-         * <p>When the mode is SelectedDepartments, the list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.</p>
+         * <p>When the mode is SelectedDepartments, this parameter must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;10001&quot;]</p>
@@ -508,7 +508,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public java.util.List<String> departmentIds;
 
         /**
-         * <p>AllAuthorized: the full authorized scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.</p>
+         * <p>AllAuthorized: the entire authorized scope, limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>SelectedDepartments</p>
@@ -577,24 +577,13 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The input supports either XML or full manual entry. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if it is not configured.</p>
+         * <p>The input supports either XML or complete manual entry. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if not configured.</p>
          */
         @NameInMap("saml")
         public CreateIdentityProviderResponseBodyDataSaml saml;
 
         /**
-         * <p>The binding status. Valid values:</p>
-         * <ul>
-         * <li>CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.</li>
-         * <li>SYNCING: Organization members are being synchronized.</li>
-         * <li>SYNCED: The synchronization of organization members is complete.</li>
-         * <li>READY: The binding is in effect.</li>
-         * <li>SYNC_FAILED: The synchronization of organization members failed.</li>
-         * <li>UPDATING: The configuration is being updated.</li>
-         * <li>UPDATE_FAILED: The configuration update failed.</li>
-         * <li>DISCONNECTING: The binding is being disconnected.</li>
-         * <li>DISCONNECT_FAILED: The disconnection failed.</li>
-         * </ul>
+         * <p>The binding status. Valid values: CONFIGURED (the configuration is accepted and waiting for the user pool to be activated), SYNCING (synchronizing organization members), SYNCED (organization member synchronization is complete), READY (the binding is effective), SYNC_FAILED (organization member synchronization failed), UPDATING (updating the configuration), UPDATE_FAILED (configuration update failed), DISCONNECTING (disconnecting the binding), and DISCONNECT_FAILED (disconnection failed).</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>
@@ -609,7 +598,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public Boolean syncEnabled;
 
         /**
-         * <p>Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.</p>
+         * <p>Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.</p>
          */
         @NameInMap("syncScope")
         public CreateIdentityProviderResponseBodyDataSyncScope syncScope;

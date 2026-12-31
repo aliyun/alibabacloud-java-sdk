@@ -26,7 +26,7 @@ public class ItemsI18nValue extends TeaModel {
      * <p>The readme of the MCP marketplace template in the specified language.</p>
      * 
      * <strong>example:</strong>
-     * <h1>Knowledge Base\nKnowledge base query service</h1>
+     * <h1>Knowledge Base\\nKnowledge base query service</h1>
      */
     @NameInMap("readme")
     public String readme;

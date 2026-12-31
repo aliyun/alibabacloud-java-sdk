@@ -188,7 +188,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
          * <p>The separator. This field is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This field is ignored for other strategies.</p>
          * 
          * <strong>example:</strong>
-         * <p>\n\n</p>
+         * <p>\\n\\n</p>
          */
         @NameInMap("separator")
         public String separator;

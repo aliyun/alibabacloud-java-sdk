@@ -188,7 +188,7 @@ public class CompleteProtectedOriginalUploadResponseBody extends TeaModel {
          * <p>The separator. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. This parameter is ignored for other strategies.</p>
          * 
          * <strong>example:</strong>
-         * <p>\n\n</p>
+         * <p>\\n\\n</p>
          */
         @NameInMap("separator")
         public String separator;

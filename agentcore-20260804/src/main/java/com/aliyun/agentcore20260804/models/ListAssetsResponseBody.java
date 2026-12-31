@@ -236,7 +236,7 @@ public class ListAssetsResponseBody extends TeaModel {
          * <p>This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the entire literal string and does not use regular expressions. This parameter is ignored for other strategies.</p>
          * 
          * <strong>example:</strong>
-         * <p>\n\n</p>
+         * <p>\\n\\n</p>
          */
         @NameInMap("separator")
         public String separator;

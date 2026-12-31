@@ -107,6 +107,15 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
 
     public static class UpdateAgentIMChannelResponseBodyDataChannelConfig extends TeaModel {
         /**
+         * <p>Specifies whether members in the same group chat share the session context. Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("groupSession")
+        public Boolean groupSession;
+
+        /**
          * <p>Specifies whether to display the thinking process in IM messages. Default value: false.</p>
          */
         @NameInMap("showThinking")
@@ -121,6 +130,14 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
         public static UpdateAgentIMChannelResponseBodyDataChannelConfig build(java.util.Map<String, ?> map) throws Exception {
             UpdateAgentIMChannelResponseBodyDataChannelConfig self = new UpdateAgentIMChannelResponseBodyDataChannelConfig();
             return TeaModel.build(map, self);
+        }
+
+        public UpdateAgentIMChannelResponseBodyDataChannelConfig setGroupSession(Boolean groupSession) {
+            this.groupSession = groupSession;
+            return this;
+        }
+        public Boolean getGroupSession() {
+            return this.groupSession;
         }
 
         public UpdateAgentIMChannelResponseBodyDataChannelConfig setShowThinking(Boolean showThinking) {
@@ -143,7 +160,7 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
 
     public static class UpdateAgentIMChannelResponseBodyDataCredentialSummary extends TeaModel {
         /**
-         * <p>The list of configured secret field names, excluding secret values.</p>
+         * <p>The list of configured secret field names. Secret values are not included.</p>
          */
         @NameInMap("configuredSecretFields")
         public java.util.List<String> configuredSecretFields;
@@ -230,7 +247,7 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
         public UpdateAgentIMChannelResponseBodyDataCredentialSummary credentialSummary;
 
         /**
-         * <p>Specifies whether to enable the IM channel. Default value: true.</p>
+         * <p>Specifies whether the IM channel is enabled. Default value: true.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -263,7 +280,7 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
         public String serviceEndpointId;
 
         /**
-         * <p>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).</p>
+         * <p>The IM channel status. Valid values: CREATING, READY, UPDATING, FAILED, DELETING, and DELETE_FAILED.</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>
@@ -288,6 +305,15 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
          */
         @NameInMap("updateTime")
         public String updateTime;
+
+        /**
+         * <p>Returned only when a ready TEAMS channel is successfully queried by using GetAgentIMChannel. Configure this address as the message endpoint for the Teams bot.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://hooks.example.com/teams">https://hooks.example.com/teams</a></p>
+         */
+        @NameInMap("webhookUrl")
+        public String webhookUrl;
 
         /**
          * <p>The workspace ID.</p>
@@ -405,6 +431,14 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
         }
         public String getUpdateTime() {
             return this.updateTime;
+        }
+
+        public UpdateAgentIMChannelResponseBodyData setWebhookUrl(String webhookUrl) {
+            this.webhookUrl = webhookUrl;
+            return this;
+        }
+        public String getWebhookUrl() {
+            return this.webhookUrl;
         }
 
         public UpdateAgentIMChannelResponseBodyData setWorkspaceId(String workspaceId) {

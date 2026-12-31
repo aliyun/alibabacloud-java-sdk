@@ -42,6 +42,15 @@ public class UpdateAgentIMChannelRequest extends TeaModel {
 
     public static class UpdateAgentIMChannelRequestBodyChannelConfig extends TeaModel {
         /**
+         * <p>Specifies whether members in the same group chat share the session context. Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("groupSession")
+        public Boolean groupSession;
+
+        /**
          * <p>Specifies whether to display the thinking process in IM messages. Default value: false.</p>
          */
         @NameInMap("showThinking")
@@ -56,6 +65,14 @@ public class UpdateAgentIMChannelRequest extends TeaModel {
         public static UpdateAgentIMChannelRequestBodyChannelConfig build(java.util.Map<String, ?> map) throws Exception {
             UpdateAgentIMChannelRequestBodyChannelConfig self = new UpdateAgentIMChannelRequestBodyChannelConfig();
             return TeaModel.build(map, self);
+        }
+
+        public UpdateAgentIMChannelRequestBodyChannelConfig setGroupSession(Boolean groupSession) {
+            this.groupSession = groupSession;
+            return this;
+        }
+        public Boolean getGroupSession() {
+            return this.groupSession;
         }
 
         public UpdateAgentIMChannelRequestBodyChannelConfig setShowThinking(Boolean showThinking) {
@@ -84,13 +101,13 @@ public class UpdateAgentIMChannelRequest extends TeaModel {
         public UpdateAgentIMChannelRequestBodyChannelConfig channelConfig;
 
         /**
-         * <p>Specifies whether to enable the IM channel. Default value: true.</p>
+         * <p>Specifies whether the IM channel is enabled. Default value: true.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
 
         /**
-         * <p>Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.</p>
+         * <p>Optional. If omitted, the original protocol is used. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after the configuration is saved.</p>
          * 
          * <strong>example:</strong>
          * <p>OPENAI_CHAT_COMPLETIONS</p>
